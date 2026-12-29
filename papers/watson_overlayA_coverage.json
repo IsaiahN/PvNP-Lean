@@ -1,0 +1,1474 @@
+{
+  "stage": "GENERATIVE SELF-INSERT OVERLAY (C1..C48 PRIORITY SORT)",
+  "protocol_source": "papers/self_insert_generative_overlay_92.md",
+  "priority_source": "papers/generative_worklist_94.json",
+  "template_source": "papers/watson_mega_question_69.md §5+§6",
+  "track": "A-baker",
+  "rooms": "A-baker-G01..A-baker-G04",
+  "count": 40,
+  "entries": [
+    {
+      "term": "Coding theory",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Coding_theory",
+      "use_cases": [
+        "Channel coding",
+        "Hamming bound"
+      ],
+      "subcases": [
+        "Source coding",
+        "Linear block codes",
+        "Group testing"
+      ],
+      "bonds": [
+        "MyBond92_Coding_theory_01",
+        "MyBond92_Coding_theory_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Hamming bound"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C4",
+        "C64",
+        "C78",
+        "C8",
+        "C9"
+      ]
+    },
+    {
+      "term": "Statistical mechanics",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Statistical_mechanics",
+      "use_cases": [
+        "Three thermodynamic ensembles",
+        "Percolation theory"
+      ],
+      "subcases": [
+        "Monte Carlo method in statistical mechanics",
+        "Non-equilibrium statistical mechanics",
+        "Statistical ensemble (mathematical physics)"
+      ],
+      "bonds": [
+        "MyBond92_Statistical_mechanics_01",
+        "MyBond92_Statistical_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Percolation theory"
+      ],
+      "constraint_ids": [
+        "C138",
+        "C19",
+        "C4",
+        "C65",
+        "C69",
+        "C72",
+        "C73",
+        "C74",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum field theory",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_field_theory",
+      "use_cases": [
+        "Path integrals",
+        "Renormalization group"
+      ],
+      "subcases": [
+        "Feynman diagram",
+        "Gauge symmetry",
+        "Spontaneous symmetry-breaking"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_field_theory_01",
+        "MyBond92_Quantum_field_theory_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-QuantumFieldCause81"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C4",
+        "C64",
+        "C7",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum gravity",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_gravity",
+      "use_cases": [
+        "Nonrenormalizability of gravity",
+        "Loop quantum gravity"
+      ],
+      "subcases": [
+        "Graviton",
+        "String theory",
+        "Problem of time"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_gravity_01",
+        "MyBond92_Quantum_gravity_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-GravitySubstrateCause35"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C2",
+        "C28",
+        "C35",
+        "C64",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum mechanics",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+      "use_cases": [
+        "Uncertainty principle",
+        "Composite systems and entanglement"
+      ],
+      "subcases": [
+        "Quantum entanglement",
+        "Time evolution of a quantum state",
+        "Symmetries and conservation laws"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_mechanics_01",
+        "MyBond92_Quantum_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Composite systems and entanglement"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C130",
+        "C2",
+        "C4",
+        "C5",
+        "C6",
+        "C81"
+      ]
+    },
+    {
+      "term": "Chaos theory",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Chaos_theory",
+      "use_cases": [
+        "Sensitivity to initial conditions",
+        "Strange attractors"
+      ],
+      "subcases": [
+        "Butterfly effect",
+        "Topological mixing",
+        "Lyapunov exponent"
+      ],
+      "bonds": [
+        "MyBond92_Chaos_theory_01",
+        "MyBond92_Chaos_theory_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Strange attractors"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C4",
+        "C79",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Dynamical systems",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Dynamical_system",
+      "use_cases": [
+        "Discrete dynamical system",
+        "Ergodic theory"
+      ],
+      "subcases": [
+        "Bifurcation theory",
+        "Measure-preserving dynamical system",
+        "Hamiltonian Dynamical system"
+      ],
+      "bonds": [
+        "MyBond92_Dynamical_systems_01",
+        "MyBond92_Dynamical_systems_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Ergodic theory"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C50",
+        "C79",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Clinical biochemistry",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Clinical_chemistry",
+      "use_cases": [
+        "Panel tests",
+        "Common analytes"
+      ],
+      "subcases": [
+        "Basic metabolic panel",
+        "Specimen processing",
+        "Instruments"
+      ],
+      "bonds": [
+        "MyBond92_Clinical_biochemistry_01",
+        "MyBond92_Clinical_biochemistry_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C2",
+        "C5",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Clinical immunology",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Immunology",
+      "use_cases": [
+        "Diagnostic immunology",
+        "Immunotherapy"
+      ],
+      "subcases": [
+        "Immunodiagnostics",
+        "Cancer immunology",
+        "Adaptive immune system"
+      ],
+      "bonds": [
+        "MyBond92_Clinical_immunology_01",
+        "MyBond92_Clinical_immunology_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-ClinicalResponsePremise17"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C4",
+        "C5",
+        "C87"
+      ]
+    },
+    {
+      "term": "Clinical laboratory sciences/Clinical pathology/Laboratory medicine",
+      "room": "A-baker-G01",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Health_technology",
+      "use_cases": [
+        "Technology testing",
+        "Health technology assessment"
+      ],
+      "subcases": [
+        "Medical technology",
+        "Assistive technologies",
+        "Privacy of health data"
+      ],
+      "bonds": [
+        "MyBond92_Clinical_laboratory_sciences_Clinical_pathology_Laboratory_medicine_01",
+        "MyBond92_Clinical_laboratory_sciences_Clinical_pathology_Laboratory_medicine_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-EvidencePoolC19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C139",
+        "C19",
+        "C28",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Clinical microbiology",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Medical_microbiology",
+      "use_cases": [
+        "Polymerase chain reaction",
+        "Microbial culture"
+      ],
+      "subcases": [
+        "Diagnostic tests",
+        "Biochemical tests",
+        "Microscopy"
+      ],
+      "bonds": [
+        "MyBond92_Clinical_microbiology_01",
+        "MyBond92_Clinical_microbiology_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C19",
+        "C2",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Clinical physiology",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Clinical_physiology",
+      "use_cases": [
+        "Overview",
+        "Spirometry"
+      ],
+      "subcases": [
+        "Electrocardiogram",
+        "Echocardiography",
+        "Pulmonary function testing"
+      ],
+      "bonds": [
+        "MyBond92_Clinical_physiology_01",
+        "MyBond92_Clinical_physiology_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C2",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Quantum statistical mechanics",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_statistical_mechanics",
+      "use_cases": [
+        "Density matrices, expectation values, and entropy",
+        "Identical particles and quantum statistics"
+      ],
+      "subcases": [
+        "Bose–Einstein statistics",
+        "Fermi–Dirac statistics",
+        "Canonical ensemble"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_statistical_mechanics_01",
+        "MyBond92_Quantum_statistical_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Identical particles and quantum statistics"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C5",
+        "C64",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Cryptography",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cryptography",
+      "use_cases": [
+        "One-way function",
+        "Cryptographic hash function"
+      ],
+      "subcases": [
+        "Cryptographic primitives",
+        "Public-key cryptography",
+        "Indistinguishability obfuscation"
+      ],
+      "bonds": [
+        "MyBond92_Cryptography_01",
+        "MyBond92_Cryptography_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Cryptographic hash function"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C10",
+        "C11",
+        "C13",
+        "C130",
+        "C14",
+        "C17",
+        "C5"
+      ]
+    },
+    {
+      "term": "Information theory",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Information_theory",
+      "use_cases": [
+        "Channel capacity",
+        "Source theory"
+      ],
+      "subcases": [
+        "Mutual information (transinformation)",
+        "Asymptotic equipartition property",
+        "Rate"
+      ],
+      "bonds": [
+        "MyBond92_Information_theory_01",
+        "MyBond92_Information_theory_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Source theory"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C3",
+        "C78"
+      ]
+    },
+    {
+      "term": "Alternative medicine",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Alternative_medicine",
+      "use_cases": [
+        "Placebo effect",
+        "Regression to the mean"
+      ],
+      "subcases": [
+        "Efficacy",
+        "Herbal remedies and other substances",
+        "Perceived mechanism of effect"
+      ],
+      "bonds": [
+        "MyBond92_Alternative_medicine_01",
+        "MyBond92_Alternative_medicine_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-PlaceboCause19",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C28"
+      ]
+    },
+    {
+      "term": "Audiology",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Audiology",
+      "use_cases": [
+        "Scope of Practice",
+        "Audiometry"
+      ],
+      "subcases": [
+        "Audiologist",
+        "Notable audiologists",
+        "Otology"
+      ],
+      "bonds": [
+        "MyBond92_Audiology_01",
+        "MyBond92_Audiology_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C19",
+        "C2",
+        "C87"
+      ]
+    },
+    {
+      "term": "Cytogenetics",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cytogenetics",
+      "use_cases": [
+        "Karyotyping",
+        "Fluorescence in situ hybridization"
+      ],
+      "subcases": [
+        "Karyotype",
+        "Aneuploidy",
+        "Slide preparation"
+      ],
+      "bonds": [
+        "MyBond92_Cytogenetics_01",
+        "MyBond92_Cytogenetics_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Cytohematology",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Hematology",
+      "use_cases": [
+        "Scope",
+        "Absolute neutrophil count"
+      ],
+      "subcases": [
+        "ABO blood group system",
+        "Complete blood count",
+        "Platelet count"
+      ],
+      "bonds": [
+        "MyBond92_Cytohematology_01",
+        "MyBond92_Cytohematology_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C2",
+        "C28",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Deathcare",
+      "room": "A-baker-G02",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Deathcare",
+      "use_cases": [
+        "Delivery",
+        "Environmental impact"
+      ],
+      "subcases": [
+        "Embalming",
+        "Natural burial",
+        "Disposal of human corpses"
+      ],
+      "bonds": [
+        "MyBond92_Deathcare_01",
+        "MyBond92_Deathcare_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-DeathcareConvention19",
+        "INERTNESS-EnvironmentalCause35"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C19",
+        "C35",
+        "C89"
+      ]
+    },
+    {
+      "term": "Funeral director",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Funeral_director",
+      "use_cases": [
+        "Role in the United States",
+        "Organizations and licensing in the United States"
+      ],
+      "subcases": [
+        "History",
+        "Role in the UK",
+        "Organizations and licensing in the UK"
+      ],
+      "bonds": [
+        "MyBond92_Funeral_director_01",
+        "MyBond92_Funeral_director_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-FuneralRoleConvention19",
+        "INERTNESS-FuneralLicenseConvention19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C19",
+        "C28"
+      ]
+    },
+    {
+      "term": "Haemostasiology",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Health_care",
+      "use_cases": [
+        "Delivery",
+        "Health information technology"
+      ],
+      "subcases": [
+        "Primary care",
+        "Health system",
+        "Health information management"
+      ],
+      "bonds": [
+        "MyBond92_Haemostasiology_01",
+        "MyBond92_Haemostasiology_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-CareTierCause19",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C19",
+        "C87"
+      ]
+    },
+    {
+      "term": "Mortuary science",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mortuary_science",
+      "use_cases": [
+        "Facilities",
+        "Training"
+      ],
+      "subcases": [
+        "History",
+        "Risks",
+        "Funeral homes"
+      ],
+      "bonds": [
+        "MyBond92_Mortuary_science_01",
+        "MyBond92_Mortuary_science_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-FacilityCapacity35",
+        "INERTNESS-CredentialConvention19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C28",
+        "C35"
+      ]
+    },
+    {
+      "term": "Steganography",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Steganography",
+      "use_cases": [
+        "Steganalysis",
+        "Covert channel"
+      ],
+      "subcases": [
+        "Digital watermarking",
+        "Adaptive steganography",
+        "Stegomalware"
+      ],
+      "bonds": [
+        "MyBond92_Steganography_01",
+        "MyBond92_Steganography_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C13",
+        "C130",
+        "C2",
+        "C4",
+        "C5",
+        "C78"
+      ]
+    },
+    {
+      "term": "Fourier analysis",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Fourier_analysis",
+      "use_cases": [
+        "Discrete Fourier transform (DFT)",
+        "Uncertainty principle"
+      ],
+      "subcases": [
+        "Continuous time Fourier transform (CTFT)",
+        "Symmetry properties",
+        "Aliasing"
+      ],
+      "bonds": [
+        "MyBond92_Fourier_analysis_01",
+        "MyBond92_Fourier_analysis_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Uncertainty principle"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C130",
+        "C2",
+        "C4",
+        "C78",
+        "C81"
+      ]
+    },
+    {
+      "term": "Harmonic analysis",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Harmonic_analysis",
+      "use_cases": [
+        "Fourier restriction problems",
+        "Decomposition and singular integrals"
+      ],
+      "subcases": [
+        "Abstract harmonic analysis",
+        "Sobolev spaces and partial differential equations",
+        "Ergodic theory"
+      ],
+      "bonds": [
+        "MyBond92_Harmonic_analysis_01",
+        "MyBond92_Harmonic_analysis_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Decomposition and singular integrals"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C30",
+        "C31",
+        "C4",
+        "C5",
+        "C81"
+      ]
+    },
+    {
+      "term": "Biological systems engineering",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biological_systems_engineering",
+      "use_cases": [
+        "Specializations",
+        "Background and organization"
+      ],
+      "subcases": [
+        "Bioprocess engineering",
+        "Agricultural engineering",
+        "Biomedical engineering"
+      ],
+      "bonds": [
+        "MyBond92_Biological_systems_engineering_01",
+        "MyBond92_Biological_systems_engineering_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-DesignBoundaryConvention19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C28",
+        "C4",
+        "C84",
+        "C85"
+      ]
+    },
+    {
+      "term": "Electronic engineering",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electronics_engineering",
+      "use_cases": [
+        "Electronic Control systems",
+        "Communications"
+      ],
+      "subcases": [
+        "AND gate",
+        "Analog-to-digital converter",
+        "Amplitude modulation"
+      ],
+      "bonds": [
+        "MyBond92_Electronic_engineering_01",
+        "MyBond92_Electronic_engineering_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "OUT-OF-REACH",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Communications"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C130",
+        "C2",
+        "C5",
+        "C87",
+        "C89"
+      ]
+    },
+    {
+      "term": "Matrix mechanics",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Matrix_mechanics",
+      "use_cases": [
+        "Differentiation trick — canonical commutation relations",
+        "Ehrenfest theorem"
+      ],
+      "subcases": [
+        "Selection rules",
+        "Sum rules",
+        "Transformation theory"
+      ],
+      "bonds": [
+        "MyBond92_Matrix_mechanics_01",
+        "MyBond92_Matrix_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Ehrenfest theorem"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C27",
+        "C7",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Population health",
+      "room": "A-baker-G03",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Population_health",
+      "use_cases": [
+        "Population health management (PHM)",
+        "Economic inequality"
+      ],
+      "subcases": [
+        "Health policy",
+        "Biostatistics",
+        "Geographic Inequality"
+      ],
+      "bonds": [
+        "MyBond92_Population_health_01",
+        "MyBond92_Population_health_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-CohortAggregation19",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C27",
+        "C28"
+      ]
+    },
+    {
+      "term": "Power engineering",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Power_engineering",
+      "use_cases": [
+        "Power System Stability",
+        "Rural electrification and microgrids"
+      ],
+      "subcases": [
+        "Alternating current",
+        "Ancillary services",
+        "Power"
+      ],
+      "bonds": [
+        "MyBond92_Power_engineering_01",
+        "MyBond92_Power_engineering_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-GridFlowCause80"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C30",
+        "C35",
+        "C80",
+        "C84",
+        "C88"
+      ]
+    },
+    {
+      "term": "Spectroscopy",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Spectroscopy",
+      "use_cases": [
+        "Classification of methods",
+        "Absorption spectroscopy"
+      ],
+      "subcases": [
+        "Atomic nucleus",
+        "History of spectroscopy",
+        "Absorption (electromagnetic radiation)"
+      ],
+      "bonds": [
+        "MyBond92_Spectroscopy_01",
+        "MyBond92_Spectroscopy_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C81",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Stochastic processes",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Stochastic_process",
+      "use_cases": [
+        "Random walk",
+        "Markov chain"
+      ],
+      "subcases": [
+        "Wiener process",
+        "Poisson process",
+        "Martingale (probability theory)"
+      ],
+      "bonds": [
+        "MyBond92_Stochastic_processes_01",
+        "MyBond92_Stochastic_processes_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Markov chain"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C4",
+        "C79"
+      ]
+    },
+    {
+      "term": "Electronics",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electronics",
+      "use_cases": [
+        "Digital circuits",
+        "Noise"
+      ],
+      "subcases": [
+        "Analog circuits",
+        "Electronic design automation",
+        "Adder (electronics)"
+      ],
+      "bonds": [
+        "MyBond92_Electronics_01",
+        "MyBond92_Electronics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Noise"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C32",
+        "C4",
+        "C53",
+        "C87"
+      ]
+    },
+    {
+      "term": "Pharmacocybernetics",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Pharmacocybernetics",
+      "use_cases": [
+        "Pharmacocybernetic maxims",
+        "Types of environments"
+      ],
+      "subcases": [
+        "Cybernetics",
+        "Drug development",
+        "Digital healthcare"
+      ],
+      "bonds": [
+        "MyBond92_Pharmacocybernetics_01",
+        "MyBond92_Pharmacocybernetics_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Types of environments"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C10",
+        "C130",
+        "C5",
+        "C87",
+        "C89"
+      ]
+    },
+    {
+      "term": "Analytical dynamics",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Analytical_mechanics",
+      "use_cases": [
+        "Lagrangian mechanics",
+        "Noether's theorem"
+      ],
+      "subcases": [
+        "D'Alembert's principle",
+        "The Poisson bracket",
+        "Principle of least action"
+      ],
+      "bonds": [
+        "MyBond92_Analytical_dynamics_01",
+        "MyBond92_Analytical_dynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Noether's theorem"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C64",
+        "C8",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Astrodynamics",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Orbital_mechanics",
+      "use_cases": [
+        "Kepler's equation",
+        "The patched conic approximation"
+      ],
+      "subcases": [
+        "Escape velocity",
+        "Orbital maneuver",
+        "Perturbations"
+      ],
+      "bonds": [
+        "MyBond92_Astrodynamics_01",
+        "MyBond92_Astrodynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C30",
+        "C31",
+        "C81",
+        "C82"
+      ]
+    },
+    {
+      "term": "Biophysics (outline)",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biophysics",
+      "use_cases": [
+        "Overview",
+        "Focus as a subfield"
+      ],
+      "subcases": [
+        "Applied physics",
+        "Analytical mechanics",
+        "Adenosine triphosphate"
+      ],
+      "bonds": [
+        "MyBond92_Biophysics_outline_01",
+        "MyBond92_Biophysics_outline_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-BiophysicsSubfield19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C28",
+        "C4",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Brownian dynamics",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Brownian_dynamics",
+      "use_cases": [
+        "Definition",
+        "Inclusion of hydrodynamic interaction"
+      ],
+      "subcases": [
+        "Brownian motion",
+        "Einstein relation (kinetic theory)",
+        "Overdamped"
+      ],
+      "bonds": [
+        "MyBond92_Brownian_dynamics_01",
+        "MyBond92_Brownian_dynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Inclusion of hydrodynamic interaction"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C4",
+        "C5",
+        "C79",
+        "C81"
+      ]
+    },
+    {
+      "term": "Chemical physics",
+      "room": "A-baker-G04",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Chemical_physics",
+      "use_cases": [
+        "What chemical physicists do",
+        "Distinction between chemical physics and physical chemistry"
+      ],
+      "subcases": [
+        "Physical chemistry",
+        "Analytical chemistry",
+        "Atom"
+      ],
+      "bonds": [
+        "MyBond92_Chemical_physics_01",
+        "MyBond92_Chemical_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-DisciplineBoundary19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C28",
+        "C4",
+        "C81",
+        "C87"
+      ]
+    }
+  ]
+}
