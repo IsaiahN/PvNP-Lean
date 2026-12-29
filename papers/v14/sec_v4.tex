@@ -1,0 +1,323 @@
+% sec_v4.tex - the post-v3 stratum (Runs 1040-1190), the instrument side
+\section{The post-v3 stratum}
+\label{sec:postv3}
+
+This version carries the work that followed v3. The interval is large, so the rows are grouped by instrument, and the programme-level synthesis of the same interval lives in the companion paper (\emph{The Antichecker Ladder Program}, \url{https://doi.org/10.5281/zenodo.25088894}); this section carries the instrument-side rows only. Every number keeps its run stamp, measured rows keep their falsifiers, and nothing here is a $\mathrm{P}$ versus $\mathrm{NP}$ claim.
+
+\subsection{The covering lemma placed in the frame's currency}
+\label{sec:resk}
+
+\begin{measuredlaw}[the size ledger; Runs 1050, 1053]
+The covering argument is written as a derivation in Res(k) at \textbf{linear size}:
+$S(n,s) = 2s + n + O(q)$ over the banked cells (44 lines at $(20,8)$, 42 at
+$(21,9)$, 40 at $(22,8)$, 33 at $(23,9)$, 34 at $(23,10)$, 34 at $(24,9)$, 36 at
+$(24,10)$). One budget-generic derivation of 81 lines kills every budget
+$B \le 18$ at $(24,\cdot)$. The encoding replaces the classical
+\texttt{by\_contra} injectivity arm with the counter's prefix semantics over the
+disjoint masks, so no contradiction is needed in the lines. The landing test
+passed hand-checkably at $(24,9)$: 34 cuts on width-$\le 3$ clauses. At
+$(16,8)$ the pair-rule derivation is 45 lines with rule $P$ generalized to
+arbitrary width and fired three times, the first interleaved pair included.
+\end{measuredlaw}
+
+\begin{scope}[the falsifier, run and defeated]
+The pre-committed falsifier was: the omega/classical machinery unholdable in
+Res(k) at some $k$ within $s \le 10$, or $S(n,s)$ already super-polynomial in
+$s$. Neither fired: the machinery is holdable at $k = 1$ (plain resolution), and
+the size is linear. The placement lands. The contact does not re-price at the
+theory level, and the boundary is stated: this is on the record's own sparse
+concrete instances, not the symmetric PHP family where the field's exponential
+bounds live (Run 1052: different genus, no subsumption in either direction).
+\end{scope}
+
+\begin{bankedverdict}[the abstract landing refused, then the hole closed; Runs 1058, 1059]
+The abstract-scale landing first escaped its price: the ladder family
+$M_i = \{i, 2k+1-i\}$ drives the inherited walk to $6{,}087$ lines at $K = 10$
+against a priced $600$, and to about $6.3$ million at $K = 20$ against $1{,}600$.
+The unqualified abstract bound was \textbf{refused as stated}, and the hole (the
+spawn tree) was named. One loop later the mask-aware encoding closed it: the
+atoms $z_j$ (mask $j$ met) and $a_{j,t}$ with the membership, mask-counter and
+bridge clauses give $S = 2k + 2B + 3$, that is $41$ lines at $K = 10$ and $81$ at
+$K = 20$, with the spawn tree empty by construction. The abstract-scale upper
+bound re-qualified unqualified at $O(n+B)$ per budget, $O(n+k)$ generic, every
+legal instance. The escape-family search found nothing, which is a SEARCHED
+result, not a proof of absence.
+\end{bankedverdict}
+
+\begin{bankedverdict}[both encodings certified by the kernel; Run 1065]
+The mint was arbitrated to certify both encodings. \texttt{ReskPlacementFlat.lean}
+(1{,}641 lines) and \texttt{ReskPlacementMA.lean} (2{,}690 lines) were lake-built
+with the toolchain pinned, the oleans on disk, and \textbf{all 27 traces
+kernel-verified by decide}, the reproduction gate now certified by the kernel
+rather than the emitter. The axiom audit: every audited theorem within
+$[\text{propext}, \text{Classical.choice}, \text{Quot.sound}]$ or leaner, no
+\texttt{sorryAx} anywhere. Six findings were carried (the convention-ambiguous
+rows). One old statement (\texttt{mAt\_fin2}) was found \emph{mathematically
+false} under Nat truncation and replaced with the true parameterized form:
+omega refused it, and the refusal was correct.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the transport law at certificate strength; Run 1075]
+The derivation is written as a composition over the pad algebra: every pad
+either spends packing units or banks ceiling, the offsets telescope, and the
+bump-count form is generic over any chain. The size ledger is
+$S_{\mathrm{transport}}(L) = 258 + L + O(1)$: one chain-generic derivation, every
+chain, every $L$. The optional Lean landing fired: \texttt{PT3Transport.lean},
+936 lines, built clean, zero \texttt{sorryAx}, five theorems axiom-free. PT-3's
+transport leg is closed at certificate strength.
+\end{bankedverdict}
+
+\subsection{The seam family and the coverage obligation}
+\label{sec:seam}
+
+The coverage law's honest residue is a family of five lemmas. Four have landed,
+one falsifier fired, and the general carry stays staged.
+
+\begin{bankedverdict}[M1 and M2, with two kernel findings; Runs 1099, 1100]
+M1 (329 lines, 18 axiom targets on the trio or leaner) banks the donation tags
+(one inductive, three certificate classes, factored so the draft's Prop form
+elaborates; the mint is flagged) and \texttt{carried\_or\_step}, the or-step
+assembly composing only landed pieces. The seamZ hand-test is kernel-verified
+and \textbf{refutes one of the spec's own hand-checked lines}: the spec claimed
+odd at positions 0 and 1, but the position-1 re-parse is a tautology, so odd
+cannot hold; banked as a refutation of the line, not of the tag structure.
+M2 (647 lines, the olean 718{,}480 bytes, M1 untouched) banks
+\texttt{carried\_not\_step} from landed pieces only, all three
+\texttt{nc\_not\_*} lemmas consumed, with two findings: \textbf{the even-to-odd
+swap is conditional} (counterinstanced by the span \texttt{0000}, whose flip
+re-parses to the exact-fit SAT form yet the parent's odd tag fails), and the
+assembly closes \textbf{unless the parent is exact-fit}. Both are kernel-verified.
+\end{bankedverdict}
+
+\begin{bankedverdict}[M3, the one new proof content; Run 1103]
+\texttt{SeamDonTagM3.lean}, 837 lines, the olean 414{,}896 bytes verified by the
+olean itself. One definitional mint (\texttt{Contingent}, the two status bits,
+flagged), then the per-class derivations: VAR, F-leaf, U4, NOT, CONJ, DISJ,
+idempotence, tower, with the odd-onto-even and even-onto-odd tables derived per
+class and end-to-end swap firings composed over M2's lemmas. The kernel refutes
+the tautology trap and the unsat trap by name. Axiom audit: 46 theorems on the
+trio or leaner, no \texttt{sorryAx}.
+\end{bankedverdict}
+
+\begin{bankedverdict}[M4 fired its falsifier; M5 and M4R are the repair; Run 1123, 1129, 1130]
+M4 banked the induction assembly and the window tag-decide, \textbf{and its
+falsifier fired} on the even/local clause. M5 is the response: the even clause's
+certificate is restructurally different, no shift configuration serves
+\texttt{111001000} (the even-less census is sparse, not growing), and the
+corrected certificate is kernel-landed as \texttt{SeamSpecBodyR} with the
+second-side route \texttt{SPEC\_OR\_EXACT\_RIGHT} composed from the landed
+substrate. M4R re-states M4's seven assemblies over the corrected body with the
+second-side route as an alternative source.
+\end{bankedverdict}
+
+\begin{bankedverdict}[the parent route; Run 1143]
+Session 2 lands the general rescue for the eleven-headed $J = 0$ collision case:
+\texttt{SeamDonTagS2.lean}, 1{,}431 lines, kernel-checked. The general carry (the
+SeamObligation) remains staged, and nothing here discharges it.
+\end{bankedverdict}
+
+\subsection{The demand-side lower bound, formalized}
+\label{sec:wdl1}
+
+\begin{bankedverdict}[WD-L1 in Lean; Run 1178]
+\texttt{WDL1.lean}, 517 lines, new module, the olean 993{,}512 bytes verified by
+the olean. The theorem \texttt{wdl1\_lower} takes a certificate
+(\texttt{WDL1Cert f n k}: $k$ distinct 1-points of $f$ at width $n$, witness
+0-points for each pair's meet, the non-co-coverability carried by
+\texttt{InMeet}) and an exact DNF representation of $f$ over the width-$n$
+strings, and concludes $k \le \text{terms.length}$. The distinctness clause is
+\emph{derived} from the witness clauses, not assumed. The three steps are
+kernel-discharged. The axiom audit is clean at
+$[\text{propext}, \text{Quot.sound}]$ or leaner (three theorems at
+$[\text{propext}]$ alone), \textbf{no \texttt{sorryAx}, no
+\texttt{Classical.choice}}. The demand face $2k-1$ is carried as a hypothesis
+under the registration's keying, \textbf{never minted}. One bookkeeping gap was
+found and named: no \texttt{minDNF} definition existed in the closure, so
+\texttt{minDNFGe} was defined and searched first.
+\end{bankedverdict}
+
+\begin{scope}[what remains for this row]
+Two steps, both named: \textbf{the predicate bridge} (the formal identification
+$\mathrm{SAT}_n a = \mathrm{dnfVal}\ \text{terms}\ a$ on all $2^n$ inputs, which
+is definitional and cheap but must be proved in both directions with its own
+falsifier, a disagreeing string), and \textbf{the all-$n$ extension}, which is
+the demand's persistence and is not a formality. Even both together yield a
+representation-size lower bound for the target function, not a class
+separation: DNF is a subclass of $P/\mathrm{poly}$, and no magnification bridge
+instantiates today (Run 1089).
+\end{scope}
+
+\subsection{The measure ladder, the supply function, and the wall named}
+\label{sec:ladder}
+
+\begin{measuredlaw}[the demand rows; Run 1066]
+$s_{\mathrm{top}}(6) = 1$ (demand 3), $s_{\mathrm{top}}(9) = 9$ (demand 19),
+$s_{\mathrm{top}}(11) = 20$ (demand 41), and at $n = 13$ a floor
+$s_{\mathrm{top}}(13) \ge 16$ (demand $\ge 33$) at the time cap. All eleven banked
+collapse DNFs were independently re-verified in a separate read-only process,
+zero errors. Two deviations are banked as findings, not errors: $n = 9$ sits
+$1.17$ below the projection and $n = 11$ sits $2.49$ \emph{above} it, the first
+certified row above the meet. The certified-only refit is $8.6$ per width, and
+the local $11$-to-$12$ floor step is at least $14$ per width. The acceleration
+reading survives every leg added.
+\end{measuredlaw}
+
+\begin{theorem}[the pair is one LP, and the depth is its gap; Run 1091]
+At every banked cell the primal packing optimum is $\nu = s_1 + H$ (verified
+$7{,}297$ of $7{,}297$) and the dual covering optimum is
+$\tau_{\mathrm{full}} = s_1 + \tau_{\mathrm{multi}}$. Since the relaxations are
+equal, $\tau - \nu = (\tau - \tau^{*}) + (\nu^{*} - \nu)$: the depth column
+\emph{is} the pair's integrality gap, $0$ at the K\"onig tier ($106/106$), $1$ at
+the seam tier, $2$ at the deep tier. The governing import is balancedness
+(Berge, Las Vergnas), the perfect-graph test having been refused by the run's own
+refuter on a non-bipartite conflict graph.
+\end{theorem}
+
+\begin{measuredlaw}[the supply function, exact at 25 widths; Run 1116]
+$\maxI$ is measured-exact from $\maxI(5) = 3$ through $\maxI(27) = 23$. The cap is
+\textbf{not tight}: tight only at $n = 5, 7, 8, 9$, with a gap of one or two
+elsewhere (the C-band). The grammar closure is finitely generated by exactly
+seven items. The all-$n$ Lean form costs one definitional module and one
+certificate-strength conversion. The matroid route is structurally blocked.
+\end{measuredlaw}
+
+\subsection{The find side and the decision instrument}
+\label{sec:findnu}
+
+\begin{measuredlaw}[FIND-$\nu$; Runs 1095, 1127, 1142]
+The problem: given the mask family as monotone CNF plus an evaluation oracle,
+return the exact packing number $\nu$ at a cost strictly below the recognizer's
+exponential tier, without enumerating the truth table. The instrument: a greedy
+warm start in three deterministic orders, exact branch and bound with
+disjointness pruning, and a hard fallback that reports NOT-EXACT rather than
+guessing. One pre-run amendment is disclosed: the drafted suffix-greedy bound
+was found inadmissible and replaced before the run. Measurements: exact at
+$381/381$ cells at $0.133$ seconds with zero oracle calls ($189{,}372$ checks,
+$220{,}558$ nodes); exact at $174/174$ deep cells; the $n = 20$ calibration
+confirmed narrowly at the max-form. The walls carrier's find takes $80$ checks
+and $85$ nodes against the banked exact stage's $170{,}275$ oracle evaluations.
+\end{measuredlaw}
+
+\begin{measuredlaw}[three bounds, and the anomaly resolved, not averaged; Runs 1155-1161]
+At the $n = 21$ roster, 21 cells were NOT-EXACT under the two registered forms
+and the barrier audit's falsifier condition fired for the first time. The found
+values matched the banked $\nu$ at all 21, but their maxima stood unmeasured
+above the cap. A third bound, frozen before any cell ran,
+$\mathrm{UB3}(i,\mathrm{used}) = \min(m-i, \mathrm{cover}(i),
+k_{\max}(i, n-|\mathrm{used}|))$, closed all $21$, then all $278$ trigger-fired
+cells exact sub-floor, with strength not narrowing at the wide cells. The
+``thinning'' anomaly was then re-adjudicated and \textbf{holds same-form}: a
+deep-tier face of the max-form reading, not a form-independent law. The scan
+side gained an algorithmic rewrite whose pruning rule was pre-registered and
+proven equivalent, every gate byte-identical (5 of 5, 58{,}287 carriers,
+3{,}005 sampled cells).
+\end{measuredlaw}
+
+\subsection{The censuses, the calibrations, and the retractions}
+\label{sec:censuses}
+
+\begin{measuredlaw}[the full-exact censuses; Runs 1141, 1152, 1189]
+Width 20: branch (a), the earlier tier readings were \textbf{instrument
+artifacts, not genuine weakenings}. Width 21: the trajectory extends and
+deepens, the worst cell at $3/12 = 0.25$, the first depth-3 worst cell. The
+depth arm completed at all five variants: attainment universal ($2{,}358$
+rung-2 carriers), and \textbf{1,053 carriers where capacity $<$ depth} - the
+census instrument's first measured law breaks against a regularity that was
+never a theorem. Two shape facts: V3-d2's ledger is byte-identical to V0-d2's
+(the exact-fit clause degenerates in full mode), and V2-d2's population is
+$1{,}065{,}376$, a 35-fold range across variants. The envelope projection
+missed by $18.2\times$ ($128.88$ ms per carrier at mass 21 against about $7$
+projected), flagged and never silent; the cell completed with every check
+passing.
+\end{measuredlaw}
+
+\begin{measuredlaw}[the lim inf probe; Run 1131]
+The worst-cell depth fraction floors at $1/9$ across all measured widths,
+nondecreasing at $+0.0223$ per width. Vanishing is \emph{not} consistent with
+the data. The gap per mask is exactly width-invariant.
+\end{measuredlaw}
+
+\begin{measuredlaw}[calibration; Runs 1102, 1114]
+The instrument matches known answers per cell, never averaged: 25 of 25 at the
+first pass (parity $2^{n-1}$, majority at the binomial values, F4 at $2$ with
+rank $3$, $\mathrm{SAT}_{6/7/8}$ reproducing the banked CERT rows
+byte-consistently), and 12 of 12 two-rung cells at the extension. The
+pre-registered re-grade close (one mismatch would re-grade every banked demand
+row) did not fire.
+\end{measuredlaw}
+
+\begin{measuredlaw}[the area sweep; Run 1126]
+The instrument survives the overlap trap: one exact meet at $n = 6$, none
+anywhere else. A meet is not a law, and the row is scored as measured.
+\end{measuredlaw}
+
+\begin{bankedverdict}[the rank instrument retracted; Run 1097]
+The rank-split sweep was exhaustive over all $32{,}704$ ordered splits at
+$n = 6$ to $14$, and the claimed monotonicity is false: $f = x_1 x_2 \lor x_3
+x_4$ has $\minDNF = 2$ while the split matrix has rank $3$. The valid corrected
+form is $\minDNF \ge \lceil \log_2 \mathrm{rank}(M) \rceil$ at any split, which
+gives $1$ to $6$ against the ladder's $2$ to $33$: no meet at any split, any
+width. The rank column and an $n = 13$ floor amendment are retracted; the
+ladder's own floor stands. The programme verdict survives stronger: no valid
+computed instrument reaches the ladder anywhere.
+\end{bankedverdict}
+
+\subsection{The port: the scan and the verdict side}
+\label{sec:port}
+
+\begin{bankedverdict}[the narrow port refuted, the extended port accepted; Runs 1177, 1179, 1181]
+The measurement at $n = 24$ showed that the banked all-in average hid a
+heavy tail: the verdict engine is a first-class term (the top 1\% of calls
+paying 85\% of the wall; fail-no-HS at 218 to 455 ms per call), so E2-narrow is
+\textbf{refuted} and the port's scope was extended to the verdict side's
+exact-set machinery. The extended port: one C module with \texttt{cascade\_run}
+(scan) and \texttt{verdict\_chunk} (the banked verdict engine in bitset form:
+Kuhn matching, \texttt{set\_pack\_exact} in uint32 masks, the min-hitting-set
+search with the suffix-union prune). Gates R1a$'$ to R1e$'$: all green,
+including the 400-row fail anchor byte-exact and all $4{,}825$ banked ge3 calls
+re-verdicted with zero mismatches; the scan class $48.237$M probes/s against a
+$5$M floor; the C fail-verdict mean $0.819$ ms against a $15$ ms ceiling (the
+Python anchor $211.3$ ms, $258\times$); the assembled envelope $1.22$ to
+$1.77$ hours, central about $1.5$, inside the $8$-hour window. The speedup is
+$27.47\times$ against the standing class ($31.17\times$ same-paired), full depth
+$43$ to $51\times$. The priced $s_C$ band was $4$ to $20\times$: the
+measurement lands above the band top, \textbf{banked as a prediction miss,
+never widened}. Reverser (i) (a gated speedup below about $4\times$) is refuted
+with margin. \textbf{The build is not the fire}: the 24 census launch remains
+the main session's decision.
+\end{bankedverdict}
+
+\begin{scope}[one fragility]
+The banked \texttt{greedy\_hit} iterates \texttt{set(m)} in CPython set slot
+order, and the port emulates that order to stay byte-identical (validated on
+$20{,}492$ domain cases). It is correct today and it means the ground truth
+includes an implementation detail of CPython rather than a specified algorithm.
+Making the reference order-independent is the durable fix, and it is a row for
+the queue, not an error.
+\end{scope}
+
+\subsection{The honesty layer}
+\label{sec:honesty-v4}
+
+\begin{bankedverdict}[the portcullis fired and held; Runs 1088, 1098]
+The one cheap kill test: re-audit every banked receipt and re-run one heavy
+decide calm. Both legs green: 119 modules, 2{,}589 names, $1{,}676$ theorem
+axiom profiles by the olean, $1{,}669$ within the standard trio or leaner,
+\texttt{ofReduceBool}, \texttt{native\_decide} and \texttt{autoImplicit} all
+zero, the seven \texttt{sorryAx} hits confined to the declared-open frontier
+file with zero importers, all forty sweep heads byte-stable, and the calm decide
+byte-identical at $1.91$~GB. \textbf{The certification currency did not
+collapse.}
+\end{bankedverdict}
+
+\begin{bankedverdict}[the self-audit; Run 1110]
+$6{,}344$ pattern hits scanned, \textbf{zero violations}, across the record, the
+corpus, the posts and the site. The audit's payload is one inconsistency:
+\texttt{B5QS2Scan8s2Fast}'s \texttt{scanAll8s2=true} disagrees with the banked
+$88{,}804$-row literal, the only possibly-wrong banked theorem found, delivered
+for rebuild rather than smoothed.
+\end{bankedverdict}
+
+Three further instrument readings were retracted by their own re-runs in this
+interval (the rank chain, the width-20 tier weakening, the $n = 21$ thinning
+face), each with the retraction as the deliverable rather than a defence.
