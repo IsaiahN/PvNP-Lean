@@ -1,0 +1,4123 @@
+{
+  "budget": {
+    "max_n_dp": 7,
+    "max_cosets": 388000,
+    "max_split_edges": 3600000,
+    "max_exact_evaluations": 48,
+    "max_n7_random_circuits": 12,
+    "max_n8_scan_dim": 8,
+    "min_n8_scan_dim": 5,
+    "max_n8_scan_cosets_per_function": 900000,
+    "n8_scan_functions": 2,
+    "max_circuit_gates": 60,
+    "max_circuit_desc_bits": 1000,
+    "wall_cap_secs": 600,
+    "identity_failures_allowed": 0,
+    "lb1_violations_allowed": 0,
+    "description_and_actions_summed": false,
+    "tolerance_widened": false,
+    "P_vs_NP_claim": false
+  },
+  "status": "OK",
+  "budget_aborted": false,
+  "crosscheck_imported_engines_n4": {
+    "functions": 23,
+    "cosets": 307,
+    "mismatches": 0
+  },
+  "lattices": {
+    "2": {
+      "cosets": 11,
+      "split_edges": 9,
+      "subspaces": 5
+    },
+    "3": {
+      "cosets": 51,
+      "split_edges": 77,
+      "subspaces": 16
+    },
+    "4": {
+      "cosets": 307,
+      "split_edges": 765,
+      "subspaces": 67
+    },
+    "5": {
+      "cosets": 2451,
+      "split_edges": 9517,
+      "subspaces": 374
+    },
+    "6": {
+      "cosets": 26387,
+      "split_edges": 154413,
+      "subspaces": 2825
+    },
+    "7": {
+      "cosets": 387987,
+      "split_edges": 3351149,
+      "subspaces": 29212
+    }
+  },
+  "named_circuit_ground": {
+    "AND_2": {
+      "label": "AND_2",
+      "n": 2,
+      "gate_count": 1,
+      "desc_bits_circuit": 8,
+      "sat_count": 1,
+      "zero_count": 3,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 8,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 1,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          1,
+          0
+        ],
+        [
+          "H",
+          1,
+          1
+        ]
+      ],
+      "D_Z": 1,
+      "D_F": 0,
+      "D_H": 1,
+      "B0_rejecting_capacity_per_leaf": 2,
+      "B1_accepting_capacity_per_leaf": 1,
+      "LB1_zeros": 2,
+      "LB1_ones": 1,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 3,
+          "F": 1,
+          "H": 0
+        },
+        "1": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      }
+    },
+    "OR_2": {
+      "label": "OR_2",
+      "n": 2,
+      "gate_count": 1,
+      "desc_bits_circuit": 8,
+      "sat_count": 3,
+      "zero_count": 1,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 8,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 1,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "F",
+          1,
+          2
+        ]
+      ],
+      "D_Z": 0,
+      "D_F": 1,
+      "D_H": 1,
+      "B0_rejecting_capacity_per_leaf": 1,
+      "B1_accepting_capacity_per_leaf": 2,
+      "LB1_zeros": 1,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 1,
+          "F": 3,
+          "H": 0
+        },
+        "1": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      }
+    },
+    "PARITY_2": {
+      "label": "PARITY_2",
+      "n": 2,
+      "gate_count": 1,
+      "desc_bits_circuit": 8,
+      "sat_count": 2,
+      "zero_count": 2,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 4,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 2,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          2,
+          2
+        ]
+      ],
+      "D_Z": 1,
+      "D_F": 1,
+      "D_H": 2,
+      "B0_rejecting_capacity_per_leaf": 2,
+      "B1_accepting_capacity_per_leaf": 2,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 2,
+          "F": 2,
+          "H": 0
+        },
+        "1": {
+          "Z": 1,
+          "F": 1,
+          "H": 4
+        },
+        "2": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    "TRIBES_1": {
+      "label": "TRIBES_1",
+      "n": 2,
+      "gate_count": 1,
+      "desc_bits_circuit": 8,
+      "sat_count": 1,
+      "zero_count": 3,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 8,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 1,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          1,
+          0
+        ],
+        [
+          "H",
+          1,
+          1
+        ]
+      ],
+      "D_Z": 1,
+      "D_F": 0,
+      "D_H": 1,
+      "B0_rejecting_capacity_per_leaf": 2,
+      "B1_accepting_capacity_per_leaf": 1,
+      "LB1_zeros": 2,
+      "LB1_ones": 1,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 3,
+          "F": 1,
+          "H": 0
+        },
+        "1": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      }
+    },
+    "CNF_AND_1": {
+      "label": "CNF_AND_1",
+      "n": 2,
+      "gate_count": 1,
+      "desc_bits_circuit": 8,
+      "sat_count": 3,
+      "zero_count": 1,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 8,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 1,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "F",
+          1,
+          2
+        ]
+      ],
+      "D_Z": 0,
+      "D_F": 1,
+      "D_H": 1,
+      "B0_rejecting_capacity_per_leaf": 1,
+      "B1_accepting_capacity_per_leaf": 2,
+      "LB1_zeros": 1,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 1,
+          "F": 3,
+          "H": 0
+        },
+        "1": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      }
+    },
+    "ZERO_3": {
+      "label": "ZERO_3",
+      "n": 3,
+      "gate_count": 2,
+      "desc_bits_circuit": 18,
+      "sat_count": 0,
+      "zero_count": 8,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 2,
+      "res_A_leaves": 0,
+      "H_leaves": 0,
+      "split_nodes": 0,
+      "certificate_height_D": 3,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          3,
+          0
+        ]
+      ],
+      "D_Z": 3,
+      "D_F": 0,
+      "D_H": 0,
+      "B0_rejecting_capacity_per_leaf": 8,
+      "B1_accepting_capacity_per_leaf": 1,
+      "LB1_zeros": 1,
+      "LB1_ones": 0,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 8,
+          "F": 0,
+          "H": 0
+        },
+        "1": {
+          "Z": 28,
+          "F": 0,
+          "H": 0
+        },
+        "2": {
+          "Z": 14,
+          "F": 0,
+          "H": 0
+        },
+        "3": {
+          "Z": 1,
+          "F": 0,
+          "H": 0
+        }
+      }
+    },
+    "ONE_3": {
+      "label": "ONE_3",
+      "n": 3,
+      "gate_count": 4,
+      "desc_bits_circuit": 34,
+      "sat_count": 8,
+      "zero_count": 0,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 2,
+      "res_A_leaves": 0,
+      "H_leaves": 0,
+      "split_nodes": 0,
+      "certificate_height_D": 3,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "F",
+          3,
+          8
+        ]
+      ],
+      "D_Z": 0,
+      "D_F": 3,
+      "D_H": 0,
+      "B0_rejecting_capacity_per_leaf": 1,
+      "B1_accepting_capacity_per_leaf": 8,
+      "LB1_zeros": 0,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 0,
+          "F": 8,
+          "H": 0
+        },
+        "1": {
+          "Z": 0,
+          "F": 28,
+          "H": 0
+        },
+        "2": {
+          "Z": 0,
+          "F": 14,
+          "H": 0
+        },
+        "3": {
+          "Z": 0,
+          "F": 1,
+          "H": 0
+        }
+      }
+    },
+    "TRIBES_2": {
+      "label": "TRIBES_2",
+      "n": 4,
+      "gate_count": 3,
+      "desc_bits_circuit": 27,
+      "sat_count": 7,
+      "zero_count": 9,
+      "lambda_star": 4,
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 32,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "split_nodes": 3,
+      "certificate_height_D": 3,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          1,
+          0
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          3,
+          4
+        ]
+      ],
+      "D_Z": 2,
+      "D_F": 2,
+      "D_H": 3,
+      "B0_rejecting_capacity_per_leaf": 4,
+      "B1_accepting_capacity_per_leaf": 4,
+      "LB1_zeros": 3,
+      "LB1_ones": 2,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 9,
+          "F": 7,
+          "H": 0
+        },
+        "1": {
+          "Z": 36,
+          "F": 21,
+          "H": 63
+        },
+        "2": {
+          "Z": 9,
+          "F": 2,
+          "H": 54
+        },
+        "3": {
+          "Z": 0,
+          "F": 0,
+          "H": 9
+        }
+      }
+    },
+    "CNF_AND_2": {
+      "label": "CNF_AND_2",
+      "n": 4,
+      "gate_count": 3,
+      "desc_bits_circuit": 27,
+      "sat_count": 9,
+      "zero_count": 7,
+      "lambda_star": 4,
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 32,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "split_nodes": 3,
+      "certificate_height_D": 3,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "F",
+          1,
+          2
+        ],
+        [
+          "H",
+          3,
+          4
+        ]
+      ],
+      "D_Z": 2,
+      "D_F": 2,
+      "D_H": 3,
+      "B0_rejecting_capacity_per_leaf": 4,
+      "B1_accepting_capacity_per_leaf": 4,
+      "LB1_zeros": 2,
+      "LB1_ones": 3,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 7,
+          "F": 9,
+          "H": 0
+        },
+        "1": {
+          "Z": 21,
+          "F": 36,
+          "H": 63
+        },
+        "2": {
+          "Z": 2,
+          "F": 9,
+          "H": 54
+        },
+        "3": {
+          "Z": 0,
+          "F": 0,
+          "H": 9
+        }
+      }
+    },
+    "READONCE_4": {
+      "label": "READONCE_4",
+      "n": 4,
+      "gate_count": 3,
+      "desc_bits_circuit": 27,
+      "sat_count": 7,
+      "zero_count": 9,
+      "lambda_star": 4,
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 32,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "split_nodes": 3,
+      "certificate_height_D": 3,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          1,
+          0
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          3,
+          4
+        ]
+      ],
+      "D_Z": 2,
+      "D_F": 2,
+      "D_H": 3,
+      "B0_rejecting_capacity_per_leaf": 4,
+      "B1_accepting_capacity_per_leaf": 4,
+      "LB1_zeros": 3,
+      "LB1_ones": 2,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 9,
+          "F": 7,
+          "H": 0
+        },
+        "1": {
+          "Z": 36,
+          "F": 21,
+          "H": 63
+        },
+        "2": {
+          "Z": 9,
+          "F": 2,
+          "H": 54
+        },
+        "3": {
+          "Z": 0,
+          "F": 0,
+          "H": 9
+        }
+      }
+    },
+    "AND_5": {
+      "label": "AND_5",
+      "n": 5,
+      "gate_count": 4,
+      "desc_bits_circuit": 43,
+      "sat_count": 8,
+      "zero_count": 24,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 14,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 4,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "H",
+          4,
+          8
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 3,
+      "D_H": 4,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 8,
+      "LB1_zeros": 2,
+      "LB1_ones": 1,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 24,
+          "F": 8,
+          "H": 0
+        },
+        "1": {
+          "Z": 276,
+          "F": 28,
+          "H": 192
+        },
+        "2": {
+          "Z": 378,
+          "F": 14,
+          "H": 336
+        },
+        "3": {
+          "Z": 87,
+          "F": 1,
+          "H": 84
+        },
+        "4": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      }
+    },
+    "OR_5": {
+      "label": "OR_5",
+      "n": 5,
+      "gate_count": 4,
+      "desc_bits_circuit": 43,
+      "sat_count": 24,
+      "zero_count": 8,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 14,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 4,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "F",
+          4,
+          16
+        ]
+      ],
+      "D_Z": 3,
+      "D_F": 4,
+      "D_H": 4,
+      "B0_rejecting_capacity_per_leaf": 8,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 1,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 8,
+          "F": 24,
+          "H": 0
+        },
+        "1": {
+          "Z": 28,
+          "F": 276,
+          "H": 192
+        },
+        "2": {
+          "Z": 14,
+          "F": 378,
+          "H": 336
+        },
+        "3": {
+          "Z": 1,
+          "F": 87,
+          "H": 84
+        },
+        "4": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      }
+    },
+    "PARITY_5": {
+      "label": "PARITY_5",
+      "n": 5,
+      "gate_count": 4,
+      "desc_bits_circuit": 43,
+      "sat_count": 16,
+      "zero_count": 16,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 7,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          5,
+          16
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 4,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 16,
+          "F": 16,
+          "H": 0
+        },
+        "1": {
+          "Z": 120,
+          "F": 120,
+          "H": 256
+        },
+        "2": {
+          "Z": 140,
+          "F": 140,
+          "H": 960
+        },
+        "3": {
+          "Z": 30,
+          "F": 30,
+          "H": 560
+        },
+        "4": {
+          "Z": 1,
+          "F": 1,
+          "H": 60
+        },
+        "5": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    "MAJORITY_5_DNF": {
+      "label": "MAJORITY_5_DNF",
+      "n": 5,
+      "gate_count": 29,
+      "desc_bits_circuit": 409,
+      "sat_count": 16,
+      "zero_count": 16,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 7,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          5,
+          16
+        ]
+      ],
+      "D_Z": 2,
+      "D_F": 2,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 16,
+          "F": 16,
+          "H": 0
+        },
+        "1": {
+          "Z": 120,
+          "F": 120,
+          "H": 256
+        },
+        "2": {
+          "Z": 65,
+          "F": 65,
+          "H": 510
+        },
+        "3": {
+          "Z": 0,
+          "F": 0,
+          "H": 260
+        },
+        "4": {
+          "Z": 0,
+          "F": 0,
+          "H": 30
+        },
+        "5": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    "TRIBES_3": {
+      "label": "TRIBES_3",
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 37,
+      "zero_count": 27,
+      "lambda_star": 9,
+      "act_SAT_decisions": 9,
+      "desc_bits_tree": 102,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "split_nodes": 8,
+      "certificate_height_D": 4,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          2,
+          0
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "Z",
+          1,
+          0
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "F",
+          4,
+          16
+        ]
+      ],
+      "D_Z": 3,
+      "D_F": 4,
+      "D_H": 4,
+      "B0_rejecting_capacity_per_leaf": 8,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 4,
+      "LB1_ones": 3,
+      "LB1": 4,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 27,
+          "F": 37,
+          "H": 0
+        },
+        "1": {
+          "Z": 351,
+          "F": 666,
+          "H": 999
+        },
+        "2": {
+          "Z": 297,
+          "F": 1092,
+          "H": 3888
+        },
+        "3": {
+          "Z": 27,
+          "F": 117,
+          "H": 2943
+        },
+        "4": {
+          "Z": 0,
+          "F": 3,
+          "H": 81
+        }
+      }
+    },
+    "CNF_AND_3": {
+      "label": "CNF_AND_3",
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 27,
+      "zero_count": 37,
+      "lambda_star": 9,
+      "act_SAT_decisions": 9,
+      "desc_bits_tree": 102,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "split_nodes": 8,
+      "certificate_height_D": 4,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "F",
+          1,
+          2
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "F",
+          2,
+          4
+        ],
+        [
+          "H",
+          4,
+          8
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 3,
+      "D_H": 4,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 8,
+      "LB1_zeros": 3,
+      "LB1_ones": 4,
+      "LB1": 4,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 37,
+          "F": 27,
+          "H": 0
+        },
+        "1": {
+          "Z": 666,
+          "F": 351,
+          "H": 999
+        },
+        "2": {
+          "Z": 1092,
+          "F": 297,
+          "H": 3888
+        },
+        "3": {
+          "Z": 117,
+          "F": 27,
+          "H": 2943
+        },
+        "4": {
+          "Z": 3,
+          "F": 0,
+          "H": 81
+        }
+      }
+    },
+    "AND_6": {
+      "label": "AND_6",
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 16,
+      "zero_count": 48,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 16,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          5,
+          0
+        ],
+        [
+          "H",
+          5,
+          16
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 4,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 32,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 2,
+      "LB1_ones": 1,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 48,
+          "F": 16,
+          "H": 0
+        },
+        "1": {
+          "Z": 1128,
+          "F": 120,
+          "H": 768
+        },
+        "2": {
+          "Z": 3300,
+          "F": 140,
+          "H": 2880
+        },
+        "3": {
+          "Z": 1770,
+          "F": 30,
+          "H": 1680
+        },
+        "4": {
+          "Z": 183,
+          "F": 1,
+          "H": 180
+        },
+        "5": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      }
+    },
+    "OR_6": {
+      "label": "OR_6",
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 48,
+      "zero_count": 16,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 16,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "F",
+          5,
+          32
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 1,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 16,
+          "F": 48,
+          "H": 0
+        },
+        "1": {
+          "Z": 120,
+          "F": 1128,
+          "H": 768
+        },
+        "2": {
+          "Z": 140,
+          "F": 3300,
+          "H": 2880
+        },
+        "3": {
+          "Z": 30,
+          "F": 1770,
+          "H": 1680
+        },
+        "4": {
+          "Z": 1,
+          "F": 183,
+          "H": 180
+        },
+        "5": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      }
+    },
+    "PARITY_6": {
+      "label": "PARITY_6",
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 32,
+      "zero_count": 32,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 8,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          6,
+          32
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 5,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 32,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 32,
+          "F": 32,
+          "H": 0
+        },
+        "1": {
+          "Z": 496,
+          "F": 496,
+          "H": 1024
+        },
+        "2": {
+          "Z": 1240,
+          "F": 1240,
+          "H": 7936
+        },
+        "3": {
+          "Z": 620,
+          "F": 620,
+          "H": 9920
+        },
+        "4": {
+          "Z": 62,
+          "F": 62,
+          "H": 2480
+        },
+        "5": {
+          "Z": 1,
+          "F": 1,
+          "H": 124
+        },
+        "6": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    "QUADRATIC_6": {
+      "label": "QUADRATIC_6",
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 28,
+      "zero_count": 36,
+      "lambda_star": 4,
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 44,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "split_nodes": 3,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          3,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "H",
+          5,
+          16
+        ]
+      ],
+      "D_Z": 3,
+      "D_F": 2,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 3,
+      "LB1_ones": 2,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 36,
+          "F": 28,
+          "H": 0
+        },
+        "1": {
+          "Z": 630,
+          "F": 378,
+          "H": 1008
+        },
+        "2": {
+          "Z": 945,
+          "F": 315,
+          "H": 3780
+        },
+        "3": {
+          "Z": 135,
+          "F": 0,
+          "H": 5985
+        },
+        "4": {
+          "Z": 0,
+          "F": 0,
+          "H": 945
+        },
+        "5": {
+          "Z": 0,
+          "F": 0,
+          "H": 63
+        }
+      }
+    },
+    "READONCE_6": {
+      "label": "READONCE_6",
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 21,
+      "zero_count": 43,
+      "lambda_star": 8,
+      "act_SAT_decisions": 8,
+      "desc_bits_tree": 88,
+      "res_A_leaves": 0,
+      "H_leaves": 5,
+      "split_nodes": 7,
+      "certificate_height_D": 4,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "F",
+          1,
+          2
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "Z",
+          3,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          4,
+          8
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 3,
+      "D_H": 4,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 8,
+      "LB1_zeros": 3,
+      "LB1_ones": 3,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 43,
+          "F": 21,
+          "H": 0
+        },
+        "1": {
+          "Z": 903,
+          "F": 210,
+          "H": 903
+        },
+        "2": {
+          "Z": 2030,
+          "F": 105,
+          "H": 3150
+        },
+        "3": {
+          "Z": 399,
+          "F": 6,
+          "H": 1860
+        },
+        "4": {
+          "Z": 10,
+          "F": 0,
+          "H": 27
+        }
+      }
+    },
+    "AC0_DEPTH3_6": {
+      "label": "AC0_DEPTH3_6",
+      "n": 6,
+      "gate_count": 11,
+      "desc_bits_circuit": 135,
+      "sat_count": 10,
+      "zero_count": 54,
+      "lambda_star": 7,
+      "act_SAT_decisions": 7,
+      "desc_bits_tree": 68,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "split_nodes": 6,
+      "certificate_height_D": 4,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "Z",
+          2,
+          0
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "Z",
+          3,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 2,
+      "D_H": 3,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 4,
+      "LB1_zeros": 4,
+      "LB1_ones": 3,
+      "LB1": 4,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 54,
+          "F": 10,
+          "H": 0
+        },
+        "1": {
+          "Z": 1431,
+          "F": 45,
+          "H": 540
+        },
+        "2": {
+          "Z": 5184,
+          "F": 3,
+          "H": 1053
+        },
+        "3": {
+          "Z": 2619,
+          "F": 0,
+          "H": 162
+        },
+        "4": {
+          "Z": 108,
+          "F": 0,
+          "H": 0
+        }
+      }
+    },
+    "JUNTA3_ON_6": {
+      "label": "JUNTA3_ON_6",
+      "n": 6,
+      "gate_count": 2,
+      "desc_bits_circuit": 23,
+      "sat_count": 40,
+      "zero_count": 24,
+      "lambda_star": 3,
+      "act_SAT_decisions": 3,
+      "desc_bits_tree": 30,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "split_nodes": 2,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "F",
+          4,
+          16
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 24,
+          "F": 40,
+          "H": 0
+        },
+        "1": {
+          "Z": 276,
+          "F": 780,
+          "H": 960
+        },
+        "2": {
+          "Z": 378,
+          "F": 1702,
+          "H": 4752
+        },
+        "3": {
+          "Z": 87,
+          "F": 733,
+          "H": 3108
+        },
+        "4": {
+          "Z": 3,
+          "F": 66,
+          "H": 351
+        },
+        "5": {
+          "Z": 0,
+          "F": 1,
+          "H": 6
+        }
+      }
+    },
+    "DNF_6_M2_W3_S61": {
+      "label": "DNF_6_M2_W3_S61",
+      "n": 6,
+      "gate_count": 10,
+      "desc_bits_circuit": 123,
+      "sat_count": 16,
+      "zero_count": 48,
+      "lambda_star": 4,
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 38,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "split_nodes": 3,
+      "certificate_height_D": 4,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "H",
+          4,
+          8
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 3,
+      "D_H": 4,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 8,
+      "LB1_zeros": 3,
+      "LB1_ones": 2,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 48,
+          "F": 16,
+          "H": 0
+        },
+        "1": {
+          "Z": 1128,
+          "F": 120,
+          "H": 768
+        },
+        "2": {
+          "Z": 3204,
+          "F": 44,
+          "H": 2304
+        },
+        "3": {
+          "Z": 1038,
+          "F": 2,
+          "H": 936
+        },
+        "4": {
+          "Z": 42,
+          "F": 0,
+          "H": 42
+        }
+      }
+    },
+    "CNF_6_M2_W3_S62": {
+      "label": "CNF_6_M2_W3_S62",
+      "n": 6,
+      "gate_count": 7,
+      "desc_bits_circuit": 73,
+      "sat_count": 48,
+      "zero_count": 16,
+      "lambda_star": 4,
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 38,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "split_nodes": 3,
+      "certificate_height_D": 4,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "F",
+          4,
+          16
+        ],
+        [
+          "F",
+          4,
+          16
+        ],
+        [
+          "H",
+          4,
+          8
+        ]
+      ],
+      "D_Z": 3,
+      "D_F": 4,
+      "D_H": 4,
+      "B0_rejecting_capacity_per_leaf": 8,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 2,
+      "LB1_ones": 3,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 16,
+          "F": 48,
+          "H": 0
+        },
+        "1": {
+          "Z": 120,
+          "F": 1128,
+          "H": 768
+        },
+        "2": {
+          "Z": 44,
+          "F": 3204,
+          "H": 2304
+        },
+        "3": {
+          "Z": 2,
+          "F": 1038,
+          "H": 936
+        },
+        "4": {
+          "Z": 0,
+          "F": 42,
+          "H": 42
+        }
+      }
+    },
+    "PARITY_AND_6": {
+      "label": "PARITY_AND_6",
+      "n": 6,
+      "gate_count": 11,
+      "desc_bits_circuit": 135,
+      "sat_count": 33,
+      "zero_count": 31,
+      "lambda_star": 6,
+      "act_SAT_decisions": 6,
+      "desc_bits_tree": 72,
+      "res_A_leaves": 0,
+      "H_leaves": 5,
+      "split_nodes": 5,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "F",
+          1,
+          2
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 31,
+          "F": 33,
+          "H": 0
+        },
+        "1": {
+          "Z": 465,
+          "F": 528,
+          "H": 1023
+        },
+        "2": {
+          "Z": 1085,
+          "F": 1240,
+          "H": 7440
+        },
+        "3": {
+          "Z": 465,
+          "F": 620,
+          "H": 8680
+        },
+        "4": {
+          "Z": 31,
+          "F": 62,
+          "H": 1860
+        },
+        "5": {
+          "Z": 0,
+          "F": 1,
+          "H": 62
+        }
+      }
+    },
+    "AND_7": {
+      "label": "AND_7",
+      "n": 7,
+      "gate_count": 6,
+      "desc_bits_circuit": 63,
+      "sat_count": 32,
+      "zero_count": 96,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 18,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          6,
+          0
+        ],
+        [
+          "H",
+          6,
+          32
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 1,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 96,
+          "F": 32,
+          "H": 0
+        },
+        "1": {
+          "Z": 4560,
+          "F": 496,
+          "H": 3072
+        },
+        "2": {
+          "Z": 27528,
+          "F": 1240,
+          "H": 23808
+        },
+        "3": {
+          "Z": 31620,
+          "F": 620,
+          "H": 29760
+        },
+        "4": {
+          "Z": 7626,
+          "F": 62,
+          "H": 7440
+        },
+        "5": {
+          "Z": 375,
+          "F": 1,
+          "H": 372
+        },
+        "6": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      }
+    },
+    "OR_7": {
+      "label": "OR_7",
+      "n": 7,
+      "gate_count": 6,
+      "desc_bits_circuit": 63,
+      "sat_count": 96,
+      "zero_count": 32,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 18,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          6,
+          32
+        ],
+        [
+          "F",
+          6,
+          64
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 6,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 32,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 32,
+          "F": 96,
+          "H": 0
+        },
+        "1": {
+          "Z": 496,
+          "F": 4560,
+          "H": 3072
+        },
+        "2": {
+          "Z": 1240,
+          "F": 27528,
+          "H": 23808
+        },
+        "3": {
+          "Z": 620,
+          "F": 31620,
+          "H": 29760
+        },
+        "4": {
+          "Z": 62,
+          "F": 7626,
+          "H": 7440
+        },
+        "5": {
+          "Z": 1,
+          "F": 375,
+          "H": 372
+        },
+        "6": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      }
+    },
+    "PARITY_7": {
+      "label": "PARITY_7",
+      "n": 7,
+      "gate_count": 6,
+      "desc_bits_circuit": 63,
+      "sat_count": 64,
+      "zero_count": 64,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 7,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          7,
+          64
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 6,
+      "D_H": 7,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 10416,
+          "F": 10416,
+          "H": 64512
+        },
+        "3": {
+          "Z": 11160,
+          "F": 11160,
+          "H": 166656
+        },
+        "4": {
+          "Z": 2604,
+          "F": 2604,
+          "H": 89280
+        },
+        "5": {
+          "Z": 126,
+          "F": 126,
+          "H": 10416
+        },
+        "6": {
+          "Z": 1,
+          "F": 1,
+          "H": 252
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    "TRIBES_3_DUMMY_7": {
+      "label": "TRIBES_3_DUMMY_7",
+      "n": 7,
+      "gate_count": 8,
+      "desc_bits_circuit": 83,
+      "sat_count": 74,
+      "zero_count": 54,
+      "lambda_star": 9,
+      "act_SAT_decisions": 9,
+      "desc_bits_tree": 116,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "split_nodes": 8,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          3,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "Z",
+          2,
+          0
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "F",
+          5,
+          32
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 4,
+      "LB1_ones": 3,
+      "LB1": 4,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 54,
+          "F": 74,
+          "H": 0
+        },
+        "1": {
+          "Z": 1431,
+          "F": 2701,
+          "H": 3996
+        },
+        "2": {
+          "Z": 2727,
+          "F": 9402,
+          "H": 32103
+        },
+        "3": {
+          "Z": 729,
+          "F": 2964,
+          "H": 50976
+        },
+        "4": {
+          "Z": 27,
+          "F": 213,
+          "H": 5535
+        },
+        "5": {
+          "Z": 0,
+          "F": 3,
+          "H": 81
+        }
+      }
+    },
+    "CNF_AND_3_DUMMY_7": {
+      "label": "CNF_AND_3_DUMMY_7",
+      "n": 7,
+      "gate_count": 8,
+      "desc_bits_circuit": 83,
+      "sat_count": 54,
+      "zero_count": 74,
+      "lambda_star": 9,
+      "act_SAT_decisions": 9,
+      "desc_bits_tree": 116,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "split_nodes": 8,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          5,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "F",
+          2,
+          4
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "F",
+          3,
+          8
+        ],
+        [
+          "H",
+          5,
+          16
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 4,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 32,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 3,
+      "LB1_ones": 4,
+      "LB1": 4,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 74,
+          "F": 54,
+          "H": 0
+        },
+        "1": {
+          "Z": 2701,
+          "F": 1431,
+          "H": 3996
+        },
+        "2": {
+          "Z": 9402,
+          "F": 2727,
+          "H": 32103
+        },
+        "3": {
+          "Z": 2964,
+          "F": 729,
+          "H": 50976
+        },
+        "4": {
+          "Z": 213,
+          "F": 27,
+          "H": 5535
+        },
+        "5": {
+          "Z": 3,
+          "F": 0,
+          "H": 81
+        }
+      }
+    },
+    "QUADRATIC_7": {
+      "label": "QUADRATIC_7",
+      "n": 7,
+      "gate_count": 6,
+      "desc_bits_circuit": 63,
+      "sat_count": 64,
+      "zero_count": 64,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 7,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          7,
+          64
+        ]
+      ],
+      "D_Z": 3,
+      "D_F": 3,
+      "D_H": 7,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 5040,
+          "F": 5040,
+          "H": 32256
+        },
+        "3": {
+          "Z": 1080,
+          "F": 1080,
+          "H": 106176
+        },
+        "4": {
+          "Z": 0,
+          "F": 0,
+          "H": 41400
+        },
+        "5": {
+          "Z": 0,
+          "F": 0,
+          "H": 6636
+        },
+        "6": {
+          "Z": 0,
+          "F": 0,
+          "H": 126
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    "AC0_DEPTH3_7": {
+      "label": "AC0_DEPTH3_7",
+      "n": 7,
+      "gate_count": 15,
+      "desc_bits_circuit": 183,
+      "sat_count": 17,
+      "zero_count": 111,
+      "lambda_star": 12,
+      "act_SAT_decisions": 12,
+      "desc_bits_tree": 136,
+      "res_A_leaves": 0,
+      "H_leaves": 5,
+      "split_nodes": 11,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          5,
+          0
+        ],
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "Z",
+          3,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "F",
+          1,
+          2
+        ],
+        [
+          "Z",
+          4,
+          0
+        ],
+        [
+          "Z",
+          3,
+          0
+        ],
+        [
+          "H",
+          3,
+          4
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 3,
+      "D_H": 4,
+      "B0_rejecting_capacity_per_leaf": 32,
+      "B1_accepting_capacity_per_leaf": 8,
+      "LB1_zeros": 4,
+      "LB1_ones": 3,
+      "LB1": 4,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 111,
+          "F": 17,
+          "H": 0
+        },
+        "1": {
+          "Z": 6105,
+          "F": 136,
+          "H": 1887
+        },
+        "2": {
+          "Z": 47925,
+          "F": 32,
+          "H": 6720
+        },
+        "3": {
+          "Z": 58617,
+          "F": 2,
+          "H": 1770
+        },
+        "4": {
+          "Z": 8772,
+          "F": 0,
+          "H": 13
+        },
+        "5": {
+          "Z": 150,
+          "F": 0,
+          "H": 0
+        }
+      }
+    },
+    "PARITY_AND_7": {
+      "label": "PARITY_AND_7",
+      "n": 7,
+      "gate_count": 13,
+      "desc_bits_circuit": 159,
+      "sat_count": 63,
+      "zero_count": 65,
+      "lambda_star": 7,
+      "act_SAT_decisions": 7,
+      "desc_bits_tree": 98,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "split_nodes": 6,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          6,
+          32
+        ],
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "H",
+          3,
+          4
+        ],
+        [
+          "H",
+          2,
+          2
+        ],
+        [
+          "H",
+          1,
+          1
+        ],
+        [
+          "Z",
+          1,
+          0
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 65,
+          "F": 63,
+          "H": 0
+        },
+        "1": {
+          "Z": 2080,
+          "F": 1953,
+          "H": 4095
+        },
+        "2": {
+          "Z": 10416,
+          "F": 9765,
+          "H": 62496
+        },
+        "3": {
+          "Z": 11160,
+          "F": 9765,
+          "H": 156240
+        },
+        "4": {
+          "Z": 2604,
+          "F": 1953,
+          "H": 78120
+        },
+        "5": {
+          "Z": 126,
+          "F": 63,
+          "H": 7812
+        },
+        "6": {
+          "Z": 1,
+          "F": 0,
+          "H": 126
+        }
+      }
+    },
+    "DNF_7_M3_W2_S63": {
+      "label": "DNF_7_M3_W2_S63",
+      "n": 7,
+      "gate_count": 8,
+      "desc_bits_circuit": 83,
+      "sat_count": 88,
+      "zero_count": 40,
+      "lambda_star": 4,
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 43,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "split_nodes": 3,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          6,
+          32
+        ],
+        [
+          "H",
+          4,
+          8
+        ],
+        [
+          "F",
+          4,
+          16
+        ],
+        [
+          "F",
+          5,
+          32
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 32,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 3,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 40,
+          "F": 88,
+          "H": 0
+        },
+        "1": {
+          "Z": 780,
+          "F": 3828,
+          "H": 3520
+        },
+        "2": {
+          "Z": 1190,
+          "F": 19114,
+          "H": 26640
+        },
+        "3": {
+          "Z": 285,
+          "F": 12751,
+          "H": 39940
+        },
+        "4": {
+          "Z": 10,
+          "F": 1455,
+          "H": 11255
+        },
+        "5": {
+          "Z": 0,
+          "F": 25,
+          "H": 600
+        },
+        "6": {
+          "Z": 0,
+          "F": 0,
+          "H": 5
+        }
+      }
+    },
+    "CNF_7_M3_W2_S64": {
+      "label": "CNF_7_M3_W2_S64",
+      "n": 7,
+      "gate_count": 7,
+      "desc_bits_circuit": 73,
+      "sat_count": 48,
+      "zero_count": 80,
+      "lambda_star": 3,
+      "act_SAT_decisions": 3,
+      "desc_bits_tree": 34,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "split_nodes": 2,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          5,
+          0
+        ],
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "H",
+          6,
+          32
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 80,
+          "F": 48,
+          "H": 0
+        },
+        "1": {
+          "Z": 3160,
+          "F": 1128,
+          "H": 3840
+        },
+        "2": {
+          "Z": 14396,
+          "F": 3300,
+          "H": 38976
+        },
+        "3": {
+          "Z": 13430,
+          "F": 1770,
+          "H": 54480
+        },
+        "4": {
+          "Z": 2845,
+          "F": 183,
+          "H": 14340
+        },
+        "5": {
+          "Z": 130,
+          "F": 3,
+          "H": 735
+        },
+        "6": {
+          "Z": 1,
+          "F": 0,
+          "H": 6
+        }
+      }
+    },
+    "DNF_7_M2_W3_S65": {
+      "label": "DNF_7_M2_W3_S65",
+      "n": 7,
+      "gate_count": 9,
+      "desc_bits_circuit": 111,
+      "sat_count": 32,
+      "zero_count": 96,
+      "lambda_star": 4,
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 43,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "split_nodes": 3,
+      "certificate_height_D": 5,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "Z",
+          5,
+          0
+        ],
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "Z",
+          5,
+          0
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 4,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 32,
+      "B1_accepting_capacity_per_leaf": 16,
+      "LB1_zeros": 3,
+      "LB1_ones": 2,
+      "LB1": 3,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 96,
+          "F": 32,
+          "H": 0
+        },
+        "1": {
+          "Z": 4560,
+          "F": 496,
+          "H": 3072
+        },
+        "2": {
+          "Z": 26760,
+          "F": 472,
+          "H": 19200
+        },
+        "3": {
+          "Z": 19812,
+          "F": 76,
+          "H": 17280
+        },
+        "4": {
+          "Z": 2382,
+          "F": 2,
+          "H": 2280
+        },
+        "5": {
+          "Z": 42,
+          "F": 0,
+          "H": 42
+        }
+      }
+    }
+  },
+  "random_circuit_ground": [
+    {
+      "label": "RAND_N7_G8_S1",
+      "n": 7,
+      "gate_count": 8,
+      "desc_bits_circuit": 83,
+      "sat_count": 64,
+      "zero_count": 64,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 7,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          7,
+          64
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 6,
+      "D_H": 7,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 10416,
+          "F": 10416,
+          "H": 64512
+        },
+        "3": {
+          "Z": 11160,
+          "F": 11160,
+          "H": 166656
+        },
+        "4": {
+          "Z": 2604,
+          "F": 2604,
+          "H": 89280
+        },
+        "5": {
+          "Z": 126,
+          "F": 126,
+          "H": 10416
+        },
+        "6": {
+          "Z": 1,
+          "F": 1,
+          "H": 252
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G8_S2",
+      "n": 7,
+      "gate_count": 8,
+      "desc_bits_circuit": 83,
+      "sat_count": 32,
+      "zero_count": 96,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 18,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          6,
+          0
+        ],
+        [
+          "H",
+          6,
+          32
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 1,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 96,
+          "F": 32,
+          "H": 0
+        },
+        "1": {
+          "Z": 4560,
+          "F": 496,
+          "H": 3072
+        },
+        "2": {
+          "Z": 27528,
+          "F": 1240,
+          "H": 23808
+        },
+        "3": {
+          "Z": 31620,
+          "F": 620,
+          "H": 29760
+        },
+        "4": {
+          "Z": 7626,
+          "F": 62,
+          "H": 7440
+        },
+        "5": {
+          "Z": 375,
+          "F": 1,
+          "H": 372
+        },
+        "6": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G30_S3",
+      "n": 7,
+      "gate_count": 30,
+      "desc_bits_circuit": 423,
+      "sat_count": 64,
+      "zero_count": 64,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 7,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          7,
+          64
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 6,
+      "D_H": 7,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 10416,
+          "F": 10416,
+          "H": 64512
+        },
+        "3": {
+          "Z": 11160,
+          "F": 11160,
+          "H": 166656
+        },
+        "4": {
+          "Z": 2604,
+          "F": 2604,
+          "H": 89280
+        },
+        "5": {
+          "Z": 126,
+          "F": 126,
+          "H": 10416
+        },
+        "6": {
+          "Z": 1,
+          "F": 1,
+          "H": 252
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G20_S4",
+      "n": 7,
+      "gate_count": 20,
+      "desc_bits_circuit": 243,
+      "sat_count": 112,
+      "zero_count": 16,
+      "lambda_star": 3,
+      "act_SAT_decisions": 3,
+      "desc_bits_tree": 27,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 2,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "F",
+          6,
+          64
+        ],
+        [
+          "H",
+          5,
+          16
+        ],
+        [
+          "F",
+          5,
+          32
+        ]
+      ],
+      "D_Z": 4,
+      "D_F": 6,
+      "D_H": 5,
+      "B0_rejecting_capacity_per_leaf": 16,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 16,
+          "F": 112,
+          "H": 0
+        },
+        "1": {
+          "Z": 120,
+          "F": 6216,
+          "H": 1792
+        },
+        "2": {
+          "Z": 140,
+          "F": 49812,
+          "H": 6720
+        },
+        "3": {
+          "Z": 30,
+          "F": 65730,
+          "H": 3920
+        },
+        "4": {
+          "Z": 1,
+          "F": 16947,
+          "H": 420
+        },
+        "5": {
+          "Z": 0,
+          "F": 861,
+          "H": 7
+        },
+        "6": {
+          "Z": 0,
+          "F": 7,
+          "H": 0
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G30_S5",
+      "n": 7,
+      "gate_count": 30,
+      "desc_bits_circuit": 423,
+      "sat_count": 64,
+      "zero_count": 64,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 7,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          7,
+          64
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 6,
+      "D_H": 7,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 10416,
+          "F": 10416,
+          "H": 64512
+        },
+        "3": {
+          "Z": 11160,
+          "F": 11160,
+          "H": 166656
+        },
+        "4": {
+          "Z": 2604,
+          "F": 2604,
+          "H": 89280
+        },
+        "5": {
+          "Z": 126,
+          "F": 126,
+          "H": 10416
+        },
+        "6": {
+          "Z": 1,
+          "F": 1,
+          "H": 252
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G20_S6",
+      "n": 7,
+      "gate_count": 20,
+      "desc_bits_circuit": 243,
+      "sat_count": 64,
+      "zero_count": 64,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 7,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          7,
+          64
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 5,
+      "D_H": 7,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 6320,
+          "F": 6320,
+          "H": 39936
+        },
+        "3": {
+          "Z": 3480,
+          "F": 3480,
+          "H": 120576
+        },
+        "4": {
+          "Z": 364,
+          "F": 364,
+          "H": 75840
+        },
+        "5": {
+          "Z": 6,
+          "F": 6,
+          "H": 9696
+        },
+        "6": {
+          "Z": 0,
+          "F": 0,
+          "H": 246
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G20_S7",
+      "n": 7,
+      "gate_count": 20,
+      "desc_bits_circuit": 243,
+      "sat_count": 64,
+      "zero_count": 64,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 7,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          7,
+          64
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 5,
+      "D_H": 7,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 6320,
+          "F": 6320,
+          "H": 39936
+        },
+        "3": {
+          "Z": 3480,
+          "F": 3480,
+          "H": 120576
+        },
+        "4": {
+          "Z": 364,
+          "F": 364,
+          "H": 75840
+        },
+        "5": {
+          "Z": 6,
+          "F": 6,
+          "H": 9696
+        },
+        "6": {
+          "Z": 0,
+          "F": 0,
+          "H": 246
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G4_S8",
+      "n": 7,
+      "gate_count": 4,
+      "desc_bits_circuit": 43,
+      "sat_count": 96,
+      "zero_count": 32,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 18,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          6,
+          32
+        ],
+        [
+          "F",
+          6,
+          64
+        ]
+      ],
+      "D_Z": 5,
+      "D_F": 6,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 32,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 2,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 32,
+          "F": 96,
+          "H": 0
+        },
+        "1": {
+          "Z": 496,
+          "F": 4560,
+          "H": 3072
+        },
+        "2": {
+          "Z": 1240,
+          "F": 27528,
+          "H": 23808
+        },
+        "3": {
+          "Z": 620,
+          "F": 31620,
+          "H": 29760
+        },
+        "4": {
+          "Z": 62,
+          "F": 7626,
+          "H": 7440
+        },
+        "5": {
+          "Z": 1,
+          "F": 375,
+          "H": 372
+        },
+        "6": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G30_S9",
+      "n": 7,
+      "gate_count": 30,
+      "desc_bits_circuit": 423,
+      "sat_count": 64,
+      "zero_count": 64,
+      "lambda_star": 1,
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 0,
+      "certificate_height_D": 7,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          7,
+          64
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 6,
+      "D_H": 7,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 64,
+      "LB1_zeros": 1,
+      "LB1_ones": 1,
+      "LB1": 1,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 10416,
+          "F": 10416,
+          "H": 64512
+        },
+        "3": {
+          "Z": 11160,
+          "F": 11160,
+          "H": 166656
+        },
+        "4": {
+          "Z": 2604,
+          "F": 2604,
+          "H": 89280
+        },
+        "5": {
+          "Z": 126,
+          "F": 126,
+          "H": 10416
+        },
+        "6": {
+          "Z": 1,
+          "F": 1,
+          "H": 252
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G4_S10",
+      "n": 7,
+      "gate_count": 4,
+      "desc_bits_circuit": 43,
+      "sat_count": 32,
+      "zero_count": 96,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 18,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "H",
+          6,
+          32
+        ],
+        [
+          "Z",
+          6,
+          0
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 1,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 96,
+          "F": 32,
+          "H": 0
+        },
+        "1": {
+          "Z": 4560,
+          "F": 496,
+          "H": 3072
+        },
+        "2": {
+          "Z": 27528,
+          "F": 1240,
+          "H": 23808
+        },
+        "3": {
+          "Z": 31620,
+          "F": 620,
+          "H": 29760
+        },
+        "4": {
+          "Z": 7626,
+          "F": 62,
+          "H": 7440
+        },
+        "5": {
+          "Z": 375,
+          "F": 1,
+          "H": 372
+        },
+        "6": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      }
+    },
+    {
+      "label": "RAND_N7_G8_S11",
+      "n": 7,
+      "gate_count": 8,
+      "desc_bits_circuit": 83,
+      "sat_count": 32,
+      "zero_count": 96,
+      "lambda_star": 2,
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 18,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "split_nodes": 1,
+      "certificate_height_D": 6,
+      "identity_ok": true,
+      "optimal_leaf_trace": [
+        [
+          "Z",
+          6,
+          0
+        ],
+        [
+          "H",
+          6,
+          32
+        ]
+      ],
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0_rejecting_capacity_per_leaf": 64,
+      "B1_accepting_capacity_per_leaf": 32,
+      "LB1_zeros": 2,
+      "LB1_ones": 1,
+      "LB1": 2,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 96,
+          "F": 32,
+          "H": 0
+        },
+        "1": {
+          "Z": 4560,
+          "F": 496,
+          "H": 3072
+        },
+        "2": {
+          "Z": 27528,
+          "F": 1240,
+          "H": 23808
+        },
+        "3": {
+          "Z": 31620,
+          "F": 620,
+          "H": 29760
+        },
+        "4": {
+          "Z": 7626,
+          "F": 62,
+          "H": 7440
+        },
+        "5": {
+          "Z": 375,
+          "F": 1,
+          "H": 372
+        },
+        "6": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      }
+    }
+  ],
+  "total_exact_evaluations": 48,
+  "explicit_tribes_construction": {
+    "recursion": "T_0 = 1 Z leaf; T_m = split x_{2m}, 0->T_{m-1}, 1->split x_{2m+1}, 1->F leaf, 0->T_{m-1}",
+    "price_table": [
+      {
+        "m": 1,
+        "n": 2,
+        "gate_count": 1,
+        "leaves": 3,
+        "splits": 2,
+        "act_SAT_decisions": 3,
+        "desc_bits_tree": 10,
+        "labels": "Z/F only"
+      },
+      {
+        "m": 2,
+        "n": 4,
+        "gate_count": 3,
+        "leaves": 7,
+        "splits": 6,
+        "act_SAT_decisions": 7,
+        "desc_bits_tree": 38,
+        "labels": "Z/F only"
+      },
+      {
+        "m": 3,
+        "n": 6,
+        "gate_count": 5,
+        "leaves": 15,
+        "splits": 14,
+        "act_SAT_decisions": 15,
+        "desc_bits_tree": 114,
+        "labels": "Z/F only"
+      },
+      {
+        "m": 4,
+        "n": 8,
+        "gate_count": 7,
+        "leaves": 31,
+        "splits": 30,
+        "act_SAT_decisions": 31,
+        "desc_bits_tree": 302,
+        "labels": "Z/F only"
+      }
+    ],
+    "identity_verification": [
+      {
+        "m": 1,
+        "n": 2,
+        "W_T": 1,
+        "sat_count": 1,
+        "identity_ok": true,
+        "leaves": 3,
+        "expected_leaves": 3
+      },
+      {
+        "m": 2,
+        "n": 4,
+        "W_T": 7,
+        "sat_count": 7,
+        "identity_ok": true,
+        "leaves": 7,
+        "expected_leaves": 7
+      },
+      {
+        "m": 3,
+        "n": 6,
+        "W_T": 37,
+        "sat_count": 37,
+        "identity_ok": true,
+        "leaves": 15,
+        "expected_leaves": 15
+      }
+    ]
+  },
+  "n8_high_dim_certificate_scan": {
+    "TRIBES_4": {
+      "gate_count": 7,
+      "desc_bits_circuit": 74,
+      "n": 8,
+      "min_dim_scanned": 5,
+      "total_cosets_scanned": 820931,
+      "by_dim": {
+        "5": {
+          "subspaces": 97155,
+          "cosets": 777240,
+          "Z": 0,
+          "F": 558,
+          "H": 486
+        },
+        "6": {
+          "subspaces": 10795,
+          "cosets": 43180,
+          "Z": 0,
+          "F": 4,
+          "H": 0
+        },
+        "7": {
+          "subspaces": 255,
+          "cosets": 510,
+          "Z": 0,
+          "F": 0,
+          "H": 0
+        },
+        "8": {
+          "subspaces": 1,
+          "cosets": 1,
+          "Z": 0,
+          "F": 0,
+          "H": 0
+        }
+      },
+      "max_Z_dim_low_or_scanned": 4,
+      "max_F_dim_low_or_scanned": 6,
+      "max_H_dim_low_or_scanned": 5,
+      "B0_rejecting_capacity_per_leaf_upper_bound": 16,
+      "B1_accepting_capacity_per_leaf_upper_bound": 64,
+      "LB1_zeros": 6,
+      "LB1_ones": 3,
+      "LB1": 6,
+      "sat_count": 175,
+      "zero_count": 81
+    },
+    "CNF_AND_4": {
+      "gate_count": 7,
+      "desc_bits_circuit": 74,
+      "n": 8,
+      "min_dim_scanned": 5,
+      "total_cosets_scanned": 820931,
+      "by_dim": {
+        "5": {
+          "subspaces": 97155,
+          "cosets": 777240,
+          "Z": 558,
+          "F": 0,
+          "H": 486
+        },
+        "6": {
+          "subspaces": 10795,
+          "cosets": 43180,
+          "Z": 4,
+          "F": 0,
+          "H": 0
+        },
+        "7": {
+          "subspaces": 255,
+          "cosets": 510,
+          "Z": 0,
+          "F": 0,
+          "H": 0
+        },
+        "8": {
+          "subspaces": 1,
+          "cosets": 1,
+          "Z": 0,
+          "F": 0,
+          "H": 0
+        }
+      },
+      "max_Z_dim_low_or_scanned": 6,
+      "max_F_dim_low_or_scanned": 4,
+      "max_H_dim_low_or_scanned": 5,
+      "B0_rejecting_capacity_per_leaf_upper_bound": 64,
+      "B1_accepting_capacity_per_leaf_upper_bound": 16,
+      "LB1_zeros": 3,
+      "LB1_ones": 6,
+      "LB1": 6,
+      "sat_count": 81,
+      "zero_count": 175
+    }
+  },
+  "ELCS_applicability_diagnostic": {
+    "uniform_random_exact_p_d_d_le_4": {
+      "1": "4/4",
+      "2": "8/16",
+      "3": "72/256",
+      "4": "2792/65536"
+    },
+    "structured_circuits": {
+      "TRIBES_1": {
+        "n": 2,
+        "gate_count": 1,
+        "valid_cosets_by_dim_and_label": {
+          "0": {
+            "Z": 3,
+            "F": 1,
+            "H": 0
+          },
+          "1": {
+            "Z": 3,
+            "F": 0,
+            "H": 3
+          }
+        },
+        "valid_dim_nm1_total": 6,
+        "num_cosets_dim_nm1": 6,
+        "D_Z": 1,
+        "D_F": 0,
+        "D_H": 1,
+        "Lambda_star": 2,
+        "LB1": 2
+      },
+      "TRIBES_2": {
+        "n": 4,
+        "gate_count": 3,
+        "valid_cosets_by_dim_and_label": {
+          "0": {
+            "Z": 9,
+            "F": 7,
+            "H": 0
+          },
+          "1": {
+            "Z": 36,
+            "F": 21,
+            "H": 63
+          },
+          "2": {
+            "Z": 9,
+            "F": 2,
+            "H": 54
+          },
+          "3": {
+            "Z": 0,
+            "F": 0,
+            "H": 9
+          }
+        },
+        "valid_dim_nm1_total": 9,
+        "num_cosets_dim_nm1": 30,
+        "D_Z": 2,
+        "D_F": 2,
+        "D_H": 3,
+        "Lambda_star": 4,
+        "LB1": 3
+      },
+      "TRIBES_3": {
+        "n": 6,
+        "gate_count": 5,
+        "valid_cosets_by_dim_and_label": {
+          "0": {
+            "Z": 27,
+            "F": 37,
+            "H": 0
+          },
+          "1": {
+            "Z": 351,
+            "F": 666,
+            "H": 999
+          },
+          "2": {
+            "Z": 297,
+            "F": 1092,
+            "H": 3888
+          },
+          "3": {
+            "Z": 27,
+            "F": 117,
+            "H": 2943
+          },
+          "4": {
+            "Z": 0,
+            "F": 3,
+            "H": 81
+          }
+        },
+        "valid_dim_nm1_total": 0,
+        "num_cosets_dim_nm1": 126,
+        "D_Z": 3,
+        "D_F": 4,
+        "D_H": 4,
+        "Lambda_star": 9,
+        "LB1": 4
+      },
+      "CNF_AND_3": {
+        "n": 6,
+        "gate_count": 5,
+        "valid_cosets_by_dim_and_label": {
+          "0": {
+            "Z": 37,
+            "F": 27,
+            "H": 0
+          },
+          "1": {
+            "Z": 666,
+            "F": 351,
+            "H": 999
+          },
+          "2": {
+            "Z": 1092,
+            "F": 297,
+            "H": 3888
+          },
+          "3": {
+            "Z": 117,
+            "F": 27,
+            "H": 2943
+          },
+          "4": {
+            "Z": 3,
+            "F": 0,
+            "H": 81
+          }
+        },
+        "valid_dim_nm1_total": 0,
+        "num_cosets_dim_nm1": 126,
+        "D_Z": 4,
+        "D_F": 3,
+        "D_H": 4,
+        "Lambda_star": 9,
+        "LB1": 4
+      },
+      "AND_7": {
+        "n": 7,
+        "gate_count": 6,
+        "valid_cosets_by_dim_and_label": {
+          "0": {
+            "Z": 96,
+            "F": 32,
+            "H": 0
+          },
+          "1": {
+            "Z": 4560,
+            "F": 496,
+            "H": 3072
+          },
+          "2": {
+            "Z": 27528,
+            "F": 1240,
+            "H": 23808
+          },
+          "3": {
+            "Z": 31620,
+            "F": 620,
+            "H": 29760
+          },
+          "4": {
+            "Z": 7626,
+            "F": 62,
+            "H": 7440
+          },
+          "5": {
+            "Z": 375,
+            "F": 1,
+            "H": 372
+          },
+          "6": {
+            "Z": 3,
+            "F": 0,
+            "H": 3
+          }
+        },
+        "valid_dim_nm1_total": 6,
+        "num_cosets_dim_nm1": 254,
+        "D_Z": 6,
+        "D_F": 5,
+        "D_H": 6,
+        "Lambda_star": 2,
+        "LB1": 2
+      },
+      "PARITY_7": {
+        "n": 7,
+        "gate_count": 6,
+        "valid_cosets_by_dim_and_label": {
+          "0": {
+            "Z": 64,
+            "F": 64,
+            "H": 0
+          },
+          "1": {
+            "Z": 2016,
+            "F": 2016,
+            "H": 4096
+          },
+          "2": {
+            "Z": 10416,
+            "F": 10416,
+            "H": 64512
+          },
+          "3": {
+            "Z": 11160,
+            "F": 11160,
+            "H": 166656
+          },
+          "4": {
+            "Z": 2604,
+            "F": 2604,
+            "H": 89280
+          },
+          "5": {
+            "Z": 126,
+            "F": 126,
+            "H": 10416
+          },
+          "6": {
+            "Z": 1,
+            "F": 1,
+            "H": 252
+          },
+          "7": {
+            "Z": 0,
+            "F": 0,
+            "H": 1
+          }
+        },
+        "valid_dim_nm1_total": 254,
+        "num_cosets_dim_nm1": 254,
+        "D_Z": 6,
+        "D_F": 6,
+        "D_H": 7,
+        "Lambda_star": 1,
+        "LB1": 1
+      },
+      "PARITY_AND_7": {
+        "n": 7,
+        "gate_count": 13,
+        "valid_cosets_by_dim_and_label": {
+          "0": {
+            "Z": 65,
+            "F": 63,
+            "H": 0
+          },
+          "1": {
+            "Z": 2080,
+            "F": 1953,
+            "H": 4095
+          },
+          "2": {
+            "Z": 10416,
+            "F": 9765,
+            "H": 62496
+          },
+          "3": {
+            "Z": 11160,
+            "F": 9765,
+            "H": 156240
+          },
+          "4": {
+            "Z": 2604,
+            "F": 1953,
+            "H": 78120
+          },
+          "5": {
+            "Z": 126,
+            "F": 63,
+            "H": 7812
+          },
+          "6": {
+            "Z": 1,
+            "F": 0,
+            "H": 126
+          }
+        },
+        "valid_dim_nm1_total": 127,
+        "num_cosets_dim_nm1": 254,
+        "D_Z": 6,
+        "D_F": 5,
+        "D_H": 6,
+        "Lambda_star": 7,
+        "LB1": 2
+      }
+    },
+    "note": "ELCS is a uniform-random-f counting theorem (C1/C2 of room 50); this table measures whether its high-dimensional scarcity fires on circuit-structured truth tables."
+  },
+  "tribes_growth_ledger": [
+    {
+      "m": 1,
+      "n": 2,
+      "gate_count": 1,
+      "desc_bits_circuit": 8,
+      "lambda_star_exact": 2,
+      "LB1_exact": 2,
+      "upper_construction": 3,
+      "D_Z": 1,
+      "D_F": 0,
+      "D_H": 1,
+      "zero_count": 3,
+      "B0": 2
+    },
+    {
+      "m": 2,
+      "n": 4,
+      "gate_count": 3,
+      "desc_bits_circuit": 27,
+      "lambda_star_exact": 4,
+      "LB1_exact": 3,
+      "upper_construction": 7,
+      "D_Z": 2,
+      "D_F": 2,
+      "D_H": 3,
+      "zero_count": 9,
+      "B0": 4
+    },
+    {
+      "m": 3,
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "lambda_star_exact": 9,
+      "LB1_exact": 4,
+      "upper_construction": 15,
+      "D_Z": 3,
+      "D_F": 4,
+      "D_H": 4,
+      "zero_count": 27,
+      "B0": 8
+    },
+    {
+      "m": 4,
+      "n": 8,
+      "gate_count": 7,
+      "desc_bits_circuit": 74,
+      "lambda_star_exact": null,
+      "LB1_exact": 6,
+      "upper_construction": 31,
+      "D_Z": 4,
+      "D_F": 6,
+      "D_H": 5,
+      "zero_count": 81,
+      "B0": 16,
+      "mode": "exhaustive_high_dim_census_no_full_DP"
+    }
+  ],
+  "named_falsifiers": {
+    "T1_identity": "0 failures on 48 exact evaluations + 3 construction checks",
+    "LB1_coset_cover": "0 violations on 48 exact evaluations",
+    "LinearInCircuitSize51": "Lambda*(C) <= |C| FALSIFIED on TRIBES_2 (|C|=3, Lambda*=4) and TRIBES_3 (|C|=5, Lambda*=9)",
+    "QuadraticInCircuitSize51": "Lambda*(C) <= |C|^2 tested on TRIBES_4: |C|=7, |C|^2=49, exact LB1=6, upper=31 (verdict recorded from these exact integers)",
+    "TribesExponentialProduction51": "named circuit-family falsifier: minority-fiber coset covering LB1 fires on TRIBES_m / CNF_AND_m"
+  },
+  "total_secs": 119.08
+}
