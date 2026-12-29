@@ -30,6 +30,16 @@ Copy `watson_mega_question_69.md` §5 verbatim as the slot skeleton and fill it 
 - **D4:** `SUPPORT × REACHABILITY × NOVELTY` before and after unbundling; score surviving candidates against C1..C9, Theorem 58.2 and C1..C229, reporting exact failing terms; no filter hands down a verdict (Fig 9 :60).
 - **D5:** settlement boundary — only a kernel receipt settles a formal Lean bond; only exact enumeration/controlled experiment settles an empirical claim; only an opened published theorem body settles an imported theorem. `CROSSES` increments only on a typed, priced, non-relativizing, kernel-settled inhabitant.
 
+## Generative minimum (user directive, 2026-12-29 — RESTART FROM FIELD #1)
+
+Nearly every field and subfield should yield something: an import candidate, or at minimum named bonds to test. A bare "NO-MATCH" without generated candidates is a protocol violation, not a result.
+
+For EVERY field, in priority order from `D01` onward:
+1. **Generate >=2 named candidate bonds** `MyBond92_<field>_01` and `MyBond92_<field>_02` (one aimed at `(A) #3SAT ∉ FP`, one at `(B) P=NP ⇒ PP=P` or a typed importable atom `(iii)`), each bound with the full 9-slot self-insert template from a **specific** Wikipedia use case / section / linked theorem of that field. Both are generated BEFORE D3/D4 testing; either may subsequently be booked `REFUTED-with-exact-term`, `OUT-OF-REACH`, `INERTNESS-<name>`, `SURVIVES-FINITE`, or `TRANSLATABLE-IMPORT-PATH`.
+2. **Expand >=2 deeper subcases** from that field's own linked sub-topics (exact Wikipedia section/link titles), each with its own one-line effect-term shape, `(function, Fig-13 cell)`, and P1-P10 touch, appended to the navigable library index `papers/generative_bond_library_93.json` / `.md` (fields / subcases / candidate bonds / D1 bucket / exact failing term or unpaid kernel obligation / status).
+3. Verdict `TEMPLATE-IMPORT-TESTED` requires: >=2 fully bound candidate bonds + >=2 deeper subcases + D1-D5 test + explicit `IMPORT-TESTED` outcome for each bond. A field without this is NOT done.
+4. Do NOT skip fields already graded under Stage-2: their verified Wikipedia use cases are the ground for generation, starting at `D01` of each track.
+
 ## Scope
 
-Applies to ALL 1,303 Stage-2 fields: backfill the 360 fields already `IMPORT-TESTED` under the grading procedure (their Wikipedia use cases are already verified, so the overlay binds each use case to the template), and apply directly in every remaining Stage-2 room (`A-baker-D07..35`, `B-babel-D07..59`, `C-watson-D07..37`). Verdict `TEMPLATE-IMPORT-TESTED` replaces `IMPORT-TESTED` when the full §5/§6 binding is present; a field without the binding is NOT done.
+Applies to ALL 1,303 Stage-2 fields, restarted from field #1 in priority order: `A-baker-D01..35`, `B-babel-D01..59`, `C-watson-D01..37`. Verdict `TEMPLATE-IMPORT-TESTED` replaces `IMPORT-TESTED` when the generative minimum and full §5/§6 binding are present.
