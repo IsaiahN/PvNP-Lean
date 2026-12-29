@@ -4,8 +4,8 @@
   "priority_source": "papers/generative_worklist_94.json",
   "template_source": "papers/watson_mega_question_69.md §5+§6",
   "track": "A-baker",
-  "rooms": "A-baker-G01..A-baker-G08",
-  "count": 80,
+  "rooms": "A-baker-G01..A-baker-G12",
+  "count": 120,
   "entries": [
     {
       "term": "Coding theory",
@@ -2944,6 +2944,1451 @@
         "C65",
         "C72",
         "C74"
+      ]
+    },
+    {
+      "term": "Stochastic process",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Stochastic_process",
+      "use_cases": [
+        "Random walk",
+        "Wiener process"
+      ],
+      "subcases": [
+        "Bernoulli process",
+        "Poisson process",
+        "Filtration"
+      ],
+      "bonds": [
+        "MyBond92_Stochastic_process_01",
+        "MyBond92_Stochastic_process_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Wiener process"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C4",
+        "C79"
+      ]
+    },
+    {
+      "term": "Accelerator physics",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Accelerator_physics",
+      "use_cases": [
+        "Beam dynamics",
+        "Machine tolerances"
+      ],
+      "subcases": [
+        "Modeling Codes",
+        "Beam emittance",
+        "Strong focusing"
+      ],
+      "bonds": [
+        "MyBond92_Accelerator_physics_01",
+        "MyBond92_Accelerator_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C132",
+        "C2",
+        "C4",
+        "C80",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Acoustical engineering",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Acoustical_engineering",
+      "use_cases": [
+        "Noise control",
+        "Audio signal processing"
+      ],
+      "subcases": [
+        "Aeroacoustics",
+        "Psychoacoustics",
+        "Ultrasonics"
+      ],
+      "bonds": [
+        "MyBond92_Acoustical_engineering_01",
+        "MyBond92_Acoustical_engineering_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Audio signal processing"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C4",
+        "C87"
+      ]
+    },
+    {
+      "term": "Agricultural economics",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agricultural_economics",
+      "use_cases": [
+        "Production economics and farm management",
+        "Agricultural environment and natural resources"
+      ],
+      "subcases": [
+        "Development economics",
+        "Agricultural policy",
+        "Food and consumer economics"
+      ],
+      "bonds": [
+        "MyBond92_Agricultural_economics_01",
+        "MyBond92_Agricultural_economics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-AllocationFrontier88"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C131",
+        "C17",
+        "C35",
+        "C4",
+        "C88",
+        "C89"
+      ]
+    },
+    {
+      "term": "Agricultural engineering",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agricultural_engineering",
+      "use_cases": [
+        "Precision agriculture",
+        "Agricultural machinery"
+      ],
+      "subcases": [
+        "Irrigation",
+        "Soil management",
+        "Agricultural buildings"
+      ],
+      "bonds": [
+        "MyBond92_Agricultural_engineering_01",
+        "MyBond92_Agricultural_engineering_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-AgriculturalMachineCause80"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C4",
+        "C80",
+        "C84",
+        "C88"
+      ]
+    },
+    {
+      "term": "Agrochemistry",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agricultural_chemistry",
+      "use_cases": [
+        "Agricultural and environmental chemistry",
+        "Pesticides"
+      ],
+      "subcases": [
+        "Plant biochemistry",
+        "Soil chemistry",
+        "Omics"
+      ],
+      "bonds": [
+        "MyBond92_Agrochemistry_01",
+        "MyBond92_Agrochemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C132",
+        "C4",
+        "C5",
+        "C83",
+        "C87"
+      ]
+    },
+    {
+      "term": "Agrophysics",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agrophysics",
+      "use_cases": [
+        "Agroecosystem",
+        "Applied physics"
+      ],
+      "subcases": [
+        "Agroecology",
+        "Biophysics",
+        "Acoustics"
+      ],
+      "bonds": [
+        "MyBond92_Agrophysics_01",
+        "MyBond92_Agrophysics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-ContinuumPhysicalCause81"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C132",
+        "C35",
+        "C4",
+        "C80",
+        "C81",
+        "C84"
+      ]
+    },
+    {
+      "term": "Analytical chemistry",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Analytical_chemistry",
+      "use_cases": [
+        "Quantitative analysis",
+        "Thermal noise"
+      ],
+      "subcases": [
+        "Gravimetric analysis",
+        "Mass spectrometry",
+        "Standard addition"
+      ],
+      "bonds": [
+        "MyBond92_Analytical_chemistry_01",
+        "MyBond92_Analytical_chemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Thermal noise"
+      ],
+      "constraint_ids": [
+        "C133",
+        "C2",
+        "C40",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Analytical mechanics",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Analytical_mechanics",
+      "use_cases": [
+        "Hamiltonian mechanics",
+        "Principle of least action"
+      ],
+      "subcases": [
+        "The Poisson bracket",
+        "Hamiltonian-Jacobi mechanics",
+        "Routhian mechanics"
+      ],
+      "bonds": [
+        "MyBond92_Analytical_mechanics_01",
+        "MyBond92_Analytical_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-PhysicalActionCurrency80"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C132",
+        "C7",
+        "C8",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Applied mechanics",
+      "room": "A-baker-G09",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Applied_mechanics",
+      "use_cases": [
+        "Dynamics and vibration",
+        "Automatic control"
+      ],
+      "subcases": [
+        "Statics",
+        "Mechanics of solids",
+        "Newtonian foundation"
+      ],
+      "bonds": [
+        "MyBond92_Applied_mechanics_01",
+        "MyBond92_Applied_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C5",
+        "C80",
+        "C81",
+        "C87",
+        "C89"
+      ]
+    },
+    {
+      "term": "Applied physics (outline)",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Applied_physics",
+      "use_cases": [
+        "Examples of research and development areas",
+        "Engineering physics"
+      ],
+      "subcases": [
+        "Materials science",
+        "Applied mathematics",
+        "Accelerator physics"
+      ],
+      "bonds": [
+        "MyBond92_Applied_physics_outline_01",
+        "MyBond92_Applied_physics_outline_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-AppliedPhysicsOutline19",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C28",
+        "C4",
+        "C80",
+        "C87"
+      ]
+    },
+    {
+      "term": "Astrochemistry",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Astrochemistry",
+      "use_cases": [
+        "Spectroscopy",
+        "Molecular formation pathways"
+      ],
+      "subcases": [
+        "Radio spectroscopy",
+        "Infrared spectroscopy",
+        "Complex organics and prebiotic molecules"
+      ],
+      "bonds": [
+        "MyBond92_Astrochemistry_01",
+        "MyBond92_Astrochemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C4",
+        "C81",
+        "C83",
+        "C87"
+      ]
+    },
+    {
+      "term": "Astrophysics",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Astrophysics",
+      "use_cases": [
+        "Observational astrophysics",
+        "Theoretical astrophysics"
+      ],
+      "subcases": [
+        "Astronomical spectroscopy",
+        "Gravitational-wave astronomy",
+        "Hertzsprung–Russell diagram"
+      ],
+      "bonds": [
+        "MyBond92_Astrophysics_01",
+        "MyBond92_Astrophysics_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-AstrophysicalCause19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C19",
+        "C2",
+        "C4",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Atomic physics",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Atomic_physics",
+      "use_cases": [
+        "Isolated atoms",
+        "Electronic configuration"
+      ],
+      "subcases": [
+        "Atomic theory",
+        "Atomic orbital model",
+        "Atomic nucleus"
+      ],
+      "bonds": [
+        "MyBond92_Atomic_physics_01",
+        "MyBond92_Atomic_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Electronic configuration"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C4",
+        "C64",
+        "C8",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Atomic, molecular, and optical physics",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Atomic,_molecular,_and_optical_physics",
+      "use_cases": [
+        "Classical oscillator model of matter",
+        "Energy level"
+      ],
+      "subcases": [
+        "Wave interference",
+        "Quantum number",
+        "Hamiltonian (quantum mechanics)"
+      ],
+      "bonds": [
+        "MyBond92_Atomic_molecular_and_optical_physics_01",
+        "MyBond92_Atomic_molecular_and_optical_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Energy level"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C8",
+        "C81",
+        "C9"
+      ]
+    },
+    {
+      "term": "Biochemistry (outline)",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biochemistry",
+      "use_cases": [
+        "Metabolism",
+        "Glycolysis (anaerobic)"
+      ],
+      "subcases": [
+        "Biomolecules",
+        "Proteins",
+        "Nucleic acids"
+      ],
+      "bonds": [
+        "MyBond92_Biochemistry_outline_01",
+        "MyBond92_Biochemistry_outline_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C83",
+        "C84"
+      ]
+    },
+    {
+      "term": "Biogeochemistry",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biogeochemistry",
+      "use_cases": [
+        "Biogeochemical cycles",
+        "Evolutionary Biogeochemistry"
+      ],
+      "subcases": [
+        "Atmospheric carbon cycle",
+        "Arsenic cycle",
+        "Anthropocene"
+      ],
+      "bonds": [
+        "MyBond92_Biogeochemistry_01",
+        "MyBond92_Biogeochemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-GeologicalProxy19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C27",
+        "C28",
+        "C4",
+        "C84"
+      ]
+    },
+    {
+      "term": "Biomechanics",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biomechanics",
+      "use_cases": [
+        "Computational biomechanics",
+        "Biofluid mechanics"
+      ],
+      "subcases": [
+        "Continuum biomechanics",
+        "Vascular biomechanics",
+        "Sports biomechanics"
+      ],
+      "bonds": [
+        "MyBond92_Biomechanics_01",
+        "MyBond92_Biomechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C4",
+        "C81"
+      ]
+    },
+    {
+      "term": "Biomolecular engineering",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biomolecular_engineering",
+      "use_cases": [
+        "Polymerase chain reaction",
+        "Site-directed mutagenesis"
+      ],
+      "subcases": [
+        "Recombinant DNA",
+        "Enzyme-linked immunosorbent assay (ELISA)",
+        "Protein engineering"
+      ],
+      "bonds": [
+        "MyBond92_Biomolecular_engineering_01",
+        "MyBond92_Biomolecular_engineering_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C17",
+        "C19",
+        "C4",
+        "C87"
+      ]
+    },
+    {
+      "term": "Cardiac electrophysiology",
+      "room": "A-baker-G10",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cardiac_electrophysiology",
+      "use_cases": [
+        "Mapping systems",
+        "Electrophysiological study"
+      ],
+      "subcases": [
+        "Electroanatomic mapping",
+        "Arrhythmias",
+        "Artificial pacemaker"
+      ],
+      "bonds": [
+        "MyBond92_Cardiac_electrophysiology_01",
+        "MyBond92_Cardiac_electrophysiology_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C17",
+        "C2",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Catalysts",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Catalysis",
+      "use_cases": [
+        "Catalytic cycle",
+        "Reaction energetics"
+      ],
+      "subcases": [
+        "Heterogeneous catalysis",
+        "Homogeneous catalysis",
+        "Enzyme catalysis"
+      ],
+      "bonds": [
+        "MyBond92_Catalysts_01",
+        "MyBond92_Catalysts_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Reaction energetics"
+      ],
+      "constraint_ids": [
+        "C10",
+        "C130",
+        "C4",
+        "C5",
+        "C80",
+        "C83"
+      ]
+    },
+    {
+      "term": "Celestial mechanics",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Celestial_mechanics",
+      "use_cases": [
+        "Three-body problem",
+        "Perturbation theory"
+      ],
+      "subcases": [
+        "Laws of planetary motion",
+        "Anomalous precession of Mercury",
+        "Kepler problem"
+      ],
+      "bonds": [
+        "MyBond92_Celestial_mechanics_01",
+        "MyBond92_Celestial_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C30",
+        "C31",
+        "C79",
+        "C81",
+        "C82"
+      ]
+    },
+    {
+      "term": "Chemical biology",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Chemical_biology",
+      "use_cases": [
+        "Bioorthogonal reactions",
+        "Directed evolution"
+      ],
+      "subcases": [
+        "Combinatorial chemistry",
+        "Enzyme probes",
+        "Biological fluorescence"
+      ],
+      "bonds": [
+        "MyBond92_Chemical_biology_01",
+        "MyBond92_Chemical_biology_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C4",
+        "C5",
+        "C87"
+      ]
+    },
+    {
+      "term": "Chemical engineering (outline)",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Chemical_engineering",
+      "use_cases": [
+        "Process design and analysis",
+        "Transport phenomena"
+      ],
+      "subcases": [
+        "Plant design and construction",
+        "Safety and hazard developments",
+        "Unit operations"
+      ],
+      "bonds": [
+        "MyBond92_Chemical_engineering_outline_01",
+        "MyBond92_Chemical_engineering_outline_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Transport phenomena"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C4",
+        "C5",
+        "C81",
+        "C83"
+      ]
+    },
+    {
+      "term": "Classical mechanics",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Classical_mechanics",
+      "use_cases": [
+        "Lagrangian mechanics",
+        "Hamiltonian mechanics"
+      ],
+      "subcases": [
+        "Newtonian mechanics",
+        "Work and energy",
+        "Frames of reference"
+      ],
+      "bonds": [
+        "MyBond92_Classical_mechanics_01",
+        "MyBond92_Classical_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C7",
+        "C8",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Computer security and reliability",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computer_security",
+      "use_cases": [
+        "Vulnerability management",
+        "Security by design"
+      ],
+      "subcases": [
+        "Side-channel attack",
+        "Penetration test",
+        "Zero-day vulnerability"
+      ],
+      "bonds": [
+        "MyBond92_Computer_security_and_reliability_01",
+        "MyBond92_Computer_security_and_reliability_02"
+      ],
+      "d1_buckets": [
+        "(iii) candidate importable atom / typed bond",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "TRANSLATABLE-IMPORT-PATH",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [
+        "Vulnerability management"
+      ],
+      "constraint_ids": [
+        "C10",
+        "C130",
+        "C14",
+        "C19",
+        "C5"
+      ]
+    },
+    {
+      "term": "Continuum mechanics",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Continuum_mechanics",
+      "use_cases": [
+        "Balance laws",
+        "Clausius–Duhem inequality"
+      ],
+      "subcases": [
+        "Concept of a continuum",
+        "Cauchy stress tensor",
+        "Displacement field"
+      ],
+      "bonds": [
+        "MyBond92_Continuum_mechanics_01",
+        "MyBond92_Continuum_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-ContinuumCause81"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C4",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Corrosion engineering",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Corrosion_engineering",
+      "use_cases": [
+        "Pitting corrosion",
+        "Stress corrosion cracking"
+      ],
+      "subcases": [
+        "Galvanic corrosion",
+        "Corrosion fatigue",
+        "Corrosion inhibitor"
+      ],
+      "bonds": [
+        "MyBond92_Corrosion_engineering_01",
+        "MyBond92_Corrosion_engineering_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C4",
+        "C79",
+        "C87"
+      ]
+    },
+    {
+      "term": "Cosmochemistry",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cosmochemistry",
+      "use_cases": [
+        "Meteorites",
+        "Comets"
+      ],
+      "subcases": [
+        "Carbonaceous chondrite",
+        "Abundance of the chemical elements",
+        "Glycine"
+      ],
+      "bonds": [
+        "MyBond92_Cosmochemistry_01",
+        "MyBond92_Cosmochemistry_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Electrochemistry",
+      "room": "A-baker-G11",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electrochemistry",
+      "use_cases": [
+        "Nernst equation",
+        "Electrochemical cells"
+      ],
+      "subcases": [
+        "Oxidation and reduction",
+        "Electrolysis",
+        "Standard electrode potential"
+      ],
+      "bonds": [
+        "MyBond92_Electrochemistry_01",
+        "MyBond92_Electrochemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Electrochemical cells"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C130",
+        "C2",
+        "C35",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Electrokinetics",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electrokinetics",
+      "use_cases": [
+        "Electrohydrodynamics",
+        "Micellar electrokinetic chromatography"
+      ],
+      "subcases": [
+        "Electrokinetic phenomena",
+        "Zeta potential",
+        "Electrokinetic remediation"
+      ],
+      "bonds": [
+        "MyBond92_Electrokinetics_01",
+        "MyBond92_Electrokinetics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C5",
+        "C80",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Electronic",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electronic",
+      "use_cases": [
+        "Entertainment",
+        "Consumer electronics"
+      ],
+      "subcases": [
+        "Electronic music",
+        "Electronic storage",
+        "Electronic commerce"
+      ],
+      "bonds": [
+        "MyBond92_Electronic_01",
+        "MyBond92_Electronic_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-ElectronicDisambiguation19",
+        "INERTNESS-ConsumerDeviceCause35"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C28",
+        "C35",
+        "C87"
+      ]
+    },
+    {
+      "term": "Energy economics",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Energy_economics",
+      "use_cases": [
+        "Energy efficiency gap",
+        "Rebound effect (conservation)"
+      ],
+      "subcases": [
+        "Green nudges (1990s to Current)",
+        "Energy demand",
+        "Thermoeconomics"
+      ],
+      "bonds": [
+        "MyBond92_Energy_economics_01",
+        "MyBond92_Energy_economics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-ReboundCause89"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C35",
+        "C4",
+        "C88",
+        "C89"
+      ]
+    },
+    {
+      "term": "Evolutionary economics",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Evolutionary_economics",
+      "use_cases": [
+        "Evolutionary game theory",
+        "Unified growth theory"
+      ],
+      "subcases": [
+        "Adaptive market hypothesis",
+        "Recent developments",
+        "Evolutionary psychology"
+      ],
+      "bonds": [
+        "MyBond92_Evolutionary_economics_01",
+        "MyBond92_Evolutionary_economics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C131",
+        "C17",
+        "C19",
+        "C2",
+        "C5",
+        "C79",
+        "C89"
+      ]
+    },
+    {
+      "term": "Femtochemistry",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Femtochemistry",
+      "use_cases": [
+        "Pump–probe spectroscopy",
+        "Bromine dissociation"
+      ],
+      "subcases": [
+        "Attosecond",
+        "Ahmed Zewail",
+        "Bromine"
+      ],
+      "bonds": [
+        "MyBond92_Femtochemistry_01",
+        "MyBond92_Femtochemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C141",
+        "C2",
+        "C4",
+        "C83",
+        "C87"
+      ]
+    },
+    {
+      "term": "Flavor",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Flavor",
+      "use_cases": [
+        "Science",
+        "Taste"
+      ],
+      "subcases": [
+        "Flavoring",
+        "Sense of smell",
+        "Flavour (particle physics)"
+      ],
+      "bonds": [
+        "MyBond92_Flavor_01",
+        "MyBond92_Flavor_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C4",
+        "C5",
+        "C87"
+      ]
+    },
+    {
+      "term": "Flow chemistry",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Flow_chemistry",
+      "use_cases": [
+        "Continuous flow reactors",
+        "Segmented flow chemistry"
+      ],
+      "subcases": [
+        "Batch vs. flow",
+        "Process development",
+        "Photochemistry in combination with flow chemistry"
+      ],
+      "bonds": [
+        "MyBond92_Flow_chemistry_01",
+        "MyBond92_Flow_chemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C5",
+        "C83",
+        "C85"
+      ]
+    },
+    {
+      "term": "Fluid dynamics",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Fluid_dynamics",
+      "use_cases": [
+        "Conservation laws",
+        "Laminar versus turbulent flow"
+      ],
+      "subcases": [
+        "Navier–Stokes equations",
+        "Reynolds number",
+        "Vorticity"
+      ],
+      "bonds": [
+        "MyBond92_Fluid_dynamics_01",
+        "MyBond92_Fluid_dynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Laminar versus turbulent flow"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C27",
+        "C4",
+        "C5",
+        "C81"
+      ]
+    },
+    {
+      "term": "Fluid kinematics",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Fluid_kinematics",
+      "use_cases": [
+        "Acceleration field",
+        "Unsteady and convective effects"
+      ],
+      "subcases": [
+        "Material derivative",
+        "Continuum assumption",
+        "Time derivative"
+      ],
+      "bonds": [
+        "MyBond92_Fluid_kinematics_01",
+        "MyBond92_Fluid_kinematics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C4",
+        "C79",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Fluid mechanics",
+      "room": "A-baker-G12",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Fluid_mechanics",
+      "use_cases": [
+        "Navier–Stokes equations",
+        "Continuum Assumption"
+      ],
+      "subcases": [
+        "Fluid statics",
+        "Fluid dynamics",
+        "Inviscid and viscous fluids"
+      ],
+      "bonds": [
+        "MyBond92_Fluid_mechanics_01",
+        "MyBond92_Fluid_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-ContinuumHypothesis81"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C35",
+        "C4",
+        "C81"
       ]
     }
   ]
