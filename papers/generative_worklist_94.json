@@ -1,0 +1,2120 @@
+{
+ "stage": "GENERATIVE OVERLAY ORDER (C1..C48 constraint-sorted, math formality + network↔circuit boosted)",
+ "priority_source": "papers/constraint_sorted_field_priority_94.json",
+ "protocol_source": "papers/self_insert_generative_overlay_92.md + papers/generative_bond_library_93.md",
+ "batch_size": 10,
+ "total_unique_labels": 1303,
+ "total_rooms": 131,
+ "tracks": {
+  "A-baker": {
+   "protocol": "Baker 8-step deep dossier",
+   "constraint_range": "C130..C159",
+   "unique_count": 350,
+   "rooms": [
+    {
+     "room": "A-baker-G01",
+     "count": 10,
+     "labels": [
+      "Coding theory",
+      "Statistical mechanics",
+      "Quantum field theory",
+      "Quantum gravity",
+      "Quantum mechanics",
+      "Chaos theory",
+      "Dynamical systems",
+      "Clinical biochemistry",
+      "Clinical immunology",
+      "Clinical laboratory sciences/Clinical pathology/Laboratory medicine"
+     ]
+    },
+    {
+     "room": "A-baker-G02",
+     "count": 10,
+     "labels": [
+      "Clinical microbiology",
+      "Clinical physiology",
+      "Quantum statistical mechanics",
+      "Cryptography",
+      "Information theory",
+      "Alternative medicine",
+      "Audiology",
+      "Cytogenetics",
+      "Cytohematology",
+      "Deathcare"
+     ]
+    },
+    {
+     "room": "A-baker-G03",
+     "count": 10,
+     "labels": [
+      "Funeral director",
+      "Haemostasiology",
+      "Mortuary science",
+      "Steganography",
+      "Fourier analysis",
+      "Harmonic analysis",
+      "Biological systems engineering",
+      "Electronic engineering",
+      "Matrix mechanics",
+      "Population health"
+     ]
+    },
+    {
+     "room": "A-baker-G04",
+     "count": 10,
+     "labels": [
+      "Power engineering",
+      "Spectroscopy",
+      "Stochastic processes",
+      "Electronics",
+      "Pharmacocybernetics",
+      "Analytical dynamics",
+      "Astrodynamics",
+      "Biophysics (outline)",
+      "Brownian dynamics",
+      "Chemical physics"
+     ]
+    },
+    {
+     "room": "A-baker-G05",
+     "count": 10,
+     "labels": [
+      "Classical physics",
+      "Condensed matter physics",
+      "Cryogenics",
+      "Digital physics",
+      "Econophysics",
+      "Electricity",
+      "Electromagnetism",
+      "Electrostatic",
+      "Elementary particle physics",
+      "Engineering physics"
+     ]
+    },
+    {
+     "room": "A-baker-G06",
+     "count": 10,
+     "labels": [
+      "Experimental physics",
+      "File dynamics",
+      "Flight dynamics",
+      "Fluid statics",
+      "Hydraulic engineering",
+      "Magnetism",
+      "Neurophysics",
+      "Quantum acoustics",
+      "Quantum biology",
+      "Quantum chemistry"
+     ]
+    },
+    {
+     "room": "A-baker-G07",
+     "count": 10,
+     "labels": [
+      "Quantum chromodynamics",
+      "Quantum computing",
+      "Quantum electrodynamics",
+      "Quantum information",
+      "Quantum optics",
+      "Quantum physics",
+      "Quantum technology",
+      "Relativistic quantum mechanics",
+      "Social physics",
+      "Spintronics"
+     ]
+    },
+    {
+     "room": "A-baker-G08",
+     "count": 10,
+     "labels": [
+      "Statics",
+      "Structural mechanics",
+      "Thermodynamics",
+      "Vehicle dynamics",
+      "Pharmacokinetics",
+      "Complexity economics",
+      "Computational fluid dynamics",
+      "Ergodic theory",
+      "Mathematical chemistry",
+      "Mathematical modelling of infectious diseases"
+     ]
+    },
+    {
+     "room": "A-baker-G09",
+     "count": 10,
+     "labels": [
+      "Stochastic process",
+      "Accelerator physics",
+      "Acoustical engineering",
+      "Agricultural economics",
+      "Agricultural engineering",
+      "Agrochemistry",
+      "Agrophysics",
+      "Analytical chemistry",
+      "Analytical mechanics",
+      "Applied mechanics"
+     ]
+    },
+    {
+     "room": "A-baker-G10",
+     "count": 10,
+     "labels": [
+      "Applied physics (outline)",
+      "Astrochemistry",
+      "Astrophysics",
+      "Atomic physics",
+      "Atomic, molecular, and optical physics",
+      "Biochemistry (outline)",
+      "Biogeochemistry",
+      "Biomechanics",
+      "Biomolecular engineering",
+      "Cardiac electrophysiology"
+     ]
+    },
+    {
+     "room": "A-baker-G11",
+     "count": 10,
+     "labels": [
+      "Catalysts",
+      "Celestial mechanics",
+      "Chemical biology",
+      "Chemical engineering (outline)",
+      "Classical mechanics",
+      "Computer security and reliability",
+      "Continuum mechanics",
+      "Corrosion engineering",
+      "Cosmochemistry",
+      "Electrochemistry"
+     ]
+    },
+    {
+     "room": "A-baker-G12",
+     "count": 10,
+     "labels": [
+      "Electrokinetics",
+      "Electronic",
+      "Energy economics",
+      "Evolutionary economics",
+      "Femtochemistry",
+      "Flavor",
+      "Flow chemistry",
+      "Fluid dynamics",
+      "Fluid kinematics",
+      "Fluid mechanics"
+     ]
+    },
+    {
+     "room": "A-baker-G13",
+     "count": 10,
+     "labels": [
+      "Food engineering",
+      "Forensic chemistry",
+      "Fractional dynamics",
+      "Fracture mechanics",
+      "Geochemistry",
+      "Geomagnetism",
+      "Green chemistry",
+      "Growth economics",
+      "Hamiltonian mechanics",
+      "High-energy astrophysics"
+     ]
+    },
+    {
+     "room": "A-baker-G14",
+     "count": 10,
+     "labels": [
+      "Histochemistry",
+      "Hydrogenation",
+      "Immunochemistry",
+      "Industrial engineering",
+      "Inorganic chemistry",
+      "Lagrangian mechanics",
+      "Langevin dynamics",
+      "Laser physics",
+      "Manufacturing engineering",
+      "Marine chemistry"
+     ]
+    },
+    {
+     "room": "A-baker-G15",
+     "count": 10,
+     "labels": [
+      "Materials physics",
+      "Mechanochemistry",
+      "Medical physics",
+      "Medicinal chemistry",
+      "Mineral physics",
+      "Molecular biology",
+      "Molecular dynamics",
+      "Molecular engineering",
+      "Molecular mechanics",
+      "Molecular physics"
+     ]
+    },
+    {
+     "room": "A-baker-G16",
+     "count": 10,
+     "labels": [
+      "Molecular virology",
+      "Nanotechnology",
+      "Natural product chemistry",
+      "Neurochemistry",
+      "Newtonian dynamics",
+      "Nuclear chemistry",
+      "Nuclear engineering",
+      "Nuclear physics",
+      "Oenology",
+      "Optical engineering"
+     ]
+    },
+    {
+     "room": "A-baker-G17",
+     "count": 10,
+     "labels": [
+      "Optomechanics",
+      "Orbital mechanics",
+      "Organic chemistry (outline)",
+      "Organometallic chemistry",
+      "Particle mechanics",
+      "Particle physics",
+      "Pest control",
+      "Petrochemistry",
+      "Petrophysics",
+      "Pharmaceutical chemistry"
+     ]
+    },
+    {
+     "room": "A-baker-G18",
+     "count": 10,
+     "labels": [
+      "Pharmacology",
+      "Photochemistry",
+      "Physical chemistry",
+      "Physical organic chemistry",
+      "Phytochemistry",
+      "Plasma physics",
+      "Radiochemistry",
+      "Radiophysics",
+      "Reaction engineering",
+      "Relativistic dynamics"
+     ]
+    },
+    {
+     "room": "A-baker-G19",
+     "count": 10,
+     "labels": [
+      "Relativistic mechanics",
+      "Social dynamics",
+      "Soil chemistry",
+      "Soil mechanics",
+      "Solid mechanics",
+      "Solid state physics",
+      "Solid-state chemistry",
+      "Sonochemistry",
+      "Space plasma physics",
+      "Supramolecular chemistry"
+     ]
+    },
+    {
+     "room": "A-baker-G20",
+     "count": 10,
+     "labels": [
+      "Synthetic chemistry",
+      "System dynamics",
+      "Systems chemistry",
+      "Theoretical chemistry",
+      "Theoretical physics",
+      "Thermal physics",
+      "Thermochemistry",
+      "Aeroponics",
+      "Aerospace manufacturing",
+      "Agrology"
+     ]
+    },
+    {
+     "room": "A-baker-G21",
+     "count": 10,
+     "labels": [
+      "Agronomy",
+      "Anatomical pathology",
+      "Andrology",
+      "Anesthesiology",
+      "Animal husbandry (Animal science)",
+      "Anthroponics",
+      "Aquaculture",
+      "Aquaponics",
+      "Astrophysical plasma",
+      "Ballistics"
+     ]
+    },
+    {
+     "room": "A-baker-G22",
+     "count": 10,
+     "labels": [
+      "Bariatric surgery",
+      "Beekeeping (Apiculture)",
+      "Biocatalysts",
+      "Cardiology",
+      "Cardiothoracic surgery",
+      "Cashless society",
+      "Catalysis",
+      "Cleaning",
+      "Climate",
+      "Climate change policy"
+     ]
+    },
+    {
+     "room": "A-baker-G23",
+     "count": 10,
+     "labels": [
+      "Cosmetology",
+      "Culinary arts",
+      "Decontamination",
+      "Dental surgery",
+      "Dentistry (outline)",
+      "Dermatology",
+      "Emergency medicine (outline)",
+      "Endodontics",
+      "Energy policy",
+      "Enology"
+     ]
+    },
+    {
+     "room": "A-baker-G24",
+     "count": 10,
+     "labels": [
+      "Exercise physiology",
+      "Fogponics",
+      "Food science",
+      "Forensic psychiatry",
+      "Forestry",
+      "Gastroenterology",
+      "General practice",
+      "Geometrical optics",
+      "Geriatrics",
+      "Gerontology"
+     ]
+    },
+    {
+     "room": "A-baker-G25",
+     "count": 10,
+     "labels": [
+      "Global Health",
+      "Group Fitness / aerobics",
+      "Heat transfer",
+      "Hematology",
+      "Hepatology",
+      "High-energy astronomy",
+      "Holistic medicine",
+      "Homeokinetics",
+      "Horticulture",
+      "Hydraulics"
+     ]
+    },
+    {
+     "room": "A-baker-G26",
+     "count": 10,
+     "labels": [
+      "Hydroponics",
+      "Implantology",
+      "Infectious disease",
+      "Intensive care medicine",
+      "Internal medicine",
+      "International Health",
+      "Interventional Cardiology",
+      "Kinematics",
+      "Kinesiology / Exercise physiology / Performance science",
+      "Kinetics"
+     ]
+    },
+    {
+     "room": "A-baker-G27",
+     "count": 10,
+     "labels": [
+      "Law enforcement",
+      "Mass transfer",
+      "Medical toxicology",
+      "Molecular genetics",
+      "Molecular pathology",
+      "Nephrology",
+      "Neuro-ophthalmology",
+      "Neurology",
+      "Neurosurgery",
+      "Nuclear"
+     ]
+    },
+    {
+     "room": "A-baker-G28",
+     "count": 10,
+     "labels": [
+      "Nuclear energy policy",
+      "Nursing",
+      "Nutrition (outline)",
+      "Nutrition (outline) and dietetics",
+      "Obstetrics (outline)",
+      "Occupational hygiene",
+      "Occupational therapy",
+      "Occupational toxicology",
+      "Oncology",
+      "Ophthalmology"
+     ]
+    },
+    {
+     "room": "A-baker-G29",
+     "count": 10,
+     "labels": [
+      "Optical astronomy",
+      "Optics",
+      "Optometry",
+      "Oral and maxillofacial surgery",
+      "Orthodontics",
+      "Orthopedic surgery",
+      "Orthoptics",
+      "Osteopathy",
+      "Otolaryngology",
+      "Pediatrics"
+     ]
+    },
+    {
+     "room": "A-baker-G30",
+     "count": 10,
+     "labels": [
+      "Pedology",
+      "Periodontics",
+      "Personal fitness training",
+      "Pharmaceutical sciences",
+      "Pharmaceutical toxicology",
+      "Pharmaceutics",
+      "Pharmacodynamics",
+      "Pharmacogenomics",
+      "Pharmacognosy",
+      "Pharmacy"
+     ]
+    },
+    {
+     "room": "A-baker-G31",
+     "count": 10,
+     "labels": [
+      "Photometry",
+      "Photonics",
+      "Physical fitness",
+      "Physical optics",
+      "Physical therapy",
+      "Physiotherapy",
+      "Plant science (outline)",
+      "Plastic surgery",
+      "Podiatry",
+      "Pomology"
+     ]
+    },
+    {
+     "room": "A-baker-G32",
+     "count": 10,
+     "labels": [
+      "Preventive medicine",
+      "Primary care",
+      "Prosthodontics",
+      "Psychiatry (outline)",
+      "Psychology (outline)",
+      "Psychosomatic",
+      "Psychotherapy",
+      "Public health",
+      "Pulmonology",
+      "Purification"
+     ]
+    },
+    {
+     "room": "A-baker-G33",
+     "count": 10,
+     "labels": [
+      "Radiology",
+      "Recreational therapy",
+      "Rehabilitation medicine",
+      "Relativistic kinematics",
+      "Relativity",
+      "Reliability theory",
+      "Renewable energy policy",
+      "Respiratory therapy",
+      "Rheumatology",
+      "Semiconductors"
+     ]
+    },
+    {
+     "room": "A-baker-G34",
+     "count": 10,
+     "labels": [
+      "Sleep medicine",
+      "Space corrosion",
+      "Space manufacturing",
+      "Space nuclear power",
+      "Space-based solar power",
+      "Spacecraft propulsion",
+      "Special forces",
+      "Special relativity",
+      "Speech–language pathology",
+      "Sports medicine"
+     ]
+    },
+    {
+     "room": "A-baker-G35",
+     "count": 10,
+     "labels": [
+      "Sterilization (microbiology)",
+      "Surgery",
+      "Therapy",
+      "Traditional medicine",
+      "Trauma surgery",
+      "Traumatology",
+      "Tropical medicine",
+      "Urology",
+      "Veterinary medicine",
+      "Viticulture"
+     ]
+    }
+   ]
+  },
+  "B-babel": {
+   "protocol": "Babel proximity + family/dial deep dossier",
+   "constraint_range": "C160..C199",
+   "unique_count": 590,
+   "rooms": [
+    {
+     "room": "B-babel-G01",
+     "count": 10,
+     "labels": [
+      "Graph theory",
+      "Decision science",
+      "Network science",
+      "Transport phenomena",
+      "Transportation engineering",
+      "Accounting",
+      "Accounting research",
+      "Accounting scholarship",
+      "Business administration",
+      "Business ethics"
+     ]
+    },
+    {
+     "room": "B-babel-G02",
+     "count": 10,
+     "labels": [
+      "Business law",
+      "Corporate governance",
+      "Counter-attack",
+      "Counter-insurgency",
+      "Counter-intelligence",
+      "Counter-offensive",
+      "Counter-terrorism",
+      "E-Business",
+      "Entrepreneurship",
+      "Public policy by country"
+     ]
+    },
+    {
+     "room": "B-babel-G03",
+     "count": 10,
+     "labels": [
+      "Surveying",
+      "Ecological engineering",
+      "Artificial neural networks",
+      "Computer communications (networks)",
+      "Intermodal transportation studies",
+      "Logistics",
+      "Marine transportation",
+      "Network security",
+      "Network-centric warfare",
+      "Space logistics"
+     ]
+    },
+    {
+     "room": "B-babel-G04",
+     "count": 10,
+     "labels": [
+      "Telecommunications engineering",
+      "Transport economics",
+      "Transport geography",
+      "Statistical classification",
+      "Supply chain management",
+      "VLSI design",
+      "Wireless computing (Mobile computing)",
+      "Population geography",
+      "Biological",
+      "Ecological economics"
+     ]
+    },
+    {
+     "room": "B-babel-G05",
+     "count": 10,
+     "labels": [
+      "Ecological systems theory",
+      "Psychological",
+      "Population biology",
+      "Population genetics",
+      "Mathematical game",
+      "Econometrics",
+      "Mass transit",
+      "Ranks",
+      "Travel",
+      "Vehicles"
+     ]
+    },
+    {
+     "room": "B-babel-G06",
+     "count": 10,
+     "labels": [
+      "Affect control theory",
+      "Biocybernetics",
+      "Control systems",
+      "Control theory",
+      "Cybernetics",
+      "Engineering cybernetics",
+      "Instrumentation engineering",
+      "Management cybernetics",
+      "Mechatronics",
+      "Medical cybernetics"
+     ]
+    },
+    {
+     "room": "B-babel-G07",
+     "count": 10,
+     "labels": [
+      "New Cybernetics",
+      "Perceptual control theory",
+      "Second-order cybernetics",
+      "Sociocybernetics",
+      "Applied physics",
+      "Architectural engineering",
+      "Complex systems",
+      "Computer engineering (outline)",
+      "Conceptual systems",
+      "Construction"
+     ]
+    },
+    {
+     "room": "B-babel-G08",
+     "count": 10,
+     "labels": [
+      "Distance education",
+      "Earthquake engineering",
+      "Engineering geology",
+      "Experimental economics",
+      "Geotechnical engineering",
+      "Highway engineering",
+      "Infrastructure",
+      "Instructional design",
+      "Instructional simulation",
+      "Mining engineering"
+     ]
+    },
+    {
+     "room": "B-babel-G09",
+     "count": 10,
+     "labels": [
+      "Structural engineering",
+      "Clinical pathology",
+      "Mathematical geography",
+      "Bibliographic databases",
+      "Geographic information systems",
+      "Computational biology",
+      "Computational Neuroscience",
+      "Computational systems biology",
+      "Mathematical biology",
+      "Mathematical economics"
+     ]
+    },
+    {
+     "room": "B-babel-G10",
+     "count": 10,
+     "labels": [
+      "Mathematical puzzle",
+      "Mathematical system theory",
+      "Behavioural geography",
+      "Biogeography",
+      "Biogeography / Phytogeography",
+      "Cartography (outline)",
+      "Celestial cartography",
+      "Children's geographies",
+      "Climatology / Paleoclimatology / Palaeogeography",
+      "Coastal geography"
+     ]
+    },
+    {
+     "room": "B-babel-G11",
+     "count": 10,
+     "labels": [
+      "Coastal geography / Oceanography",
+      "Cognitive geography",
+      "Cultural geography",
+      "Development geography",
+      "Economic geography",
+      "Environmental geography",
+      "Feminist geography",
+      "Geopolitics (Political geography)",
+      "Health geography",
+      "Historical geography"
+     ]
+    },
+    {
+     "room": "B-babel-G12",
+     "count": 10,
+     "labels": [
+      "Infographics",
+      "Language geography",
+      "Marketing geography",
+      "Military geography",
+      "Navigation",
+      "Palaeogeography",
+      "Physical geography (outline)",
+      "Planetary cartography",
+      "Political geography and Geopolitics",
+      "Regional geography"
+     ]
+    },
+    {
+     "room": "B-babel-G13",
+     "count": 10,
+     "labels": [
+      "Religion geography",
+      "Social geography",
+      "Soil geography",
+      "Strategic geography",
+      "Time geography",
+      "Topography",
+      "Tourism geography",
+      "Urban geography",
+      "Anarchist economics",
+      "Animal communications"
+     ]
+    },
+    {
+     "room": "B-babel-G14",
+     "count": 10,
+     "labels": [
+      "Apiology",
+      "Applied economics",
+      "Arachnology",
+      "Archival science",
+      "Archivist",
+      "Arms control",
+      "Arthropodology",
+      "Automotive engineering",
+      "Batrachology",
+      "Behavioural economics"
+     ]
+    },
+    {
+     "room": "B-babel-G15",
+     "count": 10,
+     "labels": [
+      "Bibliometrics",
+      "Biochemical engineering",
+      "Biochemical systems theory",
+      "Bioeconomics",
+      "Bioengineering",
+      "Biomechanical engineering",
+      "Biomedical engineering",
+      "Bookmobile",
+      "Bryozoology",
+      "Business economics"
+     ]
+    },
+    {
+     "room": "B-babel-G16",
+     "count": 10,
+     "labels": [
+      "Carcinology",
+      "Cataloging",
+      "Categorization",
+      "Cetology",
+      "Classification",
+      "Cnidariology",
+      "Collection management",
+      "Collection Management Policy",
+      "Collections care",
+      "Collective bargaining"
+     ]
+    },
+    {
+     "room": "B-babel-G17",
+     "count": 10,
+     "labels": [
+      "Command and control",
+      "Communication physics",
+      "Computer architecture",
+      "Computer science",
+      "Conchology",
+      "Conservation and restoration of cultural heritage",
+      "Conservation science",
+      "Consumer economics",
+      "Control systems engineering",
+      "Curator"
+     ]
+    },
+    {
+     "room": "B-babel-G18",
+     "count": 10,
+     "labels": [
+      "Cynology",
+      "Data modeling",
+      "Data storage",
+      "Database management",
+      "Decision theory",
+      "Development economics",
+      "Developmental systems theory",
+      "Digital preservation",
+      "Dissemination",
+      "Distributed algorithms"
+     ]
+    },
+    {
+     "room": "B-babel-G19",
+     "count": 10,
+     "labels": [
+      "Distributed databases",
+      "Earth systems engineering and management",
+      "Ecology",
+      "Economic systems",
+      "Ecosystem ecology",
+      "Education economics",
+      "Enterprise systems engineering",
+      "Entomology",
+      "Entrepreneurial economics",
+      "Ergonomics"
+     ]
+    },
+    {
+     "room": "B-babel-G20",
+     "count": 10,
+     "labels": [
+      "Ethnozoology",
+      "Ethology",
+      "Family economics",
+      "Family systems theory",
+      "Felinology",
+      "Feminist economics",
+      "Film classification",
+      "Film preservation",
+      "Finance (outline)",
+      "Financial econometrics"
+     ]
+    },
+    {
+     "room": "B-babel-G21",
+     "count": 10,
+     "labels": [
+      "Financial economics",
+      "Five laws of library science",
+      "Forensic entomology",
+      "General systems theory",
+      "Green economics",
+      "Grid computing",
+      "Health economics",
+      "Helminthology",
+      "Herpetology",
+      "Historic preservation"
+     ]
+    },
+    {
+     "room": "B-babel-G22",
+     "count": 10,
+     "labels": [
+      "History of library science",
+      "Human resources",
+      "Ichthyology (outline)",
+      "Indexer",
+      "Industrial and labor relations",
+      "Institutional economics",
+      "Integrated library system",
+      "International economics",
+      "Invertebrate zoology",
+      "Islamic economics"
+     ]
+    },
+    {
+     "room": "B-babel-G23",
+     "count": 10,
+     "labels": [
+      "JEL classification codes in searching for articles by fields in economics journals",
+      "Knowledge engineering",
+      "Labor economics",
+      "Law and economics",
+      "Library classification",
+      "Limacology",
+      "Living systems theory",
+      "LTI system theory",
+      "Macroeconomics",
+      "Malacology"
+     ]
+    },
+    {
+     "room": "B-babel-G24",
+     "count": 10,
+     "labels": [
+      "Mammalogy",
+      "Managerial economics",
+      "Marine engineering",
+      "Marxian economics",
+      "Materials engineering",
+      "Microeconomics",
+      "Military engineering",
+      "Monetary economics",
+      "Myriapodology",
+      "Myrmecology (outline)"
+     ]
+    },
+    {
+     "room": "B-babel-G25",
+     "count": 10,
+     "labels": [
+      "Nanoengineering",
+      "Nanomaterials",
+      "Naval engineering",
+      "Nematology",
+      "Neuroeconomics",
+      "Neuroethology",
+      "Ocean engineering",
+      "Oology",
+      "Organizational studies",
+      "Ornithology (outline)"
+     ]
+    },
+    {
+     "room": "B-babel-G26",
+     "count": 10,
+     "labels": [
+      "Paleoecology",
+      "Participatory economics",
+      "Petroleum engineering",
+      "Planktology",
+      "Primatology",
+      "Process engineering",
+      "Public economics",
+      "Public finance",
+      "Real estate economics",
+      "Resource economics"
+     ]
+    },
+    {
+     "room": "B-babel-G27",
+     "count": 10,
+     "labels": [
+      "Scientific classification",
+      "Security classification",
+      "Socialist economics",
+      "Socioeconomics",
+      "Sociotechnical systems theory",
+      "Synthetic biology",
+      "Systematics",
+      "Systematics (Taxonomy)",
+      "Systemic therapy",
+      "Systems biology"
+     ]
+    },
+    {
+     "room": "B-babel-G28",
+     "count": 10,
+     "labels": [
+      "Systems ecology",
+      "Systems engineering",
+      "Systems immunology",
+      "Systems neuroscience",
+      "Systems psychology",
+      "Systems science",
+      "Systems theory",
+      "Systems theory in anthropology",
+      "Taxonomic classification",
+      "Teuthology"
+     ]
+    },
+    {
+     "room": "B-babel-G29",
+     "count": 10,
+     "labels": [
+      "Thermal engineering",
+      "Virology",
+      "Welfare economics",
+      "World-systems theory",
+      "Xenobiology",
+      "Zoosemiotics",
+      "Zootomy",
+      "Aerial",
+      "Aerobiology",
+      "Aerospace architecture"
+     ]
+    },
+    {
+     "room": "B-babel-G30",
+     "count": 10,
+     "labels": [
+      "Agricultural policy",
+      "Agroecology",
+      "Air",
+      "American politics",
+      "Amphibious warfare",
+      "Anatomy",
+      "Ancient",
+      "Anthrozoology",
+      "Armor",
+      "Arms race"
+     ]
+    },
+    {
+     "room": "B-babel-G31",
+     "count": 10,
+     "labels": [
+      "Artillery",
+      "Assassination",
+      "Asymmetric warfare",
+      "Atmology",
+      "Attrition",
+      "Bacteriology",
+      "Battle",
+      "Battlespace",
+      "Behavioral neuroscience",
+      "Behavioural genetics"
+     ]
+    },
+    {
+     "room": "B-babel-G32",
+     "count": 10,
+     "labels": [
+      "Bionics",
+      "Biopolitics",
+      "Biotechnology (outline)",
+      "Botany (outline)",
+      "Business",
+      "Business studies",
+      "Campaigning",
+      "Canadian politics",
+      "Cavalry",
+      "Cell biology (outline)"
+     ]
+    },
+    {
+     "room": "B-babel-G33",
+     "count": 10,
+     "labels": [
+      "Charge",
+      "Chemical",
+      "Chess",
+      "Chronobiology",
+      "Civics",
+      "Civil defense",
+      "Civil service",
+      "Clandestine operation",
+      "Cognitive biology",
+      "Cold war (general term)"
+     ]
+    },
+    {
+     "room": "B-babel-G34",
+     "count": 10,
+     "labels": [
+      "Collateral damage",
+      "Combat",
+      "Commercial policy",
+      "Comparative anatomy",
+      "Comparative politics",
+      "Concurrent programming",
+      "Conservation biology",
+      "Containment",
+      "Conventional",
+      "Corrections"
+     ]
+    },
+    {
+     "room": "B-babel-G35",
+     "count": 10,
+     "labels": [
+      "Covert operation",
+      "Criminal justice (outline)",
+      "Cryobiology",
+      "Cultural policy",
+      "Cyber",
+      "Deception",
+      "Defense industry",
+      "Defensive",
+      "Dental hygiene and epidemiology",
+      "Dermatopathology"
+     ]
+    },
+    {
+     "room": "B-babel-G36",
+     "count": 10,
+     "labels": [
+      "Digital economy",
+      "Disarmament",
+      "Disaster research",
+      "Disaster response",
+      "Distributed computing",
+      "Doctrine",
+      "Domestic policy",
+      "Drug policy",
+      "Early modern",
+      "Ecology (outline)"
+     ]
+    },
+    {
+     "room": "B-babel-G37",
+     "count": 10,
+     "labels": [
+      "Economic",
+      "Economic policy",
+      "Economic sector",
+      "Economic sociology",
+      "Economic value",
+      "Education and training",
+      "Education policy",
+      "Emergency management",
+      "Emergency services",
+      "Endemic warfare"
+     ]
+    },
+    {
+     "room": "B-babel-G38",
+     "count": 10,
+     "labels": [
+      "Endocrinology",
+      "Engineers",
+      "Epidemiology",
+      "Epigenetics",
+      "Espionage",
+      "Ethnobiology",
+      "Ethnobotany",
+      "Ethnoecology",
+      "European studies",
+      "Fire ecology (Wildland fire management)"
+     ]
+    },
+    {
+     "room": "B-babel-G39",
+     "count": 10,
+     "labels": [
+      "Fire safety (Structural fire protection)",
+      "Fiscal policy",
+      "Fisheries management",
+      "Food policy",
+      "Foreign policy",
+      "Forensic biology",
+      "Forensic pathology",
+      "Fourth-generation warfare",
+      "Foxhole",
+      "Genetics (outline)"
+     ]
+    },
+    {
+     "room": "B-babel-G40",
+     "count": 10,
+     "labels": [
+      "Geodesy",
+      "Geology",
+      "Geomatics",
+      "Goal",
+      "Governance",
+      "Governmental affairs",
+      "Grand strategy",
+      "Guerrilla warfare",
+      "Gynaecology",
+      "Health policy"
+     ]
+    },
+    {
+     "room": "B-babel-G41",
+     "count": 10,
+     "labels": [
+      "Health politics",
+      "Hematopathology",
+      "Highway safety",
+      "Histology",
+      "Histopathology",
+      "Housing policy",
+      "Human anatomy (outline)",
+      "Human biology",
+      "Human development theory",
+      "Human ecology"
+     ]
+    },
+    {
+     "room": "B-babel-G42",
+     "count": 10,
+     "labels": [
+      "Human physiology",
+      "Human resources management",
+      "Immigration policy",
+      "Immunology (outline)",
+      "Incomes policy",
+      "Indian politics",
+      "Industrial",
+      "Industrial organization",
+      "Industrial policy",
+      "Infantry"
+     ]
+    },
+    {
+     "room": "B-babel-G43",
+     "count": 10,
+     "labels": [
+      "Infiltration",
+      "Information architecture",
+      "Intelligence",
+      "Intelligence agency",
+      "Interlibrary loan",
+      "International affairs",
+      "International organizations",
+      "International relations",
+      "International trade",
+      "Internet, World Wide Web"
+     ]
+    },
+    {
+     "room": "B-babel-G44",
+     "count": 10,
+     "labels": [
+      "Investment policy",
+      "Irregular warfare",
+      "Knowledge economy",
+      "Knowledge management",
+      "Knowledge policy",
+      "Land",
+      "Landscape ecology",
+      "Language policy",
+      "Laws of war",
+      "Leadership"
+     ]
+    },
+    {
+     "room": "B-babel-G45",
+     "count": 10,
+     "labels": [
+      "Library",
+      "Library binding",
+      "Library circulation",
+      "Library instruction",
+      "Library portal",
+      "Library technical services",
+      "Limited war",
+      "Linnaean taxonomy",
+      "Management",
+      "Management (outline)"
+     ]
+    },
+    {
+     "room": "B-babel-G46",
+     "count": 10,
+     "labels": [
+      "Maneuver",
+      "Marine biology",
+      "Market economy",
+      "Marketing (outline)",
+      "Mass deacidification",
+      "Materiel",
+      "Medieval",
+      "Mercenary",
+      "Microbiology",
+      "Microbotics"
+     ]
+    },
+    {
+     "room": "B-babel-G47",
+     "count": 10,
+     "labels": [
+      "Military campaign",
+      "Military exercises",
+      "Military history",
+      "Military intelligence",
+      "Military law",
+      "Military medicine",
+      "Military operation",
+      "Military policy",
+      "Military science (outline)",
+      "Military simulation"
+     ]
+    },
+    {
+     "room": "B-babel-G48",
+     "count": 10,
+     "labels": [
+      "Military sports",
+      "Military weapons",
+      "Mock combat",
+      "Modern",
+      "Monetary policy",
+      "Morale",
+      "Museology",
+      "Museum administration",
+      "Museum education",
+      "Mycology"
+     ]
+    },
+    {
+     "room": "B-babel-G49",
+     "count": 10,
+     "labels": [
+      "Nationalism studies",
+      "Naval",
+      "Naval architecture",
+      "Naval science",
+      "Naval tactics",
+      "Neuroscience (outline)",
+      "Non-governmental organization (NGO) administration",
+      "Nonprofit administration",
+      "Object conservation",
+      "Offensive"
+     ]
+    },
+    {
+     "room": "B-babel-G50",
+     "count": 10,
+     "labels": [
+      "Operations management",
+      "Organization",
+      "Organization theory",
+      "Organizational behavior",
+      "Other Military",
+      "Palaeontology",
+      "Paramilitary",
+      "Parasitology",
+      "Pathology",
+      "Peace and conflict studies"
+     ]
+    },
+    {
+     "room": "B-babel-G51",
+     "count": 10,
+     "labels": [
+      "Pharmaceutical policy",
+      "Philosophy of war",
+      "Phycology",
+      "Physical Metallurgy",
+      "Physiology",
+      "Phytopathology",
+      "Police science",
+      "Policy studies",
+      "Political behavior",
+      "Political culture"
+     ]
+    },
+    {
+     "room": "B-babel-G52",
+     "count": 10,
+     "labels": [
+      "Political economy",
+      "Political philosophy",
+      "Port management",
+      "Prehistoric",
+      "Preservation",
+      "Principles of war",
+      "Private defense agency",
+      "Private military company",
+      "Process design",
+      "Project management"
+     ]
+    },
+    {
+     "room": "B-babel-G53",
+     "count": 10,
+     "labels": [
+      "Prospect research",
+      "Protistology",
+      "Proxy war",
+      "Public administration",
+      "Public choice",
+      "Public law",
+      "Public policy",
+      "Public policy doctrine",
+      "Public policy school",
+      "Public safety"
+     ]
+    },
+    {
+     "room": "B-babel-G54",
+     "count": 10,
+     "labels": [
+      "Public service",
+      "Purchasing",
+      "Readers' advisory",
+      "Records management",
+      "Recreation ecology",
+      "Reference",
+      "Reference desk",
+      "Reference management software",
+      "Registrar",
+      "Regulation"
+     ]
+    },
+    {
+     "room": "B-babel-G55",
+     "count": 10,
+     "labels": [
+      "Religious war",
+      "Research methods",
+      "Risk management and insurance",
+      "Robotics",
+      "Science policy",
+      "Sea",
+      "Seafaring",
+      "Security",
+      "Security policy",
+      "Siege"
+     ]
+    },
+    {
+     "room": "B-babel-G56",
+     "count": 10,
+     "labels": [
+      "Singapore politics",
+      "Slow fire",
+      "Social policy",
+      "Sociobiology",
+      "Space",
+      "Space architecture",
+      "Space policy",
+      "Special library",
+      "Special operations",
+      "Staff"
+     ]
+    },
+    {
+     "room": "B-babel-G57",
+     "count": 10,
+     "labels": [
+      "Stem cell research policy",
+      "Strategic studies",
+      "Strategy",
+      "Strategy or Strategic Management",
+      "Structural Biology",
+      "Surgical pathology",
+      "Surgical strike",
+      "Tactical objective",
+      "Tactics",
+      "Tax policy"
+     ]
+    },
+    {
+     "room": "B-babel-G58",
+     "count": 10,
+     "labels": [
+      "Taxonomy",
+      "Technology and equipment",
+      "Technology policy",
+      "Teratology",
+      "Theater (warfare)",
+      "Theft",
+      "Theoretical biology",
+      "Total war",
+      "Toxicology",
+      "Trench warfare"
+     ]
+    },
+    {
+     "room": "B-babel-G59",
+     "count": 10,
+     "labels": [
+      "Unconventional",
+      "Undercover",
+      "Urban agriculture",
+      "Urban planning (urban design)",
+      "Vaccination policy",
+      "War (outline)",
+      "War crimes",
+      "Warrior",
+      "Wildlife management",
+      "Wildlife observation"
+     ]
+    }
+   ]
+  },
+  "C-watson": {
+   "protocol": "WATSON taxonomy-seeded deep dossier",
+   "constraint_range": "C200..C229",
+   "unique_count": 363,
+   "rooms": [
+    {
+     "room": "C-watson-G01",
+     "count": 10,
+     "labels": [
+      "Algebraic number theory",
+      "Arithmetic combinatorics",
+      "Game theory",
+      "Analytic number theory",
+      "Discrete geometry",
+      "Geometric number theory",
+      "Number theory",
+      "Algebraic geometry",
+      "Algebraic topology",
+      "Business analysis"
+     ]
+    },
+    {
+     "room": "C-watson-G02",
+     "count": 10,
+     "labels": [
+      "Combinatorics (outline)",
+      "Fractal geometry",
+      "Mathematical physics",
+      "String theory",
+      "Lattice theory (Order theory)",
+      "Homological algebra",
+      "Statistical physics",
+      "Demography",
+      "Affine geometry",
+      "Approximation theory"
+     ]
+    },
+    {
+     "room": "C-watson-G03",
+     "count": 10,
+     "labels": [
+      "Convex geometry",
+      "Differential topology",
+      "Euclidean geometry",
+      "Finite geometry",
+      "Galois geometry",
+      "General topology",
+      "Geometric topology",
+      "Geometry (outline) and Topology",
+      "Non-Euclidean geometry",
+      "Noncommutative geometry"
+     ]
+    },
+    {
+     "room": "C-watson-G04",
+     "count": 10,
+     "labels": [
+      "Projective geometry",
+      "Solid geometry",
+      "Trigonometry",
+      "Actuarial science",
+      "Mathematical statistics",
+      "Cryptanalysis",
+      "Biostatistics",
+      "Bootstrap (statistics)",
+      "Computational number theory",
+      "Computational statistics"
+     ]
+    },
+    {
+     "room": "C-watson-G05",
+     "count": 10,
+     "labels": [
+      "Cytology (outline)",
+      "Geostatistics",
+      "Integral geometry",
+      "Probability (outline)",
+      "Probability theory",
+      "Statistical modelling",
+      "Statistical theory",
+      "Statistics",
+      "Survey methodology",
+      "Algebra (outline)"
+     ]
+    },
+    {
+     "room": "C-watson-G06",
+     "count": 10,
+     "labels": [
+      "Algebraic (symbolic) computation",
+      "Associative algebra",
+      "Category theory",
+      "Commutative algebra",
+      "Computability theory",
+      "Computational complexity theory",
+      "Differential algebra",
+      "Field theory",
+      "Group representation",
+      "Group theory"
+     ]
+    },
+    {
+     "room": "C-watson-G07",
+     "count": 10,
+     "labels": [
+      "K-theory",
+      "Lie algebra",
+      "Linear algebra (Vector space)",
+      "Multilinear algebra",
+      "Non-associative algebra",
+      "Noncommutative algebra",
+      "Representation theory",
+      "Ring theory",
+      "Topos theory",
+      "Universal algebra"
+     ]
+    },
+    {
+     "room": "C-watson-G08",
+     "count": 10,
+     "labels": [
+      "Automata theory (Formal languages)",
+      "Deontic logic",
+      "Doxastic logic",
+      "Fuzzy logic",
+      "Intuitionistic logic",
+      "Logic in computer science",
+      "Logic programming",
+      "Logical reasoning",
+      "Mathematical logic",
+      "Mathematical logic and Foundations of mathematics"
+     ]
+    },
+    {
+     "room": "C-watson-G09",
+     "count": 10,
+     "labels": [
+      "Modal logic",
+      "Model theory",
+      "Multi-valued logic",
+      "Philosophical logic",
+      "Proof theory",
+      "Recursion theory",
+      "Set theory",
+      "Type theory",
+      "Arithmetic",
+      "Sample Survey"
+     ]
+    },
+    {
+     "room": "C-watson-G10",
+     "count": 10,
+     "labels": [
+      "Assignment problem",
+      "Data visualization",
+      "Decision analysis",
+      "Dynamic programming",
+      "Inventory theory",
+      "Linear programming",
+      "Mathematical optimization",
+      "Operations research",
+      "Optimal maintenance",
+      "Real options analysis"
+     ]
+    },
+    {
+     "room": "C-watson-G11",
+     "count": 10,
+     "labels": [
+      "Scheduling",
+      "Systems analysis",
+      "Coastal engineering",
+      "Compilers",
+      "Environmental engineering",
+      "Formal methods (Formal verification)",
+      "Human performance technology",
+      "Program semantics",
+      "Soil physics",
+      "Surface physics"
+     ]
+    },
+    {
+     "room": "C-watson-G12",
+     "count": 10,
+     "labels": [
+      "Psephology",
+      "Social choice theory",
+      "Design of experiments",
+      "Health informatics/Clinical informatics",
+      "Computer graphics",
+      "Analysis",
+      "Block design and Analysis of variance",
+      "Calculus (outline)",
+      "Citation analysis",
+      "Complex analysis"
+     ]
+    },
+    {
+     "room": "C-watson-G13",
+     "count": 10,
+     "labels": [
+      "Computational astrophysics",
+      "Computational biology (bioinformatics)",
+      "Computational chemistry",
+      "Computational economics",
+      "Computational finance",
+      "Computational geometry",
+      "Computational mathematics",
+      "Computational neuroscience",
+      "Computational physics",
+      "Computational sociology"
+     ]
+    },
+    {
+     "room": "C-watson-G14",
+     "count": 10,
+     "labels": [
+      "Computing in mathematics, natural sciences, engineering, and medicine",
+      "Finite element analysis",
+      "Functional analysis",
+      "Measure theory",
+      "Multivariate analysis",
+      "Natural language processing (Computational linguistics)",
+      "Non-standard analysis",
+      "Numerical analysis",
+      "Numerical simulations",
+      "Operator theory"
+     ]
+    },
+    {
+     "room": "C-watson-G15",
+     "count": 10,
+     "labels": [
+      "Ordinary differential equations",
+      "p-adic analysis",
+      "Partial differential equations",
+      "Policy analysis",
+      "Real analysis",
+      "Scientific computing (Computational science)",
+      "Crystallography",
+      "Hydrology/Hydrography",
+      "Oceanography",
+      "Aerospace engineering"
+     ]
+    },
+    {
+     "room": "C-watson-G16",
+     "count": 10,
+     "labels": [
+      "Algorithms",
+      "Atmospheric chemistry",
+      "Atmospheric physics",
+      "Biogeophysics",
+      "Bioinformatics",
+      "Biomaterials",
+      "Ceramic engineering",
+      "Cheminformatics",
+      "Coastal management",
+      "Computer program"
+     ]
+    },
+    {
+     "room": "C-watson-G17",
+     "count": 10,
+     "labels": [
+      "Computer programming",
+      "Computer vision (outline)",
+      "Computer-aided engineering",
+      "Control engineering",
+      "Data management",
+      "Data mining",
+      "Data science",
+      "Data structures",
+      "Database",
+      "Databases (outline)"
+     ]
+    },
+    {
+     "room": "C-watson-G18",
+     "count": 10,
+     "labels": [
+      "Environmental chemistry",
+      "Environmental economics",
+      "Environmental management",
+      "Environmental policy",
+      "Expert systems",
+      "Forensic geology",
+      "Geodynamics",
+      "Geophysics",
+      "Geophysics (outline)",
+      "History of computer hardware"
+     ]
+    },
+    {
+     "room": "C-watson-G19",
+     "count": 10,
+     "labels": [
+      "History of computer science (outline)",
+      "Human-computer interaction",
+      "Hydrodynamics",
+      "Informatics",
+      "Information broker",
+      "Information economics",
+      "Information literacy",
+      "Information system",
+      "Information systems (Business informatics)",
+      "Information systems and technology"
+     ]
+    },
+    {
+     "room": "C-watson-G20",
+     "count": 10,
+     "labels": [
+      "Labor history",
+      "Land management",
+      "Machine learning",
+      "Management information systems",
+      "Natural resource management",
+      "Neural engineering",
+      "Object databases",
+      "Operating systems",
+      "Paleobiology",
+      "Paleontology"
+     ]
+    },
+    {
+     "room": "C-watson-G21",
+     "count": 10,
+     "labels": [
+      "Parallel algorithms",
+      "Planetary science (alternatively, a part of space science)",
+      "Polymer chemistry",
+      "Polymer engineering",
+      "Polymer physics",
+      "Quality control",
+      "Randomized algorithms",
+      "Relational databases",
+      "Relativistic astrophysics",
+      "Seismology"
+     ]
+    },
+    {
+     "room": "C-watson-G22",
+     "count": 10,
+     "labels": [
+      "Silviculture",
+      "Small Solar System bodies",
+      "Software engineering",
+      "Solar physics",
+      "Stellar astrophysics",
+      "Stellar dynamics",
+      "Support vector machine",
+      "Surface chemistry",
+      "Sustainability studies",
+      "Sustainable development"
+     ]
+    },
+    {
+     "room": "C-watson-G23",
+     "count": 10,
+     "labels": [
+      "Theoretical computer science",
+      "Waste management",
+      "Aerodynamics",
+      "Aeronautics",
+      "Aerospace physiology",
+      "Amateur astronomy",
+      "Archaeoastronomy",
+      "Artificial intelligence (outline)",
+      "Asteroid-impact avoidance",
+      "Astrobotany"
+     ]
+    },
+    {
+     "room": "C-watson-G24",
+     "count": 10,
+     "labels": [
+      "Astrometry",
+      "Astronautics",
+      "Astronomy (outline)",
+      "Atmospheric science",
+      "Atmospheric science / Meteorology (outline)",
+      "Automated reasoning",
+      "Black holes",
+      "Chronology",
+      "Climatology",
+      "Cloud computing"
+     ]
+    },
+    {
+     "room": "C-watson-G25",
+     "count": 10,
+     "labels": [
+      "Cognitive science",
+      "Community informatics",
+      "Compact objects",
+      "Computing in social sciences, arts, humanities, and professions",
+      "Concurrency theory",
+      "Cosmic-ray astronomy",
+      "Cosmology",
+      "Cyberwarfare",
+      "Developmental biology",
+      "Digital humanities (Humanities computing)"
+     ]
+    },
+    {
+     "room": "C-watson-G26",
+     "count": 10,
+     "labels": [
+      "Drug policy reform",
+      "Economic history",
+      "Edaphology",
+      "Edaphology / Pedology or Soil science",
+      "Embryology",
+      "Environmental science",
+      "Evolution (outline)",
+      "Evolutionary biology",
+      "Exoplanetology",
+      "Extragalactic astronomy"
+     ]
+    },
+    {
+     "room": "C-watson-G27",
+     "count": 10,
+     "labels": [
+      "Fault-tolerant computing",
+      "Forensic astronomy",
+      "Functional programming",
+      "Galactic astronomy",
+      "Galaxy formation and evolution",
+      "Game Development",
+      "Gamma-ray astronomy",
+      "Gemology",
+      "Geobiology",
+      "Geology (outline) (Geomorphology, Mineralogy, Petrology, Sedimentology, Speleology, Tectonics, Volcanology)"
+     ]
+    },
+    {
+     "room": "C-watson-G28",
+     "count": 10,
+     "labels": [
+      "Geomorphology",
+      "Glaciology",
+      "Gravitational astronomy",
+      "Gravitational wave astronomy",
+      "Health informatics",
+      "Helioseismology",
+      "High-performance computing",
+      "Human spaceflight",
+      "Humanistic informatics",
+      "Hydrology (outline)"
+     ]
+    },
+    {
+     "room": "C-watson-G29",
+     "count": 10,
+     "labels": [
+      "Hydrology (outline)/ Limnology / Hydrogeology",
+      "Image processing",
+      "Imperative programming",
+      "Information",
+      "Information management",
+      "Information retrieval",
+      "Information science (outline)",
+      "Information security",
+      "Information technology",
+      "Information technology (outline)"
+     ]
+    },
+    {
+     "room": "C-watson-G30",
+     "count": 10,
+     "labels": [
+      "Infrared astronomy",
+      "Interstellar medium",
+      "Limnology",
+      "Lithology",
+      "Magnetohydrodynamics",
+      "Magnetospheres",
+      "Meteorology",
+      "Micro-g environment research",
+      "Microwave astronomy",
+      "Mineralogy"
+     ]
+    },
+    {
+     "room": "C-watson-G31",
+     "count": 10,
+     "labels": [
+      "Multimedia, hypermedia",
+      "Music therapy",
+      "Neuroscience in space",
+      "Neutrino astronomy",
+      "Object-oriented programming",
+      "Observational astronomy",
+      "Palaeoclimatology",
+      "Parallel computing",
+      "Petrology",
+      "Physical cosmology"
+     ]
+    },
+    {
+     "room": "C-watson-G32",
+     "count": 10,
+     "labels": [
+      "Planetary formation",
+      "Planetary geology",
+      "Planetary rings",
+      "Planetary surfaces",
+      "Political history",
+      "Polymer science",
+      "Programming language semantics",
+      "Programming languages",
+      "Programming paradigms",
+      "Quaternary science"
+     ]
+    },
+    {
+     "room": "C-watson-G33",
+     "count": 10,
+     "labels": [
+      "Radio astronomy",
+      "Regression (outline)",
+      "Remote sensing",
+      "Response surface methodology",
+      "Robotic spacecraft",
+      "Robotics (outline)",
+      "Sampling theory",
+      "Scientific visualization",
+      "Simulation",
+      "Solar astronomy"
+     ]
+    },
+    {
+     "room": "C-watson-G34",
+     "count": 10,
+     "labels": [
+      "Sound and music computing",
+      "Space archaeology",
+      "Space colonization",
+      "Space commercialization",
+      "Space environment",
+      "Space exploration",
+      "Space food",
+      "Space industry",
+      "Space law",
+      "Space medicine"
+     ]
+    },
+    {
+     "room": "C-watson-G35",
+     "count": 10,
+     "labels": [
+      "Space religion",
+      "Space sex",
+      "Space survival",
+      "Space technology",
+      "Space telescopes",
+      "Space tourism",
+      "Space warfare",
+      "Space writing",
+      "Space-based economy",
+      "Space-based radar"
+     ]
+    },
+    {
+     "room": "C-watson-G36",
+     "count": 10,
+     "labels": [
+      "Spacecraft design",
+      "Star formation",
+      "Stellar astronomy",
+      "Stellar evolution",
+      "Stellar nucleosynthesis",
+      "Structural equation model",
+      "Submillimetre astronomy",
+      "Theoretical astronomy",
+      "Theory of computation",
+      "Time series"
+     ]
+    },
+    {
+     "room": "C-watson-G37",
+     "count": 3,
+     "labels": [
+      "Ubiquitous computing",
+      "UV astronomy",
+      "X-ray astronomy"
+     ]
+    }
+   ]
+  }
+ }
+}
