@@ -37,7 +37,9 @@ CircuitSAT/CAPP algorithm beyond ACC0, formalized in-repo, in three tiers.
   delivering `MissingLemma_AlmanWilliamsPointwiseOutBounded ε W0` with trio-only axioms.
   All committed Lean files: `EXIT=0`, 0 `sorryAx`, `[propext, Classical.choice, Quot.sound]`.
 - **Tier C (depth-3 TC0 / sharp counting)** — **all definitional and bridging work
-  CLOSED; the single external theorem `#P ⊄ FP` remains.** cslib's Valiant
+  CLOSED; Lemma 17.7 kernel-checked; final conditional synthesis and certificate-shape
+  interface CERTIFIED; exactly two external hypotheses remain (`#3SAT ∉ FP`,
+  `P = NP ⇒ PP = P`).** cslib's Valiant
   `#P`-completeness (`SharpThreeSAT_sharpPComplete`, `zeroOnePermanent_sharpPMetricComplete`)
   imported verbatim (`tierc_36`, `62441b70`); `tierc_38` refuted the old `satCircuit` /
   `AdmBitProgClass` bridge by finite witnesses (zero-count mismatch; poly-unary vs binary FP);
@@ -49,12 +51,13 @@ CircuitSAT/CAPP algorithm beyond ACC0, formalized in-repo, in three tiers.
   characterization of dense-overlap tracelessness is recorded in
   [papers/findings_meaning.md](papers/findings_meaning.md); it is not a kernel proof.
 
-Neither tier claims P = NP or P != NP. The terminal P=?NP receipt remains NOT DELIVERED;
-the pinned done-when needs all bridge fields discharged unconditionally, the frontier link
-formalized in-repo, transfer equivalence proved, and a final synthesis theorem with a
-proof term.
+Neither tier claims P = NP or P != NP. All bridge fields, the in-repo frontier link,
+transfer equivalence, and the final synthesis theorem by name with a proof term are
+delivered unconditionally modulo the two named external hypotheses above; the unconditional
+P vs NP receipt remains **NOT DELIVERED**. See the 29 Dec 2026 final-synthesis section above
+and [docs/TIER_STATUS.html](docs/TIER_STATUS.html) for current status.
 
-## Current corridor state (snapshot, Run 1760)
+## Historical corridor state (snapshot, Run 1760 — retained, NOT current status)
 
 P vs NP remains **OPEN**. No receipt in either direction exists in this repository, and no circuit lower bound is attempted or banked (route ceiling). The standing open objects are unchanged and precisely characterized: slot (ii) / the general-grade universal audit atom (owed), priced actions R1/R2/R3 (unpriced at general grade), and the cross-kind identity bond (named, not exhibited). Kernel receipts banked so far are TOY or TOY-SCHEMA grade (selection/flattening toys GB-1/GB-3/GC-1, facsimile bank, acceptance-layer specs, CF upstream correspondence proved at generable grade, Run 1759), each independently recompiled and hash-verified, none filling slot (ii) or crossing grade. Six-question audits and granularity syntheses are banked per thread in `papers/`; the visual maps (one web/two readings, where the gap is, atom spec, folding vs bounds, origin lineages) are on the generated site page `search_maps.html`. Standing discipline principles: named ≠ paid, spec ≠ receipt, and dependency forcing ≠ supplying with structural exhibition = supplying at its grade (Run 1734). Full derivation history: `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
