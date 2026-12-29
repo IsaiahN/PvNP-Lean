@@ -1,0 +1,1383 @@
+{
+  "stage": "STAGE-2 DEEP USE-CASE / IMPORT-TRANSLATION TRAVERSAL",
+  "track": "B-babel",
+  "wave": "B-babel-D01..B-babel-D06 (60 fields, 10 fields/room)",
+  "source_worklist": "papers/taxonomy_deep_traversal_91.json",
+  "source_taxonomy": "papers/research_field_taxonomy_89.md §1",
+  "total_fields": 60,
+  "depth_states": [
+    "SURFACE (stage 1, done)",
+    "USE-CASES (stage 2, open)",
+    "IMPORT-TESTED (stage 2 complete)"
+  ],
+  "constraint_range": "C160..C199",
+  "constraints_minted": [
+    "C160",
+    "C161",
+    "C162",
+    "C163",
+    "C164",
+    "C165"
+  ],
+  "crosses": 0,
+  "outward_import_candidates": 0,
+  "labels": [
+    {
+      "term": "American politics",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Federal government",
+        "Elections",
+        "First-past-the-post voting",
+        "Campaign finance"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Politics_of_the_United_States",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C40",
+        "C67",
+        "C100",
+        "C160"
+      ]
+    },
+    {
+      "term": "Biopolitics",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Michel Foucault",
+        "Strains of biopolitics",
+        "Biometric identification",
+        "Giorgio Agamben"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biopolitics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C8",
+        "C52",
+        "C56",
+        "C58",
+        "C91",
+        "C160"
+      ]
+    },
+    {
+      "term": "Campaigning",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Types of campaigns",
+        "Political campaign",
+        "Advertising campaign",
+        "Civil society campaign"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Campaign",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C8",
+        "C19",
+        "C100",
+        "C160"
+      ]
+    },
+    {
+      "term": "Canadian politics",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Governmental organization",
+        "Elections",
+        "Political culture"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Politics_of_Canada",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C100",
+        "C160"
+      ]
+    },
+    {
+      "term": "Civics",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Civic education",
+        "Philosophical views",
+        "Ancient Athens"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Civics",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C2",
+        "C14",
+        "C95",
+        "C160"
+      ]
+    },
+    {
+      "term": "Command and control",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Overview",
+        "Command and control centers",
+        "Command and control warfare",
+        "Combat information center"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Command_and_control",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C7",
+        "C8",
+        "C14",
+        "C90",
+        "C97",
+        "C160"
+      ]
+    },
+    {
+      "term": "Comparative politics",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Methodology",
+        "(Mill's) comparative method",
+        "Substantive areas of research"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Comparative_politics",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C32",
+        "C92",
+        "C160"
+      ]
+    },
+    {
+      "term": "Decision science",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Choice under uncertainty",
+        "Expected utility",
+        "Minimax",
+        "Complex decisions"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Decision_theory",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C14",
+        "C25",
+        "C40",
+        "C67",
+        "C102",
+        "C160"
+      ]
+    },
+    {
+      "term": "Decision theory",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Choice under uncertainty",
+        "Interaction of decision makers",
+        "Allais paradox",
+        "Expected utility"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Decision_theory",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C4",
+        "C6",
+        "C8",
+        "C23",
+        "C40",
+        "C67",
+        "C76",
+        "C102",
+        "C160"
+      ]
+    },
+    {
+      "term": "Doctrine",
+      "room": "B-babel-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Religious usage",
+        "Military usage",
+        "Cold War doctrines"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Doctrine",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C2",
+        "C7",
+        "C56",
+        "C58",
+        "C97",
+        "C100",
+        "C160"
+      ]
+    },
+    {
+      "term": "Education and training",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Types",
+        "Learning theories",
+        "Educational research"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Education",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C2",
+        "C3",
+        "C56",
+        "C58",
+        "C161"
+      ]
+    },
+    {
+      "term": "Espionage",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Methods and terminology",
+        "Intelligence cycle",
+        "Industrial espionage",
+        "Counterintelligence"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Espionage",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C2",
+        "C7",
+        "C8",
+        "C11",
+        "C14",
+        "C23",
+        "C90",
+        "C97",
+        "C161"
+      ]
+    },
+    {
+      "term": "European studies",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "European studies associations",
+        "European integration",
+        "European law"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/European_studies",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C95",
+        "C98",
+        "C100",
+        "C161"
+      ]
+    },
+    {
+      "term": "Geopolitics (Political geography)",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Study of geopolitics",
+        "Mackinder and the Heartland Theory",
+        "Realism (international relations)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Geopolitics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C93",
+        "C97",
+        "C100",
+        "C104",
+        "C161"
+      ]
+    },
+    {
+      "term": "Indian politics",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Union government",
+        "Elections in India",
+        "Political parties, political families and alliances"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Politics_of_India",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C100",
+        "C161"
+      ]
+    },
+    {
+      "term": "Intelligence",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Human",
+        "Intelligence quotient (IQ)",
+        "Artificial"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Intelligence",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C52",
+        "C56",
+        "C58",
+        "C60",
+        "C161"
+      ]
+    },
+    {
+      "term": "Nationalism studies",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "History of the field",
+        "Benedict Anderson",
+        "Ernest Gellner"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Nationalism_studies",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C100",
+        "C103",
+        "C161"
+      ]
+    },
+    {
+      "term": "Naval science",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Operations",
+        "Naval organization",
+        "Naval warfare"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Navy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C93",
+        "C97",
+        "C104",
+        "C161"
+      ]
+    },
+    {
+      "term": "Political behavior",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Political participation",
+        "The influence of social groups on political outcomes",
+        "Political psychology",
+        "Collective behavior"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Theories_of_political_behavior",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C7",
+        "C8",
+        "C58",
+        "C100",
+        "C102",
+        "C103",
+        "C161"
+      ]
+    },
+    {
+      "term": "Political culture",
+      "room": "B-babel-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Classifications",
+        "Inglehart–Welzel cultural map of the world",
+        "Almond and Verba"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Political_culture",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C92",
+        "C95",
+        "C100",
+        "C104",
+        "C161"
+      ]
+    },
+    {
+      "term": "Political economy",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Approaches",
+        "Public choice",
+        "Social choice theory",
+        "Cost–benefit analysis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Political_economy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C8",
+        "C23",
+        "C100",
+        "C101",
+        "C102",
+        "C162"
+      ]
+    },
+    {
+      "term": "Political philosophy",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Basic concepts",
+        "Political legitimacy",
+        "Justice"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Political_philosophy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C56",
+        "C60",
+        "C102",
+        "C162"
+      ]
+    },
+    {
+      "term": "Public choice",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Voting models",
+        "Rent-seeking",
+        "Social choice theory",
+        "Theory and methods"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Public_choice",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C7",
+        "C8",
+        "C11",
+        "C23",
+        "C40",
+        "C67",
+        "C76",
+        "C77",
+        "C102",
+        "C162"
+      ]
+    },
+    {
+      "term": "Public law",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Areas of public law",
+        "Theoretical distinction between private and public law",
+        "Constitutional law"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Public_law",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C95",
+        "C98",
+        "C100",
+        "C162"
+      ]
+    },
+    {
+      "term": "Ranks",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Rank (linear algebra)",
+        "Rank (set theory)",
+        "Rank (type theory)",
+        "Mathematics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Rank",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C14",
+        "C40",
+        "C67",
+        "C76",
+        "C92",
+        "C95",
+        "C162"
+      ]
+    },
+    {
+      "term": "Risk management and insurance",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Process",
+        "Risk options",
+        "Risk analysis (business)",
+        "Assessment"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Risk_management",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C8",
+        "C19",
+        "C23",
+        "C101",
+        "C102",
+        "C162"
+      ]
+    },
+    {
+      "term": "Singapore politics",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Executive",
+        "Legislative",
+        "Elections and political parties"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Politics_of_Singapore",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C100",
+        "C160",
+        "C162"
+      ]
+    },
+    {
+      "term": "Staff",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Military",
+        "Staff (military)",
+        "Staff (railway signalling)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Staff",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C14",
+        "C93",
+        "C97",
+        "C100",
+        "C161",
+        "C162"
+      ]
+    },
+    {
+      "term": "Technology and equipment",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Impact",
+        "Emerging technologies",
+        "Information Age"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Technology",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C2",
+        "C93",
+        "C120",
+        "C162"
+      ]
+    },
+    {
+      "term": "Accounting",
+      "room": "B-babel-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Financial accounting",
+        "Auditing",
+        "Materiality (auditing)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Accounting",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C8",
+        "C13",
+        "C49",
+        "C59",
+        "C101",
+        "C162"
+      ]
+    },
+    {
+      "term": "Accounting research",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Positive accounting",
+        "Earnings quality",
+        "Earnings management",
+        "Methodologies"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Accounting_research",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C8",
+        "C19",
+        "C23",
+        "C49",
+        "C101",
+        "C163"
+      ]
+    },
+    {
+      "term": "Accounting scholarship",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Types of research",
+        "Accounting Scholarship Rankings",
+        "Agency theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Accounting_scholarship",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C7",
+        "C92",
+        "C95",
+        "C102",
+        "C163"
+      ]
+    },
+    {
+      "term": "Anarchist economics",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Schools of thought",
+        "Mutualism (economic theory)",
+        "Anarcho-syndicalism"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Anarchism",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C60",
+        "C100",
+        "C101",
+        "C102",
+        "C163"
+      ]
+    },
+    {
+      "term": "Applied economics",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Origins of the term",
+        "More modern views",
+        "Causal inference"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Applied_economics",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C95",
+        "C103",
+        "C163"
+      ]
+    },
+    {
+      "term": "Behavioural economics",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Bounded rationality",
+        "Prospect theory",
+        "Nudge theory",
+        "Behavioral game theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Behavioral_economics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C8",
+        "C14",
+        "C52",
+        "C56",
+        "C58",
+        "C100",
+        "C102",
+        "C163"
+      ]
+    },
+    {
+      "term": "Bioeconomics",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Bioeconomics (fisheries)",
+        "Bioeconomics (biophysical)",
+        "Biological economics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Bioeconomics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C52",
+        "C56",
+        "C58",
+        "C91",
+        "C93",
+        "C101",
+        "C163"
+      ]
+    },
+    {
+      "term": "Business",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Forms",
+        "Activities",
+        "Value (economics)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Business",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C101",
+        "C102",
+        "C103",
+        "C163"
+      ]
+    },
+    {
+      "term": "Business economics",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Ambiguity in the use of the term",
+        "Interpretations from various universities",
+        "Decision theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Business_economics",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C4",
+        "C40",
+        "C67",
+        "C95",
+        "C103",
+        "C163"
+      ]
+    },
+    {
+      "term": "Business ethics",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Issues",
+        "Corporate governance",
+        "Business judgment rule"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Business_ethics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C7",
+        "C56",
+        "C58",
+        "C98",
+        "C100",
+        "C103",
+        "C163"
+      ]
+    },
+    {
+      "term": "Business law",
+      "room": "B-babel-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Content",
+        "History",
+        "Corporate law"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Commercial_law",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C95",
+        "C98",
+        "C101",
+        "C163"
+      ]
+    },
+    {
+      "term": "Business studies",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "United Kingdom",
+        "India",
+        "Business education"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Business_studies",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C95",
+        "C103",
+        "C164"
+      ]
+    },
+    {
+      "term": "Consumer economics",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Allocation of scarce resources",
+        "Consumer demand theory",
+        "Price theory",
+        "Supply and demand"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Microeconomics",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C8",
+        "C40",
+        "C67",
+        "C101",
+        "C102",
+        "C103",
+        "C164"
+      ]
+    },
+    {
+      "term": "Digital economy",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Elements of the digital economy",
+        "Network effect",
+        "Multi-sided market"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Digital_economy",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C8",
+        "C90",
+        "C95",
+        "C103",
+        "C104",
+        "C164"
+      ]
+    },
+    {
+      "term": "E-Business",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Market participants",
+        "Business model",
+        "Adoption among small and medium-sized enterprises"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electronic_business",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C2",
+        "C3",
+        "C4",
+        "C19",
+        "C101",
+        "C103",
+        "C164"
+      ]
+    },
+    {
+      "term": "Econometrics",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Basic models: linear regression",
+        "Theory",
+        "Methods",
+        "Causal inference"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Econometrics",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C8",
+        "C14",
+        "C19",
+        "C164"
+      ]
+    },
+    {
+      "term": "Economic sector",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Historic evolution",
+        "By ownership",
+        "Three-sector model"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Economic_sector",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C92",
+        "C95",
+        "C101",
+        "C103",
+        "C164"
+      ]
+    },
+    {
+      "term": "Economic sociology",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Classical",
+        "Contemporary",
+        "New economic sociology"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Economic_sociology",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C58",
+        "C60",
+        "C100",
+        "C103",
+        "C164"
+      ]
+    },
+    {
+      "term": "Economic systems",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Main types",
+        "Typology",
+        "Circular flow of income"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Economic_system",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C92",
+        "C93",
+        "C101",
+        "C102",
+        "C103",
+        "C164"
+      ]
+    },
+    {
+      "term": "Economic value",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Connected concepts",
+        "Value theory",
+        "Labor theory of value",
+        "Theories"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Value_(economics)",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C40",
+        "C67",
+        "C76",
+        "C101",
+        "C102",
+        "C164"
+      ]
+    },
+    {
+      "term": "Education economics",
+      "room": "B-babel-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Education as an investment",
+        "Education production function",
+        "Financing and provision"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Education_economics",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C19",
+        "C100",
+        "C101",
+        "C164"
+      ]
+    },
+    {
+      "term": "Entrepreneurial economics",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Economic functions of the entrepreneur",
+        "Knightian uncertainty",
+        "Creative destruction"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Entrepreneurial_economics",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C5",
+        "C17",
+        "C60",
+        "C101",
+        "C103",
+        "C165"
+      ]
+    },
+    {
+      "term": "Entrepreneurship",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Entrepreneurial opportunities",
+        "Psychological makeup",
+        "Uncertainty perception and risk-taking"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Entrepreneurship",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C5",
+        "C17",
+        "C52",
+        "C56",
+        "C58",
+        "C102",
+        "C165"
+      ]
+    },
+    {
+      "term": "Experimental economics",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Coordination games",
+        "Learning experiments",
+        "Market games",
+        "Agent-based computational modeling"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Experimental_economics",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C14",
+        "C19",
+        "C23",
+        "C101",
+        "C165"
+      ]
+    },
+    {
+      "term": "Family economics",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Marriages as firms",
+        "Decision-making in the family",
+        "Fertility Decision"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Family_economics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C76",
+        "C91",
+        "C100",
+        "C102",
+        "C165"
+      ]
+    },
+    {
+      "term": "Feminist economics",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Critiques of traditional economics",
+        "Household bargaining",
+        "Care economy"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Feminist_economics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C60",
+        "C100",
+        "C102",
+        "C103",
+        "C165"
+      ]
+    },
+    {
+      "term": "Finance (outline)",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Fundamental financial concepts",
+        "Portfolio theory",
+        "Valuation",
+        "Quantitative investing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Outline_of_finance",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C8",
+        "C19",
+        "C40",
+        "C49",
+        "C67",
+        "C75",
+        "C101",
+        "C102",
+        "C164",
+        "C165"
+      ]
+    },
+    {
+      "term": "Financial econometrics",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Cointegration",
+        "Autoregressive conditional heteroskedasticity",
+        "Value at risk",
+        "Random walk hypothesis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Financial_econometrics",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C5",
+        "C6",
+        "C8",
+        "C17",
+        "C19",
+        "C101",
+        "C102",
+        "C164",
+        "C165"
+      ]
+    },
+    {
+      "term": "Financial economics",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Arbitrage pricing theory",
+        "Modern portfolio theory",
+        "State prices",
+        "Resultant models"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Financial_economics",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C5",
+        "C8",
+        "C14",
+        "C17",
+        "C49",
+        "C101",
+        "C102",
+        "C165"
+      ]
+    },
+    {
+      "term": "Green economics",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Green growth",
+        "Ecological measurements",
+        "Ecological footprint"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Green_economy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C91",
+        "C93",
+        "C100",
+        "C101",
+        "C102",
+        "C165"
+      ]
+    },
+    {
+      "term": "Human resources",
+      "room": "B-babel-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Distinction to human resource management",
+        "History",
+        "Origins of the terminology"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Human_resources",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C60",
+        "C95",
+        "C100",
+        "C103",
+        "C165"
+      ]
+    }
+  ]
+}
