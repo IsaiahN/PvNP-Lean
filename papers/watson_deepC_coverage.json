@@ -1,0 +1,1394 @@
+{
+  "stage": "STAGE-2 DEEP USE-CASE / IMPORT-TRANSLATION TRAVERSAL",
+  "track": "C-watson",
+  "wave": "D01..D06",
+  "count": 60,
+  "fields": [
+    {
+      "term": "Actuarial science",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Life table",
+        "Life insurance, pensions and healthcare",
+        "Risk assessment",
+        "Present value"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Actuarial_science",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C8",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Biostatistics",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Research planning",
+        "Experimental design",
+        "Analysis and data interpretation",
+        "Population genetics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biostatistics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C9",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Bootstrap (statistics)",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Case resampling",
+        "Bayesian bootstrap",
+        "Block bootstrap",
+        "Confidence interval"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Bootstrapping_(statistics)",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Computational statistics",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Monte Carlo method",
+        "Markov chain Monte Carlo",
+        "Maximum likelihood estimation",
+        "Kernel density estimation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_statistics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C6",
+        "C8",
+        "C23",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Demography",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Direct methods",
+        "Standardization and decomposition",
+        "Common rates and ratios",
+        "Population dynamics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Demography",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C8",
+        "C9",
+        "C23",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Geostatistics",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Kriging",
+        "Bayesian estimation",
+        "Simulation",
+        "Finite difference method"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Geostatistics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Mathematical statistics",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Probability distributions",
+        "Statistical inference",
+        "Nonparametric statistics",
+        "Probability distribution"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mathematical_statistics",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Probability (outline)",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Interpretations",
+        "Independent events",
+        "Conditional probability",
+        "Probability axioms"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Probability",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Probability theory",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Discrete probability distributions",
+        "Classical probability distributions",
+        "Law of large numbers",
+        "Central limit theorem"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Probability_theory",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Sample Survey",
+      "room": "C-watson-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Sampling frame",
+        "Stratified sampling",
+        "Probability-proportional-to-size sampling",
+        "Survey sampling"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sampling_(statistics)",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C200",
+        "C201"
+      ]
+    },
+    {
+      "term": "Sampling theory",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Nyquist–Shannon sampling theorem",
+        "Statistical sampling",
+        "Sampling methods",
+        "Sample size determination"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sampling_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Statistical modelling",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Formal definition",
+        "Dimension of a model",
+        "Nested models",
+        "Identifiability"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Statistical_model",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C8",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Statistical physics",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Calculation methods",
+        "Exact",
+        "Monte Carlo",
+        "Ising model",
+        "Three thermodynamic ensembles"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Statistical_mechanics",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C23",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Statistical theory",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Scope",
+        "Modelling",
+        "Applied statistical inference",
+        "Statistical decision theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Statistical_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Statistics",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Descriptive statistics",
+        "Inferential statistics",
+        "Bayesian statistics",
+        "Statistical computing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Statistics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Survey methodology",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Selecting samples",
+        "Nonresponse reduction",
+        "Reliability and validity of self-report measures",
+        "Survey sampling"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Survey_methodology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Algebraic number theory",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Failure of unique factorization",
+        "Factorization into prime ideals",
+        "Ideal class group",
+        "Zeta function"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Algebraic_number_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Analytic number theory",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Multiplicative number theory",
+        "Additive number theory",
+        "Riemann zeta function",
+        "Dirichlet's theorem on arithmetic progressions"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Analytic_number_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Approximation theory",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Chebyshev approximation",
+        "Remez's algorithm",
+        "Equioscillation theorem",
+        "Approximation error"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Approximation_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C8",
+        "C23",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Arithmetic combinatorics",
+      "room": "C-watson-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Szemerédi's theorem",
+        "Green–Tao theorem and extensions",
+        "Breuillard–Green–Tao theorem",
+        "Natural density"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Arithmetic_combinatorics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9",
+        "C202",
+        "C203"
+      ]
+    },
+    {
+      "term": "Block design and Analysis of variance",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Pairwise balanced uniform designs (2-designs or BIBDs)",
+        "Statistical application",
+        "Combinatorial design",
+        "Hadamard 2-designs"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Block_design",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Business analysis",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Requirements analysis and documentation",
+        "Solution assessment and validation",
+        "SWOT",
+        "Business analytics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Business_analysis",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C9",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Category theory",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Universal constructions, limits, and colimits",
+        "Functors",
+        "Natural transformations",
+        "Yoneda lemma"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Category_theory",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Citation analysis",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Citation impact",
+        "Citation graph",
+        "H-index",
+        "Citation analysis for plagiarism detection"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Citation_analysis",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Combinatorics (outline)",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Enumerative combinatorics",
+        "Counting",
+        "Analytic combinatorics",
+        "Design theory",
+        "Extremal combinatorics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Combinatorics",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Computational number theory",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Primality testing",
+        "Integer factorization",
+        "Diophantine equations",
+        "Software packages"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_number_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7",
+        "C9",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Cryptanalysis",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Computational resources required",
+        "Partial breaks",
+        "Side-channel attacks",
+        "Integer factorization"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cryptanalysis",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9",
+        "C12",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Data mining",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Pre-processing",
+        "Results validation",
+        "Association rule learning",
+        "Privacy concerns and ethics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Data_mining",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C23",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Decision analysis",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Decision analysis as a prescriptive approach",
+        "Expected utility hypothesis",
+        "Influence diagram",
+        "Decision tree"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Decision_analysis",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C7",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Deontic logic",
+      "room": "C-watson-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Standard deontic logic",
+        "Jørgensen's dilemma",
+        "Kripke semantics",
+        "Ought implies can"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Deontic_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C204",
+        "C205"
+      ]
+    },
+    {
+      "term": "Design of experiments",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Randomized experiments",
+        "Optimal designs for regression models",
+        "Fisher's principles",
+        "Factorial design"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Design_of_experiments",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Developmental biology",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Generative biology",
+        "Cell differentiation",
+        "Regeneration",
+        "Morphogenesis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Developmental_biology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C7",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Doxastic logic",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Types of reasoners",
+        "Self-fulfilling beliefs",
+        "Löb's theorem",
+        "Kripke semantics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Doxastic_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C9",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Dynamic programming",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Optimal substructure",
+        "Bellman equation",
+        "Dijkstra's algorithm for the shortest path problem",
+        "Matrix chain multiplication"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Dynamic_programming",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Finite element analysis",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Weak formulation",
+        "Discretization",
+        "Choosing a basis",
+        "A proof outline of the existence and uniqueness of the solution"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Finite_element_method",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C13",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Fuzzy logic",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Applying truth values",
+        "Linguistic variables",
+        "Defuzzification",
+        "Degree of truth"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Fuzzy_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C23",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Geometric number theory",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Minkowski's results",
+        "Diophantine approximation",
+        "Minkowski's theorem",
+        "Subspace theorem of W. M. Schmidt"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Geometry_of_numbers",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C9",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Homological algebra",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Chain complexes and homology",
+        "Exact sequences",
+        "Derived functors",
+        "Spectral sequences"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Homological_algebra",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C7",
+        "C8",
+        "C23",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Intuitionistic logic",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Mathematical constructivism",
+        "Double negations",
+        "Heyting algebra semantics",
+        "BHK interpretation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Intuitionistic_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Inventory theory",
+      "room": "C-watson-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Inventory models",
+        "Classic models",
+        "Issues",
+        "Just In Time (business)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Inventory_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C206",
+        "C207"
+      ]
+    },
+    {
+      "term": "Linear programming",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Duality",
+        "Covering/packing dualities",
+        "Simplex algorithm of Dantzig",
+        "Interior point"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Linear_programming",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C23",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Logic in computer science",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Logic applications for computers",
+        "Formal verification",
+        "Curry–Howard correspondence",
+        "First-order logic"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Logic_in_computer_science",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7",
+        "C8",
+        "C13",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Logic programming",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Negation as failure",
+        "Semantics of Horn clause programs",
+        "Algorithm = Logic + Control",
+        "Constraint logic programming"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Logic_programming",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Logical reasoning",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Deductive reasoning",
+        "Non-deductive reasoning",
+        "Logical consequence",
+        "Modus ponens"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Logical_reasoning",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Mathematical logic",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Formal logical systems",
+        "Algorithmically unsolvable problems",
+        "Gödel's incompleteness theorem",
+        "Lean (proof assistant)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mathematical_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C7",
+        "C9",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Mathematical logic and Foundations of mathematics",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Foundational theories",
+        "Set theory and paradoxes",
+        "Hilbert's program",
+        "Zermelo–Fraenkel set theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mathematical_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C9",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Mathematical optimization",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Optimization problems",
+        "Major subfields",
+        "Necessary conditions for optimality",
+        "Discrete optimization"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mathematical_optimization",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C13",
+        "C23",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Modal logic",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Relational semantics",
+        "Frames and completeness",
+        "Structural proof theory",
+        "Kripke semantics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Modal_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Model theory",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Compactness and the Löwenheim–Skolem theorem",
+        "Definability",
+        "Eliminating quantifiers",
+        "Stable theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Model_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Multi-valued logic",
+      "room": "C-watson-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Kleene (strong) K 3 and Priest logic P 3",
+        "Łukasiewicz logics L v and L ∞",
+        "Suszko's thesis",
+        "Functional completeness of many-valued logics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Many-valued_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C208",
+        "C209"
+      ]
+    },
+    {
+      "term": "Music therapy",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Empirical evidence",
+        "Assessment",
+        "Types of interventions",
+        "The Bonny Method of Guided Imagery and Music"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Music_therapy",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C9",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Number theory",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Elementary number theory",
+        "Main subdivisions",
+        "Fermat's Last Theorem",
+        "Public-key cryptography"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Number_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C5",
+        "C7",
+        "C9",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Numerical analysis",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Conditioning",
+        "Round-off",
+        "Numerical stability and well-posed problems",
+        "Direct and iterative methods"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Numerical_analysis",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C8",
+        "C23",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Optimal maintenance",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Reliability theory",
+        "Availability",
+        "Corrective maintenance",
+        "Preventive maintenance"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Optimal_maintenance",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Philosophical logic",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Classification of logics",
+        "Deviant logics",
+        "Paraconsistent",
+        "Philosophy of logic"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Philosophical_logic",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Policy analysis",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Analysis-centric",
+        "Evidence-based models",
+        "Rational planning model",
+        "Cost-effectiveness"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Policy_analysis",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C9",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Programming language semantics",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Approaches",
+        "Denotational semantics",
+        "Operational semantics",
+        "Hoare logic"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Semantics_(programming_languages)",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Proof theory",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Structural proof theory",
+        "Ordinal analysis",
+        "Proof complexity",
+        "Sequent calculus"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Proof_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C7",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Real options analysis",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Valuation inputs",
+        "Valuation methods",
+        "Limitations",
+        "Net present value"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Real_options_valuation",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C210",
+        "C211"
+      ]
+    },
+    {
+      "term": "Recursion theory",
+      "room": "C-watson-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Relative computability and the Turing degrees",
+        "Rice's theorem and the arithmetical hierarchy",
+        "The priority method",
+        "Kolmogorov complexity"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computability_theory",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C5",
+        "C7",
+        "C9",
+        "C12",
+        "C210",
+        "C211"
+      ]
+    }
+  ]
+}
