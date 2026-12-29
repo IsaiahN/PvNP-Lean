@@ -1,0 +1,612 @@
+[
+  {
+    "field": "Ubiquitous computing",
+    "room": "C-watson-G37",
+    "track": "C-watson",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Ubiquitous_computing",
+    "oldid": "1384959374",
+    "use_case_title": "Core concepts",
+    "subcases": [
+      "Middleware",
+      "Sensor network",
+      "Context awareness"
+    ],
+    "bond_name": "MyBond92_Ubiquitous_computing_01",
+    "nine_slots": {
+      "1_FIELD_SUBSTRATE": {
+        "field": "Ubiquitous computing",
+        "use_case": "Core concepts",
+        "use_case_kind": "section topic",
+        "declared_closure": "closure(Gamma92_G37) [D]",
+        "fixed_tolerance_booked_refusals_A": "B1–B8 fixed in advance; refusal booked [A]; domain tolerance unpriced, never widened"
+      },
+      "2_ACTORS_CURRENCIES_ANCHOR": {
+        "actors": "ubiquitous-computing researchers, embedded sensors, middleware, smart devices and networks",
+        "currencies_separate_never_summed": {
+          "[bits]": "unpriced device/middleware description bits (C2)",
+          "[actions]": "unpriced sensing/context steps (C2)",
+          "[count]": "integer count of devices, sensor events or middleware messages (support-only)",
+          "[precision]": "unpriced context/device tolerance; no additive < 1 integer sign",
+          "[other]": "effect-term provenance (Fig 6 :30); no bits-actions sum (Fig 12 :125)"
+        },
+        "anchor_pinned": {
+          "fig": "Fig 10 :47",
+          "quote": "a convention that decides an outcome has stopped being one"
+        }
+      },
+      "3_EXISTENCE_VS_MULTIPLICITY": {
+        "OR_existence_currency": "existence of a context-aware service or device interaction",
+        "exact_multiplicity_currency": "exact integer number of sensor events or device configurations",
+        "exact_half_majority_boundary": "2^(n−1) exact majority half; context and presence are boolean/probabilistic",
+        "OR_collapse_point": "context abstraction and device-network aggregation collapse event multiplicity (C8/C13; Lemma 82.2)"
+      },
+      "4_PROPOSED_FIX": {
+        "ordinary_refusable_term": "MyBond92_Core_concepts",
+        "statement": "Every circuit C admits a finite sensor/middleware event network whose exact integer event count equals #SAT(C) with non-relativizing content.",
+        "typed_bonds_between_atoms": "Typed bonds between atoms (Fig 12 :46; Operators :75): space/time/energy × spectrum/gradient/network with the declared bond; route recorded per Fig 13 :130; no priced count-preserving bond supplied",
+        "target_slot": "(A) #3SAT ∉ FP"
+      },
+      "5_WHY_THE_FIX_WORKED": {
+        "load_bearing_field_property": "ubiquitous-computing core concepts order sensor, middleware and context-aware interaction protocols (Fig 13 :130)",
+        "preserved_under_arbitrary_encoding": "Not preserved under arbitrary circuit encoding: the property is bound to the use case's restricted representation (C4 UniformCircuitDomain fails).",
+        "preserved_under_S1_S2_natural_proofs_algebrization": "NOT preserved under S1 folklore oracle (`P^A = NP^A, PP^A ≠ P^A`), S2 Beigel 1994, natural proofs or algebrization (C7/C9; P1/P3/P10).",
+        "effects_that_travel_effect_terms_only": "Effect terms only travel (Fig 6 :30): ubiquitous-computing core concepts order sensor, middleware and context-aware interaction protocols (Fig 13 :130)",
+        "causes_that_do_NOT_travel": "Local mechanism/substrate vocabulary of \"Core concepts\" does NOT travel; effects travel, causes do not (Fig 6 :30)."
+      },
+      "6_BANKED_WALL_OVERCOME": {
+        "status": "NOT OVERCOME",
+        "exact_wall_terms_checked": "< 1/2 half-width boundary at exact `2^(n−1)` (C1); non-relativization S1/S2 (C7/C9); C2 q1/q2 action law; C3/C6 multiplicity faithfulness; C8 TP",
+        "binding_wall": "NOT OVERCOME; exact failing term: C1 SignExact; C3 MultiplicityFaithful (context aggregation, C13); C7/C9"
+      },
+      "7_PRICE": {
+        "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+        "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+        "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+        "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+        "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied"
+      },
+      "8_TYPED_LEAN_SHAPE_SPEC": {
+        "def": "def MyBond92_Ubiquitous_computing_01 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∀ (C : Circuit signature n 1), UbicompEventCount(U_C) = SharpSAT C → False (placeholder; uninhabited)",
+        "composition_target": "A-side granularity-1 lower-bound principle (uninhabited)",
+        "SUPPORT_x_REACHABILITY_x_NOVELTY": "1 x 0 x 1 = 0 ⇒ INERTNESS-Ubiquitous_computing_01"
+      },
+      "9_FALSIFIER_AND_ROUND_TRIP": {
+        "exact_instance_or_pair": "two opposite-majority circuits yield device networks with identical context-awareness behaviour",
+        "Monty_Hall_fractional_coverage_search_only_B": "Y",
+        "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate",
+        "no_figure_line_governs_this_quantity": "no figure line governs context/device tolerances (Ground Maintainer gap)"
+      }
+    },
+    "d1_bucket": "(ii) candidate lower-bound principle for A",
+    "fig13_cell": "energy+network",
+    "p1_p10": "P4/P6 fail; P1 fails (device/sensor mechanics are oracle-invariant)",
+    "wall_overcome": "NOT OVERCOME; exact failing term: C1 SignExact; C3 MultiplicityFaithful (context aggregation, C13); C7/C9",
+    "price": {
+      "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+      "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+      "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+      "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+      "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied",
+      "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate"
+    },
+    "d2_finite_ground": "Pinned exact finite ground over `half`, `plus`, `minus` at `n ≤ 8` (0 identity failures; additive error recorded separately in [precision]); finite survival is `SURVIVES-FINITE` only, never \"verified\".",
+    "d3_shadow_S1_S2": "Folklore-oracle shadow test FIRST: S1 `P^A = NP^A, PP^A ≠ P^A` (distinct from BGS 1975 `PP^A = P^A`), S2 Beigel 1994 `P^{NP^A} ⊄ PP^A`, PSPACE oracle `#P^A ⊆ FP^A`; Lemma 56.1 forces at least one non-relativizing component and C8 `TP` must survive every downstream quotient.",
+    "d4_guard_score": "Before unbundling: SUPPORT × REACHABILITY × NOVELTY = 1 × 0 × 1 = 0; after unbundling: 1 × 0 × 1 = 0; exact failing term = `C1 SignExact; C3 MultiplicityFaithful (context aggregation, C13); C7/C9`; no filter hands down a verdict (Fig 9 :60).",
+    "d5_settlement": "No kernel receipt (`EXIT=0`, `[propext, Classical.choice, Quot.sound]`, `0 sorryAx`), no controlled finite-ground settlement of an asymptotic claim, and no opened imported theorem body; status `REFUTED-with-exact-term` is search-grade CANDIDATE only. `CROSSES = 0`.",
+    "status": "REFUTED-with-exact-term",
+    "unpaid_kernel_obligation": "uniform poly-action non-relativizing circuit-to-sensor-network encoding at additive < 1 around 2^(n−1) (C1/C2/C7)",
+    "constraint_ids": [
+      "C1",
+      "C3",
+      "C8",
+      "C13"
+    ]
+  },
+  {
+    "field": "Ubiquitous computing",
+    "room": "C-watson-G37",
+    "track": "C-watson",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Ubiquitous_computing",
+    "oldid": "1384959374",
+    "use_case_title": "Issues",
+    "subcases": [
+      "Middleware",
+      "Sensor network",
+      "Context awareness"
+    ],
+    "bond_name": "MyBond92_Ubiquitous_computing_02",
+    "nine_slots": {
+      "1_FIELD_SUBSTRATE": {
+        "field": "Ubiquitous computing",
+        "use_case": "Issues",
+        "use_case_kind": "section topic (Stage-2 NAMED-FAILING-TERM carried forward)",
+        "declared_closure": "closure(Gamma92_G37) [D]",
+        "fixed_tolerance_booked_refusals_A": "B1–B8 fixed in advance; refusal booked [A]; domain tolerance unpriced, never widened"
+      },
+      "2_ACTORS_CURRENCIES_ANCHOR": {
+        "actors": "ubiquitous-computing researchers, embedded sensors, middleware, smart devices and networks",
+        "currencies_separate_never_summed": {
+          "[bits]": "unpriced device/middleware description bits (C2)",
+          "[actions]": "unpriced sensing/context steps (C2)",
+          "[count]": "integer count of devices, sensor events or middleware messages (support-only)",
+          "[precision]": "unpriced context/device tolerance; no additive < 1 integer sign",
+          "[other]": "effect-term provenance (Fig 6 :30); no bits-actions sum (Fig 12 :125)"
+        },
+        "anchor_pinned": {
+          "fig": "Fig 9 :60",
+          "quote": "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict."
+        }
+      },
+      "3_EXISTENCE_VS_MULTIPLICITY": {
+        "OR_existence_currency": "existence of a context-aware service or device interaction",
+        "exact_multiplicity_currency": "exact integer number of sensor events or device configurations",
+        "exact_half_majority_boundary": "2^(n−1) exact majority half; context and presence are boolean/probabilistic",
+        "OR_collapse_point": "context abstraction and device-network aggregation collapse event multiplicity (C8/C13; Lemma 82.2)"
+      },
+      "4_PROPOSED_FIX": {
+        "ordinary_refusable_term": "MyBond92_Issues",
+        "statement": "Use a context-confidence or privacy-risk score as an additive < 1 exact half comparator under hD.",
+        "typed_bonds_between_atoms": "Typed bonds between atoms (Fig 12 :46; Operators :75): space/time/energy × spectrum/gradient/network with the declared bond; route recorded per Fig 13 :130; no priced count-preserving bond supplied",
+        "target_slot": "(B) P=NP ⇒ PP=P or (iii) typed atom"
+      },
+      "5_WHY_THE_FIX_WORKED": {
+        "load_bearing_field_property": "ubiquitous-computing issues (privacy, security, reliability, scalability) are presence/quality concerns over continuous device space",
+        "preserved_under_arbitrary_encoding": "Not preserved under arbitrary circuit encoding: the property is bound to the use case's restricted representation (C4 UniformCircuitDomain fails).",
+        "preserved_under_S1_S2_natural_proofs_algebrization": "NOT preserved under S1 folklore oracle (`P^A = NP^A, PP^A ≠ P^A`), S2 Beigel 1994, natural proofs or algebrization (C7/C9; P1/P3/P10).",
+        "effects_that_travel_effect_terms_only": "Effect terms only travel (Fig 6 :30): ubiquitous-computing issues (privacy, security, reliability, scalability) are presence/quality concerns over continuous device space",
+        "causes_that_do_NOT_travel": "Local mechanism/substrate vocabulary of \"Issues\" does NOT travel; effects travel, causes do not (Fig 6 :30)."
+      },
+      "6_BANKED_WALL_OVERCOME": {
+        "status": "NOT OVERCOME",
+        "exact_wall_terms_checked": "< 1/2 half-width boundary at exact `2^(n−1)` (C1); non-relativization S1/S2 (C7/C9); C2 q1/q2 action law; C3/C6 multiplicity faithfulness; C8 TP",
+        "binding_wall": "NOT OVERCOME; exact failing term: C1 SignExact; C8 TP (context aggregation erases sign); C13 ExactEqualityTieCert_Not_UniqueWitness"
+      },
+      "7_PRICE": {
+        "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+        "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+        "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+        "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+        "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied"
+      },
+      "8_TYPED_LEAN_SHAPE_SPEC": {
+        "def": "def MyBond92_Ubiquitous_computing_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∀ (C : Circuit signature n 1), UbicompEventCount(U_C) = SharpSAT C → False (placeholder; uninhabited)",
+        "composition_target": "NonRelativizingSignPreservingUpperBond56 (uninhabited)",
+        "SUPPORT_x_REACHABILITY_x_NOVELTY": "1 x 0 x 1 = 0 ⇒ INERTNESS-Ubiquitous_computing_02"
+      },
+      "9_FALSIFIER_AND_ROUND_TRIP": {
+        "exact_instance_or_pair": "presence-only context awareness and device-aggregation conventions are count-blind (Lemma 82.2)",
+        "Monty_Hall_fractional_coverage_search_only_B": "Y",
+        "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate",
+        "no_figure_line_governs_this_quantity": "no figure line governs context-confidence thresholds (Ground Maintainer gap)"
+      }
+    },
+    "d1_bucket": "(iv) named absence / refusal",
+    "fig13_cell": "energy+network",
+    "p1_p10": "P4/P6 fail; P1 fails (device/sensor mechanics are oracle-invariant)",
+    "wall_overcome": "NOT OVERCOME; exact failing term: C1 SignExact; C8 TP (context aggregation erases sign); C13 ExactEqualityTieCert_Not_UniqueWitness",
+    "price": {
+      "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+      "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+      "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+      "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+      "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied",
+      "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate"
+    },
+    "d2_finite_ground": "Pinned exact finite ground over `half`, `plus`, `minus` at `n ≤ 8` (0 identity failures; additive error recorded separately in [precision]); finite survival is `SURVIVES-FINITE` only, never \"verified\".",
+    "d3_shadow_S1_S2": "Folklore-oracle shadow test FIRST: S1 `P^A = NP^A, PP^A ≠ P^A` (distinct from BGS 1975 `PP^A = P^A`), S2 Beigel 1994 `P^{NP^A} ⊄ PP^A`, PSPACE oracle `#P^A ⊆ FP^A`; Lemma 56.1 forces at least one non-relativizing component and C8 `TP` must survive every downstream quotient.",
+    "d4_guard_score": "Before unbundling: SUPPORT × REACHABILITY × NOVELTY = 1 × 0 × 1 = 0; after unbundling: 1 × 0 × 1 = 0; exact failing term = `C1 SignExact; C8 TP (context aggregation erases sign); C13 ExactEqualityTieCert_Not_UniqueWitness`; no filter hands down a verdict (Fig 9 :60).",
+    "d5_settlement": "No kernel receipt (`EXIT=0`, `[propext, Classical.choice, Quot.sound]`, `0 sorryAx`), no controlled finite-ground settlement of an asymptotic claim, and no opened imported theorem body; status `REFUTED-with-exact-term` is search-grade CANDIDATE only. `CROSSES = 0`.",
+    "status": "REFUTED-with-exact-term",
+    "unpaid_kernel_obligation": "polynomial-action exact context comparator with additive < 1 sign (C1/C2/C8/C13)",
+    "constraint_ids": [
+      "C1",
+      "C3",
+      "C8",
+      "C13"
+    ]
+  },
+  {
+    "field": "UV astronomy",
+    "room": "C-watson-G37",
+    "track": "C-watson",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Ultraviolet_astronomy",
+    "oldid": "1393283749",
+    "use_case_title": "Overview",
+    "subcases": [
+      "Ultraviolet space telescopes",
+      "Ultraviolet instruments on planetary spacecraft",
+      "Astronomical spectroscopy"
+    ],
+    "bond_name": "MyBond92_UV_astronomy_01",
+    "nine_slots": {
+      "1_FIELD_SUBSTRATE": {
+        "field": "UV astronomy",
+        "use_case": "Overview",
+        "use_case_kind": "section topic",
+        "declared_closure": "closure(Gamma92_G37) [D]",
+        "fixed_tolerance_booked_refusals_A": "B1–B8 fixed in advance; refusal booked [A]; domain tolerance unpriced, never widened"
+      },
+      "2_ACTORS_CURRENCIES_ANCHOR": {
+        "actors": "UV astronomers, GALEX/FUSE-class space telescopes, planetary spacecraft UV instruments and spectroscopists",
+        "currencies_separate_never_summed": {
+          "[bits]": "unpriced UV-observation description bits (C2)",
+          "[actions]": "unpriced exposure/reduction steps (C2)",
+          "[count]": "integer count of detected UV sources or spectral lines (support-only)",
+          "[precision]": "additive < 1 at half 2^(n−1) required (C1); magnitude/flux tolerance fixed [A]",
+          "[other]": "effect-term provenance (Fig 6 :30); no bits-actions sum (Fig 12 :125)"
+        },
+        "anchor_pinned": {
+          "fig": "Fig 11 :43",
+          "quote": "The habitat is enumerated, never composed."
+        }
+      },
+      "3_EXISTENCE_VS_MULTIPLICITY": {
+        "OR_existence_currency": "existence of a UV source or emission line above a flux threshold",
+        "exact_multiplicity_currency": "exact integer number of detected UV sources",
+        "exact_half_majority_boundary": "2^(n−1) exact majority half; UV flux is continuous",
+        "OR_collapse_point": "flux-limit selection and spectral calibration collapse source multiplicity (Lemma 82.2)"
+      },
+      "4_PROPOSED_FIX": {
+        "ordinary_refusable_term": "MyBond92_Overview",
+        "statement": "Every circuit C admits a finite UV survey whose exact integer source count equals #SAT(C) with non-relativizing content.",
+        "typed_bonds_between_atoms": "Typed bonds between atoms (Fig 12 :46; Operators :75): space/time/energy × spectrum/gradient/network with the declared bond; route recorded per Fig 13 :130; no priced count-preserving bond supplied",
+        "target_slot": "(A) #3SAT ∉ FP"
+      },
+      "5_WHY_THE_FIX_WORKED": {
+        "load_bearing_field_property": "UV astronomy derives source/stellar-population maps from ordered instrument lineages (Fig 11 :43)",
+        "preserved_under_arbitrary_encoding": "Not preserved under arbitrary circuit encoding: the property is bound to the use case's restricted representation (C4 UniformCircuitDomain fails).",
+        "preserved_under_S1_S2_natural_proofs_algebrization": "NOT preserved under S1 folklore oracle (`P^A = NP^A, PP^A ≠ P^A`), S2 Beigel 1994, natural proofs or algebrization (C7/C9; P1/P3/P10).",
+        "effects_that_travel_effect_terms_only": "Effect terms only travel (Fig 6 :30): UV astronomy derives source/stellar-population maps from ordered instrument lineages (Fig 11 :43)",
+        "causes_that_do_NOT_travel": "Local mechanism/substrate vocabulary of \"Overview\" does NOT travel; effects travel, causes do not (Fig 6 :30)."
+      },
+      "6_BANKED_WALL_OVERCOME": {
+        "status": "NOT OVERCOME",
+        "exact_wall_terms_checked": "< 1/2 half-width boundary at exact `2^(n−1)` (C1); non-relativization S1/S2 (C7/C9); C2 q1/q2 action law; C3/C6 multiplicity faithfulness; C8 TP",
+        "binding_wall": "NOT OVERCOME; exact failing term: C1 SignExact; C3 MultiplicityFaithful (flux-limit quotient); C7/C9"
+      },
+      "7_PRICE": {
+        "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+        "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+        "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+        "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+        "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied"
+      },
+      "8_TYPED_LEAN_SHAPE_SPEC": {
+        "def": "def MyBond92_UV_astronomy_01 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∀ (C : Circuit signature n 1), UVSourceCount(U_C) = SharpSAT C → False (placeholder; uninhabited)",
+        "composition_target": "A-side granularity-1 lower-bound principle (uninhabited)",
+        "SUPPORT_x_REACHABILITY_x_NOVELTY": "1 x 0 x 1 = 0 ⇒ INERTNESS-UV_astronomy_01"
+      },
+      "9_FALSIFIER_AND_ROUND_TRIP": {
+        "exact_instance_or_pair": "two opposite-majority circuits yield UV surveys with identical calibrated source catalogues",
+        "Monty_Hall_fractional_coverage_search_only_B": "Y",
+        "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate",
+        "no_figure_line_governs_this_quantity": "no figure line governs UV-magnitude tolerances (Ground Maintainer gap)"
+      }
+    },
+    "d1_bucket": "(ii) candidate lower-bound principle for A",
+    "fig13_cell": "space+gradient",
+    "p1_p10": "P4/P6 fail; P1 fails (instrument lineage anchored to prior reading)",
+    "wall_overcome": "NOT OVERCOME; exact failing term: C1 SignExact; C3 MultiplicityFaithful (flux-limit quotient); C7/C9",
+    "price": {
+      "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+      "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+      "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+      "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+      "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied",
+      "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate"
+    },
+    "d2_finite_ground": "Pinned exact finite ground over `half`, `plus`, `minus` at `n ≤ 8` (0 identity failures; additive error recorded separately in [precision]); finite survival is `SURVIVES-FINITE` only, never \"verified\".",
+    "d3_shadow_S1_S2": "Folklore-oracle shadow test FIRST: S1 `P^A = NP^A, PP^A ≠ P^A` (distinct from BGS 1975 `PP^A = P^A`), S2 Beigel 1994 `P^{NP^A} ⊄ PP^A`, PSPACE oracle `#P^A ⊆ FP^A`; Lemma 56.1 forces at least one non-relativizing component and C8 `TP` must survive every downstream quotient.",
+    "d4_guard_score": "Before unbundling: SUPPORT × REACHABILITY × NOVELTY = 1 × 0 × 1 = 0; after unbundling: 1 × 0 × 1 = 0; exact failing term = `C1 SignExact; C3 MultiplicityFaithful (flux-limit quotient); C7/C9`; no filter hands down a verdict (Fig 9 :60).",
+    "d5_settlement": "No kernel receipt (`EXIT=0`, `[propext, Classical.choice, Quot.sound]`, `0 sorryAx`), no controlled finite-ground settlement of an asymptotic claim, and no opened imported theorem body; status `REFUTED-with-exact-term` is search-grade CANDIDATE only. `CROSSES = 0`.",
+    "status": "REFUTED-with-exact-term",
+    "unpaid_kernel_obligation": "uniform poly-action non-relativizing circuit-to-UV-survey encoding at additive < 1 around 2^(n−1) (C1/C2/C7)",
+    "constraint_ids": [
+      "C1",
+      "C3"
+    ]
+  },
+  {
+    "field": "UV astronomy",
+    "room": "C-watson-G37",
+    "track": "C-watson",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/Ultraviolet_astronomy",
+    "oldid": "1393283749",
+    "use_case_title": "Ultraviolet space telescopes",
+    "subcases": [
+      "Ultraviolet space telescopes",
+      "Ultraviolet instruments on planetary spacecraft",
+      "Astronomical spectroscopy"
+    ],
+    "bond_name": "MyBond92_UV_astronomy_02",
+    "nine_slots": {
+      "1_FIELD_SUBSTRATE": {
+        "field": "UV astronomy",
+        "use_case": "Ultraviolet space telescopes",
+        "use_case_kind": "section topic (cross-link with X-ray astronomy instrument lineage; Fig 2 :40 pooled note)",
+        "declared_closure": "closure(Gamma92_G37) [D]",
+        "fixed_tolerance_booked_refusals_A": "B1–B8 fixed in advance; refusal booked [A]; domain tolerance unpriced, never widened"
+      },
+      "2_ACTORS_CURRENCIES_ANCHOR": {
+        "actors": "UV astronomers, GALEX/FUSE-class space telescopes, planetary spacecraft UV instruments and spectroscopists",
+        "currencies_separate_never_summed": {
+          "[bits]": "unpriced UV-observation description bits (C2)",
+          "[actions]": "unpriced exposure/reduction steps (C2)",
+          "[count]": "integer count of detected UV sources or spectral lines (support-only)",
+          "[precision]": "additive < 1 at half 2^(n−1) required (C1); magnitude/flux tolerance fixed [A]",
+          "[other]": "effect-term provenance (Fig 6 :30); no bits-actions sum (Fig 12 :125)"
+        },
+        "anchor_pinned": {
+          "fig": "Fig 8 :39",
+          "quote": "So a search that finds nothing is never a proof of absence."
+        }
+      },
+      "3_EXISTENCE_VS_MULTIPLICITY": {
+        "OR_existence_currency": "existence of a UV source or emission line above a flux threshold",
+        "exact_multiplicity_currency": "exact integer number of detected UV sources",
+        "exact_half_majority_boundary": "2^(n−1) exact majority half; UV flux is continuous",
+        "OR_collapse_point": "flux-limit selection and spectral calibration collapse source multiplicity (Lemma 82.2)"
+      },
+      "4_PROPOSED_FIX": {
+        "ordinary_refusable_term": "MyBond92_Ultraviolet_space_telescopes",
+        "statement": "Use a calibrated UV source detection as an additive < 1 exact half comparator under hD.",
+        "typed_bonds_between_atoms": "Typed bonds between atoms (Fig 12 :46; Operators :75): space/time/energy × spectrum/gradient/network with the declared bond; route recorded per Fig 13 :130; no priced count-preserving bond supplied",
+        "target_slot": "(B) P=NP ⇒ PP=P or (iii) typed atom"
+      },
+      "5_WHY_THE_FIX_WORKED": {
+        "load_bearing_field_property": "UV space telescopes observe above a fixed sensitivity/magnitude threshold [A]",
+        "preserved_under_arbitrary_encoding": "Not preserved under arbitrary circuit encoding: the property is bound to the use case's restricted representation (C4 UniformCircuitDomain fails).",
+        "preserved_under_S1_S2_natural_proofs_algebrization": "NOT preserved under S1 folklore oracle (`P^A = NP^A, PP^A ≠ P^A`), S2 Beigel 1994, natural proofs or algebrization (C7/C9; P1/P3/P10).",
+        "effects_that_travel_effect_terms_only": "Effect terms only travel (Fig 6 :30): UV space telescopes observe above a fixed sensitivity/magnitude threshold [A]",
+        "causes_that_do_NOT_travel": "Local mechanism/substrate vocabulary of \"Ultraviolet space telescopes\" does NOT travel; effects travel, causes do not (Fig 6 :30)."
+      },
+      "6_BANKED_WALL_OVERCOME": {
+        "status": "NOT OVERCOME",
+        "exact_wall_terms_checked": "< 1/2 half-width boundary at exact `2^(n−1)` (C1); non-relativization S1/S2 (C7/C9); C2 q1/q2 action law; C3/C6 multiplicity faithfulness; C8 TP",
+        "binding_wall": "NOT OVERCOME; exact failing term: C3 MultiplicityFaithful; Fig 8 :39 (null survey is not absence proof); C1 SignExact"
+      },
+      "7_PRICE": {
+        "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+        "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+        "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+        "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+        "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied"
+      },
+      "8_TYPED_LEAN_SHAPE_SPEC": {
+        "def": "def MyBond92_UV_astronomy_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∀ (C : Circuit signature n 1), UVSourceCount(U_C) = SharpSAT C → False (placeholder; uninhabited)",
+        "composition_target": "NonRelativizingSignPreservingUpperBond56 (uninhabited)",
+        "SUPPORT_x_REACHABILITY_x_NOVELTY": "1 x 0 x 1 = 0 ⇒ INERTNESS-UV_astronomy_02"
+      },
+      "9_FALSIFIER_AND_ROUND_TRIP": {
+        "exact_instance_or_pair": "sources below the detection threshold are unobserved, not zero-counted",
+        "Monty_Hall_fractional_coverage_search_only_B": "Y",
+        "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate",
+        "no_figure_line_governs_this_quantity": "no figure line governs UV-detection-limit tolerances (Ground Maintainer gap)"
+      }
+    },
+    "d1_bucket": "(iv) named absence / refusal",
+    "fig13_cell": "space+gradient",
+    "p1_p10": "P4/P6 fail; P1 fails (instrument lineage anchored to prior reading)",
+    "wall_overcome": "NOT OVERCOME; exact failing term: C3 MultiplicityFaithful; Fig 8 :39 (null survey is not absence proof); C1 SignExact",
+    "price": {
+      "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+      "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+      "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+      "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+      "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied",
+      "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate"
+    },
+    "d2_finite_ground": "Pinned exact finite ground over `half`, `plus`, `minus` at `n ≤ 8` (0 identity failures; additive error recorded separately in [precision]); finite survival is `SURVIVES-FINITE` only, never \"verified\".",
+    "d3_shadow_S1_S2": "Folklore-oracle shadow test FIRST: S1 `P^A = NP^A, PP^A ≠ P^A` (distinct from BGS 1975 `PP^A = P^A`), S2 Beigel 1994 `P^{NP^A} ⊄ PP^A`, PSPACE oracle `#P^A ⊆ FP^A`; Lemma 56.1 forces at least one non-relativizing component and C8 `TP` must survive every downstream quotient.",
+    "d4_guard_score": "Before unbundling: SUPPORT × REACHABILITY × NOVELTY = 1 × 0 × 1 = 0; after unbundling: 1 × 0 × 1 = 0; exact failing term = `C3 MultiplicityFaithful; Fig 8 :39 (null survey is not absence proof); C1 SignExact`; no filter hands down a verdict (Fig 9 :60).",
+    "d5_settlement": "No kernel receipt (`EXIT=0`, `[propext, Classical.choice, Quot.sound]`, `0 sorryAx`), no controlled finite-ground settlement of an asymptotic claim, and no opened imported theorem body; status `REFUTED-with-exact-term` is search-grade CANDIDATE only. `CROSSES = 0`.",
+    "status": "REFUTED-with-exact-term",
+    "unpaid_kernel_obligation": "polynomial-action exact UV-detection comparator with additive < 1 sign (C1/C2/C3)",
+    "constraint_ids": [
+      "C1",
+      "C3"
+    ]
+  },
+  {
+    "field": "X-ray astronomy",
+    "room": "C-watson-G37",
+    "track": "C-watson",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/X-ray_astronomy",
+    "oldid": "1391574409",
+    "use_case_title": "History of X-ray astronomy",
+    "subcases": [
+      "Observational platforms",
+      "X-ray astronomy detectors",
+      "Astrophysical sources of X-rays"
+    ],
+    "bond_name": "MyBond92_X_ray_astronomy_01",
+    "nine_slots": {
+      "1_FIELD_SUBSTRATE": {
+        "field": "X-ray astronomy",
+        "use_case": "History of X-ray astronomy",
+        "use_case_kind": "section topic",
+        "declared_closure": "closure(Gamma92_G37) [D]",
+        "fixed_tolerance_booked_refusals_A": "B1–B8 fixed in advance; refusal booked [A]; domain tolerance unpriced, never widened"
+      },
+      "2_ACTORS_CURRENCIES_ANCHOR": {
+        "actors": "X-ray astronomers, sounding-rocket/balloon/satellite observatories, grazing-incidence mirrors and detectors",
+        "currencies_separate_never_summed": {
+          "[bits]": "unpriced X-ray-observation description bits (C2)",
+          "[actions]": "unpriced photon/reduction steps (C2)",
+          "[count]": "integer count of detected photons, sources or observatory exposures (support-only)",
+          "[precision]": "additive < 1 at half 2^(n−1) required (C1); flux/energy tolerance fixed [A]",
+          "[other]": "effect-term provenance (Fig 6 :30); no bits-actions sum (Fig 12 :125)"
+        },
+        "anchor_pinned": {
+          "fig": "Fig 11 :43",
+          "quote": "The habitat is enumerated, never composed."
+        }
+      },
+      "3_EXISTENCE_VS_MULTIPLICITY": {
+        "OR_existence_currency": "existence of an X-ray source above a flux/significance threshold",
+        "exact_multiplicity_currency": "exact integer number of detected X-ray sources",
+        "exact_half_majority_boundary": "2^(n−1) exact majority half; X-ray flux and photon arrival times are continuous",
+        "OR_collapse_point": "exposure/count-rate averaging and detector-response deconvolution collapse source multiplicity (Lemma 82.2)"
+      },
+      "4_PROPOSED_FIX": {
+        "ordinary_refusable_term": "MyBond92_History_of_X_ray_astronomy",
+        "statement": "Every circuit C admits a finite X-ray survey whose exact integer source count equals #SAT(C) with non-relativizing content.",
+        "typed_bonds_between_atoms": "Typed bonds between atoms (Fig 12 :46; Operators :75): space/time/energy × spectrum/gradient/network with the declared bond; route recorded per Fig 13 :130; no priced count-preserving bond supplied",
+        "target_slot": "(A) #3SAT ∉ FP"
+      },
+      "5_WHY_THE_FIX_WORKED": {
+        "load_bearing_field_property": "X-ray astronomy advances by ordered sounding-rocket, balloon and satellite instrument lineages (Fig 11 :43)",
+        "preserved_under_arbitrary_encoding": "Not preserved under arbitrary circuit encoding: the property is bound to the use case's restricted representation (C4 UniformCircuitDomain fails).",
+        "preserved_under_S1_S2_natural_proofs_algebrization": "NOT preserved under S1 folklore oracle (`P^A = NP^A, PP^A ≠ P^A`), S2 Beigel 1994, natural proofs or algebrization (C7/C9; P1/P3/P10).",
+        "effects_that_travel_effect_terms_only": "Effect terms only travel (Fig 6 :30): X-ray astronomy advances by ordered sounding-rocket, balloon and satellite instrument lineages (Fig 11 :43)",
+        "causes_that_do_NOT_travel": "Local mechanism/substrate vocabulary of \"History of X-ray astronomy\" does NOT travel; effects travel, causes do not (Fig 6 :30)."
+      },
+      "6_BANKED_WALL_OVERCOME": {
+        "status": "NOT OVERCOME",
+        "exact_wall_terms_checked": "< 1/2 half-width boundary at exact `2^(n−1)` (C1); non-relativization S1/S2 (C7/C9); C2 q1/q2 action law; C3/C6 multiplicity faithfulness; C8 TP",
+        "binding_wall": "NOT OVERCOME; exact failing term: C1 SignExact; C3 MultiplicityFaithful (exposure/significance quotient); C7/C9"
+      },
+      "7_PRICE": {
+        "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+        "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+        "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+        "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+        "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied"
+      },
+      "8_TYPED_LEAN_SHAPE_SPEC": {
+        "def": "def MyBond92_X_ray_astronomy_01 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∀ (C : Circuit signature n 1), XRaySourceCount(X_C) = SharpSAT C → False (placeholder; uninhabited)",
+        "composition_target": "A-side granularity-1 lower-bound principle (uninhabited)",
+        "SUPPORT_x_REACHABILITY_x_NOVELTY": "1 x 0 x 1 = 0 ⇒ INERTNESS-X_ray_astronomy_01"
+      },
+      "9_FALSIFIER_AND_ROUND_TRIP": {
+        "exact_instance_or_pair": "two opposite-majority circuits yield X-ray surveys with identical source catalogues and spectra",
+        "Monty_Hall_fractional_coverage_search_only_B": "Y",
+        "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate",
+        "no_figure_line_governs_this_quantity": "no figure line governs detector-exposure tolerances (Ground Maintainer gap)"
+      }
+    },
+    "d1_bucket": "(ii) candidate lower-bound principle for A",
+    "fig13_cell": "space+gradient",
+    "p1_p10": "P4/P6 fail; P1 fails (instrument lineage anchored to prior reading)",
+    "wall_overcome": "NOT OVERCOME; exact failing term: C1 SignExact; C3 MultiplicityFaithful (exposure/significance quotient); C7/C9",
+    "price": {
+      "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+      "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+      "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+      "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+      "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied",
+      "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate"
+    },
+    "d2_finite_ground": "Pinned exact finite ground over `half`, `plus`, `minus` at `n ≤ 8` (0 identity failures; additive error recorded separately in [precision]); finite survival is `SURVIVES-FINITE` only, never \"verified\".",
+    "d3_shadow_S1_S2": "Folklore-oracle shadow test FIRST: S1 `P^A = NP^A, PP^A ≠ P^A` (distinct from BGS 1975 `PP^A = P^A`), S2 Beigel 1994 `P^{NP^A} ⊄ PP^A`, PSPACE oracle `#P^A ⊆ FP^A`; Lemma 56.1 forces at least one non-relativizing component and C8 `TP` must survive every downstream quotient.",
+    "d4_guard_score": "Before unbundling: SUPPORT × REACHABILITY × NOVELTY = 1 × 0 × 1 = 0; after unbundling: 1 × 0 × 1 = 0; exact failing term = `C1 SignExact; C3 MultiplicityFaithful (exposure/significance quotient); C7/C9`; no filter hands down a verdict (Fig 9 :60).",
+    "d5_settlement": "No kernel receipt (`EXIT=0`, `[propext, Classical.choice, Quot.sound]`, `0 sorryAx`), no controlled finite-ground settlement of an asymptotic claim, and no opened imported theorem body; status `REFUTED-with-exact-term` is search-grade CANDIDATE only. `CROSSES = 0`.",
+    "status": "REFUTED-with-exact-term",
+    "unpaid_kernel_obligation": "uniform poly-action non-relativizing circuit-to-X-ray-survey encoding at additive < 1 around 2^(n−1) (C1/C2/C7)",
+    "constraint_ids": [
+      "C1",
+      "C3"
+    ]
+  },
+  {
+    "field": "X-ray astronomy",
+    "room": "C-watson-G37",
+    "track": "C-watson",
+    "wikipedia_url": "https://en.wikipedia.org/wiki/X-ray_astronomy",
+    "oldid": "1391574409",
+    "use_case_title": "X-ray astronomy detectors",
+    "subcases": [
+      "Observational platforms",
+      "X-ray astronomy detectors",
+      "Astrophysical sources of X-rays"
+    ],
+    "bond_name": "MyBond92_X_ray_astronomy_02",
+    "nine_slots": {
+      "1_FIELD_SUBSTRATE": {
+        "field": "X-ray astronomy",
+        "use_case": "X-ray astronomy detectors",
+        "use_case_kind": "section topic (cross-link with UV astronomy instrument lineage; Fig 2 :40 pooled note)",
+        "declared_closure": "closure(Gamma92_G37) [D]",
+        "fixed_tolerance_booked_refusals_A": "B1–B8 fixed in advance; refusal booked [A]; domain tolerance unpriced, never widened"
+      },
+      "2_ACTORS_CURRENCIES_ANCHOR": {
+        "actors": "X-ray astronomers, sounding-rocket/balloon/satellite observatories, grazing-incidence mirrors and detectors",
+        "currencies_separate_never_summed": {
+          "[bits]": "unpriced X-ray-observation description bits (C2)",
+          "[actions]": "unpriced photon/reduction steps (C2)",
+          "[count]": "integer count of detected photons, sources or observatory exposures (support-only)",
+          "[precision]": "additive < 1 at half 2^(n−1) required (C1); flux/energy tolerance fixed [A]",
+          "[other]": "effect-term provenance (Fig 6 :30); no bits-actions sum (Fig 12 :125)"
+        },
+        "anchor_pinned": {
+          "fig": "Fig 9 :60",
+          "quote": "Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict."
+        }
+      },
+      "3_EXISTENCE_VS_MULTIPLICITY": {
+        "OR_existence_currency": "existence of an X-ray source above a flux/significance threshold",
+        "exact_multiplicity_currency": "exact integer number of detected X-ray sources",
+        "exact_half_majority_boundary": "2^(n−1) exact majority half; X-ray flux and photon arrival times are continuous",
+        "OR_collapse_point": "exposure/count-rate averaging and detector-response deconvolution collapse source multiplicity (Lemma 82.2)"
+      },
+      "4_PROPOSED_FIX": {
+        "ordinary_refusable_term": "MyBond92_X_ray_astronomy_detectors",
+        "statement": "Use a detector count rate or significance as an additive < 1 exact half comparator under hD.",
+        "typed_bonds_between_atoms": "Typed bonds between atoms (Fig 12 :46; Operators :75): space/time/energy × spectrum/gradient/network with the declared bond; route recorded per Fig 13 :130; no priced count-preserving bond supplied",
+        "target_slot": "(B) P=NP ⇒ PP=P or (iii) typed atom"
+      },
+      "5_WHY_THE_FIX_WORKED": {
+        "load_bearing_field_property": "X-ray detectors integrate continuous photon flux within a fixed energy/effective-area response [A]",
+        "preserved_under_arbitrary_encoding": "Not preserved under arbitrary circuit encoding: the property is bound to the use case's restricted representation (C4 UniformCircuitDomain fails).",
+        "preserved_under_S1_S2_natural_proofs_algebrization": "NOT preserved under S1 folklore oracle (`P^A = NP^A, PP^A ≠ P^A`), S2 Beigel 1994, natural proofs or algebrization (C7/C9; P1/P3/P10).",
+        "effects_that_travel_effect_terms_only": "Effect terms only travel (Fig 6 :30): X-ray detectors integrate continuous photon flux within a fixed energy/effective-area response [A]",
+        "causes_that_do_NOT_travel": "Local mechanism/substrate vocabulary of \"X-ray astronomy detectors\" does NOT travel; effects travel, causes do not (Fig 6 :30)."
+      },
+      "6_BANKED_WALL_OVERCOME": {
+        "status": "NOT OVERCOME",
+        "exact_wall_terms_checked": "< 1/2 half-width boundary at exact `2^(n−1)` (C1); non-relativization S1/S2 (C7/C9); C2 q1/q2 action law; C3/C6 multiplicity faithfulness; C8 TP",
+        "binding_wall": "NOT OVERCOME; exact failing term: C1 SignExact; C8 TP; C3"
+      },
+      "7_PRICE": {
+        "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+        "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+        "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+        "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+        "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied"
+      },
+      "8_TYPED_LEAN_SHAPE_SPEC": {
+        "def": "def MyBond92_X_ray_astronomy_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∀ (C : Circuit signature n 1), XRaySourceCount(X_C) = SharpSAT C → False (placeholder; uninhabited)",
+        "composition_target": "NonRelativizingSignPreservingUpperBond56 (uninhabited)",
+        "SUPPORT_x_REACHABILITY_x_NOVELTY": "1 x 0 x 1 = 0 ⇒ INERTNESS-X_ray_astronomy_02"
+      },
+      "9_FALSIFIER_AND_ROUND_TRIP": {
+        "exact_instance_or_pair": "detector response averaging destroys granularity-1 sign",
+        "Monty_Hall_fractional_coverage_search_only_B": "Y",
+        "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate",
+        "no_figure_line_governs_this_quantity": "no figure line governs detector-response tolerances (Ground Maintainer gap)"
+      }
+    },
+    "d1_bucket": "(iv) named absence / refusal",
+    "fig13_cell": "space+gradient",
+    "p1_p10": "P4/P6 fail; P1 fails (instrument lineage anchored to prior reading)",
+    "wall_overcome": "NOT OVERCOME; exact failing term: C1 SignExact; C8 TP; C3",
+    "price": {
+      "[actions]": "unpriced [actions]; no q1/q2-uniform polynomial action bound",
+      "[bits]": "unpriced [bits]; description cost separate from actions (Fig 12 :126)",
+      "[precision]": "additive < 1 at 2^(n−1) required (C1); unattained",
+      "[sign_collisions]_0_required_by_TP": "FAILS TP (sign_collisions > 0 in the general case); C8/P8 unpaid",
+      "q1_8d32_q2_2d8_bar_status": "FAILS q1/q2 bar (C2); no polynomial-action uniform transform supplied",
+      "round_trip_gap_R_T": "R_T unpriced [bits/actions/loss]; leave unpriced rather than estimate"
+    },
+    "d2_finite_ground": "Pinned exact finite ground over `half`, `plus`, `minus` at `n ≤ 8` (0 identity failures; additive error recorded separately in [precision]); finite survival is `SURVIVES-FINITE` only, never \"verified\".",
+    "d3_shadow_S1_S2": "Folklore-oracle shadow test FIRST: S1 `P^A = NP^A, PP^A ≠ P^A` (distinct from BGS 1975 `PP^A = P^A`), S2 Beigel 1994 `P^{NP^A} ⊄ PP^A`, PSPACE oracle `#P^A ⊆ FP^A`; Lemma 56.1 forces at least one non-relativizing component and C8 `TP` must survive every downstream quotient.",
+    "d4_guard_score": "Before unbundling: SUPPORT × REACHABILITY × NOVELTY = 1 × 0 × 1 = 0; after unbundling: 1 × 0 × 1 = 0; exact failing term = `C1 SignExact; C8 TP; C3`; no filter hands down a verdict (Fig 9 :60).",
+    "d5_settlement": "No kernel receipt (`EXIT=0`, `[propext, Classical.choice, Quot.sound]`, `0 sorryAx`), no controlled finite-ground settlement of an asymptotic claim, and no opened imported theorem body; status `REFUTED-with-exact-term` is search-grade CANDIDATE only. `CROSSES = 0`.",
+    "status": "REFUTED-with-exact-term",
+    "unpaid_kernel_obligation": "polynomial-action exact count-rate comparator with additive < 1 sign (C1/C2/C8)",
+    "constraint_ids": [
+      "C1",
+      "C3"
+    ]
+  }
+]
