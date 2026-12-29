@@ -62,6 +62,7 @@ Extensive finite-ground and cross-domain work has mapped what such a principle c
 | `FrontierTierC49.lean` — published `PP ⊆ NP^{C_=P}` | **PROVED** | 9 theorems: majority-decision inclusion, exact tie detection, equivalence of the deterministic threshold step |
 | `hAbs`, `hPP`, `ExactEqualityFromCode56`, `thresholdComparisonEQ49` | **OPEN** | Uninhabited; oracle-separable; not assumed as axioms |
 | Cross-domain search (algorithms, biology, chemistry, physics, geometry, logic) | **MAPPED, NO CROSSING** | Exact finite counterexamples and shadow-world obstructions recorded in `papers/` |
+| Research-field taxonomy & exhaustive 3-track traversal (`papers/research_field_taxonomy_89.md`, `papers/taxonomy_traversal_partition_90.json`, `papers/watson_track{A,B,C}_*.md`) | **EXHAUSTED, NO CROSSING** | 1,303/1,303 curated fields Wikipedia-linked (99.2%) and traversed in 34 rooms by three separate protocols (Baker 8-step, Library of Babel, WATSON); monotone constraints `C1..C129`, 0 crossings, 20 OUTWARD import candidates booked; search-grade only, not kernel receipts |
 
 ## Historical corridor state (snapshot, Run 1760 — retained, NOT current status)
 
