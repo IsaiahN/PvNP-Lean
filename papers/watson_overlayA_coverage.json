@@ -4,8 +4,8 @@
   "priority_source": "papers/generative_worklist_94.json",
   "template_source": "papers/watson_mega_question_69.md §5+§6",
   "track": "A-baker",
-  "rooms": "A-baker-G01..A-baker-G04",
-  "count": 40,
+  "rooms": "A-baker-G01..A-baker-G08",
+  "count": 80,
   "entries": [
     {
       "term": "Coding theory",
@@ -1468,6 +1468,1482 @@
         "C4",
         "C81",
         "C87"
+      ]
+    },
+    {
+      "term": "Classical physics",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Classical_physics",
+      "use_cases": [
+        "Comparison with modern physics",
+        "Overview"
+      ],
+      "subcases": [
+        "Comparison to quantum physics",
+        "Analytical mechanics",
+        "Classical electromagnetism"
+      ],
+      "bonds": [
+        "MyBond92_Classical_physics_01",
+        "MyBond92_Classical_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-ClassicalRegimeCause81"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C35",
+        "C4",
+        "C81"
+      ]
+    },
+    {
+      "term": "Condensed matter physics",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Condensed_matter_physics",
+      "use_cases": [
+        "Phase transition",
+        "Symmetry breaking"
+      ],
+      "subcases": [
+        "Emergence",
+        "Electronic band structure",
+        "Scattering"
+      ],
+      "bonds": [
+        "MyBond92_Condensed_matter_physics_01",
+        "MyBond92_Condensed_matter_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Symmetry breaking"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C4",
+        "C64",
+        "C65",
+        "C69",
+        "C72",
+        "C73",
+        "C74",
+        "C8"
+      ]
+    },
+    {
+      "term": "Cryogenics",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cryogenics",
+      "use_cases": [
+        "Detectors",
+        "Cryoelectronics"
+      ],
+      "subcases": [
+        "Cryogenic fluids",
+        "Cryosurgery",
+        "Cryobiology"
+      ],
+      "bonds": [
+        "MyBond92_Cryogenics_01",
+        "MyBond92_Cryogenics_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "OUT-OF-REACH",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C2",
+        "C4",
+        "C80",
+        "C87"
+      ]
+    },
+    {
+      "term": "Digital physics",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Digital_physics",
+      "use_cases": [
+        "Cellular-automaton models",
+        "Finite information density"
+      ],
+      "subcases": [
+        "Aaronson's arguments",
+        "Bekenstein bound",
+        "Calculating Space"
+      ],
+      "bonds": [
+        "MyBond92_Digital_physics_01",
+        "MyBond92_Digital_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-PhysicalDensityCause80"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C35",
+        "C40",
+        "C79",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Econophysics",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Econophysics",
+      "use_cases": [
+        "Statistical mechanics",
+        "Main results"
+      ],
+      "subcases": [
+        "Quantum finance",
+        "Statistical finance",
+        "Network theory"
+      ],
+      "bonds": [
+        "MyBond92_Econophysics_01",
+        "MyBond92_Econophysics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C19",
+        "C27",
+        "C28",
+        "C4",
+        "C65"
+      ]
+    },
+    {
+      "term": "Electricity",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electricity",
+      "use_cases": [
+        "Electric circuits",
+        "Electric potential"
+      ],
+      "subcases": [
+        "Electric power",
+        "Electric field",
+        "Electromagnets"
+      ],
+      "bonds": [
+        "MyBond92_Electricity_01",
+        "MyBond92_Electricity_02"
+      ],
+      "d1_buckets": [
+        "(iii) candidate importable atom / typed bond",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "TRANSLATABLE-IMPORT-PATH",
+        "INERTNESS-ElectricPotentialCause80"
+      ],
+      "translatable_import_paths": [
+        "Electric circuits"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C5",
+        "C80",
+        "C82"
+      ]
+    },
+    {
+      "term": "Electromagnetism",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electromagnetism",
+      "use_cases": [
+        "Electromagnetic fields in matter",
+        "Lorentz force"
+      ],
+      "subcases": [
+        "Electrostatics",
+        "Magnetostatics",
+        "Electrodynamics"
+      ],
+      "bonds": [
+        "MyBond92_Electromagnetism_01",
+        "MyBond92_Electromagnetism_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-FieldCause81"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C4",
+        "C80",
+        "C81",
+        "C82"
+      ]
+    },
+    {
+      "term": "Electrostatic",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electrostatics",
+      "use_cases": [
+        "Gauss's law",
+        "Poisson and Laplace equations"
+      ],
+      "subcases": [
+        "Coulomb's law",
+        "Electrostatic energy",
+        "Gaussian surface"
+      ],
+      "bonds": [
+        "MyBond92_Electrostatic_01",
+        "MyBond92_Electrostatic_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C7",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Elementary particle physics",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Particle_physics",
+      "use_cases": [
+        "Standard Model",
+        "Experimental laboratories"
+      ],
+      "subcases": [
+        "Quarks and leptons",
+        "Bosons",
+        "Higgs boson"
+      ],
+      "bonds": [
+        "MyBond92_Elementary_particle_physics_01",
+        "MyBond92_Elementary_particle_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C19",
+        "C64",
+        "C8",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Engineering physics",
+      "room": "A-baker-G05",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Engineering_physics",
+      "use_cases": [
+        "Expertise",
+        "Terminology"
+      ],
+      "subcases": [
+        "Physical design engineer",
+        "Materials engineering",
+        "Energy"
+      ],
+      "bonds": [
+        "MyBond92_Engineering_physics_01",
+        "MyBond92_Engineering_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-EngineeringTerminology19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C28",
+        "C4",
+        "C80",
+        "C87"
+      ]
+    },
+    {
+      "term": "Experimental physics",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Experimental_physics",
+      "use_cases": [
+        "Experimental techniques",
+        "Famous experiments"
+      ],
+      "subcases": [
+        "Current experiments",
+        "Method",
+        "Timelines"
+      ],
+      "bonds": [
+        "MyBond92_Experimental_physics_01",
+        "MyBond92_Experimental_physics_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-HistoricalEvidencePool19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C19",
+        "C2",
+        "C87"
+      ]
+    },
+    {
+      "term": "File dynamics",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/File_dynamics",
+      "use_cases": [
+        "Simple files",
+        "Scaling laws for anomalous files of independent particles"
+      ],
+      "subcases": [
+        "Heterogeneous files",
+        "Renewal, anomalous, heterogeneous files",
+        "Continuous-time Markov process"
+      ],
+      "bonds": [
+        "MyBond92_File_dynamics_01",
+        "MyBond92_File_dynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Scaling laws for anomalous files of independent particles"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C4",
+        "C79",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Flight dynamics",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Flight_dynamics",
+      "use_cases": [
+        "Aircraft",
+        "Spacecraft and satellites"
+      ],
+      "subcases": [
+        "Flight dynamics (fixed-wing aircraft)",
+        "Flight dynamics (spacecraft)",
+        "Control system"
+      ],
+      "bonds": [
+        "MyBond92_Flight_dynamics_01",
+        "MyBond92_Flight_dynamics_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "OUT-OF-REACH",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C5",
+        "C82",
+        "C87",
+        "C89"
+      ]
+    },
+    {
+      "term": "Fluid statics",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Hydrostatics",
+      "use_cases": [
+        "Pascal's contribution in hydrostatics",
+        "Capillary action"
+      ],
+      "subcases": [
+        "Hydrostatic equilibrium",
+        "Archimedes' Principle",
+        "Communicating vessels"
+      ],
+      "bonds": [
+        "MyBond92_Fluid_statics_01",
+        "MyBond92_Fluid_statics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C30",
+        "C35",
+        "C80",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Hydraulic engineering",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Hydraulic_engineering",
+      "use_cases": [
+        "Bernoulli's equation",
+        "Fundamental principles"
+      ],
+      "subcases": [
+        "Laminar flow and turbulence",
+        "Viscous flow",
+        "Hydraulic structure"
+      ],
+      "bonds": [
+        "MyBond92_Hydraulic_engineering_01",
+        "MyBond92_Hydraulic_engineering_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-HydraulicSafetyCause80"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C80",
+        "C81",
+        "C84"
+      ]
+    },
+    {
+      "term": "Magnetism",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Magnetism",
+      "use_cases": [
+        "Magnetic domains",
+        "Ferromagnetism"
+      ],
+      "subcases": [
+        "Curie temperature",
+        "Antiferromagnetism",
+        "Magnetic force"
+      ],
+      "bonds": [
+        "MyBond92_Magnetism_01",
+        "MyBond92_Magnetism_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Ferromagnetism"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C147",
+        "C4",
+        "C65",
+        "C69",
+        "C72",
+        "C74",
+        "C81"
+      ]
+    },
+    {
+      "term": "Neurophysics",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Neurophysics",
+      "use_cases": [
+        "Recording techniques",
+        "Theories of consciousness"
+      ],
+      "subcases": [
+        "Action potential",
+        "Neuroimaging",
+        "Electrophysiology"
+      ],
+      "bonds": [
+        "MyBond92_Neurophysics_01",
+        "MyBond92_Neurophysics_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "OUT-OF-REACH",
+        "INERTNESS-NeuralCorrelateCause19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C28",
+        "C84",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Quantum acoustics",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_acoustics",
+      "use_cases": [
+        "Surface Acoustic Wave",
+        "Phonon"
+      ],
+      "subcases": [
+        "Coherent state",
+        "Fock states",
+        "Quantum tomography"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_acoustics_01",
+        "MyBond92_Quantum_acoustics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Phonon"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C5",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum biology",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_biology",
+      "use_cases": [
+        "Energy transfer",
+        "Information encoding"
+      ],
+      "subcases": [
+        "Photosynthesis",
+        "Magnetoreception",
+        "Enzyme catalysis"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_biology_01",
+        "MyBond92_Quantum_biology_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Information encoding"
+      ],
+      "constraint_ids": [
+        "C13",
+        "C130",
+        "C2",
+        "C4",
+        "C81",
+        "C84",
+        "C87"
+      ]
+    },
+    {
+      "term": "Quantum chemistry",
+      "room": "A-baker-G06",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_chemistry",
+      "use_cases": [
+        "Density functional theory",
+        "Molecular orbital theory"
+      ],
+      "subcases": [
+        "Valence bond theory",
+        "Born–Oppenheimer approximation",
+        "Chemical dynamics"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_chemistry_01",
+        "MyBond92_Quantum_chemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Molecular orbital theory"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C7",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum chromodynamics",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_chromodynamics",
+      "use_cases": [
+        "Lattice QCD",
+        "Area law and confinement"
+      ],
+      "subcases": [
+        "Perturbative QCD",
+        "Symmetry groups",
+        "QCD sum rules"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_chromodynamics_01",
+        "MyBond92_Quantum_chromodynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-ConfinementCause81"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C35",
+        "C4",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum computing",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_computing",
+      "use_cases": [
+        "Search problems",
+        "Quantum supremacy"
+      ],
+      "subcases": [
+        "Grover's algorithm",
+        "Quantum complexity theory",
+        "Noisy intermediate-scale quantum computing"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_computing_01",
+        "MyBond92_Quantum_computing_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(ii) candidate lower-bound principle for A"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C1",
+        "C130",
+        "C19",
+        "C2",
+        "C4",
+        "C7"
+      ]
+    },
+    {
+      "term": "Quantum electrodynamics",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_electrodynamics",
+      "use_cases": [
+        "Feynman diagrams",
+        "Renormalizability"
+      ],
+      "subcases": [
+        "Probability amplitudes",
+        "Propagators",
+        "Mass renormalization"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_electrodynamics_01",
+        "MyBond92_Quantum_electrodynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-RenormalizationCause81"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C4",
+        "C7",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum information",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_information",
+      "use_cases": [
+        "Quantum error correction",
+        "Von Neumann entropy"
+      ],
+      "subcases": [
+        "Holevo's theorem",
+        "BB84",
+        "Quantum decoherence"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_information_01",
+        "MyBond92_Quantum_information_02"
+      ],
+      "d1_buckets": [
+        "(iii) candidate importable atom / typed bond",
+        "(ii) candidate lower-bound principle for A"
+      ],
+      "statuses": [
+        "TRANSLATABLE-IMPORT-PATH",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [
+        "Quantum error correction"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C5",
+        "C6",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum optics",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_optics",
+      "use_cases": [
+        "Concepts",
+        "Applications"
+      ],
+      "subcases": [
+        "Quantum electronics",
+        "Atom optics",
+        "Adiabatic quantum computation"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_optics_01",
+        "MyBond92_Quantum_optics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Applications"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C130",
+        "C2",
+        "C4",
+        "C87"
+      ]
+    },
+    {
+      "term": "Quantum physics",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+      "use_cases": [
+        "Uncertainty principle",
+        "Composite systems and entanglement"
+      ],
+      "subcases": [
+        "Quantum entanglement",
+        "Symmetries and conservation laws",
+        "Mathematical formulation of quantum mechanics"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_physics_01",
+        "MyBond92_Quantum_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Composite systems and entanglement"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C130",
+        "C2",
+        "C4",
+        "C5",
+        "C6",
+        "C81"
+      ]
+    },
+    {
+      "term": "Quantum technology",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_engineering",
+      "use_cases": [
+        "Secure communications",
+        "Sensors"
+      ],
+      "subcases": [
+        "Quantum key distribution",
+        "Quantum sensor",
+        "Quantum simulator"
+      ],
+      "bonds": [
+        "MyBond92_Quantum_technology_01",
+        "MyBond92_Quantum_technology_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C1",
+        "C10",
+        "C130",
+        "C2",
+        "C4",
+        "C87"
+      ]
+    },
+    {
+      "term": "Relativistic quantum mechanics",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Relativistic_quantum_mechanics",
+      "use_cases": [
+        "Klein–Gordon and Dirac equations for free particles",
+        "Quantum non-locality and relativistic locality"
+      ],
+      "subcases": [
+        "Spin and electromagnetically interacting particles",
+        "Representation theory of the Lorentz group",
+        "Lamb shift"
+      ],
+      "bonds": [
+        "MyBond92_Relativistic_quantum_mechanics_01",
+        "MyBond92_Relativistic_quantum_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C64",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Social physics",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Social_physics",
+      "use_cases": [
+        "Ising model and voter dynamics",
+        "Potts model and cultural dynamics"
+      ],
+      "subcases": [
+        "Examples",
+        "Recent work",
+        "Adolphe Quetelet"
+      ],
+      "bonds": [
+        "MyBond92_Social_physics_01",
+        "MyBond92_Social_physics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Potts model and cultural dynamics"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C27",
+        "C4",
+        "C8"
+      ]
+    },
+    {
+      "term": "Spintronics",
+      "room": "A-baker-G07",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Spintronics",
+      "use_cases": [
+        "Spintronic-logic",
+        "MRAM"
+      ],
+      "subcases": [
+        "Racetrack memory",
+        "Magnetic-tunnel transistor",
+        "Neuromorphic computing"
+      ],
+      "bonds": [
+        "MyBond92_Spintronics_01",
+        "MyBond92_Spintronics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "MRAM"
+      ],
+      "constraint_ids": [
+        "C1",
+        "C130",
+        "C2",
+        "C5",
+        "C80",
+        "C87"
+      ]
+    },
+    {
+      "term": "Statics",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Statics",
+      "use_cases": [
+        "Equilibrium equations",
+        "Varignon's theorem"
+      ],
+      "subcases": [
+        "Moment of inertia",
+        "Moment about a point",
+        "Comparative statics"
+      ],
+      "bonds": [
+        "MyBond92_Statics_01",
+        "MyBond92_Statics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Structural mechanics",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Structural_mechanics",
+      "use_cases": [
+        "Stiffness methods",
+        "Energy method"
+      ],
+      "subcases": [
+        "Direct stiffness method",
+        "Finite element method in structural mechanics",
+        "Buckling"
+      ],
+      "bonds": [
+        "MyBond92_Structural_mechanics_01",
+        "MyBond92_Structural_mechanics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C35",
+        "C4",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Thermodynamics",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Thermodynamics",
+      "use_cases": [
+        "Laws of thermodynamics",
+        "Second law"
+      ],
+      "subcases": [
+        "First law",
+        "Statistical mechanics",
+        "Potentials"
+      ],
+      "bonds": [
+        "MyBond92_Thermodynamics_01",
+        "MyBond92_Thermodynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Second law"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C35",
+        "C65",
+        "C69",
+        "C72",
+        "C74"
+      ]
+    },
+    {
+      "term": "Vehicle dynamics",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Vehicle_dynamics",
+      "use_cases": [
+        "Analysis and simulation",
+        "Suspension and steering"
+      ],
+      "subcases": [
+        "Aerodynamics",
+        "Distribution of mass",
+        "Tires"
+      ],
+      "bonds": [
+        "MyBond92_Vehicle_dynamics_01",
+        "MyBond92_Vehicle_dynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C2",
+        "C30",
+        "C35",
+        "C82",
+        "C87"
+      ]
+    },
+    {
+      "term": "Pharmacokinetics",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Pharmacokinetics",
+      "use_cases": [
+        "Compartmental analysis",
+        "Noncompartmental analysis"
+      ],
+      "subcases": [
+        "ADME",
+        "Bioavailability",
+        "Population pharmacokinetics"
+      ],
+      "bonds": [
+        "MyBond92_Pharmacokinetics_01",
+        "MyBond92_Pharmacokinetics_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C17",
+        "C4",
+        "C87"
+      ]
+    },
+    {
+      "term": "Complexity economics",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Complexity_economics",
+      "use_cases": [
+        "Economic complexity index",
+        "Models"
+      ],
+      "subcases": [
+        "Metrics for country fitness and product complexity",
+        "Agent-based computational economics",
+        "Testing"
+      ],
+      "bonds": [
+        "MyBond92_Complexity_economics_01",
+        "MyBond92_Complexity_economics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C131",
+        "C19",
+        "C27",
+        "C28",
+        "C30",
+        "C88"
+      ]
+    },
+    {
+      "term": "Computational fluid dynamics",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_fluid_dynamics",
+      "use_cases": [
+        "Finite volume method",
+        "Reynolds-averaged Navier–Stokes"
+      ],
+      "subcases": [
+        "Direct numerical simulation",
+        "Lattice Boltzmann method",
+        "Large eddy simulation"
+      ],
+      "bonds": [
+        "MyBond92_Computational_fluid_dynamics_01",
+        "MyBond92_Computational_fluid_dynamics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Reynolds-averaged Navier–Stokes"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C138",
+        "C27",
+        "C4",
+        "C5",
+        "C81"
+      ]
+    },
+    {
+      "term": "Ergodic theory",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ergodic_theory",
+      "use_cases": [
+        "Ergodic theorems",
+        "Probabilistic formulation: Birkhoff–Khinchin theorem"
+      ],
+      "subcases": [
+        "Mean ergodic theorem",
+        "Sojourn time",
+        "Ergodic flows on manifolds"
+      ],
+      "bonds": [
+        "MyBond92_Ergodic_theory_01",
+        "MyBond92_Ergodic_theory_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Probabilistic formulation: Birkhoff–Khinchin theorem"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C4",
+        "C50",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Mathematical chemistry",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mathematical_chemistry",
+      "use_cases": [
+        "Molecular descriptor",
+        "Chemical reaction network theory"
+      ],
+      "subcases": [
+        "Cheminformatics",
+        "Combinatorial chemistry",
+        "Random graph theory of gelation"
+      ],
+      "bonds": [
+        "MyBond92_Mathematical_chemistry_01",
+        "MyBond92_Mathematical_chemistry_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Chemical reaction network theory"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C28",
+        "C30",
+        "C4",
+        "C5",
+        "C81"
+      ]
+    },
+    {
+      "term": "Mathematical modelling of infectious diseases",
+      "room": "A-baker-G08",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mathematical_modelling_of_infectious_diseases",
+      "use_cases": [
+        "The SIR model",
+        "Epidemic Models on Networks"
+      ],
+      "subcases": [
+        "Basic reproduction number",
+        "Compartmental models in epidemiology",
+        "Mathematics of mass vaccination"
+      ],
+      "bonds": [
+        "MyBond92_Mathematical_modelling_of_infectious_diseases_01",
+        "MyBond92_Mathematical_modelling_of_infectious_diseases_02"
+      ],
+      "d1_buckets": [
+        "(iv) named absence / refusal",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Epidemic Models on Networks"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C4",
+        "C65",
+        "C72",
+        "C74"
       ]
     }
   ]
