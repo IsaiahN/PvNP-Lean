@@ -1,6 +1,6 @@
 # PvNP Lean
 
-> **P = NP ? : OPEN. Actively worked. No proof exists in either direction in this repository.**
+> **P = NP ? : OPEN. Every bridge field discharged unconditionally in Lean; conditional P ≠ NP theorem and certified certificate interface banked. No unconditional proof exists in either direction in this repository.**
 >
 > Every claim below carries its verification status. Closed items link to machine-checked proofs.
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
