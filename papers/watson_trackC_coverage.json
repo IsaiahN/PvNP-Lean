@@ -1,0 +1,3498 @@
+{
+  "track": "C-watson",
+  "protocol": "tether-watson (updated, taxonomy-seeded), MODE: grounded, records-only",
+  "source_taxonomy": "papers/research_field_taxonomy_89.md",
+  "partition": "papers/taxonomy_traversal_partition_90.json",
+  "file_pattern": "papers/watson_trackC_watson_01.md .. _10.md",
+  "total_labels": 363,
+  "total_rooms": 10,
+  "constraint_range": "C110..C129",
+  "constraint_ids_minted": [
+    "C110",
+    "C111",
+    "C112",
+    "C113",
+    "C114",
+    "C115",
+    "C116",
+    "C117",
+    "C118",
+    "C119",
+    "C120",
+    "C121",
+    "C122",
+    "C123",
+    "C124",
+    "C125",
+    "C126",
+    "C127",
+    "C128",
+    "C129"
+  ],
+  "outward_import_candidates": [
+    "Black holes",
+    "Combinatorics (outline)",
+    "Compilers",
+    "Computational complexity theory",
+    "Formal methods (Formal verification)",
+    "Game theory",
+    "Geostatistics",
+    "Mathematical optimization",
+    "Mathematical statistics",
+    "Mineralogy",
+    "Numerical analysis",
+    "Numerical simulations",
+    "Paleontology",
+    "Petrology",
+    "Policy analysis",
+    "Proof theory",
+    "Remote sensing",
+    "Statistical physics",
+    "Statistics",
+    "Type theory"
+  ],
+  "final_counts": {
+    "by_verdict": {
+      "CORROBORATES": 195,
+      "OUTWARD-CANDIDATE": 20,
+      "SILENT": 109,
+      "NO-LINE-GOVERNS": 19,
+      "CONFLICTS": 20
+    },
+    "by_cell": {
+      "energy+network": 70,
+      "space+spectrum": 71,
+      "time+spectrum": 107,
+      "space+gradient": 115
+    },
+    "by_family": {
+      "AF-08 POWER-DISTRIBUTION": 70,
+      "AF-01 NETWORK-ROUTING": 186,
+      "AF-19 FORMAL-GROUNDING": 44,
+      "AF-05 TEMPORAL-ORDERING": 47,
+      "AF-13 COUNTING-AND-MULTIPLICITY": 16
+    },
+    "by_room": [
+      {
+        "room": "C-watson-01",
+        "count": 40,
+        "verdicts": {
+          "CORROBORATES": 27,
+          "OUTWARD-CANDIDATE": 2,
+          "SILENT": 7,
+          "NO-LINE-GOVERNS": 2,
+          "CONFLICTS": 2
+        },
+        "constraints": [
+          "C110",
+          "C111"
+        ]
+      },
+      {
+        "room": "C-watson-02",
+        "count": 40,
+        "verdicts": {
+          "CORROBORATES": 21,
+          "OUTWARD-CANDIDATE": 2,
+          "SILENT": 13,
+          "CONFLICTS": 2,
+          "NO-LINE-GOVERNS": 2
+        },
+        "constraints": [
+          "C112",
+          "C113"
+        ]
+      },
+      {
+        "room": "C-watson-03",
+        "count": 40,
+        "verdicts": {
+          "CORROBORATES": 13,
+          "SILENT": 21,
+          "OUTWARD-CANDIDATE": 2,
+          "CONFLICTS": 2,
+          "NO-LINE-GOVERNS": 2
+        },
+        "constraints": [
+          "C114",
+          "C115"
+        ]
+      },
+      {
+        "room": "C-watson-04",
+        "count": 40,
+        "verdicts": {
+          "SILENT": 15,
+          "CORROBORATES": 19,
+          "NO-LINE-GOVERNS": 2,
+          "OUTWARD-CANDIDATE": 2,
+          "CONFLICTS": 2
+        },
+        "constraints": [
+          "C116",
+          "C117"
+        ]
+      },
+      {
+        "room": "C-watson-05",
+        "count": 40,
+        "verdicts": {
+          "SILENT": 8,
+          "CORROBORATES": 25,
+          "OUTWARD-CANDIDATE": 2,
+          "CONFLICTS": 3,
+          "NO-LINE-GOVERNS": 2
+        },
+        "constraints": [
+          "C118",
+          "C119"
+        ]
+      },
+      {
+        "room": "C-watson-06",
+        "count": 40,
+        "verdicts": {
+          "OUTWARD-CANDIDATE": 2,
+          "CORROBORATES": 24,
+          "SILENT": 9,
+          "CONFLICTS": 2,
+          "NO-LINE-GOVERNS": 3
+        },
+        "constraints": [
+          "C120",
+          "C121"
+        ]
+      },
+      {
+        "room": "C-watson-07",
+        "count": 40,
+        "verdicts": {
+          "CORROBORATES": 32,
+          "NO-LINE-GOVERNS": 2,
+          "CONFLICTS": 2,
+          "SILENT": 2,
+          "OUTWARD-CANDIDATE": 2
+        },
+        "constraints": [
+          "C122",
+          "C123"
+        ]
+      },
+      {
+        "room": "C-watson-08",
+        "count": 40,
+        "verdicts": {
+          "CORROBORATES": 23,
+          "SILENT": 11,
+          "NO-LINE-GOVERNS": 2,
+          "OUTWARD-CANDIDATE": 2,
+          "CONFLICTS": 2
+        },
+        "constraints": [
+          "C124",
+          "C125"
+        ]
+      },
+      {
+        "room": "C-watson-09",
+        "count": 40,
+        "verdicts": {
+          "SILENT": 23,
+          "CONFLICTS": 2,
+          "NO-LINE-GOVERNS": 2,
+          "OUTWARD-CANDIDATE": 2,
+          "CORROBORATES": 11
+        },
+        "constraints": [
+          "C126",
+          "C127"
+        ]
+      },
+      {
+        "room": "C-watson-10",
+        "count": 3,
+        "verdicts": {
+          "CONFLICTS": 1,
+          "OUTWARD-CANDIDATE": 2
+        },
+        "constraints": [
+          "C128",
+          "C129"
+        ]
+      }
+    ],
+    "crossings_claimed": 0,
+    "hAbs_hPP_reachability": 0,
+    "lean_builds": 0,
+    "existing_files_edited": 0
+  },
+  "labels": [
+    {
+      "label": "Logic in computer science",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Logic_in_computer_science"
+    },
+    {
+      "label": "Formal methods (Formal verification)",
+      "room": "C-watson-01",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Formal_methods"
+    },
+    {
+      "label": "Logic programming",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Logic_programming"
+    },
+    {
+      "label": "Multi-valued logic",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Many-valued_logic"
+    },
+    {
+      "label": "Fuzzy logic",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Fuzzy_logic"
+    },
+    {
+      "label": "Programming language semantics",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "DESIGN",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Semantics_(programming_languages)"
+    },
+    {
+      "label": "Type theory",
+      "room": "C-watson-01",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Type_theory"
+    },
+    {
+      "label": "Operating systems",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Operating_system"
+    },
+    {
+      "label": "Algorithms",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Algorithm"
+    },
+    {
+      "label": "Computational geometry",
+      "room": "C-watson-01",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Computational_geometry"
+    },
+    {
+      "label": "Parallel algorithms",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Parallel_algorithm"
+    },
+    {
+      "label": "Randomized algorithms",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Randomized_algorithm"
+    },
+    {
+      "label": "Artificial intelligence (outline)",
+      "room": "C-watson-01",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "energy+network",
+      "function": "DECIDE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+    },
+    {
+      "label": "Cognitive science",
+      "room": "C-watson-01",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Cognitive_science"
+    },
+    {
+      "label": "Automated reasoning",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Automated_reasoning"
+    },
+    {
+      "label": "Computer vision (outline)",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Computer_vision"
+    },
+    {
+      "label": "Machine learning",
+      "room": "C-watson-01",
+      "verdict": "CONFLICTS",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Machine_learning"
+    },
+    {
+      "label": "Support vector machine",
+      "room": "C-watson-01",
+      "verdict": "SILENT",
+      "cell": "energy+network",
+      "function": "CONNECT",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Support_vector_machine"
+    },
+    {
+      "label": "Natural language processing (Computational linguistics)",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Natural_language_processing"
+    },
+    {
+      "label": "Expert systems",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Expert_system"
+    },
+    {
+      "label": "Robotics (outline)",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Robotics"
+    },
+    {
+      "label": "Database",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Database"
+    },
+    {
+      "label": "Data science",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Data_science"
+    },
+    {
+      "label": "Data structures",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Data_structure"
+    },
+    {
+      "label": "Computer graphics",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Computer_graphics"
+    },
+    {
+      "label": "Image processing",
+      "room": "C-watson-01",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Digital_image_processing"
+    },
+    {
+      "label": "Scientific visualization",
+      "room": "C-watson-01",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Scientific_visualization"
+    },
+    {
+      "label": "Cloud computing",
+      "room": "C-watson-01",
+      "verdict": "SILENT",
+      "cell": "energy+network",
+      "function": "CONNECT",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Cloud_computing"
+    },
+    {
+      "label": "Ubiquitous computing",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Ubiquitous_computing"
+    },
+    {
+      "label": "Cryptanalysis",
+      "room": "C-watson-01",
+      "verdict": "CONFLICTS",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Cryptanalysis"
+    },
+    {
+      "label": "Fault-tolerant computing",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Fault_tolerance"
+    },
+    {
+      "label": "Information security",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "CONTROL",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Information_security"
+    },
+    {
+      "label": "Computing in mathematics, natural sciences, engineering, and medicine",
+      "room": "C-watson-01",
+      "verdict": "SILENT",
+      "cell": "energy+network",
+      "function": "PRESERVE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_science"
+    },
+    {
+      "label": "Algebraic (symbolic) computation",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computer_algebra"
+    },
+    {
+      "label": "Computational biology (bioinformatics)",
+      "room": "C-watson-01",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Computational_biology"
+    },
+    {
+      "label": "Computational chemistry",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_chemistry"
+    },
+    {
+      "label": "Computational mathematics",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_mathematics"
+    },
+    {
+      "label": "Computational neuroscience",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_neuroscience"
+    },
+    {
+      "label": "Computational number theory",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Computational_number_theory"
+    },
+    {
+      "label": "Computational physics",
+      "room": "C-watson-01",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_physics"
+    },
+    {
+      "label": "Computer-aided engineering",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "DESIGN",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computer-aided_engineering"
+    },
+    {
+      "label": "Finite element analysis",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Finite_element_method"
+    },
+    {
+      "label": "Numerical analysis",
+      "room": "C-watson-02",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Numerical_analysis"
+    },
+    {
+      "label": "Scientific computing (Computational science)",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_science"
+    },
+    {
+      "label": "Computing in social sciences, arts, humanities, and professions",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Digital_humanities"
+    },
+    {
+      "label": "Community informatics",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Community_informatics"
+    },
+    {
+      "label": "Computational economics",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "energy+network",
+      "function": "OPTIMIZE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_economics"
+    },
+    {
+      "label": "Computational finance",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "energy+network",
+      "function": "OPTIMIZE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_finance"
+    },
+    {
+      "label": "Computational sociology",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_sociology"
+    },
+    {
+      "label": "Digital humanities (Humanities computing)",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Digital_humanities"
+    },
+    {
+      "label": "History of computer hardware",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/History_of_computing_hardware"
+    },
+    {
+      "label": "History of computer science (outline)",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/History_of_computer_science"
+    },
+    {
+      "label": "Humanistic informatics",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Humanistic_informatics"
+    },
+    {
+      "label": "Databases (outline)",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Database"
+    },
+    {
+      "label": "Object databases",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Object_database"
+    },
+    {
+      "label": "Relational databases",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Relational_database"
+    },
+    {
+      "label": "Data management",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "energy+network",
+      "function": "OPTIMIZE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Data_management"
+    },
+    {
+      "label": "Data mining",
+      "room": "C-watson-02",
+      "verdict": "CONFLICTS",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Data_mining"
+    },
+    {
+      "label": "Information science (outline)",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_science"
+    },
+    {
+      "label": "Information management",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "OPTIMIZE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_management"
+    },
+    {
+      "label": "Information retrieval",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_retrieval"
+    },
+    {
+      "label": "Information system",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_system"
+    },
+    {
+      "label": "Information technology",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_technology"
+    },
+    {
+      "label": "Multimedia, hypermedia",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Multimedia"
+    },
+    {
+      "label": "Sound and music computing",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Sound_and_music_computing"
+    },
+    {
+      "label": "Human-computer interaction",
+      "room": "C-watson-02",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Human%E2%80%93computer_interaction"
+    },
+    {
+      "label": "Parallel computing",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Parallel_computing"
+    },
+    {
+      "label": "High-performance computing",
+      "room": "C-watson-02",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/High-performance_computing"
+    },
+    {
+      "label": "Computer program",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computer_program"
+    },
+    {
+      "label": "Computer programming",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computer_programming"
+    },
+    {
+      "label": "Programming languages",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "DESIGN",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Programming_language"
+    },
+    {
+      "label": "Compilers",
+      "room": "C-watson-02",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Compiler"
+    },
+    {
+      "label": "Programming paradigms",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Programming_paradigm"
+    },
+    {
+      "label": "Functional programming",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Functional_programming"
+    },
+    {
+      "label": "Imperative programming",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Imperative_programming"
+    },
+    {
+      "label": "Object-oriented programming",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Object-oriented_programming"
+    },
+    {
+      "label": "Program semantics",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Semantics_(programming_languages)"
+    },
+    {
+      "label": "Software engineering",
+      "room": "C-watson-02",
+      "verdict": "CONFLICTS",
+      "cell": "energy+network",
+      "function": "DESIGN",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Software_engineering"
+    },
+    {
+      "label": "Game Development",
+      "room": "C-watson-02",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "energy+network",
+      "function": "DESIGN",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Video_game_development"
+    },
+    {
+      "label": "Theoretical computer science",
+      "room": "C-watson-02",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Theoretical_computer_science"
+    },
+    {
+      "label": "Theory of computation",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Theory_of_computation"
+    },
+    {
+      "label": "Automata theory (Formal languages)",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Automata_theory"
+    },
+    {
+      "label": "Computability theory",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computability_theory"
+    },
+    {
+      "label": "Computational complexity theory",
+      "room": "C-watson-03",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Computational_complexity_theory"
+    },
+    {
+      "label": "Concurrency theory",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "COMPUTE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Concurrent_computing"
+    },
+    {
+      "label": "Mathematical logic",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Mathematical_logic"
+    },
+    {
+      "label": "Set theory",
+      "room": "C-watson-03",
+      "verdict": "CONFLICTS",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Set_theory"
+    },
+    {
+      "label": "Proof theory",
+      "room": "C-watson-03",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Proof_theory"
+    },
+    {
+      "label": "Model theory",
+      "room": "C-watson-03",
+      "verdict": "CONFLICTS",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Model_theory"
+    },
+    {
+      "label": "Recursion theory",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Computability_theory"
+    },
+    {
+      "label": "Modal logic",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Modal_logic"
+    },
+    {
+      "label": "Intuitionistic logic",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Intuitionistic_logic"
+    },
+    {
+      "label": "Philosophical logic",
+      "room": "C-watson-03",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Philosophical_logic"
+    },
+    {
+      "label": "Logical reasoning",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Logical_reasoning"
+    },
+    {
+      "label": "Deontic logic",
+      "room": "C-watson-03",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Deontic_logic"
+    },
+    {
+      "label": "Doxastic logic",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Doxastic_logic"
+    },
+    {
+      "label": "Mathematical logic and Foundations of mathematics",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Mathematical_logic"
+    },
+    {
+      "label": "Arithmetic",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Arithmetic"
+    },
+    {
+      "label": "Algebra (outline)",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Algebra"
+    },
+    {
+      "label": "Associative algebra",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Associative_algebra"
+    },
+    {
+      "label": "Category theory",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Category_theory"
+    },
+    {
+      "label": "Topos theory",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Topos"
+    },
+    {
+      "label": "Differential algebra",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Differential_algebra"
+    },
+    {
+      "label": "Field theory",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Field_theory"
+    },
+    {
+      "label": "Group theory",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Group_theory"
+    },
+    {
+      "label": "Group representation",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Group_representation"
+    },
+    {
+      "label": "Homological algebra",
+      "room": "C-watson-03",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Homological_algebra"
+    },
+    {
+      "label": "K-theory",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/K-theory"
+    },
+    {
+      "label": "Lattice theory (Order theory)",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Lattice_(order)"
+    },
+    {
+      "label": "Lie algebra",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Lie_algebra"
+    },
+    {
+      "label": "Linear algebra (Vector space)",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Linear_algebra"
+    },
+    {
+      "label": "Multilinear algebra",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Multilinear_algebra"
+    },
+    {
+      "label": "Non-associative algebra",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Non-associative_algebra"
+    },
+    {
+      "label": "Representation theory",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Representation_theory"
+    },
+    {
+      "label": "Ring theory",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Ring_theory"
+    },
+    {
+      "label": "Commutative algebra",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Commutative_algebra"
+    },
+    {
+      "label": "Noncommutative algebra",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Noncommutative_ring"
+    },
+    {
+      "label": "Universal algebra",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Universal_algebra"
+    },
+    {
+      "label": "Analysis",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Analysis"
+    },
+    {
+      "label": "Complex analysis",
+      "room": "C-watson-03",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Complex_analysis"
+    },
+    {
+      "label": "Functional analysis",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Functional_analysis"
+    },
+    {
+      "label": "Operator theory",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Operator_theory"
+    },
+    {
+      "label": "Non-standard analysis",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Nonstandard_analysis"
+    },
+    {
+      "label": "Ordinary differential equations",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Ordinary_differential_equation"
+    },
+    {
+      "label": "p-adic analysis",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/P-adic_analysis"
+    },
+    {
+      "label": "Partial differential equations",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Partial_differential_equation"
+    },
+    {
+      "label": "Real analysis",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Real_analysis"
+    },
+    {
+      "label": "Calculus (outline)",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Calculus"
+    },
+    {
+      "label": "Probability theory",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Probability_theory"
+    },
+    {
+      "label": "Measure theory",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Measure_(mathematics)"
+    },
+    {
+      "label": "Integral geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Integral_geometry"
+    },
+    {
+      "label": "Geometry (outline) and Topology",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "CONNECT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Geometry_&_Topology"
+    },
+    {
+      "label": "Affine geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Affine_geometry"
+    },
+    {
+      "label": "Algebraic geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Algebraic_geometry"
+    },
+    {
+      "label": "Algebraic topology",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "CONNECT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Algebraic_topology"
+    },
+    {
+      "label": "Convex geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Convex_geometry"
+    },
+    {
+      "label": "Differential topology",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "CONNECT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Differential_topology"
+    },
+    {
+      "label": "Discrete geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Discrete_geometry"
+    },
+    {
+      "label": "Finite geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Finite_geometry"
+    },
+    {
+      "label": "Galois geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Galois_geometry"
+    },
+    {
+      "label": "General topology",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "CONNECT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/General_topology"
+    },
+    {
+      "label": "Geometric topology",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "CONNECT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Geometric_topology"
+    },
+    {
+      "label": "Noncommutative geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Noncommutative_geometry"
+    },
+    {
+      "label": "Non-Euclidean geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Non-Euclidean_geometry"
+    },
+    {
+      "label": "Projective geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Projective_geometry"
+    },
+    {
+      "label": "Euclidean geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Euclidean_geometry"
+    },
+    {
+      "label": "Solid geometry",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Solid_geometry"
+    },
+    {
+      "label": "Trigonometry",
+      "room": "C-watson-04",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Trigonometry"
+    },
+    {
+      "label": "Number theory",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Number_theory"
+    },
+    {
+      "label": "Algebraic number theory",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Algebraic_number_theory"
+    },
+    {
+      "label": "Analytic number theory",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Analytic_number_theory"
+    },
+    {
+      "label": "Arithmetic combinatorics",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Arithmetic_combinatorics"
+    },
+    {
+      "label": "Geometric number theory",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Geometry_of_numbers"
+    },
+    {
+      "label": "Approximation theory",
+      "room": "C-watson-04",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Approximation_theory"
+    },
+    {
+      "label": "Combinatorics (outline)",
+      "room": "C-watson-04",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Combinatorics"
+    },
+    {
+      "label": "Fractal geometry",
+      "room": "C-watson-04",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Fractal"
+    },
+    {
+      "label": "Game theory",
+      "room": "C-watson-04",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "energy+network",
+      "function": "DECIDE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Game_theory"
+    },
+    {
+      "label": "Mathematical physics",
+      "room": "C-watson-04",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Mathematical_physics"
+    },
+    {
+      "label": "String theory",
+      "room": "C-watson-04",
+      "verdict": "CONFLICTS",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/String_theory"
+    },
+    {
+      "label": "Operations research",
+      "room": "C-watson-04",
+      "verdict": "CONFLICTS",
+      "cell": "energy+network",
+      "function": "OPTIMIZE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Operations_research"
+    },
+    {
+      "label": "Assignment problem",
+      "room": "C-watson-05",
+      "verdict": "SILENT",
+      "cell": "energy+network",
+      "function": "OPTIMIZE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Assignment_problem"
+    },
+    {
+      "label": "Decision analysis",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "DECIDE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Decision_analysis"
+    },
+    {
+      "label": "Dynamic programming",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "OPTIMIZE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Dynamic_programming"
+    },
+    {
+      "label": "Inventory theory",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "OPTIMIZE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Inventory_theory"
+    },
+    {
+      "label": "Linear programming",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "OPTIMIZE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Linear_programming"
+    },
+    {
+      "label": "Mathematical optimization",
+      "room": "C-watson-05",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "OPTIMIZE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Mathematical_optimization"
+    },
+    {
+      "label": "Optimal maintenance",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "PRESERVE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Optimal_maintenance"
+    },
+    {
+      "label": "Real options analysis",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "DECIDE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Real_options_valuation"
+    },
+    {
+      "label": "Scheduling",
+      "room": "C-watson-05",
+      "verdict": "SILENT",
+      "cell": "energy+network",
+      "function": "OPTIMIZE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Schedule"
+    },
+    {
+      "label": "Systems analysis",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "CONNECT",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Systems_analysis"
+    },
+    {
+      "label": "Actuarial science",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "DECIDE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Actuarial_science"
+    },
+    {
+      "label": "Demography",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Demography"
+    },
+    {
+      "label": "Mathematical statistics",
+      "room": "C-watson-05",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Mathematical_statistics"
+    },
+    {
+      "label": "Data visualization",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Data_and_information_visualization"
+    },
+    {
+      "label": "Computational statistics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Computational_statistics"
+    },
+    {
+      "label": "Regression (outline)",
+      "room": "C-watson-05",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Regression"
+    },
+    {
+      "label": "Simulation",
+      "room": "C-watson-05",
+      "verdict": "CONFLICTS",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Simulation"
+    },
+    {
+      "label": "Bootstrap (statistics)",
+      "room": "C-watson-05",
+      "verdict": "CONFLICTS",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Bootstrapping_(statistics)"
+    },
+    {
+      "label": "Design of experiments",
+      "room": "C-watson-05",
+      "verdict": "CONFLICTS",
+      "cell": "time+spectrum",
+      "function": "DESIGN",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Design_of_experiments"
+    },
+    {
+      "label": "Block design and Analysis of variance",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "DESIGN",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Block_design"
+    },
+    {
+      "label": "Response surface methodology",
+      "room": "C-watson-05",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Response_surface_methodology"
+    },
+    {
+      "label": "Sample Survey",
+      "room": "C-watson-05",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Sampling_(statistics)"
+    },
+    {
+      "label": "Sampling theory",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Sampling_theory"
+    },
+    {
+      "label": "Statistical modelling",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Statistical_model"
+    },
+    {
+      "label": "Biostatistics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Biostatistics"
+    },
+    {
+      "label": "Multivariate analysis",
+      "room": "C-watson-05",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Multivariate_statistics"
+    },
+    {
+      "label": "Structural equation model",
+      "room": "C-watson-05",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Structural_equation_modeling"
+    },
+    {
+      "label": "Time series",
+      "room": "C-watson-05",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Time_series"
+    },
+    {
+      "label": "Quality control",
+      "room": "C-watson-05",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "time+spectrum",
+      "function": "CONTROL",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Quality_control"
+    },
+    {
+      "label": "Statistical theory",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Statistical_theory"
+    },
+    {
+      "label": "Probability (outline)",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Probability"
+    },
+    {
+      "label": "Survey methodology",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Survey_methodology"
+    },
+    {
+      "label": "Aerodynamics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Aerodynamics"
+    },
+    {
+      "label": "Atmospheric physics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Atmospheric_physics"
+    },
+    {
+      "label": "Hydrodynamics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Fluid_dynamics"
+    },
+    {
+      "label": "Geodynamics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Geodynamics"
+    },
+    {
+      "label": "Stellar dynamics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Stellar_dynamics"
+    },
+    {
+      "label": "Biogeophysics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Biogeophysics"
+    },
+    {
+      "label": "Polymer physics",
+      "room": "C-watson-05",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Polymer_physics"
+    },
+    {
+      "label": "Soil physics",
+      "room": "C-watson-05",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Soil_physics"
+    },
+    {
+      "label": "Statistical physics",
+      "room": "C-watson-06",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Statistical_mechanics"
+    },
+    {
+      "label": "Surface physics",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Surface_science"
+    },
+    {
+      "label": "Atmospheric chemistry",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Atmospheric_chemistry"
+    },
+    {
+      "label": "Cheminformatics",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Cheminformatics"
+    },
+    {
+      "label": "Environmental chemistry",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Environmental_chemistry"
+    },
+    {
+      "label": "Polymer chemistry",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Polymer_chemistry"
+    },
+    {
+      "label": "Surface chemistry",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Surface_science"
+    },
+    {
+      "label": "Aerospace engineering",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "DESIGN",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Aerospace_engineering"
+    },
+    {
+      "label": "Aerospace physiology",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Aerospace_physiology"
+    },
+    {
+      "label": "Astronautics",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Astronautics"
+    },
+    {
+      "label": "Space colonization",
+      "room": "C-watson-06",
+      "verdict": "CONFLICTS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_colonization"
+    },
+    {
+      "label": "Space commercialization",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Commercial_use_of_space"
+    },
+    {
+      "label": "Space-based economy",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space-based_economy"
+    },
+    {
+      "label": "Space industry",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_industry"
+    },
+    {
+      "label": "Space tourism",
+      "room": "C-watson-06",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_tourism"
+    },
+    {
+      "label": "Space environment",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_environment"
+    },
+    {
+      "label": "Space food",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_food"
+    },
+    {
+      "label": "Space medicine",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "PRESERVE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_medicine"
+    },
+    {
+      "label": "Neuroscience in space",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Neuroscience_in_space"
+    },
+    {
+      "label": "Space religion",
+      "room": "C-watson-06",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Religion_in_space"
+    },
+    {
+      "label": "Space sex",
+      "room": "C-watson-06",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Sex_in_space"
+    },
+    {
+      "label": "Space survival",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Effect_of_spaceflight_on_the_human_body"
+    },
+    {
+      "label": "Space warfare",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "DECIDE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_warfare"
+    },
+    {
+      "label": "Space writing",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Writing_in_space"
+    },
+    {
+      "label": "Aeronautics",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Aeronautics"
+    },
+    {
+      "label": "Control engineering",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "CONTROL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Control_engineering"
+    },
+    {
+      "label": "Human spaceflight",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Human_spaceflight"
+    },
+    {
+      "label": "Robotic spacecraft",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Uncrewed_spacecraft"
+    },
+    {
+      "label": "Space technology",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_technology"
+    },
+    {
+      "label": "Space telescopes",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_telescope"
+    },
+    {
+      "label": "Space-based radar",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space-based_radar"
+    },
+    {
+      "label": "Spacecraft design",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "DESIGN",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Spacecraft_design"
+    },
+    {
+      "label": "Asteroid-impact avoidance",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Asteroid_impact_avoidance"
+    },
+    {
+      "label": "Astrobotany",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Astrobotany"
+    },
+    {
+      "label": "Theoretical astronomy",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Astrophysics"
+    },
+    {
+      "label": "Cosmology",
+      "room": "C-watson-06",
+      "verdict": "CONFLICTS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Cosmology"
+    },
+    {
+      "label": "Physical cosmology",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Physical_cosmology"
+    },
+    {
+      "label": "Micro-g environment research",
+      "room": "C-watson-06",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Weightlessness"
+    },
+    {
+      "label": "Remote sensing",
+      "room": "C-watson-06",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Remote_sensing"
+    },
+    {
+      "label": "Space archaeology",
+      "room": "C-watson-06",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Space_archaeology"
+    },
+    {
+      "label": "Space exploration",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_exploration"
+    },
+    {
+      "label": "Space law",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Space_law"
+    },
+    {
+      "label": "Astronomy (outline)",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Astronomy"
+    },
+    {
+      "label": "Archaeoastronomy",
+      "room": "C-watson-07",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Archaeoastronomy"
+    },
+    {
+      "label": "Astrometry",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Astrometry"
+    },
+    {
+      "label": "Amateur astronomy",
+      "room": "C-watson-07",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Amateur_astronomy"
+    },
+    {
+      "label": "Forensic astronomy",
+      "room": "C-watson-07",
+      "verdict": "CONFLICTS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Forensic_astronomy"
+    },
+    {
+      "label": "Extragalactic astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Extragalactic_astronomy"
+    },
+    {
+      "label": "Galactic astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Galactic_astronomy"
+    },
+    {
+      "label": "Observational astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Observational_astronomy"
+    },
+    {
+      "label": "Radio astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Radio_astronomy"
+    },
+    {
+      "label": "Microwave astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Radio_astronomy"
+    },
+    {
+      "label": "Submillimetre astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Submillimetre_astronomy"
+    },
+    {
+      "label": "Infrared astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Infrared_astronomy"
+    },
+    {
+      "label": "UV astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Ultraviolet_astronomy"
+    },
+    {
+      "label": "X-ray astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/X-ray_astronomy"
+    },
+    {
+      "label": "Gamma-ray astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Gamma-ray_astronomy"
+    },
+    {
+      "label": "Cosmic-ray astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Cosmic_ray"
+    },
+    {
+      "label": "Neutrino astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Neutrino_astronomy"
+    },
+    {
+      "label": "Gravitational wave astronomy",
+      "room": "C-watson-07",
+      "verdict": "CONFLICTS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Gravitational-wave_astronomy"
+    },
+    {
+      "label": "Stellar astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Astronomy"
+    },
+    {
+      "label": "Solar astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Sun"
+    },
+    {
+      "label": "Compact objects",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Compact_object"
+    },
+    {
+      "label": "Computational astrophysics",
+      "room": "C-watson-07",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Computational_astrophysics"
+    },
+    {
+      "label": "Gravitational astronomy",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Gravitational-wave_astronomy"
+    },
+    {
+      "label": "Black holes",
+      "room": "C-watson-07",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Black_hole"
+    },
+    {
+      "label": "Interstellar medium",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Interstellar_medium"
+    },
+    {
+      "label": "Numerical simulations",
+      "room": "C-watson-07",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Computer_simulation"
+    },
+    {
+      "label": "Galaxy formation and evolution",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "PREDICT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Galaxy_formation_and_evolution"
+    },
+    {
+      "label": "Magnetohydrodynamics",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Magnetohydrodynamics"
+    },
+    {
+      "label": "Star formation",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Star_formation"
+    },
+    {
+      "label": "Relativistic astrophysics",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Astrophysics"
+    },
+    {
+      "label": "Stellar astrophysics",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Astrophysics"
+    },
+    {
+      "label": "Helioseismology",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Helioseismology"
+    },
+    {
+      "label": "Solar physics",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Solar_physics"
+    },
+    {
+      "label": "Stellar evolution",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "PREDICT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Stellar_evolution"
+    },
+    {
+      "label": "Stellar nucleosynthesis",
+      "room": "C-watson-07",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "DESIGN",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Stellar_nucleosynthesis"
+    },
+    {
+      "label": "Atmospheric science",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Atmospheric_sciences"
+    },
+    {
+      "label": "Exoplanetology",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Exoplanet_orbital_and_physical_parameters"
+    },
+    {
+      "label": "Planetary formation",
+      "room": "C-watson-07",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Nebular_hypothesis"
+    },
+    {
+      "label": "Planetary rings",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Ring_system"
+    },
+    {
+      "label": "Magnetospheres",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Magnetosphere"
+    },
+    {
+      "label": "Planetary geology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Planetary_geology"
+    },
+    {
+      "label": "Planetary surfaces",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Planetary_surface"
+    },
+    {
+      "label": "Small Solar System bodies",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Small_Solar_System_body"
+    },
+    {
+      "label": "Chronology",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Chronology"
+    },
+    {
+      "label": "Edaphology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Edaphology"
+    },
+    {
+      "label": "Environmental science",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Environmental_science"
+    },
+    {
+      "label": "Gemology",
+      "room": "C-watson-08",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Gemology"
+    },
+    {
+      "label": "Atmospheric science / Meteorology (outline)",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "PREDICT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Atmospheric_sciences"
+    },
+    {
+      "label": "Edaphology / Pedology or Soil science",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Edaphology"
+    },
+    {
+      "label": "Geobiology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Geobiology"
+    },
+    {
+      "label": "Geology (outline) (Geomorphology, Mineralogy, Petrology, Sedimentology, Speleology, Tectonics, Volcanology)",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Geology"
+    },
+    {
+      "label": "Geostatistics",
+      "room": "C-watson-08",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Geostatistics"
+    },
+    {
+      "label": "Glaciology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Glaciology"
+    },
+    {
+      "label": "Hydrology (outline)/ Limnology / Hydrogeology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Hydrology"
+    },
+    {
+      "label": "Quaternary science",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Quaternary_science"
+    },
+    {
+      "label": "Geophysics (outline)",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Outline_of_geophysics"
+    },
+    {
+      "label": "Paleontology",
+      "room": "C-watson-08",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Paleontology"
+    },
+    {
+      "label": "Paleobiology",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Paleobiology"
+    },
+    {
+      "label": "Forensic geology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Forensic_geology"
+    },
+    {
+      "label": "Planetary science (alternatively, a part of space science)",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Planetary_science"
+    },
+    {
+      "label": "Seismology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Seismology"
+    },
+    {
+      "label": "Bioinformatics",
+      "room": "C-watson-08",
+      "verdict": "CONFLICTS",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Bioinformatics"
+    },
+    {
+      "label": "Developmental biology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "DESIGN",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Developmental_biology"
+    },
+    {
+      "label": "Embryology",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "MODEL",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Embryology"
+    },
+    {
+      "label": "Evolutionary biology",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Evolutionary_biology"
+    },
+    {
+      "label": "Evolution (outline)",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Evolution"
+    },
+    {
+      "label": "Limnology",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Limnology"
+    },
+    {
+      "label": "Hydrology (outline)",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Hydrology"
+    },
+    {
+      "label": "Polymer engineering",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "DESIGN",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Polymer_engineering"
+    },
+    {
+      "label": "Coastal engineering",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "DESIGN",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Coastal_engineering"
+    },
+    {
+      "label": "Environmental engineering",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "DESIGN",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Environmental_engineering"
+    },
+    {
+      "label": "Human performance technology",
+      "room": "C-watson-08",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Human_performance_technology"
+    },
+    {
+      "label": "Biomaterials",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Biomaterial"
+    },
+    {
+      "label": "Ceramic engineering",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "DESIGN",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Ceramic_engineering"
+    },
+    {
+      "label": "Crystallography",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MODEL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Crystallography"
+    },
+    {
+      "label": "Polymer science",
+      "room": "C-watson-08",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "TRANSFORM",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Polymer_science"
+    },
+    {
+      "label": "Neural engineering",
+      "room": "C-watson-08",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "DESIGN",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Neural_engineering"
+    },
+    {
+      "label": "Environmental management",
+      "room": "C-watson-08",
+      "verdict": "CONFLICTS",
+      "cell": "space+gradient",
+      "function": "PRESERVE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Environmental_resource_management"
+    },
+    {
+      "label": "Coastal management",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "OPTIMIZE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Coastal_management"
+    },
+    {
+      "label": "Land management",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "OPTIMIZE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Land_management"
+    },
+    {
+      "label": "Natural resource management",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "OPTIMIZE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Natural_resource_management"
+    },
+    {
+      "label": "Waste management",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "PRESERVE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Waste_management"
+    },
+    {
+      "label": "Environmental policy",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "CONTROL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Environmental_policy"
+    },
+    {
+      "label": "Silviculture",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "PRESERVE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Silviculture"
+    },
+    {
+      "label": "Sustainability studies",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "PRESERVE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Sustainability_studies"
+    },
+    {
+      "label": "Sustainable development",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "PRESERVE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Sustainable_development"
+    },
+    {
+      "label": "Citation analysis",
+      "room": "C-watson-09",
+      "verdict": "CONFLICTS",
+      "cell": "time+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Citation_analysis"
+    },
+    {
+      "label": "Informatics",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Informatics"
+    },
+    {
+      "label": "Information broker",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Data_broker"
+    },
+    {
+      "label": "Information literacy",
+      "room": "C-watson-09",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_literacy"
+    },
+    {
+      "label": "Information systems and technology",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_system"
+    },
+    {
+      "label": "Statistics",
+      "room": "C-watson-09",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "MEASURE",
+      "family": "AF-13 COUNTING-AND-MULTIPLICITY",
+      "url": "https://en.wikipedia.org/wiki/Statistics"
+    },
+    {
+      "label": "Cytology (outline)",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Cell_biology"
+    },
+    {
+      "label": "Health informatics/Clinical informatics",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "PRESERVE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Health_informatics"
+    },
+    {
+      "label": "Music therapy",
+      "room": "C-watson-09",
+      "verdict": "NO-LINE-GOVERNS",
+      "cell": "time+spectrum",
+      "function": "PRESERVE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Music_therapy"
+    },
+    {
+      "label": "Information",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "DECIDE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information"
+    },
+    {
+      "label": "Cyberwarfare",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "DECIDE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Cyberwarfare"
+    },
+    {
+      "label": "Policy analysis",
+      "room": "C-watson-09",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "time+spectrum",
+      "function": "CONTROL",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Policy_analysis"
+    },
+    {
+      "label": "Drug policy reform",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "CONTROL",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Drug_liberalization"
+    },
+    {
+      "label": "Economic history",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Economic_history"
+    },
+    {
+      "label": "Environmental economics",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+gradient",
+      "function": "OPTIMIZE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Environmental_economics"
+    },
+    {
+      "label": "Information economics",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "OPTIMIZE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_economics"
+    },
+    {
+      "label": "Social choice theory",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "energy+network",
+      "function": "DECIDE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Social_choice_theory"
+    },
+    {
+      "label": "Business analysis",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "time+spectrum",
+      "function": "OPTIMIZE",
+      "family": "AF-19 FORMAL-GROUNDING",
+      "url": "https://en.wikipedia.org/wiki/Business_analysis"
+    },
+    {
+      "label": "Labor history",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Labor_history"
+    },
+    {
+      "label": "Information technology (outline)",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "OPTIMIZE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_technology"
+    },
+    {
+      "label": "Information systems (Business informatics)",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "COMPUTE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Information_system"
+    },
+    {
+      "label": "Management information systems",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "CONNECT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Management_information_system"
+    },
+    {
+      "label": "Health informatics",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "space+spectrum",
+      "function": "PRESERVE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Health_informatics"
+    },
+    {
+      "label": "Political history",
+      "room": "C-watson-09",
+      "verdict": "SILENT",
+      "cell": "time+spectrum",
+      "function": "PREDICT",
+      "family": "AF-05 TEMPORAL-ORDERING",
+      "url": "https://en.wikipedia.org/wiki/Political_history"
+    },
+    {
+      "label": "Psephology",
+      "room": "C-watson-09",
+      "verdict": "CONFLICTS",
+      "cell": "energy+network",
+      "function": "DECIDE",
+      "family": "AF-08 POWER-DISTRIBUTION",
+      "url": "https://en.wikipedia.org/wiki/Psephology"
+    },
+    {
+      "label": "Climatology",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "PREDICT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Climate_science"
+    },
+    {
+      "label": "Palaeoclimatology",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "PREDICT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Paleoclimatology"
+    },
+    {
+      "label": "Geomorphology",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Geomorphology"
+    },
+    {
+      "label": "Geophysics",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Geophysics"
+    },
+    {
+      "label": "Hydrology/Hydrography",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Hydrology"
+    },
+    {
+      "label": "Oceanography",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "space+gradient",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Oceanography"
+    },
+    {
+      "label": "Lithology",
+      "room": "C-watson-09",
+      "verdict": "CORROBORATES",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Lithology"
+    },
+    {
+      "label": "Meteorology",
+      "room": "C-watson-10",
+      "verdict": "CONFLICTS",
+      "cell": "space+gradient",
+      "function": "PREDICT",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Meteorology"
+    },
+    {
+      "label": "Mineralogy",
+      "room": "C-watson-10",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Mineralogy"
+    },
+    {
+      "label": "Petrology",
+      "room": "C-watson-10",
+      "verdict": "OUTWARD-CANDIDATE",
+      "cell": "space+spectrum",
+      "function": "MEASURE",
+      "family": "AF-01 NETWORK-ROUTING",
+      "url": "https://en.wikipedia.org/wiki/Petrology"
+    }
+  ]
+}
