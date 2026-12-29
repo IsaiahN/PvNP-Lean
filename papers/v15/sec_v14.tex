@@ -1,0 +1,105 @@
+% sec_v14.tex - the conditional theorem and the certificate shape (FrontierTierC45-49), plain terminology
+\section{The conditional theorem and the certificate shape}
+\label{sec:conditional}
+
+This version adds the stratum the last month actually produced: a
+kernel-checked conditional proof of $\mathrm{P} \ne \mathrm{NP}$, and a
+complete characterization of the certificate shapes that would
+discharge it. Both are stated here in ordinary mathematical language.
+Costs are reported in two units that are never added together:
+description length (bits) and running steps. $\mathrm{PP}$ is the
+majority-acceptance class, $\#\mathrm{P}$ the class of counting
+functions, and $\mathrm{FP}$ the class of polynomial-time computable
+functions.
+
+\subsection{The conditional theorem}
+
+\begin{theorem}[conditional separation; FrontierTierC45]
+Assume (A) that $\#3\mathrm{SAT}$ is not computable in polynomial time,
+and (B) that $\mathrm{P} = \mathrm{NP}$ implies $\mathrm{PP} = \mathrm{P}$.
+Then $\mathrm{P} \ne \mathrm{NP}$ for the standard CNF encoding. The
+implication is kernel-checked; neither hypothesis is inhabited here,
+and no unconditional separation is claimed.
+\end{theorem}
+
+Hypothesis (A) is encoding-independent on the nose: it transfers
+verbatim to the permanent, by proved bridges between the two canonical
+complete counting problems, so either formulation may be used. The
+proof route is a chain of proved equivalences. The needed bridge is
+Arora--Barak Lemma 17.7 in uniform form, $\mathrm{PP} = \mathrm{P}$
+if and only if $\#\mathrm{P} = \mathrm{FP}$ over all encodings
+(kernel theorem, both directions). Substituting it reduces (B) to the
+single open leg, and that leg is in turn equivalent to the
+biconditional $\mathrm{P} = \mathrm{NP}$ if and only if
+$\mathrm{PP} = \mathrm{P}$, the return direction being unconditional.
+So the separation is reduced, with no other hypothesis in the
+conclusion, to (A) plus one implication between class equalities.
+
+\subsection{The certificate shape}
+
+\begin{definition}[exact certificate at fixed cost]
+For a fixed natural number $k$, the exact certificate shape at cost
+$k$ is the statement that the exact counting function $\#\mathrm{SAT}$
+is computable within degree at most $k$ in time and space.
+\end{definition}
+
+The kernel proves this shape is exactly calibrated: some fixed cost
+$k$ admits an exact certificate if and only if
+$\#\mathrm{P} = \mathrm{FP}$ (in effect terms), and any fixed cost
+already implies $\mathrm{PP} = \mathrm{P}$ through Lemma 17.7. The
+half-certificate variant (a threshold decider for $q \le f(a)$ together
+with an explicit tie decider for exact equality, under a polynomial
+length bound) is equivalent to $\mathrm{PP} = \mathrm{P}$ in the same
+uniform sense, and an exact certificate erases to a half certificate.
+
+\begin{theorem}[uncosted shapes are trivial; FrontierTierC46]
+Erase the cost index. The uncosted exact and half shapes are both
+inhabited, by decide functions: exponential evaluation is permitted
+once cost and uniformity are dropped. Consequently every mathematical
+content of the costed shapes lies in the fixed cost index and the
+polynomial-time requirement. Describing the object is free; paying
+polynomial cost is the gap.
+\end{theorem}
+
+\begin{theorem}[shape substitution]
+Supplying hypothesis (A) together with an exact certificate at any
+fixed cost, or a half certificate with its tie certificate at any
+fixed cost, discharges hypothesis (B) outright (the certificate yields
+$\mathrm{PP} = \mathrm{P}$ constantly) and concludes
+$\mathrm{P} \ne \mathrm{NP}$ by the already-checked conditional proof
+term. No new assumption is introduced.
+\end{theorem}
+
+\subsection{The exact-equality route}
+
+A second, shorter route to the same conditional is now formalized.
+The inclusion $\mathrm{PP} \subseteq \mathrm{P}^{C_{=}\mathrm{P}}$
+(majority acceptance reducible to exact-equality queries) is proved,
+and the deterministic threshold step is equivalent to a stated
+comparison condition. An exact-equality decider at any fixed cost
+feeds the same substitution and concludes $\mathrm{P} \ne \mathrm{NP}$
+from (A). One published attribution was corrected en route: a claimed
+inclusion of this shape in the literature is not a theorem
+(Green 1993; Rothe), and the record now flags it wherever cited.
+
+\subsection{What remains open}
+
+The hypotheses are the content. (A) is not proved; no costed exact or
+half shape is inhabited; the uncosted shapes are inhabited trivially
+and say nothing. A single principle yielding both missing faces at
+once was attempted and refused (Room 88: any such principle carries a
+forced profile with three falsified and one compatible consequence,
+crossings zero). The conditional theorem and the shape
+characterizations are therefore exactly what their name says: the
+complete implication, checked, with its two premises named and open.
+No claim about $\mathrm{P}$ versus $\mathrm{NP}$ beyond that
+conditional appears anywhere in this work.
+
+\begin{scope}[the one-line state]
+The technical lineage is v1 to v14. The survey now contains a proved
+conditional separation with its hypotheses reduced to one counting
+absence and one class-equality implication; a complete characterization
+of the certificate shapes sufficient to discharge the implication; and
+the exact-equality route to the same point. Settlement still requires
+inhabiting one costed shape or proving the absence directly.
+\end{scope}
