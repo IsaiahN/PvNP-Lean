@@ -19,10 +19,10 @@ th { background: #162033; }
 <div class="pvnp-banner" id="pvnp-banner">
   <span class="q">P = NP ?</span>
   <span class="a">OPEN - ACTIVELY WORKED</span>
-  <span class="spill progress">FRONTIER LINK: TIER B CLOSED (CTW IMPORT + G1-G4, MINT_153); TIER C BRIDGES CLOSED, ONLY #P NOT SUBSET FP EXTERNAL</span>
+  <span class="spill progress">FRONTIER LINK: TIER B CLOSED (CTW IMPORT + G1-G4, MINT_153); TIER C BRIDGES + LEMMA 17.7 + CERTIFICATE INTERFACE CERTIFIED (TIERC_47: 23 TRIO-ONLY THEOREMS); FINAL CONDITIONAL P vs NP SYNTHESIS; TWO EXTERNAL HYPOTHESES REMAIN</span>
 </div>
 <main class="pvnp-doc">
-<h1>Tier A / B / C Status (28 Dec 2026)</h1>
+<h1>Tier A / B / C Status (29 Dec 2026)</h1>
 <p><b>P vs NP: OPEN.</b> No proof exists in either direction in this repository.
 Every closed item below carries a kernel receipt: <code>EXIT=0</code>, 0 <code>sorryAx</code>,
 axioms <code>[propext, Classical.choice, Quot.sound]</code> only. The pinned done-when
@@ -64,11 +64,26 @@ sliderule or tolerance widened.</p>
 <tr><td>Unconditional <code>#P &#8849; FP</code> (<code>ValiantReceiptAbsence36</code>)</td><td>304,109-file cslib census: every <code>P_ne_NP</code> conditional or relativized; no unconditional counting lower bound</td><td class="external">EXTERNAL - BOOKED ABSENCE</td></tr>
 </table>
 
-<p><b>Boundary:</b> Tier B's NO at <code>n = 68</code> refutes the fixed-<code>Dfun89</code>
-sampled-window route only; Tier C's booked absence is relative to the declared
-<code>closure(&Gamma;)</code>. Neither is a P vs NP result, and no claim of P=NP or
-P&#8800;NP is made. Automations paused. Full journal: <code>REMAINING_TASKS.md</code> (edit-only,
-outside the repo); derivation history: <a href="record.html">record</a>;
+<h2>Final conditional synthesis and certificate interface (29 Dec 2026)</h2>
+<p><span class="closed">ALL BRIDGE FIELDS DISCHARGED UNCONDITIONALLY</span>. Every item below is
+kernel-certified: <code>EXIT=0</code>, 0 <code>sorryAx</code>, axioms
+<code>[propext, Classical.choice, Quot.sound]</code> only.</p>
+<table>
+<tr><th>Piece</th><th>Receipt</th><th>Verdict</th></tr>
+<tr><td>Arora–Barak Lemma 17.7 <code>PP = P &#8660; #P = FP</code> (binary search + easy direction)</td><td><code>tierc_42</code> (<code>50d8329c</code>), <code>tierc_43</code> (<code>e6417d03</code>), unified in <code>tierc_45</code></td><td class="closed">CLOSED</td></tr>
+<tr><td>Final synthesis by name: <code>p_vs_NP_conditional45 (hAbs) (hPP) : P encCNF &#8800; NP encCNF</code>, with <code>missing_iff_PEqNP_imp_PPEqP45</code></td><td><code>tierc_45</code> (<code>fe993b22</code>)</td><td class="closed">CLOSED (conditional on exactly two hypotheses)</td></tr>
+<tr><td>Executable certificate-shape interface: <code>ExactCertShape k &#8660; SharpPSubsetFP40</code>, <code>HalfCertShape k &#8660; PPEqP43 &#8660; SharpPEqFP43</code>, <code>TieCert</code>, <code>uncosted_shape_trivial</code>, <code>shape_substitution{,_exact,_half}</code>, uninhabited <code>CountLevelNegation67</code> / <code>NonRelativizingSignPreservingUpperBond56</code></td><td><code>lean/FrontierTierC46.lean</code>, <code>tierc_47</code> (<code>78b048ea</code>): 23/23 <code>#print axioms</code> strictly trio-only, 0 <code>sorryAx</code></td><td class="closed">CERTIFIED (no hypothesis inhabited)</td></tr>
+<tr><td><code>hAbs</code> = <code>ValiantReceiptAbsence36</code> (<code>#3SAT &#8713; FP</code>, equivalent to <code>#P &#8849; FP</code>)</td><td>304,109-file cslib census; weaker than P&#8800;NP (<code>P &#8800; NP &#8658; hAbs</code> proved); false relative to a PSPACE oracle</td><td class="external">EXTERNAL - UNINHABITED</td></tr>
+<tr><td><code>hPP</code> = <code>PEqNP40 &#8594; PPEqP43</code> (<code>P = NP &#8658; PP = P</code>, equivalent to <code>P = NP &#8658; #P = FP</code>)</td><td>oracle-separable: folklore oracle <code>P^A = NP^A, PP^A &#8800; P^A</code>; Beigel 1994 <code>P^{NP} &#8836; PP</code> relative to an oracle</td><td class="external">EXTERNAL - UNINHABITED</td></tr>
+<tr><td>Rooms 46–71 wall census (algorithm families, recursion schemes, program synthesis, symmetry, currency exchange, biology, thermodynamics, 105 analogue versions)</td><td><code>CROSSES = 0</code> in every room; <code>watson_70</code> P1–P10 powers of the missing principle; <code>watson_71</code> <code>VERSION-CROSSES = 0</code>, physics hunch defeated</td><td class="closed">MAPPED - NO CROSSING IN CLOSURE(&Gamma;)</td></tr>
+</table>
+<p><b>Honest boundary:</b> <code>hAbs</code> and <code>hPP</code> are each strictly weaker than
+<code>P &#8800; NP</code> alone, yet jointly equivalent to it over our proved lemmas. No
+unconditional P=NP or P&#8800;NP claim is made. Tier B's NO at <code>n = 68</code>
+refutes the fixed-<code>Dfun89</code> sampled-window route only; Tier C's booked absence is relative
+to the declared <code>closure(&Gamma;)</code>. Backstop automation active on terminal state.
+Full journal: <code>REMAINING_TASKS.md</code> (edit-only, outside the repo);
+derivation history: <a href="record.html">record</a>;
 status board: <a href="status.html">status.html</a>.</p>
 </main>
 </body>

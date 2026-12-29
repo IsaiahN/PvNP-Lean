@@ -6,7 +6,18 @@
 > Open items are priced, not held. This file is the glanceable status board; the full derivation
 > history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
 
-Last updated: 28 Dec 2026 — **Tier B frontier-link contribution CLOSED; Tier C definitional/bridging work CLOSED; only `#P ⊄ FP` remains external.** See the [Tier Status page](docs/TIER_STATUS.html) and the full derivation history in `record/TETHER_VPVNP_TRANSFER_RECORD.md`. The prior status board — banked through Run 1794; the summary paper at v12; threads T1-T10 etc. — is retained beneath it. The run count is owned by the generated status.html, regenerated on every sync — never by this header.
+Last updated: 29 Dec 2026 — **Tier B frontier-link contribution CLOSED; Tier C definitional/bridging work CLOSED; Arora–Barak Lemma 17.7 fully kernel-checked; the hypothesis-minimal conditional P vs NP theorem and the executable certificate-shape interface CERTIFIED (`tierc_47`, 23 trio-only theorems); all 105 analogue versions audited with zero crossings; exactly two external hypotheses remain (`#3SAT ∉ FP` and `P = NP ⇒ PP = P`).** See the [Tier Status page](docs/TIER_STATUS.html) and the full derivation history in `record/TETHER_VPVNP_TRANSFER_RECORD.md`. The prior status board — banked through Run 1794; the summary paper at v12; threads T1-T10 etc. — is retained beneath it. The run count is owned by the generated status.html, regenerated on every sync — never by this header.
+
+## Final conditional synthesis and certificate interface (29 Dec 2026) — kernel-certified
+
+Every bridge field of the pinned done-when is discharged unconditionally in Lean (`EXIT=0`, 0 `sorryAx`, axioms `[propext, Classical.choice, Quot.sound]` only). The final synthesis states the P vs NP theorem by name with an explicit proof term modulo **two named external hypotheses**:
+
+- **`p_vs_NP_conditional45 (hAbs) (hPP) : P encCNF ≠ NP encCNF`** (`tierc_45`, `fe993b22`), with `hAbs : ValiantReceiptAbsence36` (`#3SAT ∉ FP`, equivalent to `#P ⊄ FP`) and `hPP : PEqNP40 → PPEqP43` (`P = NP ⇒ PP = P`, kernel-equivalent to `P = NP ⇒ #P = FP`, `NP ⊆ P ⇒ PP ⊆ P`, and `MissingSharpCountToPNeNP40`). Together these two are equivalent to `P ≠ NP` over our proved lemmas.
+- **Arora–Barak Lemma 17.7 `PP = P ⇔ #P = FP`** fully proved in both directions (`tierc_42`, `50d8329c`; `tierc_43`, `e6417d03`); also `#P ⊆ FP ⇒ P = NP` and `P ≠ NP ⇒ #3SAT ∉ FP`.
+- **`FrontierTierC46.lean` CERTIFIED** (`tierc_47`, `78b048ea`; 23/23 `#print axioms` strictly the trio, 0 `sorryAx`): `ExactCertShape k ↔ ∃k ↔ SharpPSubsetFP40`; `TieCert` and `HalfCertShape k ↔ PPEqP43 ↔ SharpPEqFP43`; `uncosted_shape_trivial` (brute force inhabits the cost-free erasures — *named ≠ paid, spec ≠ receipt*); `shape_substitution{,_exact,_half}` into `p_vs_NP_conditional45`; and the explicitly uninhabited external import shapes `CountLevelNegation67`, `NonRelativizingSignPreservingUpperBond56`.
+- **Rooms 46–71** (`CROSSES = 0` throughout): exact finite-ground laws for counting algorithms, query families, traces, recursion schemes, symmetry (`watson_64`), currency exchange (`watson_66`), biology (`watson_68`), the cross-field mega-question (`watson_69`), the P1–P10/R1–R12 profile of the missing principle (`watson_70`), and all 105 earlier analogue versions (`watson_71`, `VERSION-CROSSES = 0`, physics hunch explicitly defeated). Full status in [docs/TIER_STATUS.html](docs/TIER_STATUS.html) and `REMAINING_TASKS.md` (edit-only, outside the repo).
+
+**P vs NP: OPEN.** No unconditional `P = NP` or `P ≠ NP` claim; no axiom beyond the trio; one genuinely new external theorem inhabiting `hAbs` or `hPP` (or proving `P ≠ NP` directly) would close the chain by substitution.
 
 ## The frontier-link programme (Tier A/B/C) — current
 
