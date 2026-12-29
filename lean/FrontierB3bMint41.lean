@@ -45,6 +45,7 @@
   No P=NP / P!=NP claim.
 -/
 import FrontierB3bMint33
+import Cslib.Foundations.Data.BitString
 import CslibFrontier.Computability.Circuit.Boolean.Threshold.ChenTalWang.LayerRecursion
 import CslibFrontier.Computability.Circuit.Boolean.Threshold.ChenTalWang.ListApproximation
 import CslibFrontier.Computability.Circuit.Boolean.Threshold.ChenTalWang.SubcubeAdvice
@@ -52,6 +53,7 @@ import CslibFrontier.Computability.Circuit.Boolean.Threshold.ChenTalWang.Subcube
 namespace FrontierB3bMint
 
 open Filter
+open Cslib Finset
 open Cslib.BitString
 
 namespace Mint41
@@ -128,14 +130,14 @@ theorem b4_synthesis {γ ε : ℝ}
     (they are what cslib proves); the whole-cube ∀x quantifier is NOT
     included.  Discharged below by direct cslib import. -/
 def RemainingField_SymmThresholdBits_subcube (δ : ℝ) : Prop :=
-  ∀ (C : ℝ), 0 < C →
+  ∀ (C : ℝ),
     ∀ᶠ n : ℕ in atTop, ∀ m : ℕ, (m : ℝ) ≤ C * (n : ℝ) ^ (5 / 2 - δ) →
       ∃ (Seed Advice : Type) (_ : Fintype Seed) (_ : Nonempty Seed) (_ : Fintype Advice)
         (P : Seed → Advice → Fin (m + 1) → MvPolynomial (Fin m) (ZMod 2)),
         (Fintype.card Seed : ℝ) ≤ 2 ^ ((n : ℝ) ^ (δ / 100)) ∧
         (Fintype.card Advice : ℝ) ≤ (n : ℝ) ^ (10 * Real.logb 2 n) ∧
         (∀ c a s, ((P c a s).totalDegree : ℝ) ≤ (n : ℝ) ^ (1 - δ / 6)) ∧
-        ∀ ρ : PartialAssignment (Fin m), (#ρ.free : ℝ) ≤ (n : ℝ) ^ (2 - δ / 2) →
+        ∀ ρ : PartialAssignment (Fin m), ((ρ.free).card : ℝ) ≤ (n : ℝ) ^ (2 - δ / 2) →
           ∃ adv : Seed → Advice, ∀ x : BitString m, ρ.Agrees x →
             (dens {c | ∃ s : Fin (m + 1), MvPolynomial.eval (fun i => bitVal (ZMod 2) (x i))
                 (P c (adv c) s) ≠ if weight x = s then 1 else 0} : ℝ) ≤
@@ -145,7 +147,7 @@ def RemainingField_SymmThresholdBits_subcube (δ : ℝ) : Prop :=
     Lemma 5.1 existential core (for 0<δ<4). -/
 theorem subcube_of_cslib {δ : ℝ} (hδ : 0 < δ) (hδ4 : δ < 4) :
     RemainingField_SymmThresholdBits_subcube δ := by
-  intro C hC
+  intro C
   exact eventually_exists_oneHotSum_listApprox hδ hδ4 C
 
 /-! ## Obstruction: whole-cube specialization fails -/
@@ -156,19 +158,16 @@ theorem free_empty_card (m : Nat) :
   rw [PartialAssignment.free_empty, Finset.card_univ, Fintype.card_fin]
 
 /-- OBSTRUCTION (quantifier mismatch, formalized): the cslib subcube
-    hypothesis at the empty assignment is `m ≤ n^{2-δ/2}`.  Hence any
-    specialization to the whole cube would require this arithmetic bound.
-    For `δ < 1` (so `5/2-δ > 2-δ/2`) the admissible range `m ≤ n^{5/2-δ}`
-    contains values exceeding `n^{2-δ/2}` for all large n, so the
-    empty subcube NEVER satisfies the free-coordinate hypothesis at
-    those m and the subcube theorem yields no whole-cube conclusion.
-    The whole-cube field (∀ᶠ m with no upper bound vs n) therefore
-    cannot be obtained by specialization. -/
+    hypothesis at the empty assignment is cast of the free-set card, which
+    is `m` itself; hence specialization to the whole cube would require
+    `m ≤ n^{2-δ/2}`.  For `δ < 1` (so `5/2-δ > 2-δ/2`) the admissible
+    range `m ≤ n^{5/2-δ}` contains values exceeding `n^{2-δ/2}` for all
+    large n, so the empty subcube NEVER satisfies the free-coordinate
+    hypothesis at those m and the subcube theorem yields no whole-cube
+    conclusion.  The whole-cube field (∀ᶠ m with no upper bound vs n)
+    therefore cannot be obtained by specialization. -/
 theorem empty_subcube_requires_bound (m : Nat) (n : Nat) (δ : ℝ) :
-    ((PartialAssignment.empty : PartialAssignment (Fin m)).free).card = m ∧
-    (((PartialAssignment.empty : PartialAssignment (Fin m)).free).card : ℝ) ≤
-      (n : ℝ) ^ (2 - δ / 2) ↔ (m : ℝ) ≤ (n : ℝ) ^ (2 - δ / 2) := by
-  refine ⟨free_empty_card m, ?_⟩
+    (((PartialAssignment.empty : PartialAssignment (Fin m)).free).card : ℝ) = (m : ℝ) := by
   rw [free_empty_card]
 
 /-- There are admissible m (= n^⌊·⌋ bounds) exceeding the free bound:
@@ -182,8 +181,9 @@ theorem admissible_m_exceeds_free {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
       ∃ m : ℕ, (m : ℝ) ≤ (n : ℝ) ^ (5 / 2 - δ) ∧
         (n : ℝ) ^ (2 - δ / 2) < (m : ℝ) := by
   have h1 : (2 : ℝ) - δ / 2 < 5 / 2 - δ := by linarith
-  have hGrow : ∀ᶠ X : ℝ in atTop, X ^ (2 - δ / 2) + 2 ≤ X ^ (5 / 2 - δ) :=
-    Real.eventually_rpow_add_const_le_rpow (by linarith)
+  have hGrow : ∀ᶠ X : ℝ in atTop, X ^ (2 - δ / 2) + 2 ≤ X ^ (5 / 2 - δ) := by
+    have h := Real.eventually_mul_rpow_add_le_rpow h1 (by linarith : (0 : ℝ) < 5 / 2 - δ) 1 2
+    exact h.mono fun X hX => by simpa using hX
   have h2 : ∀ᶠ n : ℕ in atTop, (n : ℝ) ^ (2 - δ / 2) + 2 ≤ (n : ℝ) ^ (5 / 2 - δ) :=
     tendsto_natCast_atTop_atTop.eventually hGrow
   refine h2.mono fun n hn => ?_
@@ -191,12 +191,10 @@ theorem admissible_m_exceeds_free {δ : ℝ} (hδ0 : 0 < δ) (hδ1 : δ < 1) :
   · have hnn : (0 : ℝ) ≤ (n : ℝ) ^ (5 / 2 - δ) :=
       Real.rpow_nonneg (by positivity) _
     exact Nat.floor_le hnn
-  · have hnn : (0 : ℝ) ≤ (n : ℝ) ^ (5 / 2 - δ) :=
-      Real.rpow_nonneg (by positivity) _
-    have hfloor : (Nat.floor ((n : ℝ) ^ (5 / 2 - δ)) : ℝ) + 1 ≥ (n : ℝ) ^ (5 / 2 - δ) :=
+  · have hfloor : (n : ℝ) ^ (5 / 2 - δ) < (Nat.floor ((n : ℝ) ^ (5 / 2 - δ)) : ℝ) + 1 :=
       Nat.lt_floor_add_one _
     have hfloor2 : (Nat.floor ((n : ℝ) ^ (5 / 2 - δ)) : ℝ) > (n : ℝ) ^ (2 - δ / 2) := by
-      linarith [hn]
+      linarith [hn, hfloor]
     exact hfloor2
 
 /-- Combining: for δ<1 the cslib hypothesis at the empty (whole-cube)
@@ -241,7 +239,7 @@ theorem verdict_partial {δ : ℝ} (hδ : 0 < δ) (hδ4 : δ < 4) :
         ((m : ℝ) ≤ (n : ℝ) ^ (2 - δ / 2) ∨
           ¬ (((PartialAssignment.empty : PartialAssignment (Fin m)).free).card : ℝ) ≤
             (n : ℝ) ^ (2 - δ / 2))) :=
-  ⟨subcube_of_cslib hδ hδ4, eventually_of_forall fun n m _ => by
+  ⟨subcube_of_cslib hδ hδ4, Filter.Eventually.of_forall fun n m _ => by
     by_cases h : (m : ℝ) ≤ (n : ℝ) ^ (2 - δ / 2)
     · exact Or.inl h
     · exact Or.inr (fun hle => h (by rwa [free_empty_card] at hle))⟩
