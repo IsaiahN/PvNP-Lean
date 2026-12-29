@@ -1,8 +1,8 @@
 {
   "stage": "STAGE-2 DEEP USE-CASE / IMPORT-TRANSLATION TRAVERSAL",
   "track": "C-watson",
-  "wave": "D01..D12 (waves 1 and 2)",
-  "count": 120,
+  "wave": "D01..D18 (waves 1-3)",
+  "count": 180,
   "fields": [
     {
       "term": "Actuarial science",
@@ -2791,6 +2791,1342 @@
         "C23",
         "C222",
         "C223"
+      ]
+    },
+    {
+      "term": "Scientific computing (Computational science)",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Predictive computational science",
+        "Methods and algorithms",
+        "Computer simulation",
+        "Computational model"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_science",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C6",
+        "C8",
+        "C23",
+        "C224"
+      ]
+    },
+    {
+      "term": "Social choice theory",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Arrow's impossibility theorem",
+        "Condorcet cycles",
+        "Social choice functions",
+        "Mechanism design"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Social_choice_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C224"
+      ]
+    },
+    {
+      "term": "Software engineering",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Requirements analysis",
+        "Testing",
+        "Program analysis",
+        "Agile software development"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Software_engineering",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C224"
+      ]
+    },
+    {
+      "term": "Support vector machine",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Hard-margin",
+        "Soft-margin",
+        "Kernel trick",
+        "Empirical risk minimization"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Support_vector_machine",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C8",
+        "C23",
+        "C224"
+      ]
+    },
+    {
+      "term": "Theoretical computer science",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Computational complexity theory",
+        "Automata theory",
+        "Coding theory",
+        "Information theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Theoretical_computer_science",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9",
+        "C12",
+        "C18",
+        "C22",
+        "C224"
+      ]
+    },
+    {
+      "term": "Ubiquitous computing",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Core concepts",
+        "Examples",
+        "Issues",
+        "Middleware"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ubiquitous_computing",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C224"
+      ]
+    },
+    {
+      "term": "Aerodynamics",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Conservation laws",
+        "Boundary layers",
+        "Turbulence",
+        "Computational fluid dynamics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aerodynamics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C8",
+        "C23",
+        "C224"
+      ]
+    },
+    {
+      "term": "Aeronautics",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Branches",
+        "Aeronautical engineering",
+        "Flight",
+        "Design process"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aeronautics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C7",
+        "C224"
+      ]
+    },
+    {
+      "term": "Aerospace engineering",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Overview",
+        "Elements",
+        "Orbital mechanics",
+        "Astrodynamics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aerospace_engineering",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C224"
+      ]
+    },
+    {
+      "term": "Aerospace physiology",
+      "room": "C-watson-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Effects of altitude",
+        "g-forces",
+        "Hypoxia (medical)",
+        "Barometric pressure"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aerospace_physiology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C7",
+        "C224"
+      ]
+    },
+    {
+      "term": "Affine geometry",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Systems of axioms",
+        "Affine transformations",
+        "Pappus' law",
+        "Ordered structure"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Affine_geometry",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C9",
+        "C225"
+      ]
+    },
+    {
+      "term": "Algebraic geometry",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Gröbner basis",
+        "Computational algebraic geometry",
+        "Cylindrical algebraic decomposition (CAD)",
+        "Zeros of simultaneous polynomials"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Algebraic_geometry",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C26",
+        "C27",
+        "C28",
+        "C225"
+      ]
+    },
+    {
+      "term": "Algebraic topology",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Homotopy groups",
+        "Homology",
+        "Method of algebraic invariants",
+        "Knot theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Algebraic_topology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C225"
+      ]
+    },
+    {
+      "term": "Amateur astronomy",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Objectives",
+        "Observing logs",
+        "Scientific research",
+        "Citizen science"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Amateur_astronomy",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C225"
+      ]
+    },
+    {
+      "term": "Archaeoastronomy",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Methodology",
+        "Green archaeoastronomy",
+        "Alignments",
+        "Recreating the ancient sky"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Archaeoastronomy",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C225"
+      ]
+    },
+    {
+      "term": "Asteroid-impact avoidance",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Impact probability calculation pattern",
+        "Collision avoidance strategies",
+        "Kinetic impact",
+        "Double Asteroid Redirection Test"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Asteroid_impact_avoidance",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C6",
+        "C7",
+        "C225"
+      ]
+    },
+    {
+      "term": "Astrobotany",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Extraterrestrial vegetation",
+        "Vegetation red edge",
+        "Growing plants in space",
+        "Biosignature"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Astrobotany",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C225"
+      ]
+    },
+    {
+      "term": "Astrometry",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Applications",
+        "Statistics",
+        "Interferometry",
+        "Star catalogue"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Astrometry",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C225"
+      ]
+    },
+    {
+      "term": "Astronautics",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Subdisciplines",
+        "Related fields of study",
+        "Spaceflight",
+        "Spacecraft"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Astronautics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C13",
+        "C225"
+      ]
+    },
+    {
+      "term": "Astronomy (outline)",
+      "room": "C-watson-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Observational astronomy",
+        "Astrometry and celestial mechanics",
+        "Cosmology",
+        "Astronomical object"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Astronomy",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C225"
+      ]
+    },
+    {
+      "term": "Atmospheric chemistry",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Trace gas composition",
+        "Modeling",
+        "Observation",
+        "Aeronomy"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Atmospheric_chemistry",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C226"
+      ]
+    },
+    {
+      "term": "Atmospheric physics",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Remote sensing",
+        "Radiation",
+        "Cloud physics",
+        "Atmospheric electricity"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Atmospheric_physics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C226"
+      ]
+    },
+    {
+      "term": "Atmospheric science",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Atmospheric dynamics",
+        "Atmospheric chemistry",
+        "Climatology",
+        "Geophysical fluid dynamics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Atmospheric_sciences",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C226"
+      ]
+    },
+    {
+      "term": "Atmospheric science / Meteorology (outline)",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Aeronomy",
+        "Atmospheres on other celestial bodies",
+        "Atmospheric physics",
+        "Climatology"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Atmospheric_sciences",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C226"
+      ]
+    },
+    {
+      "term": "Automata theory (Formal languages)",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Formal definition",
+        "Hierarchy in terms of powers",
+        "Category-theoretic models",
+        "Regular expression"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Automata_theory",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C22",
+        "C226"
+      ]
+    },
+    {
+      "term": "Biogeophysics",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Introduction",
+        "Geophysics",
+        "Electrical double layer",
+        "Geomicrobiology"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biogeophysics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C226"
+      ]
+    },
+    {
+      "term": "Bioinformatics",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Sequence analysis",
+        "Sequence assembly",
+        "Comparative genomics",
+        "Gene function prediction"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Bioinformatics",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C22",
+        "C23",
+        "C226"
+      ]
+    },
+    {
+      "term": "Biomaterials",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Self-assembly",
+        "Structural hierarchy",
+        "Host response",
+        "Biocompatibility"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biomaterial",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C226"
+      ]
+    },
+    {
+      "term": "Black holes",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "General relativity",
+        "Singular solutions in general relativity",
+        "Classification",
+        "Event Horizon Telescope"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Black_hole",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C226"
+      ]
+    },
+    {
+      "term": "Ceramic engineering",
+      "room": "C-watson-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "The sintering process",
+        "Strength of ceramics",
+        "Microstructural uniformity",
+        "Faber-Evans model"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ceramic_engineering",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C226"
+      ]
+    },
+    {
+      "term": "Cheminformatics",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Virtual libraries",
+        "Virtual screening",
+        "Quantitative structure-activity relationship (QSAR)",
+        "Combinatorial libraries"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cheminformatics",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C10",
+        "C27",
+        "C227"
+      ]
+    },
+    {
+      "term": "Climatology",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Climate data",
+        "Models",
+        "Climate classification",
+        "Köppen climate classification"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Climate_science",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C8",
+        "C23",
+        "C227"
+      ]
+    },
+    {
+      "term": "Coastal engineering",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Long and short waves",
+        "Sustainability and soft engineering",
+        "OpenFOAM",
+        "Morphodynamics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Coastal_engineering",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C7",
+        "C227"
+      ]
+    },
+    {
+      "term": "Coastal management",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Planning approaches",
+        "Managed retreat",
+        "Construction techniques",
+        "Integrated coastal zone management"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Coastal_management",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C13",
+        "C227"
+      ]
+    },
+    {
+      "term": "Community informatics",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Understanding communities",
+        "Community as a socio-spatial entity",
+        "Networks",
+        "Social network"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Community_informatics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C227"
+      ]
+    },
+    {
+      "term": "Compact objects",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Formation",
+        "White dwarfs",
+        "Neutron stars",
+        "Exotic stars"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Compact_object",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C7",
+        "C9",
+        "C227"
+      ]
+    },
+    {
+      "term": "Computational astrophysics",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Research",
+        "Tools",
+        "Numerical relativity",
+        "Magnetohydrodynamics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_astrophysics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C7",
+        "C8",
+        "C23",
+        "C227"
+      ]
+    },
+    {
+      "term": "Computational biology (bioinformatics)",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Data and modeling",
+        "Systems biology",
+        "Graph analytics",
+        "Unsupervised learning"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_biology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C227"
+      ]
+    },
+    {
+      "term": "Computational geometry",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Combinatorial computational geometry",
+        "Problem classes",
+        "Geometric query problems",
+        "Numerical computational geometry"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_geometry",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C10",
+        "C13",
+        "C27",
+        "C227"
+      ]
+    },
+    {
+      "term": "Computational mathematics",
+      "room": "C-watson-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Areas of computational mathematics",
+        "Computer algebra",
+        "Four color theorem",
+        "Proof assistant"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_mathematics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C13",
+        "C28",
+        "C227"
+      ]
+    },
+    {
+      "term": "Computer graphics",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Two-dimensional",
+        "Vector graphics",
+        "Generative machine-learning models",
+        "Computer animation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computer_graphics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C8",
+        "C23",
+        "C228"
+      ]
+    },
+    {
+      "term": "Computer vision (outline)",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Typical tasks",
+        "Machine vision",
+        "Autonomous vehicles",
+        "Deep learning"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computer_vision",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C228"
+      ]
+    },
+    {
+      "term": "Convex geometry",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Classification",
+        "Historical note",
+        "Convex set",
+        "Polytope"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Convex_geometry",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C9",
+        "C228"
+      ]
+    },
+    {
+      "term": "Cosmic-ray astronomy",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Composition",
+        "Energy distribution",
+        "Detection methods",
+        "Air shower (physics)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cosmic_ray",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C228"
+      ]
+    },
+    {
+      "term": "Cosmology",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Physical cosmology",
+        "Philosophy",
+        "Historical cosmologies",
+        "Universe"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cosmology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C7",
+        "C20",
+        "C228"
+      ]
+    },
+    {
+      "term": "Crystallography",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Methodology",
+        "X-ray crystallography",
+        "Crystal structure",
+        "Quasicrystal"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Crystallography",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C9",
+        "C10",
+        "C13",
+        "C27",
+        "C228"
+      ]
+    },
+    {
+      "term": "Cytology (outline)",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Techniques",
+        "Pathology",
+        "Cell theory",
+        "Homeostasis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cell_biology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C228"
+      ]
+    },
+    {
+      "term": "Data visualization",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Quantitative messages",
+        "Visual perception and data visualization",
+        "Anscombe's quartet",
+        "Exploratory data analysis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Data_and_information_visualization",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C228"
+      ]
+    },
+    {
+      "term": "Differential topology",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Description",
+        "Differential topology versus differential geometry",
+        "Morse theory",
+        "Smooth manifold"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Differential_topology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C228"
+      ]
+    },
+    {
+      "term": "Discrete geometry",
+      "room": "C-watson-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Polyhedra and polytopes",
+        "Packings, coverings and tilings",
+        "Lattices and discrete groups",
+        "Incidence structures"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Discrete_geometry",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C9",
+        "C10",
+        "C27",
+        "C228"
+      ]
+    },
+    {
+      "term": "Drug policy reform",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Policies",
+        "Cost of law enforcement",
+        "Demand curve",
+        "Harm reduction"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Drug_liberalization",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C7",
+        "C229"
+      ]
+    },
+    {
+      "term": "Edaphology",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Areas of study",
+        "Agricultural soil science",
+        "Environmental soil science",
+        "Soil morphology"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Edaphology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C229"
+      ]
+    },
+    {
+      "term": "Edaphology / Pedology or Soil science",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Industrialization and edaphology",
+        "Soil science",
+        "Pedology",
+        "Land use capability map"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Edaphology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C229"
+      ]
+    },
+    {
+      "term": "Environmental chemistry",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Contaminant",
+        "Environmental indicators",
+        "Methods",
+        "Analytical chemistry"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Environmental_chemistry",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C229"
+      ]
+    },
+    {
+      "term": "Environmental economics",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Market failure",
+        "Externality",
+        "Valuation",
+        "Pigovian tax"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Environmental_economics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C229"
+      ]
+    },
+    {
+      "term": "Environmental engineering",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Water supply and treatment",
+        "Wastewater treatment",
+        "Air pollution management",
+        "Environmental remediation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Environmental_engineering",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C229"
+      ]
+    },
+    {
+      "term": "Environmental management",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Significance",
+        "Stakeholders",
+        "Tools",
+        "Ecosystem services"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Environmental_resource_management",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C229"
+      ]
+    },
+    {
+      "term": "Environmental policy",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Policy approaches",
+        "Economic instruments",
+        "Policy analysis",
+        "Evaluation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Environmental_policy",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C229"
+      ]
+    },
+    {
+      "term": "Environmental science",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Components",
+        "Atmospheric sciences",
+        "Ecology",
+        "Regulations driving the studies"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Environmental_science",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C229"
+      ]
+    },
+    {
+      "term": "Euclidean geometry",
+      "room": "C-watson-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Axioms",
+        "Parallel postulate",
+        "Methods of proof",
+        "Axiomatic system"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Euclidean_geometry",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C7",
+        "C9",
+        "C229"
       ]
     }
   ]
