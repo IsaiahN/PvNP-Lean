@@ -40,6 +40,12 @@ For EVERY field, in priority order from `D01` onward:
 3. Verdict `TEMPLATE-IMPORT-TESTED` requires: >=2 fully bound candidate bonds + >=2 deeper subcases + D1-D5 test + explicit `IMPORT-TESTED` outcome for each bond. A field without this is NOT done.
 4. Do NOT skip fields already graded under Stage-2: their verified Wikipedia use cases are the ground for generation, starting at `D01` of each track.
 
+## Real counterparts, and workarounds when nothing supplies an inhabitant (user directive, 2026-12-29)
+
+Real solved problems with these exact shapes exist. For every candidate, check its real-world counterpart: does the counterpart have a real version of the problem shape, and was it really solved, by what named mechanism in what opened source? Solved counterparts whose effect terms translate back form the import candidate list (booked with source, price and falsifier); unsolved or refused counterparts are negative-carving data for the next sort. A counterpart never settles the verdict; the figures decide.
+
+When a candidate resembles the template shape but supplies no inhabitant for the searched query ("none supplies an inhabitant even though resembling the template shape as a candidate"), do not stop at the refusal. Ask how and why the counterpart got around needing it: existence instead of exact multiplicity, a substitute currency, cost moved to preprocessing, a restricted closure, a moved anchor, a coarser tolerance. Book the workaround as its own candidate bond with price and falsifier: it is rich information and a possible alternative import, and what it reveals goes onto the constraint ledger before re-sorting.
+
 ## Scope
 
 Applies to ALL 1,303 Stage-2 fields, restarted from field #1 in priority order: `A-baker-D01..35`, `B-babel-D01..59`, `C-watson-D01..37`. Verdict `TEMPLATE-IMPORT-TESTED` replaces `IMPORT-TESTED` when the generative minimum and full §5/§6 binding are present.
