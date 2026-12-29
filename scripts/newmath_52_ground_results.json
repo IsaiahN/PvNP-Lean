@@ -1,0 +1,2552 @@
+{
+  "budget": {
+    "max_n_dp": 7,
+    "max_cosets": 388000,
+    "max_split_edges": 3600000,
+    "max_exact_evaluations_n7": 24,
+    "max_circuit_gates": 60,
+    "max_circuit_desc_bits": 1000,
+    "max_n8_full_census_functions": 2,
+    "max_n8_cosets_scanned_per_function": 8000000,
+    "max_cover_blocks_k_n7": 12,
+    "max_cover_blocks_k": 9,
+    "max_cover_nodes_per_call": 300000,
+    "max_cover_secs_per_call": 180,
+    "wall_cap_secs": 900,
+    "identity_failures_allowed": 0,
+    "chain_violations_allowed": 0,
+    "description_and_actions_summed": false,
+    "tolerance_widened": false,
+    "P_vs_NP_claim": false
+  },
+  "status": "OK",
+  "budget_aborted": false,
+  "room": 52,
+  "closure": "closure(Gamma52) = closure(Gamma51) (HEAD 5524fffc: rooms 48/50/51 ground scripts/results/papers + in-repo TierC up to FrontierTierC45, pinned cslib rev 4e3058677529fddd9cbef66184387b976c00e4b0, finite 135-PDF shelf) + scripts/newmath_52_ground.py + scripts/newmath_52_ground_results.json + papers/watson_lambda_tiling_52.md. Outside closure(Gamma52): unclosed universe, compound of infinity.",
+  "imported_engine_crosscheck_n4": {
+    "functions": 10,
+    "cosets": 307,
+    "mismatches": 0
+  },
+  "lattices_n2_n7": {
+    "2": {
+      "cosets": 11,
+      "split_edges": 9,
+      "subspaces": 5
+    },
+    "3": {
+      "cosets": 51,
+      "split_edges": 77,
+      "subspaces": 16
+    },
+    "4": {
+      "cosets": 307,
+      "split_edges": 765,
+      "subspaces": 67
+    },
+    "5": {
+      "cosets": 2451,
+      "split_edges": 9517,
+      "subspaces": 374
+    },
+    "6": {
+      "cosets": 26387,
+      "split_edges": 154413,
+      "subspaces": 2825
+    },
+    "7": {
+      "cosets": 387987,
+      "split_edges": 3351149,
+      "subspaces": 29212
+    }
+  },
+  "n7_circuit_ground": {
+    "TRIBES_1": {
+      "n": 2,
+      "gate_count": 1,
+      "desc_bits_circuit": 8,
+      "sat_count": 1,
+      "zero_count": 3,
+      "minority_fiber": "ones",
+      "M_size": 1,
+      "D_Z": 1,
+      "D_F": 0,
+      "D_H": 1,
+      "B0": 2,
+      "B1": 1,
+      "B_M": 1,
+      "max_valid_M_block": 1,
+      "LB_min": 1,
+      "LB1": 2,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 2,
+      "U_syntax": 3,
+      "fiber_witness_labels": [
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H1"
+      ],
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 8,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 3,
+          "F": 1,
+          "H": 0
+        },
+        "1": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": true,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": true
+      }
+    },
+    "CNF_AND_1": {
+      "n": 2,
+      "gate_count": 1,
+      "desc_bits_circuit": 8,
+      "sat_count": 3,
+      "zero_count": 1,
+      "minority_fiber": "zeros",
+      "M_size": 1,
+      "D_Z": 0,
+      "D_F": 1,
+      "D_H": 1,
+      "B0": 1,
+      "B1": 2,
+      "B_M": 1,
+      "max_valid_M_block": 1,
+      "LB_min": 1,
+      "LB1": 2,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 2,
+      "U_syntax": 3,
+      "fiber_witness_labels": [
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H1"
+      ],
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 8,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 1,
+          "F": 3,
+          "H": 0
+        },
+        "1": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": true,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": true
+      }
+    },
+    "TRIBES_2": {
+      "n": 4,
+      "gate_count": 3,
+      "desc_bits_circuit": 27,
+      "sat_count": 7,
+      "zero_count": 9,
+      "minority_fiber": "ones",
+      "M_size": 7,
+      "D_Z": 2,
+      "D_F": 2,
+      "D_H": 3,
+      "B0": 4,
+      "B1": 4,
+      "B_M": 4,
+      "max_valid_M_block": 4,
+      "LB_min": 2,
+      "LB1": 3,
+      "tau_fiber": 3,
+      "tau_pair": 3,
+      "lambda_star": 4,
+      "U_syntax": 7,
+      "fiber_witness_labels": [
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 32,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 9,
+          "F": 7,
+          "H": 0
+        },
+        "1": {
+          "Z": 36,
+          "F": 21,
+          "H": 63
+        },
+        "2": {
+          "Z": 9,
+          "F": 2,
+          "H": 54
+        },
+        "3": {
+          "Z": 0,
+          "F": 0,
+          "H": 9
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": true
+      }
+    },
+    "CNF_AND_2": {
+      "n": 4,
+      "gate_count": 3,
+      "desc_bits_circuit": 27,
+      "sat_count": 9,
+      "zero_count": 7,
+      "minority_fiber": "zeros",
+      "M_size": 7,
+      "D_Z": 2,
+      "D_F": 2,
+      "D_H": 3,
+      "B0": 4,
+      "B1": 4,
+      "B_M": 4,
+      "max_valid_M_block": 4,
+      "LB_min": 2,
+      "LB1": 3,
+      "tau_fiber": 3,
+      "tau_pair": 3,
+      "lambda_star": 4,
+      "U_syntax": 7,
+      "fiber_witness_labels": [
+        "Z2",
+        "H2",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "Z2",
+        "H2",
+        "H1"
+      ],
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 32,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 7,
+          "F": 9,
+          "H": 0
+        },
+        "1": {
+          "Z": 21,
+          "F": 36,
+          "H": 63
+        },
+        "2": {
+          "Z": 2,
+          "F": 9,
+          "H": 54
+        },
+        "3": {
+          "Z": 0,
+          "F": 0,
+          "H": 9
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": true
+      }
+    },
+    "READONCE_4": {
+      "n": 4,
+      "gate_count": 3,
+      "desc_bits_circuit": 27,
+      "sat_count": 7,
+      "zero_count": 9,
+      "minority_fiber": "ones",
+      "M_size": 7,
+      "D_Z": 2,
+      "D_F": 2,
+      "D_H": 3,
+      "B0": 4,
+      "B1": 4,
+      "B_M": 4,
+      "max_valid_M_block": 4,
+      "LB_min": 2,
+      "LB1": 3,
+      "tau_fiber": 3,
+      "tau_pair": 3,
+      "lambda_star": 4,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 32,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 9,
+          "F": 7,
+          "H": 0
+        },
+        "1": {
+          "Z": 36,
+          "F": 21,
+          "H": 63
+        },
+        "2": {
+          "Z": 9,
+          "F": 2,
+          "H": 54
+        },
+        "3": {
+          "Z": 0,
+          "F": 0,
+          "H": 9
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "TRIBES_3": {
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 37,
+      "zero_count": 27,
+      "minority_fiber": "zeros",
+      "M_size": 27,
+      "D_Z": 3,
+      "D_F": 4,
+      "D_H": 4,
+      "B0": 8,
+      "B1": 16,
+      "B_M": 8,
+      "max_valid_M_block": 8,
+      "LB_min": 4,
+      "LB1": 4,
+      "tau_fiber": 6,
+      "tau_pair": 6,
+      "lambda_star": 9,
+      "U_syntax": 15,
+      "fiber_witness_labels": [
+        "H4",
+        "H4",
+        "H3",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H4",
+        "Z3",
+        "H3",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "act_SAT_decisions": 9,
+      "desc_bits_tree": 102,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 27,
+          "F": 37,
+          "H": 0
+        },
+        "1": {
+          "Z": 351,
+          "F": 666,
+          "H": 999
+        },
+        "2": {
+          "Z": 297,
+          "F": 1092,
+          "H": 3888
+        },
+        "3": {
+          "Z": 27,
+          "F": 117,
+          "H": 2943
+        },
+        "4": {
+          "Z": 0,
+          "F": 3,
+          "H": 81
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": true
+      }
+    },
+    "CNF_AND_3": {
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 27,
+      "zero_count": 37,
+      "minority_fiber": "ones",
+      "M_size": 27,
+      "D_Z": 4,
+      "D_F": 3,
+      "D_H": 4,
+      "B0": 16,
+      "B1": 8,
+      "B_M": 8,
+      "max_valid_M_block": 8,
+      "LB_min": 4,
+      "LB1": 4,
+      "tau_fiber": 6,
+      "tau_pair": 7,
+      "lambda_star": 9,
+      "U_syntax": 15,
+      "fiber_witness_labels": [
+        "H4",
+        "H4",
+        "H3",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H4",
+        "H3",
+        "H3",
+        "H3",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "act_SAT_decisions": 9,
+      "desc_bits_tree": 102,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 37,
+          "F": 27,
+          "H": 0
+        },
+        "1": {
+          "Z": 666,
+          "F": 351,
+          "H": 999
+        },
+        "2": {
+          "Z": 1092,
+          "F": 297,
+          "H": 3888
+        },
+        "3": {
+          "Z": 117,
+          "F": 27,
+          "H": 2943
+        },
+        "4": {
+          "Z": 3,
+          "F": 0,
+          "H": 81
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": true,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": true
+      }
+    },
+    "READONCE_6": {
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 21,
+      "zero_count": 43,
+      "minority_fiber": "ones",
+      "M_size": 21,
+      "D_Z": 4,
+      "D_F": 3,
+      "D_H": 4,
+      "B0": 16,
+      "B1": 8,
+      "B_M": 8,
+      "max_valid_M_block": 8,
+      "LB_min": 3,
+      "LB1": 3,
+      "tau_fiber": 5,
+      "tau_pair": 5,
+      "lambda_star": 8,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H4",
+        "H3",
+        "H3",
+        "H3",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H4",
+        "H3",
+        "H3",
+        "H3",
+        "H1"
+      ],
+      "act_SAT_decisions": 8,
+      "desc_bits_tree": 88,
+      "res_A_leaves": 0,
+      "H_leaves": 5,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 43,
+          "F": 21,
+          "H": 0
+        },
+        "1": {
+          "Z": 903,
+          "F": 210,
+          "H": 903
+        },
+        "2": {
+          "Z": 2030,
+          "F": 105,
+          "H": 3150
+        },
+        "3": {
+          "Z": 399,
+          "F": 6,
+          "H": 1860
+        },
+        "4": {
+          "Z": 10,
+          "F": 0,
+          "H": 27
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "AC0_DEPTH3_6": {
+      "n": 6,
+      "gate_count": 11,
+      "desc_bits_circuit": 135,
+      "sat_count": 10,
+      "zero_count": 54,
+      "minority_fiber": "ones",
+      "M_size": 10,
+      "D_Z": 4,
+      "D_F": 2,
+      "D_H": 3,
+      "B0": 16,
+      "B1": 4,
+      "B_M": 4,
+      "max_valid_M_block": 4,
+      "LB_min": 3,
+      "LB1": 4,
+      "tau_fiber": 3,
+      "tau_pair": 3,
+      "lambda_star": 7,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H3",
+        "H3",
+        "H2"
+      ],
+      "pair_witness_labels": [
+        "H3",
+        "H3",
+        "H2"
+      ],
+      "act_SAT_decisions": 7,
+      "desc_bits_tree": 68,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 54,
+          "F": 10,
+          "H": 0
+        },
+        "1": {
+          "Z": 1431,
+          "F": 45,
+          "H": 540
+        },
+        "2": {
+          "Z": 5184,
+          "F": 3,
+          "H": 1053
+        },
+        "3": {
+          "Z": 2619,
+          "F": 0,
+          "H": 162
+        },
+        "4": {
+          "Z": 108,
+          "F": 0,
+          "H": 0
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "AND_6": {
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 16,
+      "zero_count": 48,
+      "minority_fiber": "ones",
+      "M_size": 16,
+      "D_Z": 5,
+      "D_F": 4,
+      "D_H": 5,
+      "B0": 32,
+      "B1": 16,
+      "B_M": 16,
+      "max_valid_M_block": 16,
+      "LB_min": 1,
+      "LB1": 2,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 2,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H5"
+      ],
+      "pair_witness_labels": [
+        "H5"
+      ],
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 16,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 48,
+          "F": 16,
+          "H": 0
+        },
+        "1": {
+          "Z": 1128,
+          "F": 120,
+          "H": 768
+        },
+        "2": {
+          "Z": 3300,
+          "F": 140,
+          "H": 2880
+        },
+        "3": {
+          "Z": 1770,
+          "F": 30,
+          "H": 1680
+        },
+        "4": {
+          "Z": 183,
+          "F": 1,
+          "H": 180
+        },
+        "5": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "OR_6": {
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 48,
+      "zero_count": 16,
+      "minority_fiber": "zeros",
+      "M_size": 16,
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 5,
+      "B0": 16,
+      "B1": 32,
+      "B_M": 16,
+      "max_valid_M_block": 16,
+      "LB_min": 1,
+      "LB1": 2,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 2,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H5"
+      ],
+      "pair_witness_labels": [
+        "H5"
+      ],
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 16,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 16,
+          "F": 48,
+          "H": 0
+        },
+        "1": {
+          "Z": 120,
+          "F": 1128,
+          "H": 768
+        },
+        "2": {
+          "Z": 140,
+          "F": 3300,
+          "H": 2880
+        },
+        "3": {
+          "Z": 30,
+          "F": 1770,
+          "H": 1680
+        },
+        "4": {
+          "Z": 1,
+          "F": 183,
+          "H": 180
+        },
+        "5": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "PARITY_6": {
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 32,
+      "zero_count": 32,
+      "minority_fiber": "zeros",
+      "M_size": 32,
+      "D_Z": 5,
+      "D_F": 5,
+      "D_H": 6,
+      "B0": 32,
+      "B1": 32,
+      "B_M": 32,
+      "max_valid_M_block": 32,
+      "LB_min": 1,
+      "LB1": 1,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 1,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H6"
+      ],
+      "pair_witness_labels": [
+        "H6"
+      ],
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 8,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 32,
+          "F": 32,
+          "H": 0
+        },
+        "1": {
+          "Z": 496,
+          "F": 496,
+          "H": 1024
+        },
+        "2": {
+          "Z": 1240,
+          "F": 1240,
+          "H": 7936
+        },
+        "3": {
+          "Z": 620,
+          "F": 620,
+          "H": 9920
+        },
+        "4": {
+          "Z": 62,
+          "F": 62,
+          "H": 2480
+        },
+        "5": {
+          "Z": 1,
+          "F": 1,
+          "H": 124
+        },
+        "6": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": false,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "QUADRATIC_6": {
+      "n": 6,
+      "gate_count": 5,
+      "desc_bits_circuit": 53,
+      "sat_count": 28,
+      "zero_count": 36,
+      "minority_fiber": "ones",
+      "M_size": 28,
+      "D_Z": 3,
+      "D_F": 2,
+      "D_H": 5,
+      "B0": 16,
+      "B1": 16,
+      "B_M": 16,
+      "max_valid_M_block": 16,
+      "LB_min": 2,
+      "LB1": 3,
+      "tau_fiber": 3,
+      "tau_pair": 3,
+      "lambda_star": 4,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H5",
+        "H4",
+        "H3"
+      ],
+      "pair_witness_labels": [
+        "H5",
+        "H4",
+        "H3"
+      ],
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 44,
+      "res_A_leaves": 0,
+      "H_leaves": 3,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 36,
+          "F": 28,
+          "H": 0
+        },
+        "1": {
+          "Z": 630,
+          "F": 378,
+          "H": 1008
+        },
+        "2": {
+          "Z": 945,
+          "F": 315,
+          "H": 3780
+        },
+        "3": {
+          "Z": 135,
+          "F": 0,
+          "H": 5985
+        },
+        "4": {
+          "Z": 0,
+          "F": 0,
+          "H": 945
+        },
+        "5": {
+          "Z": 0,
+          "F": 0,
+          "H": 63
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "PARITY_AND_6": {
+      "n": 6,
+      "gate_count": 11,
+      "desc_bits_circuit": 135,
+      "sat_count": 33,
+      "zero_count": 31,
+      "minority_fiber": "zeros",
+      "M_size": 31,
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 5,
+      "B0": 16,
+      "B1": 32,
+      "B_M": 16,
+      "max_valid_M_block": 16,
+      "LB_min": 2,
+      "LB1": 2,
+      "tau_fiber": 5,
+      "tau_pair": 5,
+      "lambda_star": 6,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H5",
+        "H4",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H5",
+        "H4",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "act_SAT_decisions": 6,
+      "desc_bits_tree": 72,
+      "res_A_leaves": 0,
+      "H_leaves": 5,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 31,
+          "F": 33,
+          "H": 0
+        },
+        "1": {
+          "Z": 465,
+          "F": 528,
+          "H": 1023
+        },
+        "2": {
+          "Z": 1085,
+          "F": 1240,
+          "H": 7440
+        },
+        "3": {
+          "Z": 465,
+          "F": 620,
+          "H": 8680
+        },
+        "4": {
+          "Z": 31,
+          "F": 62,
+          "H": 1860
+        },
+        "5": {
+          "Z": 0,
+          "F": 1,
+          "H": 62
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "CNF_6_M2_W3_S62": {
+      "n": 6,
+      "gate_count": 7,
+      "desc_bits_circuit": 73,
+      "sat_count": 48,
+      "zero_count": 16,
+      "minority_fiber": "zeros",
+      "M_size": 16,
+      "D_Z": 3,
+      "D_F": 4,
+      "D_H": 4,
+      "B0": 8,
+      "B1": 16,
+      "B_M": 8,
+      "max_valid_M_block": 8,
+      "LB_min": 2,
+      "LB1": 3,
+      "tau_fiber": 2,
+      "tau_pair": 2,
+      "lambda_star": 4,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H4",
+        "H4"
+      ],
+      "pair_witness_labels": [
+        "H4",
+        "H4"
+      ],
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 38,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 16,
+          "F": 48,
+          "H": 0
+        },
+        "1": {
+          "Z": 120,
+          "F": 1128,
+          "H": 768
+        },
+        "2": {
+          "Z": 44,
+          "F": 3204,
+          "H": 2304
+        },
+        "3": {
+          "Z": 2,
+          "F": 1038,
+          "H": 936
+        },
+        "4": {
+          "Z": 0,
+          "F": 42,
+          "H": 42
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "AND_7": {
+      "n": 7,
+      "gate_count": 6,
+      "desc_bits_circuit": 63,
+      "sat_count": 32,
+      "zero_count": 96,
+      "minority_fiber": "ones",
+      "M_size": 32,
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0": 64,
+      "B1": 32,
+      "B_M": 32,
+      "max_valid_M_block": 32,
+      "LB_min": 1,
+      "LB1": 2,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 2,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H6"
+      ],
+      "pair_witness_labels": [
+        "H6"
+      ],
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 18,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 96,
+          "F": 32,
+          "H": 0
+        },
+        "1": {
+          "Z": 4560,
+          "F": 496,
+          "H": 3072
+        },
+        "2": {
+          "Z": 27528,
+          "F": 1240,
+          "H": 23808
+        },
+        "3": {
+          "Z": 31620,
+          "F": 620,
+          "H": 29760
+        },
+        "4": {
+          "Z": 7626,
+          "F": 62,
+          "H": 7440
+        },
+        "5": {
+          "Z": 375,
+          "F": 1,
+          "H": 372
+        },
+        "6": {
+          "Z": 3,
+          "F": 0,
+          "H": 3
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "OR_7": {
+      "n": 7,
+      "gate_count": 6,
+      "desc_bits_circuit": 63,
+      "sat_count": 96,
+      "zero_count": 32,
+      "minority_fiber": "zeros",
+      "M_size": 32,
+      "D_Z": 5,
+      "D_F": 6,
+      "D_H": 6,
+      "B0": 32,
+      "B1": 64,
+      "B_M": 32,
+      "max_valid_M_block": 32,
+      "LB_min": 1,
+      "LB1": 2,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 2,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H6"
+      ],
+      "pair_witness_labels": [
+        "H6"
+      ],
+      "act_SAT_decisions": 2,
+      "desc_bits_tree": 18,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 32,
+          "F": 96,
+          "H": 0
+        },
+        "1": {
+          "Z": 496,
+          "F": 4560,
+          "H": 3072
+        },
+        "2": {
+          "Z": 1240,
+          "F": 27528,
+          "H": 23808
+        },
+        "3": {
+          "Z": 620,
+          "F": 31620,
+          "H": 29760
+        },
+        "4": {
+          "Z": 62,
+          "F": 7626,
+          "H": 7440
+        },
+        "5": {
+          "Z": 1,
+          "F": 375,
+          "H": 372
+        },
+        "6": {
+          "Z": 0,
+          "F": 3,
+          "H": 3
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "PARITY_7": {
+      "n": 7,
+      "gate_count": 6,
+      "desc_bits_circuit": 63,
+      "sat_count": 64,
+      "zero_count": 64,
+      "minority_fiber": "zeros",
+      "M_size": 64,
+      "D_Z": 6,
+      "D_F": 6,
+      "D_H": 7,
+      "B0": 64,
+      "B1": 64,
+      "B_M": 64,
+      "max_valid_M_block": 64,
+      "LB_min": 1,
+      "LB1": 1,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 1,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H7"
+      ],
+      "pair_witness_labels": [
+        "H7"
+      ],
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 10416,
+          "F": 10416,
+          "H": 64512
+        },
+        "3": {
+          "Z": 11160,
+          "F": 11160,
+          "H": 166656
+        },
+        "4": {
+          "Z": 2604,
+          "F": 2604,
+          "H": 89280
+        },
+        "5": {
+          "Z": 126,
+          "F": 126,
+          "H": 10416
+        },
+        "6": {
+          "Z": 1,
+          "F": 1,
+          "H": 252
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": false,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "TRIBES_3_DUMMY_7": {
+      "n": 7,
+      "gate_count": 8,
+      "desc_bits_circuit": 83,
+      "sat_count": 74,
+      "zero_count": 54,
+      "minority_fiber": "zeros",
+      "M_size": 54,
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 5,
+      "B0": 16,
+      "B1": 32,
+      "B_M": 16,
+      "max_valid_M_block": 16,
+      "LB_min": 4,
+      "LB1": 4,
+      "tau_fiber": 6,
+      "tau_pair": 6,
+      "lambda_star": 9,
+      "U_syntax": 15,
+      "fiber_witness_labels": [
+        "H5",
+        "H5",
+        "H4",
+        "H4",
+        "H3",
+        "H2"
+      ],
+      "pair_witness_labels": [
+        "H5",
+        "Z4",
+        "H4",
+        "H4",
+        "H3",
+        "H2"
+      ],
+      "act_SAT_decisions": 9,
+      "desc_bits_tree": 116,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 54,
+          "F": 74,
+          "H": 0
+        },
+        "1": {
+          "Z": 1431,
+          "F": 2701,
+          "H": 3996
+        },
+        "2": {
+          "Z": 2727,
+          "F": 9402,
+          "H": 32103
+        },
+        "3": {
+          "Z": 729,
+          "F": 2964,
+          "H": 50976
+        },
+        "4": {
+          "Z": 27,
+          "F": 213,
+          "H": 5535
+        },
+        "5": {
+          "Z": 0,
+          "F": 3,
+          "H": 81
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": true
+      }
+    },
+    "QUADRATIC_7": {
+      "n": 7,
+      "gate_count": 6,
+      "desc_bits_circuit": 63,
+      "sat_count": 64,
+      "zero_count": 64,
+      "minority_fiber": "zeros",
+      "M_size": 64,
+      "D_Z": 3,
+      "D_F": 3,
+      "D_H": 7,
+      "B0": 64,
+      "B1": 64,
+      "B_M": 64,
+      "max_valid_M_block": 64,
+      "LB_min": 1,
+      "LB1": 1,
+      "tau_fiber": 1,
+      "tau_pair": 1,
+      "lambda_star": 1,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H7"
+      ],
+      "pair_witness_labels": [
+        "H7"
+      ],
+      "act_SAT_decisions": 1,
+      "desc_bits_tree": 9,
+      "res_A_leaves": 0,
+      "H_leaves": 1,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 64,
+          "F": 64,
+          "H": 0
+        },
+        "1": {
+          "Z": 2016,
+          "F": 2016,
+          "H": 4096
+        },
+        "2": {
+          "Z": 5040,
+          "F": 5040,
+          "H": 32256
+        },
+        "3": {
+          "Z": 1080,
+          "F": 1080,
+          "H": 106176
+        },
+        "4": {
+          "Z": 0,
+          "F": 0,
+          "H": 41400
+        },
+        "5": {
+          "Z": 0,
+          "F": 0,
+          "H": 6636
+        },
+        "6": {
+          "Z": 0,
+          "F": 0,
+          "H": 126
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 1
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": false,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": false,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "AC0_DEPTH3_7": {
+      "n": 7,
+      "gate_count": 15,
+      "desc_bits_circuit": 183,
+      "sat_count": 17,
+      "zero_count": 111,
+      "minority_fiber": "ones",
+      "M_size": 17,
+      "D_Z": 5,
+      "D_F": 3,
+      "D_H": 4,
+      "B0": 32,
+      "B1": 8,
+      "B_M": 8,
+      "max_valid_M_block": 8,
+      "LB_min": 3,
+      "LB1": 4,
+      "tau_fiber": 4,
+      "tau_pair": 4,
+      "lambda_star": 12,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H4",
+        "H3",
+        "H3",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H4",
+        "H3",
+        "H3",
+        "H1"
+      ],
+      "act_SAT_decisions": 12,
+      "desc_bits_tree": 136,
+      "res_A_leaves": 0,
+      "H_leaves": 5,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 111,
+          "F": 17,
+          "H": 0
+        },
+        "1": {
+          "Z": 6105,
+          "F": 136,
+          "H": 1887
+        },
+        "2": {
+          "Z": 47925,
+          "F": 32,
+          "H": 6720
+        },
+        "3": {
+          "Z": 58617,
+          "F": 2,
+          "H": 1770
+        },
+        "4": {
+          "Z": 8772,
+          "F": 0,
+          "H": 13
+        },
+        "5": {
+          "Z": 150,
+          "F": 0,
+          "H": 0
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "PARITY_AND_7": {
+      "n": 7,
+      "gate_count": 13,
+      "desc_bits_circuit": 159,
+      "sat_count": 63,
+      "zero_count": 65,
+      "minority_fiber": "ones",
+      "M_size": 63,
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0": 64,
+      "B1": 32,
+      "B_M": 32,
+      "max_valid_M_block": 32,
+      "LB_min": 2,
+      "LB1": 2,
+      "tau_fiber": 6,
+      "tau_pair": 6,
+      "lambda_star": 7,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H6",
+        "H5",
+        "H4",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "pair_witness_labels": [
+        "H6",
+        "H5",
+        "H4",
+        "H3",
+        "H2",
+        "H1"
+      ],
+      "act_SAT_decisions": 7,
+      "desc_bits_tree": 98,
+      "res_A_leaves": 0,
+      "H_leaves": 6,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 65,
+          "F": 63,
+          "H": 0
+        },
+        "1": {
+          "Z": 2080,
+          "F": 1953,
+          "H": 4095
+        },
+        "2": {
+          "Z": 10416,
+          "F": 9765,
+          "H": 62496
+        },
+        "3": {
+          "Z": 11160,
+          "F": 9765,
+          "H": 156240
+        },
+        "4": {
+          "Z": 2604,
+          "F": 1953,
+          "H": 78120
+        },
+        "5": {
+          "Z": 126,
+          "F": 63,
+          "H": 7812
+        },
+        "6": {
+          "Z": 1,
+          "F": 0,
+          "H": 126
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": true,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "DNF_7_M3_W2_S63": {
+      "n": 7,
+      "gate_count": 8,
+      "desc_bits_circuit": 83,
+      "sat_count": 88,
+      "zero_count": 40,
+      "minority_fiber": "zeros",
+      "M_size": 40,
+      "D_Z": 4,
+      "D_F": 5,
+      "D_H": 6,
+      "B0": 32,
+      "B1": 32,
+      "B_M": 32,
+      "max_valid_M_block": 32,
+      "LB_min": 2,
+      "LB1": 3,
+      "tau_fiber": 2,
+      "tau_pair": 2,
+      "lambda_star": 4,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H6",
+        "H4"
+      ],
+      "pair_witness_labels": [
+        "H6",
+        "H4"
+      ],
+      "act_SAT_decisions": 4,
+      "desc_bits_tree": 43,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 40,
+          "F": 88,
+          "H": 0
+        },
+        "1": {
+          "Z": 780,
+          "F": 3828,
+          "H": 3520
+        },
+        "2": {
+          "Z": 1190,
+          "F": 19114,
+          "H": 26640
+        },
+        "3": {
+          "Z": 285,
+          "F": 12751,
+          "H": 39940
+        },
+        "4": {
+          "Z": 10,
+          "F": 1455,
+          "H": 11255
+        },
+        "5": {
+          "Z": 0,
+          "F": 25,
+          "H": 600
+        },
+        "6": {
+          "Z": 0,
+          "F": 0,
+          "H": 5
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    },
+    "CNF_7_M3_W2_S64": {
+      "n": 7,
+      "gate_count": 7,
+      "desc_bits_circuit": 73,
+      "sat_count": 48,
+      "zero_count": 80,
+      "minority_fiber": "ones",
+      "M_size": 48,
+      "D_Z": 6,
+      "D_F": 5,
+      "D_H": 6,
+      "B0": 64,
+      "B1": 32,
+      "B_M": 32,
+      "max_valid_M_block": 32,
+      "LB_min": 2,
+      "LB1": 2,
+      "tau_fiber": 2,
+      "tau_pair": 2,
+      "lambda_star": 3,
+      "U_syntax": null,
+      "fiber_witness_labels": [
+        "H6",
+        "H5"
+      ],
+      "pair_witness_labels": [
+        "H6",
+        "H5"
+      ],
+      "act_SAT_decisions": 3,
+      "desc_bits_tree": 34,
+      "res_A_leaves": 0,
+      "H_leaves": 2,
+      "T1_identity_ok": true,
+      "valid_cosets_by_dim_and_label": {
+        "0": {
+          "Z": 80,
+          "F": 48,
+          "H": 0
+        },
+        "1": {
+          "Z": 3160,
+          "F": 1128,
+          "H": 3840
+        },
+        "2": {
+          "Z": 14396,
+          "F": 3300,
+          "H": 38976
+        },
+        "3": {
+          "Z": 13430,
+          "F": 1770,
+          "H": 54480
+        },
+        "4": {
+          "Z": 2845,
+          "F": 183,
+          "H": 14340
+        },
+        "5": {
+          "Z": 130,
+          "F": 3,
+          "H": 735
+        },
+        "6": {
+          "Z": 1,
+          "F": 0,
+          "H": 6
+        }
+      },
+      "failures": {
+        "a_DensityShortfall": true,
+        "a_LB1_exceeds_gate_count": false,
+        "b1_FiberPackingObstruction": false,
+        "b2_PairCollisionObstruction": false,
+        "b3_MajorityOverlapObstruction": true,
+        "c_ConstructibilityObstruction": false
+      }
+    }
+  },
+  "t1_identity_failures": 0,
+  "covering_chain_violations": 0,
+  "explicit_construction": {
+    "recursion": "T_0 = 1 Z leaf; T_m = split x_{2m}, 0->T_{m-1}, 1->split x_{2m+1}, 1->F leaf, 0->T_{m-1}",
+    "price_table": [
+      {
+        "m": 1,
+        "n": 2,
+        "gate_count": 1,
+        "leaves": 3,
+        "splits": 2,
+        "act_SAT_decisions": 3,
+        "desc_bits_tree": 10,
+        "labels": "Z/F only"
+      },
+      {
+        "m": 2,
+        "n": 4,
+        "gate_count": 3,
+        "leaves": 7,
+        "splits": 6,
+        "act_SAT_decisions": 7,
+        "desc_bits_tree": 38,
+        "labels": "Z/F only"
+      },
+      {
+        "m": 3,
+        "n": 6,
+        "gate_count": 5,
+        "leaves": 15,
+        "splits": 14,
+        "act_SAT_decisions": 15,
+        "desc_bits_tree": 114,
+        "labels": "Z/F only"
+      },
+      {
+        "m": 4,
+        "n": 8,
+        "gate_count": 7,
+        "leaves": 31,
+        "splits": 30,
+        "act_SAT_decisions": 31,
+        "desc_bits_tree": 302,
+        "labels": "Z/F only"
+      }
+    ],
+    "identity_verification": [
+      {
+        "m": 1,
+        "n": 2,
+        "W_T": 1,
+        "sat_count": 1,
+        "identity_ok": true,
+        "leaves": 3,
+        "expected_leaves": 3
+      },
+      {
+        "m": 2,
+        "n": 4,
+        "W_T": 7,
+        "sat_count": 7,
+        "identity_ok": true,
+        "leaves": 7,
+        "expected_leaves": 7
+      },
+      {
+        "m": 3,
+        "n": 6,
+        "W_T": 37,
+        "sat_count": 37,
+        "identity_ok": true,
+        "leaves": 15,
+        "expected_leaves": 15
+      }
+    ]
+  },
+  "n8_full_lattice_ground": {
+    "TRIBES_4": {
+      "n": 8,
+      "gate_count": 7,
+      "desc_bits_circuit": 74,
+      "sat_count": 175,
+      "zero_count": 81,
+      "minority_fiber": "zeros",
+      "M_size": 81,
+      "total_cosets_scanned": 7866259,
+      "valid_cosets_by_dim": {
+        "1": {
+          "Z": 3240,
+          "F": 15225,
+          "H": 14175
+        },
+        "2": {
+          "Z": 7290,
+          "F": 149935,
+          "H": 199260
+        },
+        "3": {
+          "Z": 2106,
+          "F": 152433,
+          "H": 478710
+        },
+        "4": {
+          "Z": 81,
+          "F": 15054,
+          "H": 42606
+        },
+        "5": {
+          "Z": 0,
+          "F": 558,
+          "H": 486
+        },
+        "6": {
+          "Z": 0,
+          "F": 4,
+          "H": 0
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 0
+        },
+        "8": {
+          "Z": 0,
+          "F": 0,
+          "H": 0
+        }
+      },
+      "d0_singletons_A": 256,
+      "B0": 16,
+      "B1": 64,
+      "B_M": 16,
+      "max_valid_M_block": 16,
+      "LB_min": 6,
+      "LB1": 6,
+      "fractional_dual_bound_exact": "81/16",
+      "distinct_candidates": 748035,
+      "tau_fiber": 9,
+      "tau_fiber_refusal": null,
+      "tau_fiber_witness": {
+        "blocks": 9,
+        "cover_exact": true,
+        "pair_images_disjoint": true,
+        "paired_M_points": 65,
+        "labels": [
+          "H5",
+          "H5",
+          "Z4",
+          "H4",
+          "H4",
+          "H4",
+          "H3",
+          "H3",
+          "H1"
+        ]
+      },
+      "tau_fiber_sizes": [
+        16,
+        16,
+        16,
+        8,
+        8,
+        8,
+        4,
+        4,
+        1
+      ],
+      "tau_pair": 9,
+      "tau_pair_refusal": null,
+      "tau_pair_witness": {
+        "blocks": 9,
+        "cover_exact": true,
+        "pair_images_disjoint": true,
+        "paired_M_points": 65,
+        "labels": [
+          "H5",
+          "H5",
+          "Z4",
+          "H4",
+          "H4",
+          "H4",
+          "H3",
+          "H3",
+          "H1"
+        ]
+      },
+      "tau_pair_sizes": [
+        16,
+        16,
+        16,
+        8,
+        8,
+        8,
+        4,
+        4,
+        1
+      ],
+      "cover_search_nodes": {
+        "fiber": 27251,
+        "pair": 23930
+      },
+      "cover_search_secs": {
+        "fiber": 128.833,
+        "pair": 111.586
+      },
+      "U_syntax": 31,
+      "lambda_star": null
+    },
+    "CNF_AND_4": {
+      "n": 8,
+      "gate_count": 7,
+      "desc_bits_circuit": 74,
+      "sat_count": 81,
+      "zero_count": 175,
+      "minority_fiber": "ones",
+      "M_size": 81,
+      "total_cosets_scanned": 7866259,
+      "valid_cosets_by_dim": {
+        "1": {
+          "Z": 15225,
+          "F": 3240,
+          "H": 14175
+        },
+        "2": {
+          "Z": 149935,
+          "F": 7290,
+          "H": 199260
+        },
+        "3": {
+          "Z": 152433,
+          "F": 2106,
+          "H": 478710
+        },
+        "4": {
+          "Z": 15054,
+          "F": 81,
+          "H": 42606
+        },
+        "5": {
+          "Z": 558,
+          "F": 0,
+          "H": 486
+        },
+        "6": {
+          "Z": 4,
+          "F": 0,
+          "H": 0
+        },
+        "7": {
+          "Z": 0,
+          "F": 0,
+          "H": 0
+        },
+        "8": {
+          "Z": 0,
+          "F": 0,
+          "H": 0
+        }
+      },
+      "d0_singletons_A": 256,
+      "B0": 64,
+      "B1": 16,
+      "B_M": 16,
+      "max_valid_M_block": 16,
+      "LB_min": 6,
+      "LB1": 6,
+      "fractional_dual_bound_exact": "81/16",
+      "distinct_candidates": 735318,
+      "tau_fiber": null,
+      "tau_fiber_refusal": "COVER_SEARCH_CAP: k=9 sizes=(16, 16, 8, 8, 8, 8, 8, 8, 1) nodes=25896 secs=180.01",
+      "tau_fiber_witness": null,
+      "tau_fiber_sizes": null,
+      "tau_pair": null,
+      "tau_pair_refusal": "COVER_SEARCH_CAP: k=9 sizes=(16, 16, 8, 8, 8, 8, 8, 8, 1) nodes=17946 secs=180.00",
+      "tau_pair_witness": null,
+      "tau_pair_sizes": null,
+      "cover_search_nodes": {
+        "fiber": 25896,
+        "pair": 17946
+      },
+      "cover_search_secs": {
+        "fiber": 180.008,
+        "pair": 180.002
+      },
+      "U_syntax": 31,
+      "lambda_star": null
+    }
+  },
+  "growth_ledger": [
+    {
+      "m": 1,
+      "n": 2,
+      "gate_count": 1,
+      "minority_size": 1,
+      "LB_min": 1,
+      "LB1": 2,
+      "tau_fiber_TRIBES": 1,
+      "tau_pair_TRIBES": 1,
+      "lambda_star_TRIBES": 2,
+      "tau_fiber_CNF_AND": 1,
+      "tau_pair_CNF_AND": 1,
+      "lambda_star_CNF_AND": 2,
+      "U_syntax": 3,
+      "upper_construction": 3
+    },
+    {
+      "m": 2,
+      "n": 4,
+      "gate_count": 3,
+      "minority_size": 7,
+      "LB_min": 2,
+      "LB1": 3,
+      "tau_fiber_TRIBES": 3,
+      "tau_pair_TRIBES": 3,
+      "lambda_star_TRIBES": 4,
+      "tau_fiber_CNF_AND": 3,
+      "tau_pair_CNF_AND": 3,
+      "lambda_star_CNF_AND": 4,
+      "U_syntax": 7,
+      "upper_construction": 7
+    },
+    {
+      "m": 3,
+      "n": 6,
+      "gate_count": 5,
+      "minority_size": 27,
+      "LB_min": 4,
+      "LB1": 4,
+      "tau_fiber_TRIBES": 6,
+      "tau_pair_TRIBES": 6,
+      "lambda_star_TRIBES": 9,
+      "tau_fiber_CNF_AND": 6,
+      "tau_pair_CNF_AND": 7,
+      "lambda_star_CNF_AND": 9,
+      "U_syntax": 15,
+      "upper_construction": 15
+    },
+    {
+      "m": 4,
+      "n": 8,
+      "gate_count": 7,
+      "minority_size": 81,
+      "LB_min": 6,
+      "LB1": 6,
+      "tau_fiber_TRIBES": 9,
+      "tau_pair_TRIBES": 9,
+      "lambda_star_TRIBES": null,
+      "tau_fiber_CNF_AND": null,
+      "tau_pair_CNF_AND": null,
+      "lambda_star_CNF_AND": null,
+      "U_syntax": 31,
+      "upper_construction": 31,
+      "mode": "complete_full_lattice_fiber_census_no_Lambda_star_DP"
+    }
+  ],
+  "three_way_failure_separation": {
+    "(a)_DensityShortfall": {
+      "statement": "LB_min > 1 (no single valid coset covers the minority fiber; density alone forces >= 2 blocks); for TRIBES_m, LB_min = ceil((3/2)^m) on verified rungs; sub-flag LB1 > |C| records density-beats-gate-count",
+      "witnesses": [
+        "TRIBES_2",
+        "CNF_AND_2",
+        "READONCE_4",
+        "TRIBES_3",
+        "CNF_AND_3",
+        "READONCE_6",
+        "AC0_DEPTH3_6",
+        "QUADRATIC_6",
+        "PARITY_AND_6",
+        "CNF_6_M2_W3_S62",
+        "TRIBES_3_DUMMY_7",
+        "AC0_DEPTH3_7",
+        "PARITY_AND_7",
+        "DNF_7_M3_W2_S63",
+        "CNF_7_M3_W2_S64"
+      ],
+      "LB1_exceeds_gate_count": [
+        "TRIBES_1",
+        "CNF_AND_1"
+      ],
+      "TRIBES_LB_min_sequence": [
+        1,
+        2,
+        4,
+        6
+      ]
+    },
+    "(b1)_FiberPackingObstruction": {
+      "statement": "tau_fiber > LB_min: valid cosets exist of max capacity B_M, but no disjoint exact cover attains the density bound",
+      "witnesses": {
+        "TRIBES_2": {
+          "LB_min": 2,
+          "tau_fiber": 3
+        },
+        "CNF_AND_2": {
+          "LB_min": 2,
+          "tau_fiber": 3
+        },
+        "READONCE_4": {
+          "LB_min": 2,
+          "tau_fiber": 3
+        },
+        "TRIBES_3": {
+          "LB_min": 4,
+          "tau_fiber": 6
+        },
+        "CNF_AND_3": {
+          "LB_min": 4,
+          "tau_fiber": 6
+        },
+        "READONCE_6": {
+          "LB_min": 3,
+          "tau_fiber": 5
+        },
+        "QUADRATIC_6": {
+          "LB_min": 2,
+          "tau_fiber": 3
+        },
+        "PARITY_AND_6": {
+          "LB_min": 2,
+          "tau_fiber": 5
+        },
+        "TRIBES_3_DUMMY_7": {
+          "LB_min": 4,
+          "tau_fiber": 6
+        },
+        "AC0_DEPTH3_7": {
+          "LB_min": 3,
+          "tau_fiber": 4
+        },
+        "PARITY_AND_7": {
+          "LB_min": 2,
+          "tau_fiber": 6
+        }
+      },
+      "n8_TRIBES_4": {
+        "LB_min": 6,
+        "tau_fiber": 9,
+        "fractional_dual_bound": "81/16"
+      }
+    },
+    "(b2)_PairCollisionObstruction": {
+      "statement": "tau_pair > tau_fiber: fiber-exact cover exists but every minimum such cover collides in M' under pi_h",
+      "witnesses": {
+        "CNF_AND_3": {
+          "tau_fiber": 6,
+          "tau_pair": 7
+        }
+      }
+    },
+    "(b3)_MajorityOverlapObstruction": {
+      "statement": "Lambda* > tau_pair: globally injective minority pairing exists at tau_pair, but the complementary majority region cannot be tiled by valid cosets without more leaves",
+      "witnesses": {
+        "TRIBES_1": {
+          "tau_pair": 1,
+          "lambda_star": 2
+        },
+        "CNF_AND_1": {
+          "tau_pair": 1,
+          "lambda_star": 2
+        },
+        "TRIBES_2": {
+          "tau_pair": 3,
+          "lambda_star": 4
+        },
+        "CNF_AND_2": {
+          "tau_pair": 3,
+          "lambda_star": 4
+        },
+        "READONCE_4": {
+          "tau_pair": 3,
+          "lambda_star": 4
+        },
+        "TRIBES_3": {
+          "tau_pair": 6,
+          "lambda_star": 9
+        },
+        "CNF_AND_3": {
+          "tau_pair": 7,
+          "lambda_star": 9
+        },
+        "READONCE_6": {
+          "tau_pair": 5,
+          "lambda_star": 8
+        },
+        "AC0_DEPTH3_6": {
+          "tau_pair": 3,
+          "lambda_star": 7
+        },
+        "AND_6": {
+          "tau_pair": 1,
+          "lambda_star": 2
+        },
+        "OR_6": {
+          "tau_pair": 1,
+          "lambda_star": 2
+        },
+        "QUADRATIC_6": {
+          "tau_pair": 3,
+          "lambda_star": 4
+        },
+        "PARITY_AND_6": {
+          "tau_pair": 5,
+          "lambda_star": 6
+        },
+        "CNF_6_M2_W3_S62": {
+          "tau_pair": 2,
+          "lambda_star": 4
+        },
+        "AND_7": {
+          "tau_pair": 1,
+          "lambda_star": 2
+        },
+        "OR_7": {
+          "tau_pair": 1,
+          "lambda_star": 2
+        },
+        "TRIBES_3_DUMMY_7": {
+          "tau_pair": 6,
+          "lambda_star": 9
+        },
+        "AC0_DEPTH3_7": {
+          "tau_pair": 4,
+          "lambda_star": 12
+        },
+        "PARITY_AND_7": {
+          "tau_pair": 6,
+          "lambda_star": 7
+        },
+        "DNF_7_M3_W2_S63": {
+          "tau_pair": 2,
+          "lambda_star": 4
+        },
+        "CNF_7_M3_W2_S64": {
+          "tau_pair": 2,
+          "lambda_star": 3
+        }
+      }
+    },
+    "(c)_ConstructibilityObstruction": {
+      "statement": "U_Pi > Lambda*: exact cube tiling exists at Lambda*, but the syntax-indexed recursion in closure(Gamma52) costs strictly more",
+      "witnesses": {
+        "TRIBES_1": {
+          "lambda_star": 2,
+          "U_syntax": 3
+        },
+        "CNF_AND_1": {
+          "lambda_star": 2,
+          "U_syntax": 3
+        },
+        "TRIBES_2": {
+          "lambda_star": 4,
+          "U_syntax": 7
+        },
+        "CNF_AND_2": {
+          "lambda_star": 4,
+          "U_syntax": 7
+        },
+        "TRIBES_3": {
+          "lambda_star": 9,
+          "U_syntax": 15
+        },
+        "CNF_AND_3": {
+          "lambda_star": 9,
+          "U_syntax": 15
+        },
+        "TRIBES_3_DUMMY_7": {
+          "lambda_star": 9,
+          "U_syntax": 15
+        }
+      }
+    }
+  },
+  "named_falsifiers_and_refusals": {
+    "T1_identity": "0 failures on 24 exact full-coset DP evaluations + 3 construction identity checks + 49 exact cover-witness checks",
+    "covering_chain_Lemma52_1": "0 violations on 24 n<=7 circuit evaluations",
+    "DensitySufficiency52": "FALSIFIED-with-exact-term: TRIBES_3 LB_min=4 vs tau_fiber=6; TRIBES_4 LB_min=6 vs tau_fiber=9",
+    "FractionalTiling52": "FALSIFIED-with-exact-term: TRIBES_4 fractional dual bound |M|/B_M = 81/16 (ceil 6) vs exact integer tau_fiber = 9",
+    "LinearTilingRecursion52": "FALSIFIED on verified rungs m=1..3: Lambda*(TRIBES_m)=2,4,9 vs |C|=1,3,5",
+    "PolynomialTilingProduction52": "UNINHABITED on closure(Gamma52) + fixed ground; no asymptotic claim",
+    "n8_Lambda_star_DP_refusal": "BOOKED per [A]: B3 excludes full-coset Lambda* DP at n=8; only LB_min, LB1, tau_fiber, tau_pair and U_syntax are exact",
+    "CNF_AND_4_k9_refusal": "COVER_SEARCH_CAP: k=9 sizes=(16, 16, 8, 8, 8, 8, 8, 8, 1) nodes=25896 secs=180.01"
+  },
+  "unbundled_prices": {
+    "leaf_certificate_cost": "1 SAT decision per leaf: Z: ~SAT(C^1_q), F: ~SAT(~C^1_q), H: ~SAT((C <-> C.pi_h)^1_q), A: SAT(C^1_{x}); identical across all families",
+    "tree_size_leaves": {
+      "TRIBES_1": 2,
+      "CNF_AND_1": 2,
+      "TRIBES_2": 4,
+      "CNF_AND_2": 4,
+      "READONCE_4": 4,
+      "TRIBES_3": 9,
+      "CNF_AND_3": 9,
+      "READONCE_6": 8,
+      "AC0_DEPTH3_6": 7,
+      "AND_6": 2,
+      "OR_6": 2,
+      "PARITY_6": 1,
+      "QUADRATIC_6": 4,
+      "PARITY_AND_6": 6,
+      "CNF_6_M2_W3_S62": 4,
+      "AND_7": 2,
+      "OR_7": 2,
+      "PARITY_7": 1,
+      "TRIBES_3_DUMMY_7": 9,
+      "QUADRATIC_7": 1,
+      "AC0_DEPTH3_7": 12,
+      "PARITY_AND_7": 7,
+      "DNF_7_M3_W2_S63": 4,
+      "CNF_7_M3_W2_S64": 3
+    },
+    "act_SAT_actions": {
+      "TRIBES_1": 2,
+      "CNF_AND_1": 2,
+      "TRIBES_2": 4,
+      "CNF_AND_2": 4,
+      "READONCE_4": 4,
+      "TRIBES_3": 9,
+      "CNF_AND_3": 9,
+      "READONCE_6": 8,
+      "AC0_DEPTH3_6": 7,
+      "AND_6": 2,
+      "OR_6": 2,
+      "PARITY_6": 1,
+      "QUADRATIC_6": 4,
+      "PARITY_AND_6": 6,
+      "CNF_6_M2_W3_S62": 4,
+      "AND_7": 2,
+      "OR_7": 2,
+      "PARITY_7": 1,
+      "TRIBES_3_DUMMY_7": 9,
+      "QUADRATIC_7": 1,
+      "AC0_DEPTH3_7": 12,
+      "PARITY_AND_7": 7,
+      "DNF_7_M3_W2_S63": 4,
+      "CNF_7_M3_W2_S64": 3
+    },
+    "desc_bits_tree": {
+      "TRIBES_1": 8,
+      "CNF_AND_1": 8,
+      "TRIBES_2": 32,
+      "CNF_AND_2": 32,
+      "READONCE_4": 32,
+      "TRIBES_3": 102,
+      "CNF_AND_3": 102,
+      "READONCE_6": 88,
+      "AC0_DEPTH3_6": 68,
+      "AND_6": 16,
+      "OR_6": 16,
+      "PARITY_6": 8,
+      "QUADRATIC_6": 44,
+      "PARITY_AND_6": 72,
+      "CNF_6_M2_W3_S62": 38,
+      "AND_7": 18,
+      "OR_7": 18,
+      "PARITY_7": 9,
+      "TRIBES_3_DUMMY_7": 116,
+      "QUADRATIC_7": 9,
+      "AC0_DEPTH3_7": 136,
+      "PARITY_AND_7": 98,
+      "DNF_7_M3_W2_S63": 43,
+      "CNF_7_M3_W2_S64": 34
+    },
+    "res_A_leaves": {
+      "TRIBES_1": 0,
+      "CNF_AND_1": 0,
+      "TRIBES_2": 0,
+      "CNF_AND_2": 0,
+      "READONCE_4": 0,
+      "TRIBES_3": 0,
+      "CNF_AND_3": 0,
+      "READONCE_6": 0,
+      "AC0_DEPTH3_6": 0,
+      "AND_6": 0,
+      "OR_6": 0,
+      "PARITY_6": 0,
+      "QUADRATIC_6": 0,
+      "PARITY_AND_6": 0,
+      "CNF_6_M2_W3_S62": 0,
+      "AND_7": 0,
+      "OR_7": 0,
+      "PARITY_7": 0,
+      "TRIBES_3_DUMMY_7": 0,
+      "QUADRATIC_7": 0,
+      "AC0_DEPTH3_7": 0,
+      "PARITY_AND_7": 0,
+      "DNF_7_M3_W2_S63": 0,
+      "CNF_7_M3_W2_S64": 0
+    },
+    "description_and_actions_summed": false
+  },
+  "total_secs": 859.69
+}
