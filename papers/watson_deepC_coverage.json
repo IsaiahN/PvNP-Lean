@@ -1,8 +1,8 @@
 {
   "stage": "STAGE-2 DEEP USE-CASE / IMPORT-TRANSLATION TRAVERSAL",
   "track": "C-watson",
-  "wave": "D01..D06",
-  "count": 60,
+  "wave": "D01..D12 (waves 1 and 2)",
+  "count": 120,
   "fields": [
     {
       "term": "Actuarial science",
@@ -1388,6 +1388,1409 @@
         "C12",
         "C210",
         "C211"
+      ]
+    },
+    {
+      "term": "Set theory",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Basic concepts and notation",
+        "Formalized set theory",
+        "Forcing",
+        "Zermelo–Fraenkel set theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Set_theory",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C9",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Sound and music computing",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Subfields",
+        "Areas of application",
+        "Audio signal processing",
+        "Computational musicology"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sound_and_music_computing",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "String theory",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Dualities",
+        "AdS/CFT correspondence",
+        "Bekenstein–Hawking formula",
+        "M-theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/String_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C5",
+        "C9",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Systems analysis",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Information technology",
+        "Policy analysis",
+        "Practitioners",
+        "System analysis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Systems_analysis",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Type theory",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Judgments",
+        "Rules of inference",
+        "Type inhabitation",
+        "Proof assistants"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Type_theory",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Computational economics",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Agent based modelling",
+        "Dynamic stochastic general equilibrium (DSGE) model",
+        "Machine learning in computational economics",
+        "Economic equilibrium"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_economics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Computational chemistry",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Density functional methods",
+        "Monte Carlo",
+        "Computational costs in chemistry algorithms",
+        "Algorithmic complexity examples"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_chemistry",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C6",
+        "C8",
+        "C23",
+        "C28",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Computational physics",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Methods and algorithms",
+        "Challenges in computational physics",
+        "Finite difference method",
+        "Computer simulation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_physics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C6",
+        "C8",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Mathematical physics",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Classical mechanics",
+        "Quantum theory",
+        "Noether's theorem",
+        "Conservation law"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mathematical_physics",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C6",
+        "C7",
+        "C9",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Control engineering",
+      "room": "C-watson-D07",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Mathematical modelling",
+        "Control systems",
+        "Control theory",
+        "Recent advancement"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Control_engineering",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C212",
+        "C213"
+      ]
+    },
+    {
+      "term": "Quality control",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Notable approaches",
+        "In project management",
+        "Inspection",
+        "ISO 9000"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quality_control",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Algebraic (symbolic) computation",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Data representation",
+        "Equality",
+        "Algorithms used in computer algebra",
+        "Polynomial factorization"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computer_algebra",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C28",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Algorithms",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Formalization",
+        "Turing machines",
+        "Algorithmic analysis",
+        "Execution efficiency"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Algorithm",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C7",
+        "C9",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Artificial intelligence (outline)",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Search and optimisation",
+        "General intelligence",
+        "Probabilistic methods for uncertain reasoning",
+        "State space search"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Artificial_intelligence",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Assignment problem",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Solution by linear programming",
+        "Other methods and approximation algorithms",
+        "Hungarian method",
+        "Combinatorial optimization"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Assignment_problem",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C23",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Automated reasoning",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Proof systems",
+        "Automated theorem proving",
+        "Automated proof checking",
+        "Applications"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Automated_reasoning",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C7",
+        "C13",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Cloud computing",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Service Level Agreements",
+        "Cloud cost overruns",
+        "Leaky abstractions",
+        "Serverless computing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cloud_computing",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C9",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Cognitive science",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Levels of analysis",
+        "Behavioral experiments",
+        "Brain imaging",
+        "Computational modeling"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cognitive_science",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Compilers",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Compiler correctness",
+        "Three-stage compiler structure",
+        "Optimizing compiler",
+        "Intermediate representation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Compiler",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C7",
+        "C8",
+        "C23",
+        "C28",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Computability theory",
+      "room": "C-watson-D08",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Relative computability and the Turing degrees",
+        "Rice's theorem and the arithmetical hierarchy",
+        "The priority method",
+        "Kolmogorov complexity"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computability_theory",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C5",
+        "C7",
+        "C9",
+        "C12",
+        "C214",
+        "C215"
+      ]
+    },
+    {
+      "term": "Computational complexity theory",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Complexity classes",
+        "Reduction",
+        "P versus NP problem",
+        "Circuit complexity"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_complexity_theory",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C7",
+        "C9",
+        "C12",
+        "C13",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Computational finance",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Applications of Computational Finance",
+        "Brownian Motion",
+        "Risk-neutral measure",
+        "Numerical analysis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_finance",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Computational neuroscience",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Single-neuron modeling",
+        "Behaviors of networks",
+        "Predictive computational neuroscience",
+        "Neuromorphic computing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_neuroscience",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Computational sociology",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Macrosimulation and microsimulation",
+        "Cellular automata and agent-based modeling",
+        "Model choice and model complexities",
+        "Generative models"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_sociology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Computer program",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Example computer program",
+        "Universal Turing machine",
+        "Programming paradigms and languages",
+        "Source code"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computer_program",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C9",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Computer programming",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Quality requirements",
+        "Algorithmic complexity",
+        "Debugging",
+        "Software testing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computer_programming",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C6",
+        "C7",
+        "C9",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Computer-aided engineering",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "CAE fields and phases",
+        "CAE in the automotive industry",
+        "Finite element method",
+        "Engineering"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computer-aided_engineering",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Computing in mathematics, natural sciences, engineering, and medicine",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Predictive computational science",
+        "Methods and algorithms",
+        "Computer simulation",
+        "Computational model"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_science",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C4",
+        "C6",
+        "C8",
+        "C23",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Computing in social sciences, arts, humanities, and professions",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Cultural analytics",
+        "Textual mining, analysis, and visualization",
+        "Topic modeling",
+        "Black box"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Digital_humanities",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C8",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Concurrency theory",
+      "room": "C-watson-D09",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Theory",
+        "Consistency models",
+        "Petri net",
+        "Actor model"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Concurrent_computing",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C216",
+        "C217"
+      ]
+    },
+    {
+      "term": "Data management",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Data Governance",
+        "Data Integration and Interoperability",
+        "Data Quality Management",
+        "Data Architecture"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Data_management",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Data science",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Data science and data analysis",
+        "Scope of data science",
+        "Ethical consideration in data science",
+        "Noisy data"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Data_science",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Data structures",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Usage",
+        "Implementation",
+        "Hash table",
+        "B-tree"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Data_structure",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Database",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Database management system",
+        "Use cases",
+        "Query language",
+        "Storage"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Database",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Databases (outline)",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Classification terms",
+        "Database languages",
+        "Replication",
+        "Materialized views"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Database",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C23",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Digital humanities (Humanities computing)",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Values and methods",
+        "Digital archives",
+        "Textual mining, analysis, and visualization",
+        "Topic modeling"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Digital_humanities",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Expert systems",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Software architecture",
+        "Inference engine",
+        "Rule-based system",
+        "MYCIN"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Expert_system",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C7",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Fault-tolerant computing",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Fault tolerance techniques",
+        "Replication",
+        "Triple modular redundancy",
+        "Failure-oblivious computing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Fault_tolerance",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Functional programming",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Pure functions",
+        "Referential transparency",
+        "Type systems",
+        "Function composition (computer science)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Functional_programming",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C23",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Game Development",
+      "room": "C-watson-D10",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Development process",
+        "Pre-production",
+        "Game engine",
+        "Artificial intelligence in video games"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Video_game_development",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C218",
+        "C219"
+      ]
+    },
+    {
+      "term": "Game theory",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Equilibria",
+        "Von Neumann–Morgenstern utility",
+        "Strategies",
+        "Prisoner's dilemma"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Game_theory",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C13",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Imperative programming",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Procedural programming",
+        "Rationale and foundations of imperative programming",
+        "State (computer science)",
+        "Structured programming"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Imperative_programming",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Information security",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Risk management",
+        "Defense in depth",
+        "Cryptography",
+        "Incident response plans"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Information_security",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C5",
+        "C6",
+        "C7",
+        "C12",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Machine learning",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Generalization",
+        "Supervised learning",
+        "Theory",
+        "Reinforcement learning"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Machine_learning",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Multimedia, hypermedia",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Major characteristics",
+        "Multimedia engineering",
+        "Hypermedia",
+        "Virtual reality"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Multimedia",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Natural language processing (Computational linguistics)",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Statistical NLP (1990s–present)",
+        "Symbolic NLP (1950s – early 1990s)",
+        "Common NLP tasks",
+        "Syntactic analysis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Natural_language_processing",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C13",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Neural engineering",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Neural interfaces",
+        "Brain–computer interfaces",
+        "Neural prostheses",
+        "Neuromodulation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Neural_engineering",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Object databases",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Technical features",
+        "Comparison with RDBMSs",
+        "Object–relational database",
+        "Standards"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Object_database",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C13",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Object-oriented programming",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Encapsulation and information hiding",
+        "Dynamic dispatch",
+        "Inheritance",
+        "Design patterns"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Object-oriented_programming",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C23",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Operating systems",
+      "room": "C-watson-D11",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Definition and purpose",
+        "Kernel",
+        "Virtual memory",
+        "Scheduler (computing)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Operating_system",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C220",
+        "C221"
+      ]
+    },
+    {
+      "term": "Operations research",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Problems addressed",
+        "Management science",
+        "Mathematical optimization",
+        "Queueing theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Operations_research",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C23",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Parallel algorithms",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Parallelizability",
+        "Load balancing",
+        "Distributed algorithms",
+        "Parallel random-access machine"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Parallel_algorithm",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C7",
+        "C8",
+        "C9",
+        "C23",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Parallel computing",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Relevant laws",
+        "Race conditions, mutual exclusion, synchronization, and parallel slowdown",
+        "Flynn's taxonomy",
+        "Granularity"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Parallel_computing",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C7",
+        "C8",
+        "C23",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Program semantics",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Approaches",
+        "Denotational semantics",
+        "Operational semantics",
+        "Hoare logic"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Semantics_(programming_languages)",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Programming languages",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Syntax",
+        "Static semantics",
+        "Dynamic semantics",
+        "Formal language"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Programming_language",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C13",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Programming paradigms",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Overview",
+        "Languages and paradigms",
+        "Declarative languages",
+        "Formal grammar"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Programming_paradigm",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C6",
+        "C7",
+        "C13",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Psephology",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Applications",
+        "Proportional representation",
+        "Plurality voting",
+        "Election"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Psephology",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C7",
+        "C8",
+        "C23",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Randomized algorithms",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Derandomization",
+        "Implicit uses in combinatorics",
+        "Min cut",
+        "Las Vegas algorithm"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Randomized_algorithm",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C23",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Relational databases",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Relational operations",
+        "Relations or tables",
+        "Keys",
+        "SQL"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Relational_database",
+      "verdict": "TRANSLATABLE-IMPORT-PATH",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "C7",
+        "C8",
+        "C13",
+        "C222",
+        "C223"
+      ]
+    },
+    {
+      "term": "Scheduling",
+      "room": "C-watson-D12",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Kinds of schedules",
+        "In operations research",
+        "Project management scheduling",
+        "In computing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Schedule",
+      "verdict": "NAMED-FAILING-TERM",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C8",
+        "C13",
+        "C23",
+        "C222",
+        "C223"
       ]
     }
   ]
