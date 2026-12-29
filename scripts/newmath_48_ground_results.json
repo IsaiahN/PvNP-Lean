@@ -1,0 +1,883 @@
+{
+  "n_exhaustive": {
+    "2": {
+      "num_functions": 16,
+      "num_cosets": 11,
+      "identity_failures": 0,
+      "lambda_star_distribution": {
+        "1": 8,
+        "2": 8
+      },
+      "min_lambda": 1,
+      "max_lambda": 2,
+      "num_at_max": 8,
+      "examples_at_max": [
+        {
+          "tt_hex": "1",
+          "count": 1,
+          "lambda": 2
+        },
+        {
+          "tt_hex": "2",
+          "count": 1,
+          "lambda": 2
+        },
+        {
+          "tt_hex": "4",
+          "count": 1,
+          "lambda": 2
+        },
+        {
+          "tt_hex": "7",
+          "count": 3,
+          "lambda": 2
+        },
+        {
+          "tt_hex": "8",
+          "count": 1,
+          "lambda": 2
+        },
+        {
+          "tt_hex": "B",
+          "count": 3,
+          "lambda": 2
+        }
+      ],
+      "named_families": {
+        "AND": {
+          "count": 1,
+          "lambda_star": 2,
+          "identity_ok": true,
+          "U_price": 2,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "Z",
+              1,
+              0
+            ],
+            [
+              "H",
+              1,
+              1
+            ]
+          ]
+        },
+        "OR": {
+          "count": 3,
+          "lambda_star": 2,
+          "identity_ok": true,
+          "U_price": 2,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              1,
+              1
+            ],
+            [
+              "F",
+              1,
+              2
+            ]
+          ]
+        },
+        "PARITY": {
+          "count": 2,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 2,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              2,
+              2
+            ]
+          ]
+        },
+        "MAJORITY": {
+          "count": 1,
+          "lambda_star": 2,
+          "identity_ok": true,
+          "U_price": 2,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "Z",
+              1,
+              0
+            ],
+            [
+              "H",
+              1,
+              1
+            ]
+          ]
+        },
+        "NEEDLE_0": {
+          "count": 1,
+          "lambda_star": 2,
+          "identity_ok": true,
+          "U_price": 2,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              1,
+              1
+            ],
+            [
+              "Z",
+              1,
+              0
+            ]
+          ]
+        },
+        "ZERO": {
+          "count": 0,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 2,
+          "optimal_leaf_labels": [
+            [
+              "Z",
+              2,
+              0
+            ]
+          ]
+        },
+        "ONE": {
+          "count": 4,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 2,
+          "optimal_leaf_labels": [
+            [
+              "F",
+              2,
+              4
+            ]
+          ]
+        }
+      }
+    },
+    "3": {
+      "num_functions": 256,
+      "num_cosets": 51,
+      "identity_failures": 0,
+      "lambda_star_distribution": {
+        "1": 72,
+        "2": 56,
+        "3": 128
+      },
+      "min_lambda": 1,
+      "max_lambda": 3,
+      "num_at_max": 128,
+      "examples_at_max": [
+        {
+          "tt_hex": "01",
+          "count": 1,
+          "lambda": 3
+        },
+        {
+          "tt_hex": "02",
+          "count": 1,
+          "lambda": 3
+        },
+        {
+          "tt_hex": "04",
+          "count": 1,
+          "lambda": 3
+        },
+        {
+          "tt_hex": "07",
+          "count": 3,
+          "lambda": 3
+        },
+        {
+          "tt_hex": "08",
+          "count": 1,
+          "lambda": 3
+        },
+        {
+          "tt_hex": "0B",
+          "count": 3,
+          "lambda": 3
+        }
+      ],
+      "named_families": {
+        "AND": {
+          "count": 1,
+          "lambda_star": 3,
+          "identity_ok": true,
+          "U_price": 4,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "Z",
+              2,
+              0
+            ],
+            [
+              "Z",
+              1,
+              0
+            ],
+            [
+              "H",
+              1,
+              1
+            ]
+          ]
+        },
+        "OR": {
+          "count": 7,
+          "lambda_star": 3,
+          "identity_ok": true,
+          "U_price": 4,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              1,
+              1
+            ],
+            [
+              "F",
+              1,
+              2
+            ],
+            [
+              "F",
+              2,
+              4
+            ]
+          ]
+        },
+        "PARITY": {
+          "count": 4,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 3,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              3,
+              4
+            ]
+          ]
+        },
+        "MAJORITY": {
+          "count": 4,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 3,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              3,
+              4
+            ]
+          ]
+        },
+        "NEEDLE_0": {
+          "count": 1,
+          "lambda_star": 3,
+          "identity_ok": true,
+          "U_price": 4,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              1,
+              1
+            ],
+            [
+              "Z",
+              1,
+              0
+            ],
+            [
+              "Z",
+              2,
+              0
+            ]
+          ]
+        },
+        "ZERO": {
+          "count": 0,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 3,
+          "optimal_leaf_labels": [
+            [
+              "Z",
+              3,
+              0
+            ]
+          ]
+        },
+        "ONE": {
+          "count": 8,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 3,
+          "optimal_leaf_labels": [
+            [
+              "F",
+              3,
+              8
+            ]
+          ]
+        }
+      }
+    },
+    "4": {
+      "num_functions": 65536,
+      "num_cosets": 307,
+      "identity_failures": 0,
+      "lambda_star_distribution": {
+        "1": 2792,
+        "2": 13720,
+        "3": 16256,
+        "4": 32768
+      },
+      "min_lambda": 1,
+      "max_lambda": 4,
+      "num_at_max": 32768,
+      "examples_at_max": [
+        {
+          "tt_hex": "0001",
+          "count": 1,
+          "lambda": 4
+        },
+        {
+          "tt_hex": "0002",
+          "count": 1,
+          "lambda": 4
+        },
+        {
+          "tt_hex": "0004",
+          "count": 1,
+          "lambda": 4
+        },
+        {
+          "tt_hex": "0007",
+          "count": 3,
+          "lambda": 4
+        },
+        {
+          "tt_hex": "0008",
+          "count": 1,
+          "lambda": 4
+        },
+        {
+          "tt_hex": "000B",
+          "count": 3,
+          "lambda": 4
+        }
+      ],
+      "named_families": {
+        "AND": {
+          "count": 1,
+          "lambda_star": 4,
+          "identity_ok": true,
+          "U_price": 8,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "Z",
+              3,
+              0
+            ],
+            [
+              "Z",
+              2,
+              0
+            ],
+            [
+              "Z",
+              1,
+              0
+            ],
+            [
+              "H",
+              1,
+              1
+            ]
+          ]
+        },
+        "OR": {
+          "count": 15,
+          "lambda_star": 4,
+          "identity_ok": true,
+          "U_price": 8,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              1,
+              1
+            ],
+            [
+              "F",
+              1,
+              2
+            ],
+            [
+              "F",
+              2,
+              4
+            ],
+            [
+              "F",
+              3,
+              8
+            ]
+          ]
+        },
+        "PARITY": {
+          "count": 8,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 4,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              4,
+              8
+            ]
+          ]
+        },
+        "MAJORITY": {
+          "count": 5,
+          "lambda_star": 4,
+          "identity_ok": true,
+          "U_price": 8,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "Z",
+              2,
+              0
+            ],
+            [
+              "Z",
+              1,
+              0
+            ],
+            [
+              "H",
+              1,
+              1
+            ],
+            [
+              "H",
+              3,
+              4
+            ]
+          ]
+        },
+        "NEEDLE_0": {
+          "count": 1,
+          "lambda_star": 4,
+          "identity_ok": true,
+          "U_price": 8,
+          "U_opt_dim": 1,
+          "optimal_leaf_labels": [
+            [
+              "H",
+              1,
+              1
+            ],
+            [
+              "Z",
+              1,
+              0
+            ],
+            [
+              "Z",
+              2,
+              0
+            ],
+            [
+              "Z",
+              3,
+              0
+            ]
+          ]
+        },
+        "ZERO": {
+          "count": 0,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 4,
+          "optimal_leaf_labels": [
+            [
+              "Z",
+              4,
+              0
+            ]
+          ]
+        },
+        "ONE": {
+          "count": 16,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 4,
+          "optimal_leaf_labels": [
+            [
+              "F",
+              4,
+              16
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "n_families": {
+    "5": {
+      "num_cosets": 2451,
+      "families": {
+        "AND": {
+          "count": 1,
+          "lambda_star": 5,
+          "identity_ok": true,
+          "U_price": 12,
+          "U_opt_dim": 2
+        },
+        "OR": {
+          "count": 31,
+          "lambda_star": 5,
+          "identity_ok": true,
+          "U_price": 12,
+          "U_opt_dim": 2
+        },
+        "PARITY": {
+          "count": 16,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 5
+        },
+        "MAJORITY": {
+          "count": 16,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 5
+        },
+        "NEEDLE_0": {
+          "count": 1,
+          "lambda_star": 5,
+          "identity_ok": true,
+          "U_price": 12,
+          "U_opt_dim": 2
+        },
+        "ZERO": {
+          "count": 0,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 5
+        },
+        "ONE": {
+          "count": 32,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 5
+        }
+      },
+      "random_sample": {
+        "16": {
+          "min": 3,
+          "max": 6,
+          "mean": 4.1875,
+          "num_above_n": 2,
+          "identity_failures": 0
+        },
+        "64": {
+          "min": 2,
+          "max": 6,
+          "mean": 4.46875,
+          "num_above_n": 13,
+          "identity_failures": 0
+        },
+        "256": {
+          "min": 2,
+          "max": 6,
+          "mean": 4.3359375,
+          "num_above_n": 28,
+          "identity_failures": 0
+        },
+        "1024": {
+          "min": 2,
+          "max": 6,
+          "mean": 4.4228515625,
+          "num_above_n": 137,
+          "identity_failures": 0
+        }
+      },
+      "linear_bound_witness": {
+        "tt_hex": "88E7E802",
+        "count": 13,
+        "lambda_star": 6,
+        "identity_ok": true,
+        "optimal_leaf_labels": [
+          [
+            "Z",
+            3,
+            0
+          ],
+          [
+            "H",
+            3,
+            4
+          ],
+          [
+            "H",
+            3,
+            4
+          ],
+          [
+            "H",
+            2,
+            2
+          ],
+          [
+            "H",
+            1,
+            1
+          ],
+          [
+            "F",
+            1,
+            2
+          ]
+        ]
+      }
+    },
+    "6": {
+      "num_cosets": 26387,
+      "families": {
+        "AND": {
+          "count": 1,
+          "lambda_star": 6,
+          "identity_ok": true,
+          "U_price": 16,
+          "U_opt_dim": 3
+        },
+        "OR": {
+          "count": 63,
+          "lambda_star": 6,
+          "identity_ok": true,
+          "U_price": 16,
+          "U_opt_dim": 3
+        },
+        "PARITY": {
+          "count": 32,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 6
+        },
+        "MAJORITY": {
+          "count": 22,
+          "lambda_star": 6,
+          "identity_ok": true,
+          "U_price": 32,
+          "U_opt_dim": 1
+        },
+        "NEEDLE_0": {
+          "count": 1,
+          "lambda_star": 6,
+          "identity_ok": true,
+          "U_price": 16,
+          "U_opt_dim": 3
+        },
+        "ZERO": {
+          "count": 0,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 6
+        },
+        "ONE": {
+          "count": 64,
+          "lambda_star": 1,
+          "identity_ok": true,
+          "U_price": 1,
+          "U_opt_dim": 6
+        }
+      },
+      "random_sample": {
+        "16": {
+          "min": 4,
+          "max": 8,
+          "mean": 6.0625,
+          "num_above_n": 6,
+          "identity_failures": 0
+        },
+        "64": {
+          "min": 4,
+          "max": 8,
+          "mean": 6.34375,
+          "num_above_n": 34,
+          "identity_failures": 0
+        },
+        "256": {
+          "min": 4,
+          "max": 8,
+          "mean": 6.34375,
+          "num_above_n": 129,
+          "identity_failures": 0
+        },
+        "1024": {
+          "min": 3,
+          "max": 8,
+          "mean": 6.4150390625,
+          "num_above_n": 555,
+          "identity_failures": 0
+        }
+      },
+      "linear_bound_witness": {
+        "tt_hex": "C7AC768AC92E8973",
+        "count": 33,
+        "lambda_star": 7,
+        "identity_ok": true,
+        "optimal_leaf_labels": [
+          [
+            "H",
+            4,
+            8
+          ],
+          [
+            "H",
+            4,
+            8
+          ],
+          [
+            "H",
+            1,
+            1
+          ],
+          [
+            "F",
+            1,
+            2
+          ],
+          [
+            "H",
+            2,
+            2
+          ],
+          [
+            "H",
+            3,
+            4
+          ],
+          [
+            "H",
+            4,
+            8
+          ]
+        ]
+      }
+    }
+  },
+  "uniform_U": {
+    "2": {
+      "am_gm_bound": 4,
+      "mode": "exhaustive_over_all_subspaces",
+      "num_subspaces": 5,
+      "min_price": 2,
+      "achieves_am_gm": false,
+      "products_for_dim_ge_2": [
+        4
+      ],
+      "product_equals_2_pow_n": true
+    },
+    "3": {
+      "am_gm_bound": 6,
+      "mode": "exhaustive_over_all_subspaces",
+      "num_subspaces": 16,
+      "min_price": 4,
+      "achieves_am_gm": false,
+      "products_for_dim_ge_2": [
+        8
+      ],
+      "product_equals_2_pow_n": true
+    },
+    "4": {
+      "am_gm_bound": 8,
+      "mode": "exhaustive_over_all_subspaces",
+      "num_subspaces": 67,
+      "min_price": 8,
+      "achieves_am_gm": true,
+      "products_for_dim_ge_2": [
+        16
+      ],
+      "product_equals_2_pow_n": true
+    },
+    "5": {
+      "am_gm_bound": 12,
+      "mode": "exhaustive_over_all_subspaces",
+      "num_subspaces": 374,
+      "min_price": 12,
+      "achieves_am_gm": true,
+      "products_for_dim_ge_2": [
+        32
+      ],
+      "product_equals_2_pow_n": true
+    },
+    "6": {
+      "am_gm_bound": 16,
+      "mode": "exhaustive_over_all_subspaces",
+      "num_subspaces": 2825,
+      "min_price": 16,
+      "achieves_am_gm": true,
+      "products_for_dim_ge_2": [
+        64
+      ],
+      "product_equals_2_pow_n": true
+    },
+    "7": {
+      "am_gm_bound": 24,
+      "mode": "dimension_formula_extrapolated_from_n_le_6",
+      "min_price": 24,
+      "achieves_am_gm": true
+    },
+    "8": {
+      "am_gm_bound": 32,
+      "mode": "dimension_formula_extrapolated_from_n_le_6",
+      "min_price": 32,
+      "achieves_am_gm": true
+    },
+    "9": {
+      "am_gm_bound": 48,
+      "mode": "dimension_formula_extrapolated_from_n_le_6",
+      "min_price": 48,
+      "achieves_am_gm": true
+    },
+    "10": {
+      "am_gm_bound": 64,
+      "mode": "dimension_formula_extrapolated_from_n_le_6",
+      "min_price": 64,
+      "achieves_am_gm": true
+    }
+  },
+  "tradeoff": {},
+  "total_secs": 112.79
+}
