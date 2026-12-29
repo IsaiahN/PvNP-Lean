@@ -32,9 +32,14 @@
         `code(D)` of a polynomial-time SAT decider, a degree-≤k exact equality
         decider for `#SAT` pairs with zero additive slack, folklore-falsified,
         beating the `2^n` EQ-query floor and the `≥ N` action bound) and
-        `PPSubsetPCeqP48` (the published counting-class theorem `PP ⊆ P^{C_=P}`,
-        ledger L8, published-statement grade, NOT present in pinned cslib).
-        `PP ⊆ P^{C_=P}` is NOT claimed kernel-checked here.
+        `PPSubsetPCeqP48` (an UNPROVED deterministic threshold-comparison
+        obligation `SharpSATAtLeast ∈ P^{EQOracle48}`, NOT a published
+        theorem: CORRECTION in `tierc_49` — Green 1993 / Rothe 1999 Thm 4.12
+        give relativized separations `PP^A ⊄ P^{C_=P^A}`; the published
+        inclusion is `PP ⊆ NP^{C_=P}` / `UP^{C_=P}`, kernel-checked as
+        `FrontierTierC49.pp_subset_NPWithOracle_EQOracle48`). The old
+        ledger-L8 "published `PP ⊆ P^{C_=P}`" attribution is WITHDRAWN;
+        `PPSubsetPCeqP48` is NOT claimed kernel-checked here.
     (4) EVERY OTHER LINK IS KERNEL-CHECKED: `EQMemP48 → EQOracle48 ∈ P encBits`
         (`mem_P_image`), `PWithOracle EQOracle48 enc = P enc`
         (`PWithOracle_eq_P`), and conditionally on `PPSubsetPCeqP48`,
@@ -185,11 +190,18 @@ end ExactEqualityDecider
 
 section ExternalObligations
 
-/-- **EXTERNAL BRIDGE (published statement, ledger L8, NEVER INHABITED):**
+/-- **EXTERNAL BRIDGE (UNPROVED DETERMINISTIC THRESHOLD OBLIGATION, NEVER INHABITED):**
     `PP ⊆ P^{C_=P}` at the canonical `EQ` oracle, uniformly over encodings.
-    Fenner–Fortnow–Kurtz / counting-class theory (published-statement grade);
-    cslib at pinned rev `4e305867` contains `CeqP` but NOT this inclusion, so
-    this room does NOT claim it kernel-checked. -/
+    CORRECTION (`tierc_49`): this is NOT a published theorem — Green (1993)
+    and Rothe (1999, Thm 4.12) give relativized separations
+    `PP^A ⊄ P^{C_=P^A}`, and the published inclusion is
+    `PP ⊆ NP^{C_=P}` / `UP^{C_=P}` (kernel-checked in
+    `FrontierTierC49.pp_subset_NPWithOracle_EQOracle48`). By
+    `FrontierTierC49.PPSubsetPCeqP48_iff_thresholdComparisonEQ49`, this
+    proposition is exactly `SharpSATAtLeast ∈ P^{EQOracle48}`: an equality
+    oracle decides the tie but supplies no deterministic comparison. The old
+    ledger-L8 "published `PP ⊆ P^{C_=P}`" attribution is WITHDRAWN; this room
+    does NOT claim it kernel-checked. -/
 def PPSubsetPCeqP48 : Prop :=
   ∀ {α : Type} (enc : α ↪ List Bool), PP enc ⊆ PWithOracle EQOracle48 enc
 
