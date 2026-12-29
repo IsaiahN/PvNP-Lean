@@ -51,6 +51,12 @@ There are consistent oracle worlds in which each is false: relative to a PSPACE 
 
 Extensive finite-ground and cross-domain work has mapped what such a principle cannot look like. Presence-only yes/no access cannot distinguish a specimen or formula with one solution from one with many (identical all-yes transcripts; one versus two cells in the same state are indistinguishable to any OR-type test). Stoichiometric chemistry does supply exact one-to-one counting once the objects exist, but preparing one molecule per satisfying assignment of an arbitrary 3-CNF formula *is* the `#SAT` computation itself. Thermodynamic-limit approximations blur the exact halfway boundary. No tested algorithm family, recursion scheme, symmetry argument, or published framework crosses the gap. All of these are conditions on the examined ground, not proofs that no new mathematical principle can exist. Exact failing terms and receipts are in `papers/` and `REMAINING_TASKS.md` (edit-only, outside the repository).
 
+## How WATSON searches the field library
+
+The WATSON skill imports `papers/research_field_taxonomy_89.md` (1,303 curated fields with verified Wikipedia links), `papers/constraint_sorted_field_priority_94.json` (every field sorted by its engagement with the 48 named constraints/attributes `C1..C48`, boosted for fields that already use mathematics and for network↔circuit effect-shape transfer), `papers/generative_worklist_94.json`, `papers/self_insert_generative_overlay_92.md` (the general template grafted into each field and use case), and `papers/generative_bond_library_93.json` (the navigable library of generated candidate bonds).
+
+For each field and use case WATSON fills the 9-slot self-insert template (actors, separate currencies, pinned anchor, existence vs exact multiplicity vs exact-half boundary, a generated ordinary-term candidate, preservation under encoding and oracle worlds, banked wall, separate-currency price, typed Lean shape, falsifier), generates at least two candidate bonds and two deeper subcases, then tests each with D1-D5. A qualitative refusal is booked additively as a named constraint and the field list is re-sorted (negative carving), so the search narrows without widening the fixed tolerance. Wikipedia links and generated bonds are search-grade only: only a Lean kernel receipt (`EXIT=0`, the three standard axioms, `0 sorryAx`) can settle a formal statement.
+
 ## Current status table
 
 | Statement / Lean file | Status | What Lean checks |
