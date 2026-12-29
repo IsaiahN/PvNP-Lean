@@ -1,77 +1,67 @@
 # PvNP Lean
 
-> **P = NP ? : OPEN. Every bridge field discharged unconditionally in Lean; conditional P ≠ NP theorem and certified certificate interface banked. No unconditional proof exists in either direction in this repository.**
->
-> Every claim below carries its verification status. Closed items link to machine-checked proofs.
-> Open items are priced, not held. This file is the glanceable status board; the full derivation
-> history lives in `record/TETHER_VPVNP_TRANSFER_RECORD.md`.
+> **P = NP ? : OPEN.** Every supporting link is proved unconditionally in Lean. This repository contains a Lean-checked conditional theorem `P ≠ NP`, modulo two clearly named open mathematical statements. No unconditional proof of `P = NP` or `P ≠ NP` exists here.
 
-Last updated: 29 Dec 2026 — **Tier B frontier-link contribution CLOSED; Tier C definitional/bridging work CLOSED; Arora–Barak Lemma 17.7 fully kernel-checked; the hypothesis-minimal conditional P vs NP theorem and the executable certificate-shape interface CERTIFIED (`tierc_47`, 23 trio-only theorems); B4 conditional architecture and the published `PP ⊆ NP^{C_=P}` bridge kernel-certified (`tierc_48`/`49`/`50`); rooms 46–88 banked with a 77-constraint monotone necessary envelope (`CROSSES = 0`); physics, biology, chemistry, two-view registration, and unified two-phase principle all CLOSED with exact failing terms; terminal on `closure(Γ88)`.** The two kernel hypotheses `hAbs` (`#3SAT ∉ FP`) and `hPP` (`P = NP ⇒ PP = P`), plus the corrected B4 links `ExactEqualityFromCode56` and `thresholdComparisonEQ49`, remain uninhabited. See the [Tier Status page](docs/TIER_STATUS.html) and the full derivation history in `record/TETHER_VPVNP_TRANSFER_RECORD.md`. The prior status board — banked through Run 1794; the summary paper at v12; threads T1-T10 etc. — is retained beneath it. The run count is owned by the generated status.html, regenerated on every sync — never by this header.
+Last updated: 29 Dec 2026. Every committed Lean file compiles with `EXIT=0`, uses only the three standard axioms `propext`, `Classical.choice`, `Quot.sound`, and contains no `sorry`, `admit`, or added axiom. Full derivation history: `record/TETHER_VPVNP_TRANSFER_RECORD.md`; detailed status page: [docs/TIER_STATUS.html](docs/TIER_STATUS.html).
 
-## Final conditional synthesis and certificate interface (29 Dec 2026) — kernel-certified
+## What Lean proves
 
-Every bridge field of the pinned done-when is discharged unconditionally in Lean (`EXIT=0`, 0 `sorryAx`, axioms `[propext, Classical.choice, Quot.sound]` only). The final synthesis states the P vs NP theorem by name with an explicit proof term modulo **two named external hypotheses**:
+### 1. The conditional theorem — `FrontierTierC45.lean`
 
-- **`p_vs_NP_conditional45 (hAbs) (hPP) : P encCNF ≠ NP encCNF`** (`tierc_45`, `fe993b22`), with `hAbs : ValiantReceiptAbsence36` (`#3SAT ∉ FP`, equivalent to `#P ⊄ FP`) and `hPP : PEqNP40 → PPEqP43` (`P = NP ⇒ PP = P`, kernel-equivalent to `P = NP ⇒ #P = FP`, `NP ⊆ P ⇒ PP ⊆ P`, and `MissingSharpCountToPNeNP40`). Together these two are equivalent to `P ≠ NP` over our proved lemmas.
-- **Arora–Barak Lemma 17.7 `PP = P ⇔ #P = FP`** fully proved in both directions (`tierc_42`, `50d8329c`; `tierc_43`, `e6417d03`); also `#P ⊆ FP ⇒ P = NP` and `P ≠ NP ⇒ #3SAT ∉ FP`.
-- **`FrontierTierC46.lean` CERTIFIED** (`tierc_47`, `78b048ea`; 23/23 `#print axioms` strictly the trio, 0 `sorryAx`): `ExactCertShape k ↔ ∃k ↔ SharpPSubsetFP40`; `TieCert` and `HalfCertShape k ↔ PPEqP43 ↔ SharpPEqFP43`; `uncosted_shape_trivial` (brute force inhabits the cost-free erasures — *named ≠ paid, spec ≠ receipt*); `shape_substitution{,_exact,_half}` into `p_vs_NP_conditional45`; and the explicitly uninhabited external import shapes `CountLevelNegation67`, `NonRelativizingSignPreservingUpperBond56`.
-- **`FrontierTierC48.lean` CERTIFIED** (`tierc_48`, `4420869a`; `EXIT=0`, 15/15 `#print axioms` strictly trio, 0 `sorryAx`): the B4 exact-equality conditional architecture `ExactEqualityDecider k → EQOracle48 ∈ P → P^{NP} = P → PPEqP43 → ∃k, HalfCertShape k → p_vs_NP_conditional45`, plus `ceqp_arch_into_conditional45` and `exactEquality_arch_into_conditional45`. Two named external links remain uninhabited: `PPSubsetPCeqP48` (a deterministic threshold-comparison obligation `SharpSATAtLeast ∈ P^{EQOracle48}`; **attribution corrected in `tierc_49`**: `PP ⊆ P^{C_=P}` is NOT a published theorem — Green 1993 / Rothe 1999 Thm 4.12 give relativized separations `PP^A ⊄ P^{C_=P^A}`) and `ExactEqualityFromCode56` (poly-time exact equality from `code(D)` with zero additive slack; folklore oracle refutes any relativizing lift). **`FrontierTierC49.lean` CERTIFIED** (`tierc_49`, `1528d0fd`; `EXIT=0`, 9/9 trio axioms, 0 `sorryAx`): kernel-checked `pp_subset_NPWithOracle_EQOracle48` (the published `PP ⊆ NP^{C_=P}`), exact tie detection in `P^{EQOracle48}`, and `PPSubsetPCeqP48_iff_thresholdComparisonEQ49`, unbundling the false deterministic step; C48 comments corrected and recompiled (`tierc-50`, `0e1844e9`, `EXIT=0`, 15/15 trio). `watson_73` (`7404b418`) banked 11 concrete candidate theorems across 6 families; the continuous Babel manufacture loop (rooms 73–88) has since grown the monotone constraint ledger to **`C1..C77`** with `CROSSES = 0` and zero candidates at `REACHABILITY > 0`.
-- **Rooms 46–88** (`CROSSES = 0` throughout): exact finite-ground laws for counting algorithms, query families, traces, recursion schemes, symmetry (`watson_64`), currency exchange (`watson_66`), biology (`watson_68`, `82`, `84`), the cross-field mega-question (`watson_69`), the P1–P10/R1–R12 profile of the missing principle (`watson_70`), and all 105 earlier analogue versions (`watson_71`, `VERSION-CROSSES = 0`, physics hunch explicitly defeated); the Babel candidate-family loop (`watson_73..88`), formal biology presence-only wall (`watson_82`), formal chemistry stoichiometric wall (`watson_86`), two-view registration (`watson_87`), and unified two-phase principle (`watson_88`). Full status in [docs/TIER_STATUS.html](docs/TIER_STATUS.html) and `REMAINING_TASKS.md` (edit-only, outside the repo).
+`p_vs_NP_conditional45 (hAbs) (hPP) : P encCNF ≠ NP encCNF`
 
-**P vs NP: OPEN.** No unconditional `P = NP` or `P ≠ NP` claim; no axiom beyond the trio; one genuinely new external theorem inhabiting `hAbs` or `hPP` (or proving `P ≠ NP` directly) would close the chain by substitution.
+In plain English: **if both of the following statements are true, then P ≠ NP.**
 
-## Current status ledger (29 Dec 2026) — replaces the historical table below
+- `hAbs`, named `ValiantReceiptAbsence36`, says `#3SAT ∉ FP`: no single fixed polynomial-time program can output the exact number of satisfying assignments of every 3-CNF formula. (The name refers to Valiant's theorem that counting 3-SAT solutions is complete for counting in polynomial time, `#P`.)
+- `hPP`, named `PEqNP40 → PPEqP43`, says `P = NP ⇒ PP = P`: if deciding satisfiability is polynomial-time, then deciding whether *more than half* of a polynomial-time randomized computation's paths accept is also polynomial-time. Through the equivalence `PP = P ⇔ #P = FP` proved in the same file, that means a fast SAT decider would give a fast exact counter.
 
-| Item | Status | Receipt / anchor |
+**Why both are needed:** if `P = NP`, the second statement gives a fast exact counter, contradicting the first. Neither statement alone is known to imply `P ≠ NP`; together they are equivalent to it over the lemmas proved here. They cannot simply be assumed as axioms: adding either as an axiom would make the file compile, but `#print axioms` would expose it, so the result would not be a proof of `P ≠ NP`.
+
+### 2. Arora–Barak Lemma 17.7 — `PP = P ⇔ #P = FP`
+
+Proved in both directions in Lean. In plain English: *deciding majority-vote polynomial-time computation is exactly as hard as computing exact solution counts in polynomial time.* This is the bridge that converts a decision-to-counting implication into the contradiction above. Also proved: `#P ⊆ FP ⇒ P = NP`, and `P ≠ NP ⇒ #3SAT ∉ FP`.
+
+### 3. The certificate-shape interface — `FrontierTierC46.lean` (23 theorems)
+
+This file answers: *what would a solution have to look like, and how would Lean use it?*
+
+- `ExactCertShape k`: a fixed-degree-`k` polynomial-time procedure that, given the code of a fast SAT decider, produces a certified exact count. Proved equivalent to `#P ⊆ FP`.
+- `HalfCertShape k` and `TieCert`: a fixed-degree-`k` procedure for the strict majority question ("more than `2^{n−1}` solutions?") together with an exact tie predicate (`#SAT(C) = 2^{n−1}`). Proved equivalent to `PP = P`.
+- `uncosted_shape_trivial`: with **no** cost bound, such a certificate is trivial — enumerate all `2ⁿ` assignments. This is why *describing* the object is not the same as *paying* the polynomial cost.
+- `shape_substitution`, `shape_substitution_exact`, `shape_substitution_half`: proved Lean terms showing that any such cost-paid certificate, together with `hAbs`, yields `P encCNF ≠ NP encCNF` using only the three standard axioms.
+
+The **properties** a solution must have are therefore fully proved. What is missing is **existence at polynomial cost**.
+
+### 4. The exact-equality route — `FrontierTierC48.lean`, `FrontierTierC49.lean`
+
+A shorter route to the same conclusion is formalized in `FrontierTierC48.lean`: if, from the **code** of a polynomial-time SAT decider, one can build a polynomial-time procedure deciding whether two 3-CNF formulas have **exactly the same** number of solutions (zero additive slack), and one has `hAbs`, then Lean derives `P encCNF ≠ NP encCNF` (`exactEquality_arch_into_conditional45`).
+
+That route relies on one further statement, `thresholdComparisonEQ49`: turning an exact-equality test into a "more than half?" test in polynomial time using only equality queries. A published attribution was corrected during this work: **`PP ⊆ P^{C_=P}` is not a theorem** — Green (1993) and Rothe (1999, Thm 4.12) give oracle separations `PP^A ⊄ P^{C_=P^A}`. What is published, and now proved in Lean in `FrontierTierC49.lean`, is `PP ⊆ NP^{C_=P}` (`pp_subset_NPWithOracle_EQOracle48`) and exact tie detection in `P^{C_=P}`. The comments in `FrontierTierC48.lean` were corrected accordingly.
+
+## What is still open, and why current methods do not settle it
+
+Four named statements remain unproved:
+
+- `#3SAT ∉ FP` (`hAbs`);
+- `P = NP ⇒ PP = P` (`hPP`);
+- polynomial-time exact equality of solution counts, built from the SAT decider's code (`ExactEqualityFromCode56`);
+- polynomial-time threshold comparison from equality queries alone (`thresholdComparisonEQ49`).
+
+There are consistent oracle worlds in which each is false: relative to a PSPACE oracle, exact counting is easy (`#P^A ⊆ FP^A`), so `hAbs` fails; relative to a folklore oracle, `P^A = NP^A` while `PP^A ≠ P^A`, so `hPP` fails. Any proof must therefore be **non-relativizing** — it must use the actual description of the formula or the code of the decider, not merely yes/no answers to queries.
+
+Extensive finite-ground and cross-domain work has mapped what such a principle cannot look like. Presence-only yes/no access cannot distinguish a specimen or formula with one solution from one with many (identical all-yes transcripts; one versus two cells in the same state are indistinguishable to any OR-type test). Stoichiometric chemistry does supply exact one-to-one counting once the objects exist, but preparing one molecule per satisfying assignment of an arbitrary 3-CNF formula *is* the `#SAT` computation itself. Thermodynamic-limit approximations blur the exact halfway boundary. No tested algorithm family, recursion scheme, symmetry argument, or published framework crosses the gap. All of these are conditions on the examined ground, not proofs that no new mathematical principle can exist. Exact failing terms and receipts are in `papers/` and `REMAINING_TASKS.md` (edit-only, outside the repository).
+
+## Current status table
+
+| Statement / Lean file | Status | What Lean checks |
 |---|---|---|
-| P vs NP (unconditional) | **OPEN** — no proof in either direction | No kernel receipt; 0 `sorryAx`, trio axioms only on all committed Lean |
-| Tier A (ACC0-THR), Tier B (depth-2 THR∘THR CAPP) | **CLOSED** | `25de0394`, `3a4d9136` (`mint_153`, CTW import + G1–G4) |
-| Tier C bridges, Lemma 17.7, final conditional synthesis | **CERTIFIED** | `tierc_45` (`fe993b22`): `p_vs_NP_conditional45 (hAbs) (hPP) : P encCNF ≠ NP encCNF` |
-| Certificate-shape interface | **CERTIFIED** | `FrontierTierC46.lean`, `tierc_47` (`78b048ea`), 23/23 trio axioms |
-| B4 conditional architecture | **CERTIFIED (conditional)** | `FrontierTierC48.lean`, `tierc_48` (`4420869a`, 15/15 trio); comments corrected `tierc-50` (`0e1844e9`, 15/15 trio) |
-| Published `PP ⊆ NP^{C_=P}` / `UP^{C_=P}` | **CERTIFIED** | `FrontierTierC49.lean`, `tierc_49` (`1528d0fd`, 9/9 trio); **withdrawn**: `PP ⊆ P^{C_=P}` is NOT published (Green 1993 / Rothe 1999 Thm 4.12) |
-| External kernel hypotheses (uninhabited) | **OPEN** | `hAbs` (`#3SAT ∉ FP`), `hPP` (`P = NP ⇒ PP = P`), `ExactEqualityFromCode56`, `thresholdComparisonEQ49` |
-| Babel necessary envelope | **MAPPED — `C1..C77`, `CROSSES = 0`** | Rooms 73–88 (`8f934308`); 0 candidates with `REACHABILITY > 0`; `C25` direction-asymmetry, `C35` substrate cap, `C40` anchor cover, `C49` aggregation, `C74` two-opposite-directions |
-| Physics / biology / chemistry / registration / unified Π | **CLOSED (NO CROSSING)** | Room 71 (105 versions `VERSION-CROSSES = 0`), 68/82/84 (`BIOLOGY-FRAME-CLOSED`), 84/86 (`CHEMISTRY-FRAME-CLOSED`), 87, 88 |
-| Loop state | **TERMINAL on `closure(Γ88)`** | Step 7 SEARCHED / INWARD / OUTWARD / PROMOTE exhausted with named absences; backstop wakes only on a new external kernel receipt or a closure-changing user input |
-
-## The frontier-link programme (Tier A/B/C) — current
-
-The remaining critical item of the programme is the **frontier link**: a fast
-CircuitSAT/CAPP algorithm beyond ACC0, formalized in-repo, in three tiers.
-
-- **Tier A (ACC0-THR decider import binding)** — **DONE** (kernel, commit `25de0394`).
-- **Tier B (depth-2 THR∘THR CAPP)** — **CLOSED** (kernel, commit `3a4d9136`, `mint_153`).
-  Restriction side closed via Kane–Williams import (`mint_40`, `C0 = 4`, Bridges B1–B4).
-  The fixed-`Dfun89` whole-cube sampled-window gate was **REFUTED** by a finite degree-2
-  dual certificate at `(n, ε, r, j) = (68, 1/8, r68, 2)` (`mint_149`, `935b63fe`), with
-  Step 7 import/new-bond absence booked (`mint_150`, `2079f83d`). The constructive
-  frontier-link engine was instead imported verbatim from cslib's Chen–Tal–Wang (CTW)
-  machinery (`mint_151`/`152`, `f7265511`/`ec44dc64`): B1–B3 bridges + unary→binary
-  `oneHotSumBits` lift with no degree increase; `mint_153` discharged G1–G4
-  unconditionally (`δ = min(γ/4, 1/2)`, `a = 1/2 + δ/4`, `nOfM m = ⌈m^a⌉₊`, `C = 1`),
-  delivering `MissingLemma_AlmanWilliamsPointwiseOutBounded ε W0` with trio-only axioms.
-  All committed Lean files: `EXIT=0`, 0 `sorryAx`, `[propext, Classical.choice, Quot.sound]`.
-- **Tier C (depth-3 TC0 / sharp counting)** — **all definitional and bridging work
-  CLOSED; Lemma 17.7 kernel-checked; final conditional synthesis and certificate-shape
-  interface CERTIFIED; exactly two external hypotheses remain (`#3SAT ∉ FP`,
-  `P = NP ⇒ PP = P`).** cslib's Valiant
-  `#P`-completeness (`SharpThreeSAT_sharpPComplete`, `zeroOnePermanent_sharpPMetricComplete`)
-  imported verbatim (`tierc_36`, `62441b70`); `tierc_38` refuted the old `satCircuit` /
-  `AdmBitProgClass` bridge by finite witnesses (zero-count mismatch; poly-unary vs binary FP);
-  `tierc_39` (`8824c5e8`) constructed a zero-admitting, binary-indexed `#P`-complete
-  exhibit `zeroSatCount39` with a cslib-aligned runtime model and parsimonious reductions.
-  A 304,109-file census confirmed no unconditional `#P ⊄ FP` theorem exists in cslib
-  (`ValiantReceiptAbsence36` booked). Finite levels `satCircuit 3..12` are kernel-computed
-  (`tierc_31`, `9a05d25b`) but do not establish hardness. The earlier Python-exact
-  characterization of dense-overlap tracelessness is recorded in
-  [papers/findings_meaning.md](papers/findings_meaning.md); it is not a kernel proof.
-
-Neither tier claims P = NP or P != NP. All bridge fields, the in-repo frontier link,
-transfer equivalence, and the final synthesis theorem by name with a proof term are
-delivered unconditionally modulo the two named external hypotheses above; the unconditional
-P vs NP receipt remains **NOT DELIVERED**. See the 29 Dec 2026 final-synthesis section above
-and [docs/TIER_STATUS.html](docs/TIER_STATUS.html) for current status.
+| `P ≠ NP` unconditionally | **OPEN** | No proof in either direction; no axiom beyond the three standard ones; no `sorryAx` |
+| `FrontierTierC45.lean` — conditional theorem and Lemma 17.7 | **PROVED** | `p_vs_NP_conditional45`; `PP = P ⇔ #P = FP` in both directions |
+| `FrontierTierC46.lean` — certificate interface | **PROVED** | 23 theorems: certificate equivalences, cost-free triviality, substitution into `P ≠ NP` |
+| `FrontierTierC48.lean` — exact-equality conditional bridge | **PROVED (conditional)** | 15 theorems: an exact-equality decider plus `hAbs` yields `P ≠ NP` |
+| `FrontierTierC49.lean` — published `PP ⊆ NP^{C_=P}` | **PROVED** | 9 theorems: majority-decision inclusion, exact tie detection, equivalence of the deterministic threshold step |
+| `hAbs`, `hPP`, `ExactEqualityFromCode56`, `thresholdComparisonEQ49` | **OPEN** | Uninhabited; oracle-separable; not assumed as axioms |
+| Cross-domain search (algorithms, biology, chemistry, physics, geometry, logic) | **MAPPED, NO CROSSING** | Exact finite counterexamples and shadow-world obstructions recorded in `papers/` |
 
 ## Historical corridor state (snapshot, Run 1760 — retained, NOT current status)
 
