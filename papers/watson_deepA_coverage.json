@@ -1,0 +1,1134 @@
+{
+  "stage": "STAGE-2 DEEP TRAVERSAL",
+  "track": "A-baker",
+  "rooms": "A-baker-D01..A-baker-D06",
+  "count": 60,
+  "minted_constraints": [
+    "C130",
+    "C131",
+    "C132",
+    "C133",
+    "C134",
+    "C135",
+    "C136",
+    "C137",
+    "C138",
+    "C139",
+    "C140",
+    "C141"
+  ],
+  "entries": [
+    {
+      "term": "Coding theory",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Channel coding",
+        "Hamming bound",
+        "Group testing",
+        "Linear code",
+        "Viterbi algorithm"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Coding_theory",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-CodingTheory-RateAveraging01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C130",
+        "C78",
+        "C4",
+        "C5",
+        "C8",
+        "C9",
+        "C131"
+      ]
+    },
+    {
+      "term": "Cryptography",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "One-way function",
+        "Public-key cryptography",
+        "Cryptanalysis",
+        "Indistinguishability obfuscation",
+        "Cryptographic hash function"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cryptography",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-Cryptography-HardnessPremise01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C130",
+        "C10",
+        "C17",
+        "C14",
+        "C34",
+        "C131"
+      ]
+    },
+    {
+      "term": "Information theory",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Channel capacity",
+        "Entropy of an information source",
+        "Asymptotic equipartition property",
+        "Source theory",
+        "Kullback–Leibler divergence (information gain)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Information_theory",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-InformationTheory-CapacityAverages01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C130",
+        "C78",
+        "C8",
+        "C28",
+        "C131"
+      ]
+    },
+    {
+      "term": "Photonics",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Photonic integrated circuit",
+        "Optical amplifier",
+        "Modulation",
+        "Biophotonics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Photonics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-Photonics-AnalogNoiseFloor01 (no translatable import path)",
+      "constraint_ids": [
+        "C130",
+        "C80",
+        "C2",
+        "C87",
+        "C131"
+      ]
+    },
+    {
+      "term": "Quantum information",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Holevo's theorem",
+        "Quantum error correction",
+        "BB84",
+        "BQP",
+        "Von Neumann entropy"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_information",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-QuantumInformation-SpectralAverage01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C5",
+        "C7",
+        "C131"
+      ]
+    },
+    {
+      "term": "Steganography",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Steganalysis",
+        "Covert channel",
+        "Digital watermarking",
+        "Adaptive steganography"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Steganography",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-Steganography-CovertCapacity01 (no translatable import path)",
+      "constraint_ids": [
+        "C130",
+        "C78",
+        "C2",
+        "C13",
+        "C131"
+      ]
+    },
+    {
+      "term": "Agricultural economics",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Production economics and farm management",
+        "Agricultural environment and natural resources",
+        "Food and consumer economics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agricultural_economics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-AgriculturalEconomics-YieldFrontier01 (no translatable import path)",
+      "constraint_ids": [
+        "C131",
+        "C88",
+        "C4",
+        "C130"
+      ]
+    },
+    {
+      "term": "Complexity economics",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Economic complexity index",
+        "Measures",
+        "Features"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Complexity_economics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-ComplexityEconomics-IndexAggregation01 (no translatable import path)",
+      "constraint_ids": [
+        "C131",
+        "C88",
+        "C27",
+        "C30",
+        "C130"
+      ]
+    },
+    {
+      "term": "Evolutionary economics",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Evolutionary game theory",
+        "Unified growth theory",
+        "Recent developments"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Evolutionary_economics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-EvolutionaryEconomics-SelectionQuotient01 (no translatable import path)",
+      "constraint_ids": [
+        "C131",
+        "C89",
+        "C17",
+        "C130"
+      ]
+    },
+    {
+      "term": "Growth economics",
+      "room": "A-baker-D01",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Solow–Swan model",
+        "Endogenous growth theory",
+        "Resource constraint"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Economic_growth",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D01-GrowthEconomics-AccumulationRate01 (no translatable import path)",
+      "constraint_ids": [
+        "C131",
+        "C88",
+        "C89",
+        "C130"
+      ]
+    },
+    {
+      "term": "Accelerator physics",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Beam dynamics",
+        "Beam diagnostics",
+        "Machine tolerances",
+        "Acceleration and interaction of particles with RF structures"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Accelerator_physics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-AcceleratorPhysics-BeamResolution01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C80",
+        "C87",
+        "C133"
+      ]
+    },
+    {
+      "term": "Aeroponics",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Water and nutrient hydro-atomization",
+        "Disease-free cultivation",
+        "Aeroponics in space"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aeroponics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-Aeroponics-PooledNutrient01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C84",
+        "C87",
+        "C133"
+      ]
+    },
+    {
+      "term": "Agrochemistry",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Agricultural and environmental chemistry",
+        "Pesticides",
+        "Soil chemistry"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agricultural_chemistry",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-Agrochemistry-BulkConcentration01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C83",
+        "C87",
+        "C133"
+      ]
+    },
+    {
+      "term": "Agrology",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Classification",
+        "Mapping",
+        "Depression storage capacity"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Soil_science",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-Agrology-ClassificationPooling01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C86",
+        "C28",
+        "C133"
+      ]
+    },
+    {
+      "term": "Agronomy",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Plant breeding",
+        "Theoretical modeling",
+        "Soil conservation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agronomy",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-Agronomy-PopulationModel01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C81",
+        "C17",
+        "C133"
+      ]
+    },
+    {
+      "term": "Agrophysics",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Agroecosystem",
+        "Applied physics",
+        "Classical electromagnetism"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agrophysics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-Agrophysics-ContinuumFlow01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C81",
+        "C84",
+        "C133"
+      ]
+    },
+    {
+      "term": "Analytical chemistry",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Quantitative analysis",
+        "Chromatographic assays",
+        "Shot noise",
+        "Standard addition"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Analytical_chemistry",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-AnalyticalChemistry-ShotNoiseFloor01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C133",
+        "C87",
+        "C2",
+        "C40",
+        "C132"
+      ]
+    },
+    {
+      "term": "Analytical dynamics",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Lagrangian mechanics",
+        "Noether's theorem",
+        "The Poisson bracket"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Analytical_mechanics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-AnalyticalDynamics-SymmetryQuotient01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C81",
+        "C8",
+        "C64",
+        "C133"
+      ]
+    },
+    {
+      "term": "Analytical mechanics",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Hamiltonian mechanics",
+        "Principle of least action",
+        "Hamiltonian-Jacobi mechanics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Analytical_mechanics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-AnalyticalMechanics-ActionCurrency01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C81",
+        "C80",
+        "C133"
+      ]
+    },
+    {
+      "term": "Animal husbandry (Animal science)",
+      "room": "A-baker-D02",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Feeding",
+        "Breeding",
+        "Animal health"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Animal_husbandry",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D02-AnimalHusbandry-FeedConversion01 (no translatable import path)",
+      "constraint_ids": [
+        "C132",
+        "C84",
+        "C87",
+        "C133"
+      ]
+    },
+    {
+      "term": "Anthroponics",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Urine as a fertilizer",
+        "Hydroponic subsystem",
+        "Advantages"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Anthroponics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-Anthroponics-NutrientRecycling01 (no translatable import path)",
+      "constraint_ids": [
+        "C134",
+        "C84",
+        "C85",
+        "C135"
+      ]
+    },
+    {
+      "term": "Applied mechanics",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Dynamics and vibration",
+        "Automatic control",
+        "Archimedes' principle"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Applied_mechanics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-AppliedMechanics-PhysicalProxy01 (no translatable import path)",
+      "constraint_ids": [
+        "C134",
+        "C80",
+        "C35",
+        "C135"
+      ]
+    },
+    {
+      "term": "Applied physics (outline)",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Examples of research and development areas",
+        "Engineering physics",
+        "Materials science"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Applied_physics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-AppliedPhysics-OutlineVocabulary01 (no translatable import path)",
+      "constraint_ids": [
+        "C134",
+        "C81",
+        "C80",
+        "C135"
+      ]
+    },
+    {
+      "term": "Aquaculture",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Mariculture",
+        "Integrated",
+        "Genetic modification"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aquaculture",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-Aquaculture-BiomassPooling01 (no translatable import path)",
+      "constraint_ids": [
+        "C134",
+        "C84",
+        "C85",
+        "C135"
+      ]
+    },
+    {
+      "term": "Aquaponics",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Nutrient film technique",
+        "Biofilter",
+        "Fish stocking"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aquaponics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-Aquaponics-BiofilterQuotient01 (no translatable import path)",
+      "constraint_ids": [
+        "C134",
+        "C85",
+        "C87",
+        "C135"
+      ]
+    },
+    {
+      "term": "Astrodynamics",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Kepler's equation",
+        "The patched conic approximation",
+        "Orbital maneuver"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Orbital_mechanics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-Astrodynamics-PatchedConicApprox01 (no translatable import path)",
+      "constraint_ids": [
+        "C135",
+        "C82",
+        "C80",
+        "C134"
+      ]
+    },
+    {
+      "term": "Astrophysics",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Observational astrophysics",
+        "Theoretical astrophysics",
+        "Astronomical spectroscopy"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Astrophysics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-Astrophysics-ObservationalResolution01 (no translatable import path)",
+      "constraint_ids": [
+        "C135",
+        "C87",
+        "C81",
+        "C134"
+      ]
+    },
+    {
+      "term": "Audiology",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Scope of Practice",
+        "Audiologist",
+        "Notable audiologists"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Audiology",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-Audiology-ThresholdTolerance01 (no translatable import path)",
+      "constraint_ids": [
+        "C135",
+        "C87",
+        "C19",
+        "C134"
+      ]
+    },
+    {
+      "term": "Ballistics",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "External ballistics",
+        "Forensic ballistics",
+        "Internal ballistics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ballistics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-Ballistics-TrajectoryTolerance01 (no translatable import path)",
+      "constraint_ids": [
+        "C135",
+        "C82",
+        "C30",
+        "C134"
+      ]
+    },
+    {
+      "term": "Beekeeping (Apiculture)",
+      "room": "A-baker-D03",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Internal temperature of a hive",
+        "Colony reproduction",
+        "Honey fraud"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Beekeeping",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D03-Beekeeping-ColonyAggregate01 (no translatable import path)",
+      "constraint_ids": [
+        "C134",
+        "C84",
+        "C87",
+        "C135"
+      ]
+    },
+    {
+      "term": "Biocatalysts",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Enzyme kinetics",
+        "Michaelis–Menten kinetics",
+        "Allosteric regulation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Enzyme",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-Biocatalysts-TurnoverRate01 (no translatable import path)",
+      "constraint_ids": [
+        "C136",
+        "C83",
+        "C4",
+        "C137"
+      ]
+    },
+    {
+      "term": "Biomechanics",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Computational biomechanics",
+        "Biofluid mechanics",
+        "Neuromechanics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Biomechanics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-Biomechanics-ContinuumTissue01 (no translatable import path)",
+      "constraint_ids": [
+        "C137",
+        "C81",
+        "C84",
+        "C136"
+      ]
+    },
+    {
+      "term": "Brownian dynamics",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Brownian motion",
+        "Einstein relation (kinetic theory)",
+        "Langevin dynamics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Brownian_dynamics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-BrownianDynamics-StochasticVariance01 (no translatable import path)",
+      "constraint_ids": [
+        "C137",
+        "C79",
+        "C2",
+        "C136"
+      ]
+    },
+    {
+      "term": "Cardiac electrophysiology",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Mapping systems",
+        "Electrophysiological study",
+        "Subdiscipline"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cardiac_electrophysiology",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-CardiacElectrophysiology-MappingResolution01 (no translatable import path)",
+      "constraint_ids": [
+        "C137",
+        "C87",
+        "C86",
+        "C136"
+      ]
+    },
+    {
+      "term": "Catalysis",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Reaction energetics",
+        "Arrhenius equation",
+        "Heterogeneous catalysis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Catalysis",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-Catalysis-ArrheniusRate01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C136",
+        "C83",
+        "C80",
+        "C137"
+      ]
+    },
+    {
+      "term": "Catalysts",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Catalytic cycle",
+        "Enzymes and biocatalysts",
+        "Inhibitors, poisons, and promoters"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Catalysis",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-Catalysts-CycleRegeneration01 (no translatable import path)",
+      "constraint_ids": [
+        "C136",
+        "C83",
+        "C5",
+        "C137"
+      ]
+    },
+    {
+      "term": "Celestial mechanics",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Three-body problem",
+        "Perturbation theory",
+        "Laws of planetary motion"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Celestial_mechanics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-CelestialMechanics-PerturbationApprox01 (no translatable import path)",
+      "constraint_ids": [
+        "C137",
+        "C82",
+        "C30",
+        "C136"
+      ]
+    },
+    {
+      "term": "Chemical physics",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Distinction between chemical physics and physical chemistry",
+        "Journals",
+        "Physical chemistry"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Chemical_physics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-ChemicalPhysics-ThermodynamicLimit01 (no translatable import path)",
+      "constraint_ids": [
+        "C137",
+        "C81",
+        "C19",
+        "C136"
+      ]
+    },
+    {
+      "term": "Classical mechanics",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Lagrangian mechanics",
+        "Hamiltonian mechanics",
+        "Limits of validity"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Classical_mechanics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-ClassicalMechanics-SmoothContinuum01 (no translatable import path)",
+      "constraint_ids": [
+        "C137",
+        "C81",
+        "C80",
+        "C136"
+      ]
+    },
+    {
+      "term": "Classical physics",
+      "room": "A-baker-D04",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Comparison with modern physics",
+        "Comparison to quantum physics",
+        "Overview"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Classical_physics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D04-ClassicalPhysics-RegimeProxy01 (no translatable import path)",
+      "constraint_ids": [
+        "C137",
+        "C81",
+        "C35",
+        "C136"
+      ]
+    },
+    {
+      "term": "Clinical biochemistry",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Common analytes",
+        "Panel tests",
+        "Specimen processing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Clinical_chemistry",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-ClinicalBiochemistry-PanelRange01 (no translatable import path)",
+      "constraint_ids": [
+        "C139",
+        "C87",
+        "C5",
+        "C138"
+      ]
+    },
+    {
+      "term": "Clinical physiology",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Overview",
+        "Role",
+        "Spirometry"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Clinical_physiology",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-ClinicalPhysiology-ReferenceTolerance01 (no translatable import path)",
+      "constraint_ids": [
+        "C139",
+        "C87",
+        "C17",
+        "C138"
+      ]
+    },
+    {
+      "term": "Computational fluid dynamics",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Finite volume method",
+        "Direct numerical simulation",
+        "Reynolds-averaged Navier–Stokes",
+        "Lattice Boltzmann method"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_fluid_dynamics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-CFD-MeshAveraging01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C138",
+        "C81",
+        "C5",
+        "C87",
+        "C139"
+      ]
+    },
+    {
+      "term": "Condensed matter physics",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Phase transition",
+        "Symmetry breaking",
+        "Emergence",
+        "Electronic band structure"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Condensed_matter_physics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-CondensedMatter-PhaseTransitionImport01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C138",
+        "C65",
+        "C69",
+        "C72",
+        "C74",
+        "C8",
+        "C139"
+      ]
+    },
+    {
+      "term": "Continuum mechanics",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Concept of a continuum",
+        "Balance laws",
+        "Clausius–Duhem inequality"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Continuum_mechanics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-ContinuumMechanics-ContinuumHypothesis01 (no translatable import path)",
+      "constraint_ids": [
+        "C138",
+        "C81",
+        "C80",
+        "C139"
+      ]
+    },
+    {
+      "term": "Cryogenics",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Cryogenic fluids",
+        "Cryoelectronics",
+        "Detectors"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cryogenics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-Cryogenics-DetectorThreshold01 (no translatable import path)",
+      "constraint_ids": [
+        "C139",
+        "C87",
+        "C80",
+        "C138"
+      ]
+    },
+    {
+      "term": "Culinary arts",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Tools and techniques",
+        "Professional study",
+        "Food safety"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Culinary_arts",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-CulinaryArts-SensoryTolerance01 (no translatable import path)",
+      "constraint_ids": [
+        "C139",
+        "C84",
+        "C87",
+        "C138"
+      ]
+    },
+    {
+      "term": "Dermatology",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Dermatopathology",
+        "Teledermatology",
+        "Dermatoepidemiology"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Dermatology",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-Dermatology-GradingTolerance01 (no translatable import path)",
+      "constraint_ids": [
+        "C139",
+        "C87",
+        "C19",
+        "C138"
+      ]
+    },
+    {
+      "term": "Digital physics",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Cellular-automaton models",
+        "Finite information density",
+        "Aaronson's arguments"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Digital_physics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-DigitalPhysics-Pancomputationalism01 (effect-term path attempted; kernel obligation unpaid)",
+      "constraint_ids": [
+        "C138",
+        "C2",
+        "C7",
+        "C40",
+        "C139"
+      ]
+    },
+    {
+      "term": "Econophysics",
+      "room": "A-baker-D05",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Statistical mechanics",
+        "Quantum finance",
+        "Main results"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Econophysics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D05-Econophysics-EnsembleAverage01 (no translatable import path)",
+      "constraint_ids": [
+        "C138",
+        "C65",
+        "C27",
+        "C28",
+        "C139"
+      ]
+    },
+    {
+      "term": "Electricity",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Electric potential",
+        "Electric circuits",
+        "Electric power"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electricity",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-Electricity-PotentialAggregate01 (no translatable import path)",
+      "constraint_ids": [
+        "C140",
+        "C80",
+        "C35",
+        "C141"
+      ]
+    },
+    {
+      "term": "Electrokinetics",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Electrohydrodynamics",
+        "Electrokinetic phenomena",
+        "Micellar electrokinetic chromatography"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electrokinetics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-Electrokinetics-DisambiguationWitness01 (no translatable import path)",
+      "constraint_ids": [
+        "C140",
+        "C80",
+        "C87",
+        "C141"
+      ]
+    },
+    {
+      "term": "Electrostatic",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Coulomb's law",
+        "Gauss's law",
+        "Poisson and Laplace equations"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Electrostatics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-Electrostatics-FluxSurface01 (no translatable import path)",
+      "constraint_ids": [
+        "C140",
+        "C80",
+        "C81",
+        "C141"
+      ]
+    },
+    {
+      "term": "Enology",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Education and training",
+        "Prominent oenologists",
+        "Aging of wine"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Oenology",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-Enology-SensoryAgingWindow01 (no translatable import path)",
+      "constraint_ids": [
+        "C141",
+        "C79",
+        "C87",
+        "C140"
+      ]
+    },
+    {
+      "term": "Exercise physiology",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Energy expenditure",
+        "Fatigue",
+        "Central governor"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Exercise_physiology",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-ExercisePhysiology-MetabolicBudget01 (no translatable import path)",
+      "constraint_ids": [
+        "C141",
+        "C84",
+        "C87",
+        "C140"
+      ]
+    },
+    {
+      "term": "Experimental physics",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Famous experiments",
+        "Experimental techniques",
+        "Current experiments"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Experimental_physics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-ExperimentalPhysics-InstrumentFloor01 (no translatable import path)",
+      "constraint_ids": [
+        "C141",
+        "C87",
+        "C19",
+        "C140"
+      ]
+    },
+    {
+      "term": "Femtochemistry",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Pump–probe spectroscopy",
+        "Bromine dissociation",
+        "Attosecond"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Femtochemistry",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-Femtochemistry-PumpProbeWindow01 (no translatable import path)",
+      "constraint_ids": [
+        "C141",
+        "C87",
+        "C2",
+        "C140"
+      ]
+    },
+    {
+      "term": "Flavor",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Science",
+        "Taste",
+        "Flavoring"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Flavor",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-Flavor-SensoryThreshold01 (no translatable import path)",
+      "constraint_ids": [
+        "C141",
+        "C87",
+        "C5",
+        "C140"
+      ]
+    },
+    {
+      "term": "Flight dynamics",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Aircraft flight dynamics",
+        "Spacecraft flight dynamics",
+        "Flight control surfaces"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Flight_dynamics",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-FlightDynamics-GuidanceTolerance01 (no translatable import path)",
+      "constraint_ids": [
+        "C140",
+        "C82",
+        "C87",
+        "C141"
+      ]
+    },
+    {
+      "term": "Flow chemistry",
+      "room": "A-baker-D06",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Batch vs. flow",
+        "Continuous flow reactors",
+        "Process development"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Flow_chemistry",
+      "verdict": "NAMED FAILING TERM: FAIL-DEEP-D06-FlowChemistry-ResidenceTimePooling01 (no translatable import path)",
+      "constraint_ids": [
+        "C141",
+        "C83",
+        "C85",
+        "C140"
+      ]
+    }
+  ]
+}
