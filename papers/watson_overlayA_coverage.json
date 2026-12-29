@@ -4,8 +4,8 @@
   "priority_source": "papers/generative_worklist_94.json",
   "template_source": "papers/watson_mega_question_69.md §5+§6",
   "track": "A-baker",
-  "rooms": "A-baker-G01..A-baker-G32",
-  "count": 320,
+  "rooms": "A-baker-G01..A-baker-G35",
+  "count": 350,
   "entries": [
     {
       "term": "Coding theory",
@@ -11594,6 +11594,1077 @@
         "C4",
         "C83",
         "C85"
+      ]
+    },
+    {
+      "term": "Radiology",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Radiology",
+      "use_cases": [
+        "Computed tomography",
+        "Magnetic resonance imaging"
+      ],
+      "subcases": [
+        "Fluoroscopy",
+        "Nuclear medicine",
+        "Analysis of images"
+      ],
+      "bonds": [
+        "MyBond92_Radiology_01",
+        "MyBond92_Radiology_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "OUT-OF-REACH",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C2",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Recreational therapy",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Recreational_therapy",
+      "use_cases": [
+        "Credentialing",
+        "Educational programs"
+      ],
+      "subcases": [
+        "Internship Requirements",
+        "Professional Organizations",
+        "Continuing Education"
+      ],
+      "bonds": [
+        "MyBond92_Recreational_therapy_01",
+        "MyBond92_Recreational_therapy_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-RecTherapyCredential19",
+        "INERTNESS-RecTherapyAccreditation19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C19"
+      ]
+    },
+    {
+      "term": "Rehabilitation medicine",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Physical_medicine_and_rehabilitation",
+      "use_cases": [
+        "Treatment methods",
+        "Scope of the field"
+      ],
+      "subcases": [
+        "Subspecialties",
+        "Professional development",
+        "History"
+      ],
+      "bonds": [
+        "MyBond92_Rehabilitation_medicine_01",
+        "MyBond92_Rehabilitation_medicine_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-PMRScopeConvention19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C28",
+        "C89"
+      ]
+    },
+    {
+      "term": "Relativistic kinematics",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Kinematics",
+      "use_cases": [
+        "Relative velocity",
+        "Kinematic constraints"
+      ],
+      "subcases": [
+        "Particle trajectories",
+        "Matrix representation",
+        "Relativistic mechanics"
+      ],
+      "bonds": [
+        "MyBond92_Relativistic_kinematics_01",
+        "MyBond92_Relativistic_kinematics_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C64",
+        "C8",
+        "C80",
+        "C81"
+      ]
+    },
+    {
+      "term": "Relativity",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Relativity",
+      "use_cases": [
+        "Physics",
+        "Social sciences"
+      ],
+      "subcases": [
+        "Arts and entertainment",
+        "Principle of relativity",
+        "General relativity"
+      ],
+      "bonds": [
+        "MyBond92_Relativity_01",
+        "MyBond92_Relativity_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-RelativityAnalogy19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C28",
+        "C35",
+        "C64",
+        "C8"
+      ]
+    },
+    {
+      "term": "Reliability theory",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Reliability_engineering",
+      "use_cases": [
+        "Quantitative system reliability parameters—theory",
+        "Reliability testing"
+      ],
+      "subcases": [
+        "Reliability modeling",
+        "Statistics-based approach (i.e. MTBF)",
+        "Fault tolerance"
+      ],
+      "bonds": [
+        "MyBond92_Reliability_theory_01",
+        "MyBond92_Reliability_theory_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C139",
+        "C19",
+        "C27",
+        "C4",
+        "C87"
+      ]
+    },
+    {
+      "term": "Renewable energy policy",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Renewable_energy_commercialization",
+      "use_cases": [
+        "Public policy landscape",
+        "Economic trends"
+      ],
+      "subcases": [
+        "Growth of renewables",
+        "Non-technical barriers to acceptance",
+        "Shifting taxes"
+      ],
+      "bonds": [
+        "MyBond92_Renewable_energy_policy_01",
+        "MyBond92_Renewable_energy_policy_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-RenewablePolicyConvention19",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C17",
+        "C19",
+        "C89"
+      ]
+    },
+    {
+      "term": "Respiratory therapy",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Respiratory_therapist",
+      "use_cases": [
+        "Clinical practice",
+        "Credentialing and licensure"
+      ],
+      "subcases": [
+        "Intensive care and operating room",
+        "Outpatient clinical practice",
+        "Scope of practice"
+      ],
+      "bonds": [
+        "MyBond92_Respiratory_therapy_01",
+        "MyBond92_Respiratory_therapy_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-RespTherapyLicense19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C139",
+        "C17",
+        "C19",
+        "C87"
+      ]
+    },
+    {
+      "term": "Rheumatology",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Rheumatology",
+      "use_cases": [
+        "Diagnosis",
+        "Treatment"
+      ],
+      "subcases": [
+        "Diseases",
+        "Physical examination",
+        "Rheumasurgery"
+      ],
+      "bonds": [
+        "MyBond92_Rheumatology_01",
+        "MyBond92_Rheumatology_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C17",
+        "C19",
+        "C87"
+      ]
+    },
+    {
+      "term": "Semiconductors",
+      "room": "A-baker-G33",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Semiconductor",
+      "use_cases": [
+        "Energy bands and electrical conduction",
+        "Doping"
+      ],
+      "subcases": [
+        "Charge carriers (electrons and holes)",
+        "Carrier generation and recombination",
+        "Physics of semiconductors"
+      ],
+      "bonds": [
+        "MyBond92_Semiconductors_01",
+        "MyBond92_Semiconductors_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Doping"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C7",
+        "C8",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Sleep medicine",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sleep_medicine",
+      "use_cases": [
+        "Diagnostic methods",
+        "Treatments"
+      ],
+      "subcases": [
+        "Scope and classification",
+        "Training and certification",
+        "Chronobiology"
+      ],
+      "bonds": [
+        "MyBond92_Sleep_medicine_01",
+        "MyBond92_Sleep_medicine_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C17",
+        "C2",
+        "C86",
+        "C87",
+        "C89"
+      ]
+    },
+    {
+      "term": "Space corrosion",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Corrosion_in_space",
+      "use_cases": [
+        "Materials",
+        "Solving corrosion"
+      ],
+      "subcases": [
+        "Other problems",
+        "Atomic oxygen",
+        "See also"
+      ],
+      "bonds": [
+        "MyBond92_Space_corrosion_01",
+        "MyBond92_Space_corrosion_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C139",
+        "C79",
+        "C81",
+        "C87"
+      ]
+    },
+    {
+      "term": "Space manufacturing",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Space_manufacturing",
+      "use_cases": [
+        "Material processing",
+        "3D-printing in space"
+      ],
+      "subcases": [
+        "Areas",
+        "Material properties in the space environment",
+        "Challenges"
+      ],
+      "bonds": [
+        "MyBond92_Space_manufacturing_01",
+        "MyBond92_Space_manufacturing_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C4",
+        "C80",
+        "C81",
+        "C84",
+        "C87"
+      ]
+    },
+    {
+      "term": "Space nuclear power",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Nuclear_power_in_space",
+      "use_cases": [
+        "Radioisotope systems",
+        "Hazards and regulations"
+      ],
+      "subcases": [
+        "Fission systems",
+        "Power and heat",
+        "Betavoltaic systems"
+      ],
+      "bonds": [
+        "MyBond92_Space_nuclear_power_01",
+        "MyBond92_Space_nuclear_power_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C126",
+        "C130",
+        "C19",
+        "C2",
+        "C87"
+      ]
+    },
+    {
+      "term": "Space-based solar power",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Space-based_solar_power",
+      "use_cases": [
+        "Microwave power transmission",
+        "Launch costs"
+      ],
+      "subcases": [
+        "Laser power beaming",
+        "Earth-based receiver",
+        "Design"
+      ],
+      "bonds": [
+        "MyBond92_Space_based_solar_power_01",
+        "MyBond92_Space_based_solar_power_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iii) candidate importable atom / typed bond"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "TRANSLATABLE-IMPORT-PATH"
+      ],
+      "translatable_import_paths": [
+        "Launch costs"
+      ],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C4",
+        "C80",
+        "C81",
+        "C88"
+      ]
+    },
+    {
+      "term": "Spacecraft propulsion",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Spacecraft_propulsion",
+      "use_cases": [
+        "Chemical propulsion",
+        "Electric propulsion"
+      ],
+      "subcases": [
+        "Efficiency",
+        "Nuclear propulsion",
+        "Theory"
+      ],
+      "bonds": [
+        "MyBond92_Spacecraft_propulsion_01",
+        "MyBond92_Spacecraft_propulsion_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C4",
+        "C80",
+        "C81",
+        "C82"
+      ]
+    },
+    {
+      "term": "Special forces",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Special_forces",
+      "use_cases": [
+        "Capabilities",
+        "History"
+      ],
+      "subcases": [
+        "Special operations",
+        "Shock troops",
+        "World War II"
+      ],
+      "bonds": [
+        "MyBond92_Special_forces_01",
+        "MyBond92_Special_forces_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-SpecialForcesHistoryPool19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C19",
+        "C28",
+        "C87"
+      ]
+    },
+    {
+      "term": "Special relativity",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Special_relativity",
+      "use_cases": [
+        "Lorentz transformation",
+        "Invariant interval"
+      ],
+      "subcases": [
+        "Time dilation",
+        "Relativity of simultaneity",
+        "Mass–energy equivalence"
+      ],
+      "bonds": [
+        "MyBond92_Special_relativity_01",
+        "MyBond92_Special_relativity_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C35",
+        "C64",
+        "C8",
+        "C81"
+      ]
+    },
+    {
+      "term": "Speech–language pathology",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Speech%E2%80%93language_pathology",
+      "use_cases": [
+        "Methods of assessment",
+        "Research"
+      ],
+      "subcases": [
+        "Profession",
+        "Education and training",
+        "Working environments"
+      ],
+      "bonds": [
+        "MyBond92_Speech_language_pathology_01",
+        "MyBond92_Speech_language_pathology_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-SLPEvidencePool19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C19",
+        "C2",
+        "C28",
+        "C87"
+      ]
+    },
+    {
+      "term": "Sports medicine",
+      "room": "A-baker-G34",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sports_medicine",
+      "use_cases": [
+        "Prevention of injuries",
+        "Concussion in sport"
+      ],
+      "subcases": [
+        "Common sports injuries",
+        "Treatment for sports injuries",
+        "Drugs in sport"
+      ],
+      "bonds": [
+        "MyBond92_Sports_medicine_01",
+        "MyBond92_Sports_medicine_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C17",
+        "C19",
+        "C87",
+        "C89"
+      ]
+    },
+    {
+      "term": "Sterilization (microbiology)",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sterilization_(microbiology)",
+      "use_cases": [
+        "Quantification",
+        "Heat sterilization"
+      ],
+      "subcases": [
+        "Chemical sterilization",
+        "Radiation sterilization",
+        "Sterile filtration"
+      ],
+      "bonds": [
+        "MyBond92_Sterilization_microbiology_01",
+        "MyBond92_Sterilization_microbiology_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C123",
+        "C130",
+        "C139",
+        "C2",
+        "C87"
+      ]
+    },
+    {
+      "term": "Surgery",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Surgery",
+      "use_cases": [
+        "Intraoperative phase",
+        "Postoperative care"
+      ],
+      "subcases": [
+        "Preoperative care",
+        "Types of surgery",
+        "Minimally invasive surgery"
+      ],
+      "bonds": [
+        "MyBond92_Surgery_01",
+        "MyBond92_Surgery_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C139",
+        "C17",
+        "C2",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Therapy",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Therapy",
+      "use_cases": [
+        "Types of therapies",
+        "Lines of therapy"
+      ],
+      "subcases": [
+        "Semantic field",
+        "Levels of care",
+        "By intent"
+      ],
+      "bonds": [
+        "MyBond92_Therapy_01",
+        "MyBond92_Therapy_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-TherapyTaxonomy19",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C28",
+        "C87"
+      ]
+    },
+    {
+      "term": "Traditional medicine",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Traditional_medicine",
+      "use_cases": [
+        "Knowledge transmission and creation",
+        "Safety concerns"
+      ],
+      "subcases": [
+        "Usage and history",
+        "Folk medicine",
+        "Criticism"
+      ],
+      "bonds": [
+        "MyBond92_Traditional_medicine_01",
+        "MyBond92_Traditional_medicine_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "INERTNESS-TraditionalLineagePool19",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C28",
+        "C87"
+      ]
+    },
+    {
+      "term": "Trauma surgery",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Trauma_surgery",
+      "use_cases": [
+        "Acute care surgery",
+        "Responsibilities"
+      ],
+      "subcases": [
+        "Training",
+        "History",
+        "Advanced trauma life support"
+      ],
+      "bonds": [
+        "MyBond92_Trauma_surgery_01",
+        "MyBond92_Trauma_surgery_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "INERTNESS-TraumaTriageConvention19"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C139",
+        "C17",
+        "C19",
+        "C87"
+      ]
+    },
+    {
+      "term": "Traumatology",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Traumatology",
+      "use_cases": [
+        "Patient assessment",
+        "Wound assessment"
+      ],
+      "subcases": [
+        "Branches",
+        "Types of trauma",
+        "Guidelines for essential trauma care"
+      ],
+      "bonds": [
+        "MyBond92_Traumatology_01",
+        "MyBond92_Traumatology_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C126",
+        "C130",
+        "C139",
+        "C17",
+        "C19",
+        "C87"
+      ]
+    },
+    {
+      "term": "Tropical medicine",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Tropical_medicine",
+      "use_cases": [
+        "Malaria",
+        "Challenges"
+      ],
+      "subcases": [
+        "HIV",
+        "Neglected tropical diseases",
+        "Epidemiology"
+      ],
+      "bonds": [
+        "MyBond92_Tropical_medicine_01",
+        "MyBond92_Tropical_medicine_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C27",
+        "C89"
+      ]
+    },
+    {
+      "term": "Urology",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Urology",
+      "use_cases": [
+        "Endourology",
+        "Urologic oncology"
+      ],
+      "subcases": [
+        "Subdisciplines",
+        "Laparoscopy",
+        "Robotic surgery"
+      ],
+      "bonds": [
+        "MyBond92_Urology_01",
+        "MyBond92_Urology_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "OUT-OF-REACH"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C19",
+        "C2",
+        "C86",
+        "C87"
+      ]
+    },
+    {
+      "term": "Veterinary medicine",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Veterinary_medicine",
+      "use_cases": [
+        "Veterinary research",
+        "Clinical veterinary research"
+      ],
+      "subcases": [
+        "History",
+        "Veterinary workers",
+        "Animal welfare"
+      ],
+      "bonds": [
+        "MyBond92_Veterinary_medicine_01",
+        "MyBond92_Veterinary_medicine_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C19",
+        "C28",
+        "C84"
+      ]
+    },
+    {
+      "term": "Viticulture",
+      "room": "A-baker-G35",
+      "depth_state": "TEMPLATE-IMPORT-TESTED",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Viticulture",
+      "use_cases": [
+        "Climate",
+        "Green harvest"
+      ],
+      "subcases": [
+        "The grape vine",
+        "Soil",
+        "Hazards"
+      ],
+      "bonds": [
+        "MyBond92_Viticulture_01",
+        "MyBond92_Viticulture_02"
+      ],
+      "d1_buckets": [
+        "(ii) candidate lower-bound principle for A",
+        "(iv) named absence / refusal"
+      ],
+      "statuses": [
+        "REFUTED-with-exact-term",
+        "REFUTED-with-exact-term"
+      ],
+      "translatable_import_paths": [],
+      "constraint_ids": [
+        "C130",
+        "C17",
+        "C2",
+        "C84",
+        "C87",
+        "C89"
       ]
     }
   ]
