@@ -1,10 +1,10 @@
 {
   "stage": "STAGE-2 DEEP USE-CASE / IMPORT-TRANSLATION TRAVERSAL",
   "track": "B-babel",
-  "wave": "B-babel-D01..B-babel-D12 (120 fields, 10 fields/room; waves 1 and 2)",
+  "wave": "B-babel-D01..B-babel-D18 (180 fields, 10 fields/room; waves 1, 2 and 3)",
   "source_worklist": "papers/taxonomy_deep_traversal_91.json",
   "source_taxonomy": "papers/research_field_taxonomy_89.md §1",
-  "total_fields": 120,
+  "total_fields": 180,
   "depth_states": [
     "SURFACE (stage 1, done)",
     "USE-CASES (stage 2, open)",
@@ -23,7 +23,13 @@
     "C168",
     "C169",
     "C170",
-    "C171"
+    "C171",
+    "C172",
+    "C173",
+    "C174",
+    "C175",
+    "C176",
+    "C177"
   ],
   "crosses": 0,
   "outward_import_candidates": 0,
@@ -2883,6 +2889,1442 @@
         "C100",
         "C103",
         "C171"
+      ]
+    },
+    {
+      "term": "Incomes policy",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Theory",
+        "Price controls",
+        "Price signal",
+        "Examples"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Incomes_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C8",
+        "C25",
+        "C74",
+        "C100",
+        "C101",
+        "C172"
+      ]
+    },
+    {
+      "term": "Industrial policy",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Debates",
+        "Effects",
+        "History"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Industrial_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C14",
+        "C19",
+        "C100",
+        "C103",
+        "C170",
+        "C172"
+      ]
+    },
+    {
+      "term": "International affairs",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Theory",
+        "Levels of analysis",
+        "Institutions in international relations",
+        "Realism"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/International_relations",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C7",
+        "C60",
+        "C97",
+        "C103",
+        "C172"
+      ]
+    },
+    {
+      "term": "Investment policy",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Explanation",
+        "Policy drivers",
+        "Foreign direct investment",
+        "Foreign exchange market"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Investment_policy",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C4",
+        "C100",
+        "C101",
+        "C172"
+      ]
+    },
+    {
+      "term": "Knowledge policy",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "History",
+        "Information society",
+        "Knowledge economy"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Knowledge_policy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C60",
+        "C100",
+        "C101",
+        "C103",
+        "C172"
+      ]
+    },
+    {
+      "term": "Language policy",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Definitions",
+        "Implementation",
+        "Language planning",
+        "Official language"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Language_policy",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C95",
+        "C98",
+        "C100",
+        "C103",
+        "C172"
+      ]
+    },
+    {
+      "term": "Management cybernetics",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Viable system model (VSM)",
+        "Viable system model",
+        "Syntegration",
+        "Organizational cybernetics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Management_cybernetics",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C7",
+        "C8",
+        "C23",
+        "C41",
+        "C45",
+        "C94",
+        "C100",
+        "C103",
+        "C169",
+        "C170",
+        "C172"
+      ]
+    },
+    {
+      "term": "Medical cybernetics",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Overview",
+        "Systems biology",
+        "Biocybernetics",
+        "Decision theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Medical_cybernetics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C52",
+        "C56",
+        "C58",
+        "C60",
+        "C75",
+        "C76",
+        "C94",
+        "C102",
+        "C172"
+      ]
+    },
+    {
+      "term": "Monetary policy",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Monetary policy instruments",
+        "Nominal anchors",
+        "Inflation targeting",
+        "Credibility"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Monetary_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C5",
+        "C8",
+        "C14",
+        "C17",
+        "C56",
+        "C100",
+        "C101",
+        "C170",
+        "C172"
+      ]
+    },
+    {
+      "term": "New Cybernetics",
+      "room": "B-babel-D13",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Overview",
+        "Self-reference",
+        "Eigenform",
+        "Heinz von Foerster and the Biological Computer Laboratory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Second-order_cybernetics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C7",
+        "C41",
+        "C45",
+        "C52",
+        "C56",
+        "C60",
+        "C76",
+        "C172"
+      ]
+    },
+    {
+      "term": "Nonprofit administration",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Fundraising",
+        "Financial mismanagement",
+        "Tax exemption",
+        "Management"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Nonprofit_organization",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C8",
+        "C19",
+        "C98",
+        "C100",
+        "C101",
+        "C103",
+        "C173"
+      ]
+    },
+    {
+      "term": "Perceptual control theory",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Mathematics",
+        "A hierarchy of control",
+        "Negative feedback",
+        "Distinctions from engineering control theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Perceptual_control_theory",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C8",
+        "C14",
+        "C25",
+        "C74",
+        "C94",
+        "C100",
+        "C103",
+        "C169",
+        "C173"
+      ]
+    },
+    {
+      "term": "Pharmaceutical policy",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Pricing",
+        "Reimbursement",
+        "Formulary management",
+        "Patent law"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Pharmaceutical_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C8",
+        "C13",
+        "C49",
+        "C92",
+        "C95",
+        "C98",
+        "C101",
+        "C102",
+        "C173"
+      ]
+    },
+    {
+      "term": "Police science",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "By country",
+        "Crime science",
+        "Forensic science",
+        "Community policing"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Police_science",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C7",
+        "C19",
+        "C91",
+        "C97",
+        "C98",
+        "C100",
+        "C173"
+      ]
+    },
+    {
+      "term": "Policy studies",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Policy analysis",
+        "Program evaluation",
+        "Public administration"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Policy_studies",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C2",
+        "C4",
+        "C8",
+        "C19",
+        "C100",
+        "C103",
+        "C171",
+        "C173"
+      ]
+    },
+    {
+      "term": "Public administration",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Definitions",
+        "Public management",
+        "Public administration theory and bureaucracy"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Public_administration",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C7",
+        "C8",
+        "C14",
+        "C41",
+        "C45",
+        "C95",
+        "C100",
+        "C103",
+        "C170",
+        "C171",
+        "C173"
+      ]
+    },
+    {
+      "term": "Public policy",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Frameworks of public policy",
+        "Policy analysis",
+        "Policy design",
+        "Policy Feedback Theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Public_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C7",
+        "C8",
+        "C14",
+        "C56",
+        "C100",
+        "C103",
+        "C164",
+        "C170",
+        "C173"
+      ]
+    },
+    {
+      "term": "Public policy by country",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Australia",
+        "Canada",
+        "European Union"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/List_of_public_policy_topics_by_country",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C95",
+        "C103",
+        "C173"
+      ]
+    },
+    {
+      "term": "Public policy doctrine",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Fundamental principles",
+        "Discussion",
+        "Conflict of laws"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Public_policy_doctrine",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C56",
+        "C98",
+        "C103",
+        "C173"
+      ]
+    },
+    {
+      "term": "Public policy school",
+      "room": "B-babel-D14",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Curriculum",
+        "Notable institutions",
+        "Policy analysis"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Public_policy_school",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C95",
+        "C103",
+        "C173"
+      ]
+    },
+    {
+      "term": "Public safety",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Framework",
+        "Types of security and dangers",
+        "Mass-casualty incident"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Public_security",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C6",
+        "C19",
+        "C91",
+        "C99",
+        "C100",
+        "C103",
+        "C174"
+      ]
+    },
+    {
+      "term": "Public service",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Sectors",
+        "Characteristics",
+        "Civil service",
+        "Privatization"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Public_service",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C100",
+        "C101",
+        "C103",
+        "C174"
+      ]
+    },
+    {
+      "term": "Regulation",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Forms",
+        "Regulatory economics",
+        "Regulatory capture",
+        "Deregulation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Regulation",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C4",
+        "C7",
+        "C8",
+        "C11",
+        "C14",
+        "C41",
+        "C45",
+        "C100",
+        "C101",
+        "C164",
+        "C174"
+      ]
+    },
+    {
+      "term": "Science policy",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Philosophies",
+        "History",
+        "Funding of science",
+        "Science studies"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Science_policy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C58",
+        "C60",
+        "C101",
+        "C103",
+        "C174"
+      ]
+    },
+    {
+      "term": "Second-order cybernetics",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Participant observers",
+        "Self-reference",
+        "Reflexivity (social theory)",
+        "Third and higher orders"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Second-order_cybernetics",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C7",
+        "C8",
+        "C14",
+        "C41",
+        "C45",
+        "C56",
+        "C76",
+        "C103",
+        "C170",
+        "C174"
+      ]
+    },
+    {
+      "term": "Security policy",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Top-level policy",
+        "Access control",
+        "Risk assessment",
+        "Security engineering"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Security_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C8",
+        "C14",
+        "C19",
+        "C56",
+        "C65",
+        "C93",
+        "C94",
+        "C96",
+        "C101",
+        "C174"
+      ]
+    },
+    {
+      "term": "Social policy",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Academic approaches",
+        "Major subsets",
+        "Welfare state",
+        "Social program"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Social_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C8",
+        "C60",
+        "C100",
+        "C101",
+        "C102",
+        "C103",
+        "C170",
+        "C174"
+      ]
+    },
+    {
+      "term": "Sociocybernetics",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Social complexity",
+        "Sociological theory",
+        "Social structure"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Sociocybernetics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C58",
+        "C60",
+        "C90",
+        "C103",
+        "C174"
+      ]
+    },
+    {
+      "term": "Space policy",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Space law",
+        "Policy by country",
+        "Outer Space Treaty"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Space_policy",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C98",
+        "C103",
+        "C174"
+      ]
+    },
+    {
+      "term": "Stem cell research policy",
+      "room": "B-babel-D15",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "International bodies",
+        "Nations",
+        "Stem cell research",
+        "Therapeutic cloning"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Stem_cell_research_policy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C52",
+        "C56",
+        "C58",
+        "C91",
+        "C98",
+        "C174"
+      ]
+    },
+    {
+      "term": "Tax policy",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Administration",
+        "Equity-efficiency trade-off",
+        "Laffer curve",
+        "Main reasons for taxation"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Tax_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C4",
+        "C8",
+        "C14",
+        "C100",
+        "C101",
+        "C102",
+        "C164",
+        "C170",
+        "C175"
+      ]
+    },
+    {
+      "term": "Technology policy",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Definition",
+        "Technology policy and economics",
+        "Feedback loops",
+        "Regulating the internet"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Technology_policy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C4",
+        "C7",
+        "C8",
+        "C94",
+        "C97",
+        "C100",
+        "C103",
+        "C169",
+        "C170",
+        "C175"
+      ]
+    },
+    {
+      "term": "Vaccination policy",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Planning vaccination policy",
+        "Evaluating vaccination policy",
+        "Herd immunity",
+        "Vaccination strategy models"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Vaccination_policy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C2",
+        "C3",
+        "C6",
+        "C19",
+        "C58",
+        "C91",
+        "C100",
+        "C102",
+        "C164",
+        "C175"
+      ]
+    },
+    {
+      "term": "Bibliographic databases",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "History",
+        "Bibliographic record",
+        "Index term",
+        "Indexing and abstracting service"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Bibliographic_database",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C92",
+        "C95",
+        "C96",
+        "C104",
+        "C175"
+      ]
+    },
+    {
+      "term": "Cataloging",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Six functions of bibliographic control",
+        "Cataloging standards",
+        "Metadata",
+        "Descriptive cataloging"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Cataloging_(library_science)",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C92",
+        "C95",
+        "C96",
+        "C175"
+      ]
+    },
+    {
+      "term": "Categorization",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Binary vs multi-class classification",
+        "Evaluation of accuracy",
+        "Binary classification",
+        "Precision and recall"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Classification",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C8",
+        "C14",
+        "C19",
+        "C23",
+        "C92",
+        "C164",
+        "C175"
+      ]
+    },
+    {
+      "term": "Classification",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Binary vs multi-class classification",
+        "Evaluation of binary classifiers",
+        "No free lunch in search and optimization"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Classification",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C9",
+        "C14",
+        "C19",
+        "C92",
+        "C95",
+        "C164",
+        "C175"
+      ]
+    },
+    {
+      "term": "Film classification",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Comparison table",
+        "Content rating",
+        "Censorship",
+        "Australian Classification Board"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Motion_picture_content_rating_system",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C92",
+        "C95",
+        "C98",
+        "C100",
+        "C175"
+      ]
+    },
+    {
+      "term": "Indexer",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Indexer (programming)",
+        "BitTorrent tracker",
+        "Index (disambiguation)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Indexer",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C2",
+        "C7",
+        "C14",
+        "C90",
+        "C95",
+        "C104",
+        "C175"
+      ]
+    },
+    {
+      "term": "JEL classification codes in searching for articles by fields in economics journals",
+      "room": "B-babel-D16",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Structure",
+        "Purpose",
+        "JEL classification codes"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/JEL_classification_system",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C92",
+        "C95",
+        "C96",
+        "C175"
+      ]
+    },
+    {
+      "term": "Library classification",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Methods or systems",
+        "Faceted classification",
+        "Dewey Decimal Classification",
+        "Comparing library classification systems"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Library_classification",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C92",
+        "C95",
+        "C96",
+        "C104",
+        "C175",
+        "C176"
+      ]
+    },
+    {
+      "term": "Linnaean taxonomy",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "The taxonomy of Linnaeus",
+        "Rank-based scientific classification",
+        "Systema Naturae",
+        "Biological nomenclature"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Linnaean_taxonomy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C60",
+        "C92",
+        "C95",
+        "C176"
+      ]
+    },
+    {
+      "term": "Scientific classification",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Applications",
+        "Is-a and has-a relationships, and hyponymy",
+        "Ontology (information science)"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Taxonomy",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C92",
+        "C95",
+        "C96",
+        "C175",
+        "C176"
+      ]
+    },
+    {
+      "term": "Statistical classification",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Binary and multiclass classification",
+        "Linear classifiers",
+        "Precision and recall",
+        "No free lunch in search and optimization"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Statistical_classification",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C1",
+        "C3",
+        "C6",
+        "C9",
+        "C14",
+        "C19",
+        "C92",
+        "C164",
+        "C175",
+        "C176"
+      ]
+    },
+    {
+      "term": "Systematics",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Branches and applications",
+        "Taxonomic characters",
+        "Cladistics",
+        "Phylogenetic tree"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Systematics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C58",
+        "C60",
+        "C92",
+        "C175",
+        "C176"
+      ]
+    },
+    {
+      "term": "Systematics (Taxonomy)",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Definition and relation with taxonomy",
+        "Alpha taxonomy",
+        "Phenetics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Systematics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C92",
+        "C95",
+        "C175",
+        "C176"
+      ]
+    },
+    {
+      "term": "Taxonomic classification",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Modern system of classification",
+        "Phenetics",
+        "Evolutionary biology",
+        "Alpha and beta taxonomy"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Taxonomy_(biology)",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C58",
+        "C60",
+        "C92",
+        "C95",
+        "C176"
+      ]
+    },
+    {
+      "term": "Taxonomy",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Theoretical approaches",
+        "Taxonomy in various disciplines",
+        "Knowledge organization",
+        "Taxonomic monism vs. pluralism"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Taxonomy",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C9",
+        "C60",
+        "C92",
+        "C95",
+        "C96",
+        "C175",
+        "C176"
+      ]
+    },
+    {
+      "term": "Aerobiology",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Dispersal of particles",
+        "Experimental methods",
+        "Bioaerosol",
+        "Aeroplankton"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aerobiology",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C19",
+        "C52",
+        "C56",
+        "C58",
+        "C91",
+        "C92",
+        "C93",
+        "C95",
+        "C176"
+      ]
+    },
+    {
+      "term": "Aerospace architecture",
+      "room": "B-babel-D17",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "The role of appearance in aerospace architecture",
+        "Habitable structures outside of low-Earth orbit (LEO)",
+        "Space station"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Aerospace_architecture",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C56",
+        "C65",
+        "C93",
+        "C104",
+        "C176"
+      ]
+    },
+    {
+      "term": "Agroecology",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Definition",
+        "Debate",
+        "Agroforestry",
+        "Crop yield"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Agroecology",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C19",
+        "C60",
+        "C91",
+        "C93",
+        "C103",
+        "C164",
+        "C177"
+      ]
+    },
+    {
+      "term": "Anatomy",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Animal tissues",
+        "Vertebrate anatomy",
+        "Plant anatomy",
+        "Cell theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Anatomy",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C52",
+        "C56",
+        "C58",
+        "C60",
+        "C91",
+        "C92",
+        "C95",
+        "C177"
+      ]
+    },
+    {
+      "term": "Animal communications",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Modes",
+        "Functions",
+        "Errors in communication",
+        "Signalling theory"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Animal_communication",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C7",
+        "C8",
+        "C14",
+        "C23",
+        "C52",
+        "C58",
+        "C90",
+        "C93",
+        "C177"
+      ]
+    },
+    {
+      "term": "Anthrozoology",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Areas of study",
+        "Growth of the field",
+        "Human-animal bonding",
+        "Animal domestication"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Anthrozoology",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C52",
+        "C56",
+        "C58",
+        "C60",
+        "C91",
+        "C103",
+        "C177"
+      ]
+    },
+    {
+      "term": "Apiology",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Subdivisions",
+        "Melittological societies",
+        "Honey bee",
+        "Beekeeping"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Melittology",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C52",
+        "C56",
+        "C91",
+        "C92",
+        "C93",
+        "C95",
+        "C103",
+        "C177"
+      ]
+    },
+    {
+      "term": "Applied physics",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Examples of research and development areas",
+        "Laser",
+        "Magnetic resonance image",
+        "Accelerator physics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Applied_physics",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C19",
+        "C56",
+        "C65",
+        "C91",
+        "C93",
+        "C104",
+        "C177"
+      ]
+    },
+    {
+      "term": "Arachnology",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Arachnology as a science",
+        "Popular arachnology",
+        "Acarology",
+        "Phylogenetics"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Arachnology",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C4",
+        "C58",
+        "C60",
+        "C92",
+        "C95",
+        "C103",
+        "C177"
+      ]
+    },
+    {
+      "term": "Architectural engineering",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Subdisciplines of architectural engineering",
+        "Structural Engineering",
+        "Fire Protection Engineering",
+        "Building Envelope Engineering"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Architectural_engineering",
+      "temperature": "COLDER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C56",
+        "C65",
+        "C93",
+        "C104",
+        "C177"
+      ]
+    },
+    {
+      "term": "Archival science",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Provenance in archival science",
+        "Preservation in archival science",
+        "Digital preservation",
+        "Provenance"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Archival_science",
+      "temperature": "WARMER",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C14",
+        "C56",
+        "C65",
+        "C93",
+        "C95",
+        "C96",
+        "C114",
+        "C120",
+        "C177"
+      ]
+    },
+    {
+      "term": "Archivist",
+      "room": "B-babel-D18",
+      "depth_state": "IMPORT-TESTED",
+      "use_cases": [
+        "Duties and work environment",
+        "Skills",
+        "Archival appraisal",
+        "Finding aid"
+      ],
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Archivist",
+      "temperature": "NEUTRAL",
+      "verdict": "IMPORT-TESTED / NO-MATCH (named failing term; REACHABILITY=0)",
+      "constraint_ids": [
+        "C3",
+        "C4",
+        "C95",
+        "C96",
+        "C104",
+        "C120",
+        "C177"
       ]
     }
   ]
