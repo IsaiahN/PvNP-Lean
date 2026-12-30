@@ -1,0 +1,229 @@
+{
+  "room": "nonrel_118",
+  "mode": "grounded",
+  "user_direction_verbatim": "do the prove and the non relativizing construct in separate rooms",
+  "room_role": "the non-relativizing construct: direct attack on OrderPredicate110 / PPSubsetPCeqP48 without importing from another research field",
+  "sole_authored_in_repo_import": "FrontierCountingFiber114_b02",
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "fixed_target_and_tolerance_A": {
+    "target": "OrderPredicate110",
+    "target_locator": "lean/FrontierThreshold110.lean:70",
+    "target_statement": "∃ k D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C, q) = true ↔ q ≤ SharpSAT C",
+    "granularity": 1,
+    "additive_slack": 0,
+    "domain": "Set.univ",
+    "cost_index": "fixed polynomial degree k",
+    "price_currencies": ["bits", "actions"],
+    "full_read_floor": "Theorem 58.2 N = 2^n, unboundedSharpSAT101 (FrontierKernelSweep101_b10.lean:74)",
+    "never_widened": true
+  },
+  "closure_declaration_D": {
+    "b01": "ClosureGamma118 := FrontierCountingFiber114_02.ClosureGamma114",
+    "b02": "ClosureGamma118B := FrontierCountingFiber114_02.ClosureGamma114",
+    "chain": "FrontierTierC49.ClosureGamma49 = FrontierKernelSweep101_10.ClosureGamma10110 = FrontierCountingFiber114_02.ClosureGamma114",
+    "witnesses": ["FrontierNonRel118_b01.closureGamma118", "FrontierNonRel118_b02.closureGamma118B"],
+    "outside_closure": "unclosed, a compound of infinity; no statement asserted"
+  },
+  "compile_receipts_A": {
+    "sliderule_declared_before_first_compile": "3 x 180 s per batch, 2 batches, serialized slot -Owner nonrel-118",
+    "batches_declared": 2,
+    "compiles_used": 2,
+    "refusals_booked": [],
+    "b01": {
+      "attempt": "1/3",
+      "EXIT": 0,
+      "errors": 0,
+      "warnings": 0,
+      "timeouts": 0,
+      "axiom_prints": "16/16 strictly within [propext, Classical.choice, Quot.sound]",
+      "sorryAx": 0,
+      "slot_released": "build-1.lock",
+      "file_bytes": 10495,
+      "olean_bytes": 170728,
+      "lines": 236,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner nonrel-118 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierNonRel118_b01.lean -o FrontierNonRel118_b01.olean\""
+    },
+    "b02": {
+      "attempt": "1/3",
+      "EXIT": 0,
+      "errors": 0,
+      "warnings": 0,
+      "timeouts": 0,
+      "axiom_prints": "18/18 strictly within [propext, Classical.choice, Quot.sound]",
+      "sorryAx": 0,
+      "slot_released": "build-1.lock",
+      "file_bytes": 11950,
+      "olean_bytes": 128216,
+      "lines": 262,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner nonrel-118 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierNonRel118_b02.lean -o FrontierNonRel118_b02.olean\""
+    }
+  },
+  "axiom_audit": {
+    "total_prints": 34,
+    "within_trio": 34,
+    "axiom_free_prints": 2,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "sorryAx": 0,
+    "source_lexical_audit": {
+      "sorry": 0,
+      "sorryAx": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0
+    }
+  },
+  "mechanisms": [
+    {
+      "id": "M1",
+      "name": "Arithmetization / GapP-style polynomial-sign construction",
+      "batch": "FrontierNonRel118_b01.lean",
+      "field_native_terms": ["CanonicalSlice118", "canonicalAcceptSum118", "gapWitnessSum118", "canonicalFiberSign118"],
+      "construction": "Signed integer sum over the canonical #SAT certificate slice Fin ((encCNF C).length) -> Bool with arbitrary integer weights; canonical all-+1 weighting supplied by SharpSAT.acceptCount_verifier.",
+      "non_relativizing_status": "GENUINELY NON-RELATIVIZING IN SUBSTRATE, BLOCKED AT ORDER GAP",
+      "non_relativizing_substrate_witness": "FrontierNonRel118_b01.canonical_nonFirst_false118 (SharpSAT.canonical / isFirst on encCNF variable list gives multiplicity-1 certificate bijection, unavailable to arbitrary oracles)",
+      "relativization_obstruction_literature": [
+        "Beigel 1994 ODD-MAX-BIT lower bound",
+        "Green 1993 / Rothe 1999 PP^A not subset P^{C_=P^A}"
+      ],
+      "proved_results": [
+        "canonicalAcceptSum118_eq_sharpSAT",
+        "gapWitnessSum118_canonical",
+        "canonicalFiberSign118_eq_sharpSAT",
+        "gapSignOrder118",
+        "canonicalVerifier_deg118",
+        "canonical_nonFirst_false118",
+        "equality_gives_no_order118",
+        "equality_oracle_not_order118",
+        "eqQueryPrice118",
+        "arithmetization_full_read_floor118",
+        "arithmetization_nonbridge118"
+      ],
+      "exact_failing_terms": [
+        "canonicalFiberSign118_nonneg: canonical all-+1 weights force constant nonnegative GapP sign; no cancellation available",
+        "gapSignOrder118: 0 ≤ canonicalFiberSign118 (encCNF C).length C - (q : ℤ) ↔ q ≤ SharpSAT C — deterministic degree-k evaluation is exactly the unpaid OrderPredicate110 / ExactCertShape k",
+        "equality_gives_no_order118 / equality_oracle_not_order118: omega counterexample showing SharpSAT C = K gives no order at q > K",
+        "arithmetization_full_read_floor118: unboundedSharpSAT101 makes the sign unbounded; canonicalVerifier_deg118 certifies only the summand, not the sum"
+      ],
+      "advances_OrderPredicate110": false
+    },
+    {
+      "id": "M2",
+      "name": "Uniform diagonalization / fixed-point-free index construction",
+      "batch": "FrontierNonRel118_b02.lean",
+      "field_native_terms": ["ParsimoniousCountProducer118", "diagPoint118", "constantFiberOrder118"],
+      "construction": "Use the parsimonious producer exists_cnfOfCount49 (SharpSAT (r K) = K in poly time in encNat K) to form the anti-diagonal point (r K, K+1) against all degree-k order deciders D.",
+      "non_relativizing_status": "GENUINELY NON-RELATIVIZING IN SUBSTRATE, CONSTRUCTIVELY BLOCKED",
+      "non_relativizing_substrate_witness": "FrontierNonRel118_b02.producer_hits_odd_counts118 (exact parsimonious bijection hits every odd count 2*K+1; ODD-MAX-BIT information in encCNF substrate, not oracle-uniform)",
+      "proved_results": [
+        "exists_parsimoniousCountProducer118",
+        "diagPoint118_true_negative",
+        "uniform_diagonalization_blocked118",
+        "uniform_diagonalization_tie118",
+        "constantFiberOrder118_polyTime",
+        "constantFiberOrder118_deg",
+        "constantFiberOrder118_correct",
+        "producer_hits_odd_counts118",
+        "diagonal_search_full_read_floor118",
+        "diagonal_shift_gives_no_witness118",
+        "diagonalization_nonbridge118"
+      ],
+      "restricted_positive_result": {
+        "theorem": "constantFiberOrder118_correct",
+        "degree_theorem": "constantFiberOrder118_deg",
+        "scope": "parsimonious constant-CNF fiber r K only; NOT Set.univ; NOT a landmark"
+      },
+      "exact_failing_terms": [
+        "uniform_diagonalization_blocked118: any correct D is forced to false on every diagPoint118 r K = (r K, K+1)",
+        "diagPoint118_true_negative: ¬ K+1 ≤ SharpSAT (r K) (omega); r manufactures only sound instances",
+        "diagonal_shift_gives_no_witness118: no correct D can answer true on the anti-diagonal point",
+        "diagonal_search_full_read_floor118: fixed-point search costs K+1 = SharpSAT C + 1 equality queries, unbounded by unboundedSharpSAT101 and exponential in |encNat K|"
+      ],
+      "room_rule_obstruction": "Refuting OrderPredicate110 unconditionally would prove PP ≠ P (open, forbidden as an unconditional P≠NP claim)",
+      "advances_OrderPredicate110": false
+    },
+    {
+      "id": "M3",
+      "name": "Interactive-proof / derandomization / circuit-lower-bound transfer check",
+      "batch": "FrontierNonRel118_b02.lean",
+      "cone_components_checked": [
+        "FrontierTierC45",
+        "FrontierTierC46",
+        "FrontierTierC48",
+        "FrontierTierC49",
+        "FrontierCountingFiber114_b02"
+      ],
+      "non_relativizing_status": "NON-RELATIVIZING CANDIDATE UNAVAILABLE IN CONE",
+      "proved_results": [
+        "countingFiberOrderTransfer118",
+        "countingFiberTransfer_full_read_floor118",
+        "countingFiberTransfer_price118"
+      ],
+      "exact_failing_terms": [
+        "countingFiberTransfer_full_read_floor118: exact fiber transfer lands on SharpSAT C at [actions] = 2^(3*m+1) while unboundedSharpSAT101 makes the count exceed any w; no kernel-receipted derandomization / majority amplification in closure(Γ118B) removes this price",
+        "FrontierTierC49.pp_subset_NPWithOracle_EQOracle48 and sharpSATExact_mem_PWithOracle_EQOracle48 give only PP ⊆ NP^{C_=P} and the equality tie, never thresholdComparisonEQ49 (tierc-49:225)",
+        "equality_oracle_not_order118: omega counterexample for the equality-vs-order gap",
+        "IP = PSPACE (Shamir) is non-relativizing in principle but outside the sole-import cone; deterministic conversion needs unconditional derandomization not present in the cone"
+      ],
+      "is_impossibility_theorem_for_P_vs_PP": false,
+      "advances_OrderPredicate110": false
+    }
+  ],
+  "price_ledger": {
+    "bits": ["p (eqQueryPrice118)", "|encNat K| (diagonal index)", "3*m+1 (countingFiberTransfer_price118)"],
+    "actions": ["2^p (eqQueryPrice118)", "K+1 = SharpSAT C + 1 (diagonal_search_full_read_floor118)", "2^(3*m+1) (countingFiberTransfer_full_read_floor118)"],
+    "count": "SharpSAT C, granularity 1, additive 0",
+    "precision": 0,
+    "no_sum_of_currencies": true,
+    "full_read_floor": "FrontierKernelSweep101_10.unboundedSharpSAT101 w : ∃ C, w < SharpSAT C"
+  },
+  "four_world_shadow_profile": {
+    "source": "papers/face_census_103.json /shadow_worlds (verbatim)",
+    "Beigel1994": "hAbs TRUE and hPP TRUE simultaneously (compatibility; no world falsifies both, room 87 finding)",
+    "PSPACE_oracle": "hAbs FALSE (#P^A subseteq FP^A), hPP survives",
+    "folklore_oracle": "hAbs survives, hPP FALSE (P^A=NP^A, PP^A != P^A)",
+    "Green_Rothe": "hAbs survives, hPP via PP subseteq P^{C_=P} FALSE (PP^A not subset P^{C_=P^A})",
+    "world_claimed_in_closure": false
+  },
+  "sixteen_figure_compliance": {
+    "rows": ["Fig 1", "Fig 2", "Fig 3", "Fig 4", "Fig 5", "Fig 6", "Fig 7", "Fig 8", "Fig 9", "Fig 10", "Fig 11", "Fig 12", "Fig 13", "Fig 14", "Operators table", "Symbols table"],
+    "verbatim_governing_lines_in": "papers/nonrel_118.md §7",
+    "shape_rule_Fig6_line30": "outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.",
+    "bond_separation": "RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66"
+  },
+  "guard": {
+    "SUPPORT": 1,
+    "NOVELTY": 1,
+    "REACHABILITY_hAbs_hPP": 0,
+    "SUPPORT_x_REACHABILITY_x_NOVELTY": 0,
+    "verdict": "PROPOSAL / INERTNESS",
+    "CROSSES": 0,
+    "no_crossing": true,
+    "git_commands": 0,
+    "edits_to_existing_files": 0,
+    "REMAINING_TASKS_md_touch": 0
+  },
+  "five_failures_audit": {
+    "rooms_that_rename_a_closure": "PASS: no alias of any named atom; all defs field-native",
+    "anchor_read_too_narrowly": "PASS: exact EXIT/attempt/34-of-34 trio-only/0 sorryAx/.olean byte receipts; literature obstructions separate evidence pool",
+    "inert_vocabulary": "PASS: every operative term names a declared Lean constant, closure condition, or ledger field",
+    "pricing_that_is_descriptive": "PASS: separate [bits]/[actions]/[count]/[precision] over unboundedSharpSAT101, no currency sum",
+    "repetition_as_traction": "PASS: three distinct mechanisms, 34 declarations, distinct kernel-checked failing terms, 0 tolerance turns"
+  },
+  "landmark_faces": {
+    "OrderPredicate110": "UNINHABITED / NOT ADVANCED",
+    "PPSubsetPCeqP48": "UNINHABITED / NOT ADVANCED",
+    "thresholdComparisonEQ49": "UNINHABITED / NOT ADVANCED",
+    "HalfCertShape_k": "UNINHABITED / NOT ADVANCED",
+    "ExactCertShape_k": "UNINHABITED / NOT ADVANCED",
+    "hAbs": "UNINHABITED / NOT ADVANCED",
+    "hPP": "UNINHABITED / NOT ADVANCED",
+    "faces_advanced": 0,
+    "unconditional_P_eq_NP_claim": false,
+    "unconditional_P_ne_NP_claim": false
+  }
+}
