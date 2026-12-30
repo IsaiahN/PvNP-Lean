@@ -1,0 +1,227 @@
+{
+  "room": "conjunction_112",
+  "mode": "grounded",
+  "verdict": "EXACT_EQUIVALENCE_KERNEL_RECEIPTED_SHORTCUT_CLOSED_HONESTLY",
+  "user_direction": "at this point, it might be easier just to prove ¬(hAbs ∧ hPP) — motivated by the (currently paper-level) logical consequence hAbs ∧ hPP ↔ ¬ PEqNP40, which makes ¬(hAbs ∧ hPP) equivalent to P = NP",
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened;",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation;",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors;",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room."
+  },
+  "artifacts": {
+    "lean": "lean/FrontierConjunction112.lean",
+    "olean": "lean/FrontierConjunction112.olean",
+    "paper": "papers/conjunction_112.md",
+    "ledger": "papers/conjunction_112.json",
+    "lean_bytes": 8088,
+    "olean_bytes": 33128,
+    "lean_lines": 189
+  },
+  "sole_in_repo_import": "FrontierTierC45",
+  "closure_declaration": {
+    "name": "ClosureGamma112",
+    "definition": "TierC45.ClosureGamma45",
+    "witness": "closureGamma112",
+    "closure_D": "in-repo TierC up to FrontierTierC42 + TierB CLOSED (3a4d9136) + cslib-frontier at pinned rev 4e3058677529fddd9cbef66184387b976c00e4b0; formal condition per room, universe outside unclosed and unasserted"
+  },
+  "named_props": {
+    "hAbs": "ValiantReceiptAbsence36",
+    "hPP": "PEqNP40 → PPEqP43",
+    "E": "PEqNP40",
+    "ShortcutTarget112": "¬ (ValiantReceiptAbsence36 ∧ (PEqNP40 → PPEqP43))",
+    "inhabited_in_closure_Gamma": false
+  },
+  "imported_receipts": [
+    "FrontierTierC40.valiantReceiptAbsence36_iff_not_sharpPSubsetFP40 (FrontierTierC40.lean:149)",
+    "FrontierTierC40.sharpPSubsetFP40_imp_pEqNP40 (FrontierTierC40.lean:180)",
+    "FrontierTierC40.cookLevin_PEqNP40_iff_encCNF (FrontierTierC40.lean:192)",
+    "FrontierTierC40.SharpPSubsetFP40",
+    "FrontierTierC43.SharpPEqFP43 := TierC40.SharpPSubsetFP40 (FrontierTierC43.lean:120)",
+    "FrontierTierC43.PPEqP43",
+    "FrontierTierC45.lemma17_7_pp_eq_p_iff_sharpP_eq_FP45 (FrontierTierC45.lean:122)",
+    "FrontierTierC45.p_vs_NP_conditional45 (FrontierTierC45.lean:183)",
+    "FrontierTierC45.ClosureGamma45 / closureGamma45"
+  ],
+  "theorems": [
+    {
+      "name": "closureGamma112",
+      "statement": "ClosureGamma112",
+      "kind": "closure_witness"
+    },
+    {
+      "name": "not_hAbs_iff_PPEqP43",
+      "statement": "¬ ValiantReceiptAbsence36 ↔ PPEqP43",
+      "kind": "E1_equivalence",
+      "proof_sources": [
+        "valiantReceiptAbsence36_iff_not_sharpPSubsetFP40",
+        "Classical.not_not",
+        "SharpPEqFP43 = SharpPSubsetFP40",
+        "lemma17_7_pp_eq_p_iff_sharpP_eq_FP45"
+      ]
+    },
+    {
+      "name": "not_hAbs_imp_hPP",
+      "statement": "¬ ValiantReceiptAbsence36 → (PEqNP40 → PPEqP43)",
+      "kind": "four_world_W4_exclusion",
+      "proof_sources": ["not_hAbs_iff_PPEqP43"]
+    },
+    {
+      "name": "hAbs_and_hPP_imp_not_PEqNP40",
+      "statement": "ValiantReceiptAbsence36 → (PEqNP40 → PPEqP43) → ¬ PEqNP40",
+      "kind": "forward_direction",
+      "proof_sources": [
+        "lemma17_7_pp_eq_p_iff_sharpP_eq_FP45",
+        "SharpPEqFP43 = SharpPSubsetFP40",
+        "valiantReceiptAbsence36_iff_not_sharpPSubsetFP40"
+      ]
+    },
+    {
+      "name": "not_PEqNP40_imp_hAbs_and_hPP",
+      "statement": "¬ PEqNP40 → ValiantReceiptAbsence36 ∧ (PEqNP40 → PPEqP43)",
+      "kind": "reverse_direction",
+      "proof_sources": [
+        "sharpPSubsetFP40_imp_pEqNP40",
+        "valiantReceiptAbsence36_iff_not_sharpPSubsetFP40"
+      ]
+    },
+    {
+      "name": "hAbs_and_hPP_iff_not_PEqNP40",
+      "statement": "(ValiantReceiptAbsence36 ∧ (PEqNP40 → PPEqP43)) ↔ ¬ PEqNP40",
+      "kind": "exact_equivalence",
+      "proof_sources": ["hAbs_and_hPP_imp_not_PEqNP40", "not_PEqNP40_imp_hAbs_and_hPP"]
+    },
+    {
+      "name": "not_hAbs_and_hPP_iff_PEqNP40",
+      "statement": "¬ (ValiantReceiptAbsence36 ∧ (PEqNP40 → PPEqP43)) ↔ PEqNP40",
+      "kind": "classical_negation_equivalence",
+      "plain_meaning": "proving ¬(hAbs ∧ hPP) IS proving uniform P = NP",
+      "proof_sources": ["hAbs_and_hPP_iff_not_PEqNP40", "Classical.not_not"]
+    },
+    {
+      "name": "not_PEqNP40_iff_P_ne_NP_encCNF112",
+      "statement": "¬ PEqNP40 ↔ P encCNF ≠ NP encCNF",
+      "kind": "cook_levin_globalization",
+      "proof_sources": ["cookLevin_PEqNP40_iff_encCNF"]
+    },
+    {
+      "name": "not_PEqNP40_imp_P_ne_NP_encCNF112",
+      "statement": "¬ PEqNP40 → P encCNF ≠ NP encCNF",
+      "kind": "uniform_to_encCNF",
+      "proof_sources": ["not_PEqNP40_iff_P_ne_NP_encCNF112"]
+    },
+    {
+      "name": "conditional45_hypotheses_equivalent_to_conclusion_uniform",
+      "statement": "(ValiantReceiptAbsence36 ∧ (PEqNP40 → PPEqP43)) ↔ ¬ PEqNP40 ∧ P encCNF ≠ NP encCNF",
+      "kind": "shortcut_honesty_audit",
+      "plain_meaning": "p_vs_NP_conditional45 hypotheses are equivalent to uniform ¬ PEqNP40, which implies its own conclusion P encCNF ≠ NP encCNF; repackaging, not weakening",
+      "proof_sources": ["hAbs_and_hPP_imp_not_PEqNP40", "p_vs_NP_conditional45", "not_PEqNP40_imp_hAbs_and_hPP"]
+    },
+    {
+      "name": "conditional45_hypotheses_iff_conclusion_only",
+      "statement": "(ValiantReceiptAbsence36 ∧ (PEqNP40 → PPEqP43)) ↔ P encCNF ≠ NP encCNF",
+      "kind": "composition",
+      "proof_sources": ["hAbs_and_hPP_iff_not_PEqNP40", "not_PEqNP40_iff_P_ne_NP_encCNF112"]
+    }
+  ],
+  "axiom_audit": {
+    "print_axioms_count": 11,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "all_within_allowed": true,
+    "sorryAx_count": 0,
+    "source_forbidden_constant_matches": {
+      "sorry": 0,
+      "sorryAx": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0
+    }
+  },
+  "compile_receipt": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner conjunction-112 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierConjunction112.lean -o FrontierConjunction112.olean\"",
+    "workdir": "C:\\Users\\Admin\\Desktop\\decode\\PvNP-Lean",
+    "budget": {"attempts": 3, "seconds_per_attempt": 180},
+    "attempts_used": 2,
+    "attempt_1": {
+      "exit": 1,
+      "errors": 1,
+      "error_location": "FrontierConjunction112.lean:103:4",
+      "error_text": "Type mismatch: unresolved universe metavariable ?m.11 vs α✝ in simpa only [SharpPEqFP43] using lemma17_7_pp_eq_p_iff_sharpP_eq_FP45.1 (hPP hN)",
+      "warnings": 1,
+      "warning_text": "FrontierConjunction112.lean:138:2 warning: `simp` already closes the goal",
+      "timeouts": 0
+    },
+    "attempt_2": {
+      "exit": 0,
+      "errors": 0,
+      "warnings": 0,
+      "timeouts": 0,
+      "fixes": [
+        "typed hS : SharpPEqFP43 and passed it directly to valiantReceiptAbsence36_iff_not_sharpPSubsetFP40.1 hAbs",
+        "changed simpa only [cookLevin_PEqNP40_iff_encCNF] to simp only [cookLevin_PEqNP40_iff_encCNF]"
+      ]
+    },
+    "final_exit": 0,
+    "refusal_runtime_budget_112_booked": false,
+    "tolerance_widened": false,
+    "lean_processes_remaining": 0
+  },
+  "four_world_consistency": [
+    {
+      "world": "W1",
+      "hAbs": true,
+      "hPP": true,
+      "hAbs_and_hPP": true,
+      "PEqNP40": false,
+      "PPEqP43": false,
+      "consistent": true,
+      "note": "uniform P != NP; hPP vacuous on false antecedent"
+    },
+    {
+      "world": "W2",
+      "hAbs": true,
+      "hPP": false,
+      "hAbs_and_hPP": false,
+      "PEqNP40": true,
+      "PPEqP43": false,
+      "consistent": true,
+      "note": "P = NP with #P != FP / PP != P: failure of the reduced open leg; oracle-separability is external corroboration only, not a kernel receipt; ¬(hAbs ∧ hPP) holds without ¬ hAbs"
+    },
+    {
+      "world": "W3",
+      "hAbs": false,
+      "hPP": true,
+      "hAbs_and_hPP": false,
+      "PEqNP40": true,
+      "PPEqP43": true,
+      "consistent": true,
+      "note": "P = NP = PP and #P = FP; hPP vacuous"
+    },
+    {
+      "world": "W4",
+      "hAbs": false,
+      "hPP": false,
+      "hAbs_and_hPP": false,
+      "PEqNP40": null,
+      "PPEqP43": true,
+      "consistent": false,
+      "excluded_by": "not_hAbs_imp_hPP (from E1: ¬ hAbs ↔ PPEqP43)",
+      "note": "¬ hAbs forces PPEqP43, hence hPP cannot be false"
+    }
+  ],
+  "no_receipt_no_crossing": {
+    "unconditional_PEqNP40_claimed": false,
+    "unconditional_not_PEqNP40_claimed": false,
+    "unconditional_hAbs_claimed": false,
+    "unconditional_not_hAbs_claimed": false,
+    "unconditional_PPEqP43_claimed": false,
+    "unconditional_not_PPEqP43_claimed": false,
+    "unconditional_hAbs_and_hPP_claimed": false,
+    "unconditional_not_hAbs_and_hPP_claimed": false,
+    "unconditional_smuggled_as_hypothesis": false,
+    "existing_files_edited": 0,
+    "git_commands_run": 0,
+    "REMAINING_TASKS_md_touched": false,
+    "statement": "proving ¬(hAbs ∧ hPP) IS proving P = NP; proving hAbs ∧ hPP IS proving uniform P ≠ NP; this room delivers an equivalence receipt only, no unconditional complexity-class separation or collapse"
+  }
+}
