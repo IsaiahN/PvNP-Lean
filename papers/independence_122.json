@@ -1,0 +1,305 @@
+{
+  "room": "independence_122",
+  "mode": "grounded",
+  "scope": "records-only scoping/research room; Gap 6 proof-theoretic independence of P vs NP from PA or ZFC",
+  "deliverables": [
+    "papers/independence_122.md",
+    "papers/independence_122.json"
+  ],
+  "constraints": {
+    "lean_builds": 0,
+    "git_commands": 0,
+    "edits_to_existing_files": 0,
+    "remaining_tasks_touch": 0,
+    "kernel_receipts": 0,
+    "tolerance": "E = 0 fixed [A]; 0 turns; refusal to claim independence booked",
+    "crosses": 0,
+    "reachability_hAbs_hPP": 0,
+    "survives_finite_promoted": false,
+    "unconditional_P_eq_NP_claim": false,
+    "unconditional_P_neq_NP_claim": false,
+    "manufacture_issued": false
+  },
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "closure_declaration_D": {
+    "ClosureGamma122": "FrontierHinge121_b02.ClosureGamma121B",
+    "chain": [
+      "FrontierHinge121_b02.ClosureGamma121B",
+      "FrontierBoundary117_b02.ClosureGamma117b02",
+      "FrontierThreshold110.ClosureGamma110",
+      "FrontierUnlimited108.ClosureGamma108",
+      "FrontierTierC49.ClosureGamma49"
+    ],
+    "added_constants": 0,
+    "outside_closure": "unclosed, compound of infinity, unasserted"
+  },
+  "five_line_header": {
+    "DECIDES": "if independence of oracle-free P vs NP from PA or ZFC is a published theorem -> receipt exact theorem, formal system, model/forcing construction and map impact; otherwise -> negative-carve with exact reasons, map hypothetical impact conditionally on kernel equivalences, state plainly no independence proof is known and none is claimed. VERDICT: NO such independence result is known.",
+    "HOURS": "records-only audit: 1 domain census + 1 Tether pass + 12 websearch + 12 webfetch on primary/authoritative sources + local corpus census; fixed budget <=600 s; 0 Lean builds; 0 tolerance turns",
+    "PRIOR_CASE": "papers/loop_independence.md; papers/loop_outside_frame.md:122; papers/conjunction_112.md; papers/boundary_117.md; papers/threshold_110.md; papers/unlimited_108.md; papers/face_census_103.md:66-71; papers/nonrel_118.md; papers/hinge_121.md; papers/rescore_120.md:205; papers/room_ca_uncarved_ancestor.md:216-291",
+    "ANALOGUE": "none owed for a Pi-1 metatheoretic universal negative over derivations; structural reading Fig 8 :34/:37 + Fig 8 :39 (failure to find is not absence)",
+    "LIMIT": "closure(Gamma122) formal condition inherited verbatim; impact map conditional on a fixed first-order arithmetical coding of PEqNP40 and a sound consistent T; proves no independence; no truth value asserted; CROSSES = 0; SURVIVES-FINITE never promoted"
+  },
+  "plain_verdict": {
+    "is_independence_of_full_oracle_free_P_vs_NP_from_PA_or_ZFC_known": false,
+    "is_independence_contradicted": false,
+    "status": "OPEN; no independence proof known and none claimed",
+    "what_is_known": [
+      "technique-relative barriers (BGS 1975 relativization; Razborov-Rudich 1997 natural proofs conditional on PRFs; Aaronson-Wigderson 2008 algebrization)",
+      "conditional/unconditional unprovability of strong circuit lower bounds in weak bounded-arithmetic theories PV1, T^0_APC1, APC1, S^1_2/IS^1_2, T^i_PV, S^2_2(alpha)",
+      "oracle-relative independence of ZF for representation-dependent oracle questions (Hartmanis-Hopcroft 1976; Baker 1979; Hartmanis-Kurtz-O'Donnell-Royer)",
+      "Shoenfield absoluteness: forcing cannot change truth of arithmetical sentences including P = NP",
+      "Ben-David-Halevi 1992: independence from PA + true Pi_1 by known techniques implies near-polynomial deterministic algorithms for SAT on infinitely many huge intervals"
+    ],
+    "concrete_research_path_surviving": false,
+    "carving": "NEGATIVE-CARVING; no MANUFACTURE term"
+  },
+  "arithmetic_complexity": {
+    "sentence_E": "exists e c forall x [ TM_e(x) halts within |x|^c + c steps and TM_e(x) = SAT(x) ]",
+    "class_of_E": "Sigma_0_2",
+    "class_of_not_E": "Pi_0_2",
+    "kernel_form": "PEqNP40 := forall {alpha : Type} (enc : alpha ↪ List Bool), P enc = NP enc (lean/FrontierTierC40.lean:143-144); canonical encCNF instance interderivable with E by cookLevin_PEqNP40_iff_encCNF (FrontierTierC40.lean:192)",
+    "implications_for_PA": [
+      "PA + Pi_1 does not prove a false Pi_1 sentence if PA consistent; unprovability of P != NP does not imply falsity or truth (Pi_2 can be true-but-unprovable: Goodstein, Paris-Harrington)",
+      "Kreisel lemma: provably recursive functions of PA + Pi_1 = those of PA; hence Pi_1 sentences implying P != NP would be theorems of PA + Pi_1 if true",
+      "Ben-David-Halevi 1992 Thm 4 / Cor 6-7: PA + Pi_1 independence of P != NP forces SAT in DTIME(n^{alpha(n)}) on infinitely many huge intervals (alpha inverse Ackermann or slower)"
+    ],
+    "implications_for_ZFC": [
+      "Shoenfield absoluteness: any PA sentence (hence Sigma_0_2/Pi_0_2) is absolute between transitive models of ZFC with the same ordinals; forcing cannot change its truth value",
+      "CH-style forcing independence is provably unavailable",
+      "omega-nonstandard / ill-founded models of ZFC can disagree on arithmetic (e.g. Con(ZFC)), so logical independence is not ruled out by absoluteness alone",
+      "Aaronson 2003/2017: independence would be unprecedented, unlike any known ZFC independence proof"
+    ]
+  },
+  "kernel_facts_used": [
+    {
+      "id": "K1",
+      "source": "papers/conjunction_112.md:66-67; lean/FrontierConjunction112.lean:119",
+      "statements": ["(hAbs ∧ hPP) ↔ ¬ PEqNP40", "¬(hAbs ∧ hPP) ↔ PEqNP40"],
+      "grade": "kernel EXIT=0, 11/11 trio-only axioms, 0 sorryAx"
+    },
+    {
+      "id": "K2",
+      "source": "papers/conjunction_112.md:62-63,87-94",
+      "statements": ["¬ hAbs ↔ PPEqP43", "not_hAbs_imp_hPP : ¬ hAbs → hPP"],
+      "grade": "kernel EXIT=0, trio-only, 0 sorryAx"
+    },
+    {
+      "id": "K3",
+      "source": "lean/FrontierTierC45.lean:122; lean/FrontierTierC43.lean:120-121",
+      "statements": ["lemma17_7_pp_eq_p_iff_sharpP_eq_FP45 : PPEqP43 ↔ SharpPEqFP43", "SharpPEqFP43 := SharpPSubsetFP40"],
+      "grade": "kernel EXIT=0, trio-only, 0 sorryAx"
+    },
+    {
+      "id": "K4",
+      "source": "lean/FrontierTierC40.lean:149,180,192; papers/conjunction_112.md:68",
+      "statements": ["ValiantReceiptAbsence36 ↔ ¬ SharpPSubsetFP40", "SharpPSubsetFP40 → PEqNP40", "¬ PEqNP40 ↔ P encCNF ≠ NP encCNF"],
+      "grade": "kernel EXIT=0, trio-only, 0 sorryAx"
+    },
+    {
+      "id": "K5",
+      "source": "papers/threshold_110.md:164,428; papers/boundary_117.md:126-135; lean/FrontierTierC49.lean:232",
+      "statements": [
+        "OrderPredicate110 ↔ PPEqP43",
+        "TieBond117 ↔ EQMemP48",
+        "OrderBond117 ↔ OrderPredicate110",
+        "EQMemP48 ∧ OrderPredicate110 ↔ PPEqP43",
+        "EQMemP48 → (PPEqP43 ↔ PPSubsetPCeqP48)",
+        "PPSubsetPCeqP48 ↔ thresholdComparisonEQ49"
+      ],
+      "grade": "kernel EXIT=0 (92/92 and 34/34 trio-only), 0 sorryAx"
+    },
+    {
+      "id": "K6",
+      "source": "papers/unlimited_108.md:128,135",
+      "statements": ["EQMemP48 ∧ PPSubsetPCeqP48 → FingerprintBridge108 → EQMemP48", "30 fingerprint reverses X_unpaid_reverse ↔ (EQMemP48 → FingerprintBridge108)"],
+      "grade": "kernel EXIT=0 (78/78 trio-only), 0 sorryAx"
+    }
+  ],
+  "formal_impact_map": {
+    "hypothesis": "H(T) := (T ⊬ PEqNP40 ∧ T ⊬ ¬ PEqNP40) for T in {PA, ZFC}, T consistent and sound, first-order closure transfers to T",
+    "hypothesis_proved": false,
+    "statement_assumed_independent": "PEqNP40 (arithmetical Sigma_0_2)",
+    "statements": {
+      "hAbs ∧ hPP": {
+        "status_under_H": "INDEPENDENT",
+        "derivation": "K1: (hAbs ∧ hPP) ↔ ¬PEqNP40; T-proving either side would T-prove ¬PEqNP40 or PEqNP40"
+      },
+      "¬(hAbs ∧ hPP)": {
+        "alias": "ShortcutTarget112",
+        "status_under_H": "INDEPENDENT",
+        "derivation": "K1: ¬(hAbs ∧ hPP) ↔ PEqNP40"
+      },
+      "hAbs": {
+        "full_name": "ValiantReceiptAbsence36",
+        "status_under_H": "NOT-REFUTABLE; independent iff T ⊬ hAbs",
+        "derivation": "T ⊢ ¬hAbs ⇒ (K2) PPEqP43 ⇒ (K3) SharpPSubsetFP40 ⇒ (K4) PEqNP40, contradicting H; T ⊢ hAbs is not excluded (W1 and W2 both have hAbs true). If T ⊢ hAbs then hPP ↔ ¬PEqNP40 is independent; at least one of hAbs, hPP must be independent since not both can be T-provable."
+      },
+      "hPP": {
+        "full_name": "PEqNP40 → PPEqP43",
+        "status_under_H": "NOT-REFUTABLE; independent iff T ⊬ hPP",
+        "derivation": "T ⊢ ¬hPP ⇒ classically T ⊢ PEqNP40 ∧ ¬PPEqP43, contradicting T ⊬ PEqNP40; T ⊢ hPP not excluded. If T ⊢ hPP then hAbs ↔ ¬PEqNP40 is independent."
+      },
+      "OrderPredicate110": {
+        "equivalent_to": ["PPEqP43", "SharpPEqFP43", "SharpPSubsetFP40"],
+        "status_under_H": "NOT-PROVABLE; independent iff T ⊬ ¬OrderPredicate110 (iff T ⊬ hAbs)",
+        "derivation": "T ⊢ OrderPredicate110 ⇒ (K5) PPEqP43 ⇒ (K3) SharpPSubsetFP40 ⇒ (K4) PEqNP40, contradicting H; T ⊢ ¬OrderPredicate110 ⇒ (K2) hAbs, not excluded by H"
+      },
+      "PPSubsetPCeqP48": {
+        "equivalent_to": ["thresholdComparisonEQ49"],
+        "status_under_H": "UNDETERMINED by H alone",
+        "derivation": "K5 has EQMemP48 → (PPEqP43 ↔ PPSubsetPCeqP48) and OrderPredicate110 → PPSubsetPCeqP48, but no kernel edge PPSubsetPCeqP48 → ±PEqNP40; conditional: if T ⊢ EQMemP48 then T ⊬ PPSubsetPCeqP48"
+      },
+      "FingerprintBridge108": {
+        "full_name": "exists k, CanonicalFingerprint103 k",
+        "status_under_H": "UNDETERMINED by H alone",
+        "derivation": "K6: FingerprintBridge108 → EQMemP48 and (EQMemP48 ∧ PPSubsetPCeqP48) → FingerprintBridge108; no kernel edge to ±PEqNP40"
+      },
+      "EQMemP48": {
+        "full_name": "exists k, ExactEqualityDecider k",
+        "status_under_H": "UNDETERMINED by H alone",
+        "derivation": "strictly weaker than OrderPredicate110 (K5); no kernel edge EQMemP48 → ±PEqNP40"
+      }
+    },
+    "remains_provable_in_T": [
+      "papers/conjunction_112.md (11 theorems incl. hAbs_and_hPP_iff_not_PEqNP40, not_hAbs_and_hPP_iff_PEqNP40, not_hAbs_iff_PPEqP43, not_hAbs_imp_hPP, conditional45_hypotheses_equivalent_to_conclusion_uniform)",
+      "papers/boundary_117.md (OrderBond117/TieBond117 fixed points, CrossesZeroCondition117b02, crossesZeroCondition117b02_compatible_with_order, barrierTable117b02, guard_zero_reachability117b02)",
+      "papers/threshold_110.md (13-atom lattice: 45 derivable off-diagonal, 111 non-derivable, eqOnly_adversary_no_halving)",
+      "papers/unlimited_108.md (30 X_unpaid_reverse ↔ (EQMemP48 → FingerprintBridge108), namedBridge_sandwich)",
+      "papers/hinge_121.md (sharpSAT_padTautIter121, padding_ladder_no_halving121, canonical_shannon_split121, canonical_shannon_needs_count121, paddedFiberOrder121_correct restricted fiber)",
+      "papers/nonrel_118.md (canonicalFiberSign118_eq_sharpSAT, gapSignOrder118, countingFiberTransfer_full_read_floor118)",
+      "Lemma 17.7 (FrontierTierC45.lean:122), valiantReceiptAbsence36_iff_not_sharpPSubsetFP40, sharpPSubsetFP40_imp_pEqNP40, cookLevin_PEqNP40_iff_encCNF"
+    ],
+    "independence_vs_truth": {
+      "CH_analogy": "false friend: CH is not arithmetical and forcing moves it; PEqNP40 is arithmetical Sigma_0_2 and Shoenfield absoluteness forbids forcing from moving it",
+      "correct_arithmetical_analogue": "Goodstein / Paris-Harrington (natural Pi_2 true but PA-unprovable), but the Ben-David-Halevi algorithmic price applies to P vs NP",
+      "standard_model_truth": "definite by arithmetical anchor (Fig 2 :36); not asserted in this room"
+    }
+  },
+  "data_insufficiency": {
+    "corpus_counts": {
+      "fields": 1347,
+      "bonds": 2694,
+      "deeper_subcases": 1865,
+      "rooms": 136,
+      "kernel_tested_statements": 1294,
+      "source_field_counts": "papers/rescore_120.md:6,196-205 (1303+44=1347; 2606+88=2694); papers/face_census_103.md:57 (1294)"
+    },
+    "argument_1": "H(T) is a Pi_0_1 universal negative over all T-derivation numbers: forall p, not Proof_T(p, ⌜PEqNP40⌝) and not Proof_T(p, ⌜¬PEqNP40⌝). A finite sample of failed constructions (1294 kernel tests, 0 crossings) cannot certify an unbounded universal; Fig 8 :39 'So a search that finds nothing is never a proof of absence.'",
+    "argument_2": "Oracle worlds are structures (N; in, A) in an expanded language with an external oracle predicate A; they are not models of PA/ZFC for the oracle-free language, and Shoenfield absoluteness excludes forcing extensions of transitive same-ordinal models from changing the sentence's truth value.",
+    "argument_3_corpus_census": {
+      "search_terms": ["nonstandard model", "non-standard model", "omega-inconsistent", "model of PA", "model of ZFC", "forcing extension", "Cohen forcing", "transfer principle"],
+      "objects_with_shape_of_nonstandard_model_or_forcing_construction": 0,
+      "template_vocabulary_hits_booked_refusal": [
+        {
+          "term": "MyBond92_Forcing",
+          "file": "papers/generative_bond_library_C_wave3.json:1380-1420",
+          "mirrors": ["papers/generative_bond_library_93.json:48324-48331", "papers/watson_overlayC_coverage.json:16573-16580"],
+          "statement": "Use a forcing extension as a non-relativizing separator for hPP.",
+          "status": "NOT OVERCOME; d1_bucket=(iv) named absence / refusal; SUPPORT x REACHABILITY x NOVELTY = 1 x 0 x 1 = 0",
+          "corpus_booking_failing_term": "P1/P2 (forcing is oracle-invariant); C7/C9; C1 SignExact",
+          "correct_mathematical_obstruction_note": "corpus wording is negative-carving bookkeeping, not a theorem that forcing is BGS-oracle-invariant; the correct obstruction is Shoenfield absoluteness"
+        },
+        {
+          "term": "MyBond92_Transfer_principle",
+          "file": "papers/generative_bond_library_C_wave4.json:3424-3445",
+          "mirrors": ["papers/generative_bond_library_93.json:65685-65688"],
+          "statement": "Use the transfer principle to lift a non-relativizing count sign for hPP.",
+          "status": "NOT OVERCOME; exact failing term C7/C9 (first-order transfer is oracle-invariant), P1, C1 SignExact"
+        }
+      ],
+      "published_work_descriptions_not_constructions": [
+        "papers/loop_independence.md",
+        "papers/loop_outside_frame.md:122-126",
+        "papers/room_ca_uncarved_ancestor.md:216-291 (C5 CH/forcing ancestor, NOT the atom)",
+        "papers/room_ay_concentration_interface.md:140 ('slightly nonstandard model' of a circuit class)"
+      ]
+    }
+  },
+  "negative_carving": {
+    "manufacture": false,
+    "routes_carved": [
+      {"route": "CH-style forcing from ZFC", "failing_term": "Shoenfield absoluteness: arithmetical Sigma_0_2/Pi_0_2 sentences absolute between transitive models with same ordinals"},
+      {"route": "Paris-Harrington / Goodstein / Kreisel consistency-strength independence from PA", "failing_term": "Ben-David-Halevi 1992 Thm 4 / Cor 6-7: known methods force SAT in DTIME(n^{alpha(n)}) on infinitely many huge intervals"},
+      {"route": "upward transfer of bounded-arithmetic unprovability", "failing_term": "strongest unconditional results stop at PV1/T^0_APC1/APC1/S^1_2/IS^1_2/T^i_PV for strong circuit lower bounds; PV1 ⊬ phi_{P=NP}[g] is Oliveira 2025 Open Problem 5.3, conditional on eF lower bounds (Thm 5.4) or PV1 ⊬ LB_k^a.e. (Thm 5.16)"},
+      {"route": "relativization / natural proofs / algebrization", "failing_term": "technique-relative barriers only (BGS 1975; RR 1997 under PRFs; AW 2008)"},
+      {"route": "Hartmanis-Hopcroft / Baker / Hartmanis-Kurtz-O'Donnell-Royer ZF-independence", "failing_term": "representation-dependent / oracle-relative; Aaronson 2003 §3.1 correction"},
+      {"route": "Williamson 2024 arXiv:2404.00468", "failing_term": "explicit conjecture via Friedman's Jump Free Theorem, not a theorem"},
+      {"route": "1,347-field / 2,694-bond / 1,294-kernel-test corpus", "failing_term": "Pi_0_1 universal negative not certifiable by finite failed constructions; 0 nonstandard-model / forcing objects"}
+    ],
+    "named_prerequisites_for_any_future_path": [
+      "fixed first-order arithmetization of PEqNP40 in T's language and metatheoretic proof of T ⊬ E and T ⊬ ¬E",
+      "non-forcing model construction (witnessing models must be omega-nonstandard/ill-founded for T = ZFC by Shoenfield)",
+      "for PA: proof-theoretic method strictly beyond PA + true Pi_1 / Wainer fast-growing functions, else near-polynomial SAT algorithm follows",
+      "for bounded arithmetic upward: resolve Oliveira 2025 Open Problems 5.1-5.3/5.5 and prove transfer to PA/ZFC",
+      "kernel condition: typed, priced, non-forcing inhabitant with EXIT=0, [propext, Classical.choice, Quot.sound], 0 sorryAx, opened external theorem body"
+    ]
+  },
+  "four_world_profile_corrected": {
+    "source": "papers/face_census_103.md:66-71",
+    "prior_error_booked": "Earlier table wrote 'Beigel 1994: hAbs TRUE, hPP TRUE' and 'Green/Rothe fourth world: hPP FALSE'; conflated two Beigel 1994 papers and glossed over vacuity.",
+    "governing_relation": "hAbs ∧ hPP ↔ ¬ PEqNP40",
+    "worlds": [
+      {"world": "Beigel 1994 all-purpose oracle", "separation": "P^{NP^A} ⊄ PP^A ⇒ P^A ≠ NP^A, PP^A ≠ P^A", "hAbs": true, "hPP": true, "hPP_vacuous": true},
+      {"world": "PSPACE-complete oracle", "separation": "P^A = NP^A = PSPACE^A, #P^A ⊆ FP^A", "hAbs": false, "hPP": true},
+      {"world": "folklore oracle", "separation": "P^A = NP^A, PP^A ≠ P^A", "hAbs": true, "hPP": false, "hPP_non_vacuous": true},
+      {"world": "Green 1993 / Rothe 1999", "separation": "PP^A ⊄ P^{C_=P^A} ⇒ PP^A ≠ P^A", "hAbs": true, "hPP": "depends on P^A =? NP^A"}
+    ],
+    "epistemic_status": "oracle-relative evidence only; no world claimed inside closure(Gamma122); none is a model of PA/ZFC for oracle-free P vs NP"
+  },
+  "source_ledger": [
+    {"id": "S01", "authors": "Fortnow, Aaronson", "year": 2003, "venue": "BEATCS 81:109-136", "title": "Is P Versus NP Formally Independent?", "url": "https://www.scottaaronson.com/papers/indep.pdf", "mirror_url": "https://users.cs.duke.edu/~reif/courses/complectures/surveys/IsPVersusNPformallyIndependent/IsPVersusNPformallyIndependentnotes.pdf", "grade": "primary PDF text via search integration excerpt; direct fetch unavailable", "quote": "To date, no one has proved that P ≠ NP (or P = NP, or any other nontrivial complexity hypothesis) is unprovable in some strong theory such at Peano Arithmetic (PA) or Zermelo-Fraenkel Set Theory (ZF).", "supports": "no known PA/ZFC independence; Pi_2 classification; Hartmanis-Hopcroft representation-dependence; Kreisel lemma / PA+Pi_1"},
+    {"id": "S02", "authors": "Aaronson", "year": 2014, "venue": "Shtetl-Optimized", "title": "Is the P vs. NP problem ill-posed? (Answer: no.)", "url": "https://scottaaronson.blog/?p=1948", "grade": "opened full text", "quote": "it’s certainly possible that P vs. NP might be independent of standard formal systems like ZF set theory (i.e., neither provable nor disprovable in them). That’s a possibility that everyone acknowledges, even if (like me) they consider it rather unlikely.", "supports": "Pi_2; Shoenfield; independence != ill-posed; nonstandard ZFC models in comment #20"},
+    {"id": "S03", "authors": "Wikipedia contributors", "year": 2026, "venue": "Wikipedia", "title": "Absoluteness (logic)", "url": "https://en.wikipedia.org/wiki/Absoluteness_(logic)", "grade": "opened full text", "quote": "Thus it is not possible to use forcing to change the truth value of arithmetical sentences, as forcing does not change the ordinals of the model to which it is applied. More generally, many famous open problems, such as the Riemann hypothesis and the P = NP problem, can be expressed as Π21 sentences (or sentences of lower complexity), and thus cannot be proven independent of ZFC by forcing.", "supports": "Shoenfield absoluteness blocks forcing route"},
+    {"id": "S04", "authors": "Wikipedia contributors", "year": 2026, "venue": "Wikipedia", "title": "P versus NP problem (raw wikitext)", "url": "https://en.wikipedia.org/w/index.php?title=P_versus_NP_problem&action=raw", "grade": "opened full text", "quote": "These barriers lead some computer scientists to suggest the P versus NP problem may be independent of standard axiom systems like ZFC (cannot be proved or disproved within them). ... This also implies proving independence from PA or ZFC with current techniques is no easier than proving all NP problems have efficient algorithms.", "supports": "consensus status; BGS DOI 10.1137/0204037; Ben-David-Halevi"},
+    {"id": "S05", "authors": "Ben-David, Halevi", "year": 1992, "venue": "Technion TR CS0714.revised", "title": "On the Independence of P versus NP", "url": "https://cs.technion.ac.il/users/wwwb/cgi-bin/tr-get.cgi/1992/CS/CS0714.revised.pdf", "alternate_url": "https://www.cs.technion.ac.il/~shai/ph.ps.gz", "grade": "primary PDF text via search integration excerpt; direct fetch unavailable", "quote": "If, using any known mathematical paradigm, P != NP can be shown to be independent of Peano Arithmetic, then NP has extremely-close-to-polynomial deterministic time upper bounds. In particular, in such a case, there is a DTM(n^{log*(n)}) algorithm that computes SAT correctly on infinitely many huge intervals of input lengths.", "supports": "PA+Pi_1 magnification; Cor 3 extends known independence results to PA+Pi_1"},
+    {"id": "S06", "authors": "Razborov", "year": 1995, "venue": "Izv. Math. 59(1):205-227", "title": "Unprovability of lower bounds on circuit size in certain fragments of bounded arithmetic", "url": "https://mathnet.ru/eng/im9", "doi": "https://doi.org/10.1070/IM1995v059n01ABEH000009", "pdf_url": "https://karlin.mff.cuni.cz/~krajicek/razborov95.pdf", "grade": "journal abstract opened verbatim", "quote": "if strong pseudorandom generators exist then the statement 'α encodes a circuit of size n^(log*n) for SATISFIABILITY' is not refutable in S₂²(α). For refutation in S₂¹(α), this is proven under the weaker assumption...", "supports": "conditional unprovability in weak bounded arithmetic only"},
+    {"id": "S07", "authors": "Pich, Santhanam", "year": 2021, "venue": "STOC 2021", "title": "Strong Co-Nondeterministic Lower Bounds for NP cannot be Proved Feasibly", "url": "https://users.ox.ac.uk/~coml0742/papers/stoc-final.pdf", "doi": "https://doi.org/10.1145/3406325.3451117", "grade": "primary PDF text via search integration excerpt", "quote": "We show unconditionally that Cook’s theory PV1 formalizing poly-time reasoning cannot prove, for any non-deterministic poly-time machine M defining a language L(M), that L(M) is inapproximable by co-nondeterministic circuits of sub-exponential size.", "supports": "unconditional unprovability of strong average-case lower bounds in PV1 / T^0_APC1"},
+    {"id": "S08", "authors": "Li, Oliveira", "year": 2023, "venue": "STOC 2023 / ECCC TR23-022", "title": "Unprovability of Strong Complexity Lower Bounds in Bounded Arithmetic", "url": "https://www.dcs.warwick.ac.uk/~igorcarb/documents/papers/LO23.pdf", "arxiv": "https://arxiv.org/abs/2305.15235", "eccc": "https://eccc.weizmann.ac.il/report/2023/022/", "grade": "primary PDF text via search integration excerpt", "quote": "we unconditionally show that APC1 cannot prove strong complexity lower bounds separating the third level of the polynomial hierarchy", "supports": "APC1 and T^i_PV unprovability of LB^i; weak theory + strong lower bound only"},
+    {"id": "S09", "authors": "Chen, Li, Oliveira", "year": 2025, "venue": "Logical Methods in Computer Science 21(3)", "title": "On the Unprovability of Circuit Size Bounds in Intuitionistic S^1_2", "url": "https://arxiv.org/abs/2404.11841", "pdf_url": "https://lmcs.episciences.org/16491/pdf", "doi": "https://doi.org/10.46298/lmcs-21%283%3A26%292025", "grade": "arXiv abstract opened verbatim", "quote": "there is a constant k such that Buss's intuitionistic theory IS¹₂ does not prove that SAT requires co-nondeterministic circuits of size at least n^k", "supports": "unconditional worst-case fixed-polynomial circuit bound unprovability in intuitionistic S^1_2"},
+    {"id": "S10", "authors": "Oliveira", "year": 2025, "venue": "SIGACT News Complexity Theory Column 124 / ECCC TR25-041", "title": "Meta-Mathematics of Computational Complexity Theory", "url": "https://arxiv.org/html/2504.04416", "arxiv_abs": "https://arxiv.org/abs/2504.04416", "eccc": "https://eccc.weizmann.ac.il/report/2025/041", "grade": "HTML body opened", "quote": "Show that for no polynomial-time function symbol g theory PV₁ proves the sentence φ_{P=NP}[g].", "supports": "Open Problem 5.3, Theorem 5.4 (Cook 1975 eF), Theorem 5.16 (Bydzovsky-Krajicek-Oliveira 2020); no PV1 proof of P=NP unprovability known"},
+    {"id": "S11", "authors": "Krajicek", "year": 2006, "venue": "preprint steve.pdf", "title": "On consistency of P = NP with bounded arithmetic", "url": "https://karlin.mff.cuni.cz/~krajicek/steve.pdf", "grade": "primary PDF text via search integration excerpt", "quote": "A good example is the conjecture P= NP. Showing this is consistent with PV is a major open problem.", "supports": "PV consistency with P=NP is open"},
+    {"id": "S12", "authors": "Cook, Nguyen", "year": 2010, "venue": "Cambridge University Press", "title": "Logical Foundations of Proof Complexity", "url": "https://www.cs.toronto.edu/~sacook/homepage/book/", "preprint_url": "https://www2.karlin.mff.cuni.cz/~krajicek/cook-nguyen.pdf", "grade": "publisher/preprint pages verified; book body not opened this run", "quote": "Book Logical Foundations of Proof Complexity Stephen Cook and Phuong Nguyen (c) has 439 pages and is mostly complete except for parts of Chapters 9.", "supports": "standard bounded-arithmetic framework (S^1_2, T^1_2, PV1, two-sorted U^1_2/V^1 family); ASL description at https://aslonline.org/books/perspectives-in-logic/available-volumes/logical-foundations-of-proof-complexity/"},
+    {"id": "S13", "authors": "Baker, Gill, Solovay", "year": 1975, "venue": "SIAM J. Comput. 4(4):431-442", "title": "Relativizations of the P =? NP Question", "url": "https://cse.ucdenver.edu/~cscialtman/complexity/Relativizations%20of%20the%20P=NP%20Question%20(Original).pdf", "doi": "https://doi.org/10.1137/0204037", "grade": "bibliographic + theorem statement via opened Wikipedia raw and search integration excerpt", "quote": "In 1975, Baker, Gill, and Solovay showed that P = NP with respect to some oracles, while P ≠ NP for other oracles.", "supports": "relativization barrier only"},
+    {"id": "S14", "authors": "Beigel", "year": 1994, "venue": "Computational Complexity 4:339-349", "title": "Perceptrons, PP, and the polynomial hierarchy", "url": "https://link.springer.com/article/10.1007/BF01263422", "doi": "https://doi.org/10.1007/BF01263422", "grade": "publisher abstract page verified; oracle theorem statement carried from corrected ledger face_census_103.md:74-75, full body not re-opened", "quote": "We construct a predicate that is computable by a perceptron with linear size, order 1, and exponential weights, but which", "supports": "P^{NP^A} ⊄ PP^A oracle separation in corrected four-world profile"},
+    {"id": "S15", "authors": "Green", "year": 1993, "venue": "Clark University faculty repository", "title": "On the power of deterministic reductions to C=P", "url": "https://commons.clarku.edu/faculty_computer_sciences/74/", "grade": "bibliographic landing verified; Thm 4.12 statement carried from corrected ledger face_census_103.md:77, full body not re-opened", "quote": "We exploit these results to obtain some interesting oracle separations.", "supports": "PP^A ⊄ P^{C_=P^A} oracle separation in corrected four-world profile"},
+    {"id": "S16", "authors": "Razborov, Rudich", "year": 1997, "venue": "JCSS 55(1):24-35", "title": "Natural proofs", "url": "https://doi.org/10.1006/jcss.1997.1494", "grade": "bibliographic + theorem statement via opened Wikipedia raw", "quote": "Razborov and Rudich showed that if one-way functions exist, P and NP are indistinguishable to natural proof methods.", "supports": "conditional technique-relative barrier"},
+    {"id": "S17", "authors": "Aaronson, Wigderson", "year": 2008, "venue": "STOC 2008 / TOCT 1(1) 2009", "title": "Algebrization: A New Barrier in Complexity Theory", "url": "https://doi.org/10.1145/1374376.1374481", "grade": "bibliographic + theorem statement via opened Wikipedia raw", "quote": "in 2008, Scott Aaronson and Avi Wigderson showed that the main technical tool used in the IP = PSPACE proof, known as arithmetization, was also insufficient to resolve P = NP.", "supports": "algebrization barrier"},
+    {"id": "S18", "authors": "Williamson", "year": 2024, "venue": "arXiv:2404.00468 [math.LO]", "title": "On P=NP Either False or Independent of ZFC", "url": "https://arxiv.org/abs/2404.00468", "grade": "abstract opened verbatim", "quote": "We conjecture that Theorem 3.3, a straight forward translation of the statement of Theorem 2.7 into sets and functions, is also independent of ZFC as is its immediate Corollary 3.4.", "supports": "conjectural route only, explicitly not a theorem"},
+    {"id": "S19", "authors": "Meek", "year": 2008, "venue": "arXiv:0805.2170v6 [cs.CC]", "title": "Independence of P vs. NP in regards to oracle relativizations", "url": "https://arxiv.org/html/0805.2170v6", "grade": "opened; non-authoritative, cited only as a documented misreading", "quote": "It has previously been shown by Hartmanis and Hopcroft [1976], that the P vs. NP problem is independent of Zermelo-Fraenkel set theory.", "supports": "REFUTED by Aaronson 2003 §3.1 representation-dependence correction"},
+    {"id": "S20", "authors": "Aaronson", "year": 2017, "venue": "survey pvsnp.pdf", "title": "P versus NP", "url": "https://www.scottaaronson.com/papers/pvsnp.pdf", "grade": "primary PDF text via search integration excerpt", "quote": "Since P ≠ NP is an arithmetical statement (a Π2-sentence), we can’t simply excise it from mathematics...", "supports": "Shoenfield absoluteness footnote 17; independence regarded as farfetched with no positive evidence"}
+  ],
+  "watson_eight_steps": [
+    "Step 1 - question in effect terms: independence of oracle-free Sigma_0_2 PEqNP40 from PA/ZFC as Pi_0_1 universal negative over derivations",
+    "Step 2 - domain census before figure lines: R arity 4, asymmetric, unbounded derivations; D0-D5 actors/currency/anchor; dependency order D0->D1->D2->D3->D4->D5, break at D3",
+    "Step 3 - TETHER primary verbatim: Fig 8 :34/:37/:39/:40-41/:47; Fig 5 :65; Fig 6 :21-22/:42-43; Fig 2 :36; Fig 9 :5; Fig 13 :134; Fig 14 :152; triangulated with explicit figure silence",
+    "Step 4 - WORLD secondary: 20-entry source ledger with exact URLs and honest grades; corroborates metaframe shape and sharpens with Shoenfield + Ben-David-Halevi",
+    "Step 5 - triangulate: figures primary; world corroborates; disagreements (Williamson conjecture; Meek misreading) kept unaveraged",
+    "Step 6 - decide: no independence known; no model/forcing construction; CROSSES = 0; cost if wrong, undoable, reversing evidence stated",
+    "Step 7 - record: this md + json; 16-figure compliance; five-failures audit; room 66 separation",
+    "Step 8 - MANUFACTURE only if genuine path survives: NO MANUFACTURE; negative carving with exact failing terms and five named prerequisites"
+  ],
+  "guard": {
+    "support": 1,
+    "reachability": 0,
+    "novelty": 1,
+    "product": 0,
+    "verdict": "PROPOSAL / INERTNESS",
+    "shape_rule_fig6_line30": "outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.",
+    "room_66": "RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66 (papers/watson_currency_exchange_bond_66.md:110-160,:172)"
+  },
+  "figure_compliance_count": 16,
+  "five_named_failures_audit": [
+    "1. Rooms that rename a closure: no closure or atom renamed; ClosureGamma122 inherited verbatim; 0 kernel receipts",
+    "2. The anchor read too narrowly: kernel receipts exact EXIT/axiom grade; published theorems exact URL + grade; Ben-David-Halevi read as technique-relative; polls/coverage filter-grade only",
+    "3. Inert vocabulary: every operative term names a Lean constant or a named published theorem/system",
+    "4. Pricing that is descriptive: separate [bits]/[actions]; no sum; HOURS separate; five priced prerequisites",
+    "5. Repetition as traction: eight named statements get eight distinct statuses; five carved routes; 0 crossings"
+  ],
+  "no_receipt_statement": "NO-RECEIPT / NO-CROSSING: literature audit, conditional formal impact map, data-insufficiency argument and negative carving ONLY. No independence proof, no nonstandard model, no forcing construction, no kernel receipt, no unconditional P=NP or P!=NP claim. CROSSES = 0; SURVIVES-FINITE never promoted; 0 Lean builds, 0 git commands, 0 edits to existing files, no REMAINING_TASKS.md touch."
+}
