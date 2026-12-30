@@ -1,0 +1,170 @@
+{
+ "source": "papers/kernel_sweep_101_b01_b02.json .. b08_b09_b10.json (all batches kernel-graded EXIT=0, trio-only, 0 sorryAx)",
+ "total_candidates": 475,
+ "exact_worklist_order": true,
+ "verdict_counts": {
+  "REDUCED-TO-NAMED-ATOM": 70,
+  "UNCONDITIONALLY-INHABITED": 377,
+  "NEW-ATOM-CANDIDATE": 21,
+  "UNCONDITIONALLY-REFUTED": 7
+ },
+ "faces_touched_counts": {
+  "hAbs": 24,
+  "hPP": 61,
+  "neither": 390
+ },
+ "currency_preserving_count": 83,
+ "new_atom_candidates": [
+  {
+   "bond_name": "MyBond92_Artificial_neural_networks_02",
+   "field": "Artificial neural networks",
+   "faces_touched": "neither",
+   "lean_statement": "EpsilonNetHalfSign101 (E k : ℕ)",
+   "escape_circumstance": null
+  },
+  {
+   "bond_name": "MyBond92_Transport_phenomena_02",
+   "field": "Transport phenomena",
+   "faces_touched": "hPP",
+   "lean_statement": "OnsagerReciprocalInvariant101 (k : ℕ)",
+   "escape_circumstance": null
+  },
+  {
+   "bond_name": "MyBond92_Electronics_02",
+   "field": "Electronics",
+   "faces_touched": "hPP",
+   "lean_statement": "ThermalNoisePSDScalar101 (k : ℕ)",
+   "escape_circumstance": null
+  },
+  {
+   "bond_name": "MyBond92_Mathematical_geography_02",
+   "field": "Mathematical geography",
+   "faces_touched": "hPP",
+   "lean_statement": "LorentzPseudorangeInvariant101 (k : ℕ)",
+   "escape_circumstance": null
+  },
+  {
+   "bond_name": "MyBond92_Population_biology_02",
+   "field": "Population biology",
+   "faces_touched": "hPP",
+   "lean_statement": "LotkaVolterraConserved101 (k : ℕ)",
+   "escape_circumstance": null
+  },
+  {
+   "bond_name": "MyBond92_Transportation_engineering_02",
+   "field": "Transportation engineering",
+   "faces_touched": "hPP",
+   "lean_statement": "OptimumCycleLengthScalar101 (k : ℕ)",
+   "escape_circumstance": null
+  },
+  {
+   "bond_name": "MyBond92_Accounting_scholarship_02",
+   "field": "Accounting scholarship",
+   "faces_touched": "hPP",
+   "lean_statement": "ParetoOptimalityScalar101 (k : ℕ)",
+   "escape_circumstance": null
+  },
+  {
+   "bond_name": "MyBond92_Logic_in_computer_science_01",
+   "field": "Logic in computer science",
+   "faces_touched": "hPP",
+   "lean_statement": "DpllCanonicalTrace101 (k : ℕ)",
+   "escape_circumstance": "DPLL split-trace injectivity is stated as a field-native canonical scalar invariant: it neither reduces to HalfCertShape/ExactEqualityDecider nor is provable/refutable in closure(Gamma101) (unpaid reverse). It escapes hAbs because injectivity on #SAT equality needs no count recovery, and escapes assuming hPP because only EQMemP48 is derived."
+  },
+  {
+   "bond_name": "MyBond92_Accounting_02",
+   "field": "Accounting",
+   "faces_touched": "hPP",
+   "lean_statement": "DoubleEntryLedgerInvariant101 (k : ℕ)",
+   "escape_circumstance": "The conserved ledger balance plus canonical audit-margin injectivity is field-native and neither reduces to ExactEqualityFromCode56 nor is provable/refutable in closure(Gamma101) (unpaid reverse). It escapes hAbs (equality-only invariant, no count recovery) and escapes assuming hPP (only EQMemP48 derived)."
+  },
+  {
+   "bond_name": "MyBond92_Electricity_01",
+   "field": "Electricity",
+   "faces_touched": "hPP",
+   "lean_statement": "KirchhoffConductanceInvariant101 (k : ℕ)",
+   "escape_circumstance": "Escapes both a proved hAbs and a proved hPP implication: a canonical conserved scalar injective on #SAT gives pairwise equality EQMemP48, strictly between count recovery and threshold comparison. hAbs does not refute it (non-monotone injective invariant); EQMemP48 alone does not give PPEqP43 without thresholdComparisonEQ49; reverse direction booked and never inhabited."
+  },
+  {
+   "bond_name": "MyBond92_Quantum_mechanics_02",
+   "field": "Quantum mechanics",
+   "faces_touched": "neither",
+   "lean_statement": "SchmidtCoefficientInvariant101 (k : ℕ)",
+   "escape_circumstance": "Genuine NEW-ATOM-CANDIDATE: neither unconditionally inhabited nor refutable in closure(Gamma104_b06). The kernel-checked forward implication gives only EQMemP48 (canonical scalar fingerprint); no proof of SharpPSubsetFP40 or PPEqP43 is available because EQMemP48 supplies pairwise equality but no canonicalization or count recovery. Escapes needing hAbs/hPP by occupying the strict middle; the booked SchmidtCoefficientInvariant101_unpaid_reverse obligation is never inhabited, and thresholdComparisonEQ49 is deliberately not used ([C] unbundle-vs-import)."
+  },
+  {
+   "bond_name": "MyBond92_Arithmetic_01",
+   "field": "Arithmetic",
+   "faces_touched": "neither",
+   "lean_statement": "EuclideanGcdInvariant101 (k : ℕ)",
+   "escape_circumstance": "Genuine NEW-ATOM-CANDIDATE: neither unconditionally inhabited nor refutable in closure(Gamma104_b06). The kernel-checked forward implication gives only EQMemP48 (canonical scalar fingerprint); no proof of SharpPSubsetFP40 or PPEqP43 is available because EQMemP48 supplies pairwise equality but no canonicalization or count recovery. Escapes needing hAbs/hPP by occupying the strict middle; the booked EuclideanGcdInvariant101_unpaid_reverse obligation is never inhabited, and thresholdComparisonEQ49 is deliberately not used ([C] unbundle-vs-import)."
+  },
+  {
+   "bond_name": "MyBond92_Set_theory_01",
+   "field": "Set theory",
+   "faces_touched": "neither",
+   "lean_statement": "SchroederBernsteinCardinal101 (k : ℕ)",
+   "escape_circumstance": "Genuine NEW-ATOM-CANDIDATE: neither unconditionally inhabited nor refutable in closure(Gamma104_b06). The kernel-checked forward implication gives only EQMemP48 (canonical scalar fingerprint); no proof of SharpPSubsetFP40 or PPEqP43 is available because EQMemP48 supplies pairwise equality but no canonicalization or count recovery. Escapes needing hAbs/hPP by occupying the strict middle; the booked SchroederBernsteinCardinal101_unpaid_reverse obligation is never inhabited, and thresholdComparisonEQ49 is deliberately not used ([C] unbundle-vs-import)."
+  },
+  {
+   "bond_name": "MyBond92_Category_theory_01",
+   "field": "Category theory",
+   "faces_touched": "neither",
+   "lean_statement": "YonedaUniversalInvariant101 (k : ℕ)",
+   "escape_circumstance": "Genuine NEW-ATOM-CANDIDATE: neither unconditionally inhabited nor refutable in closure(Gamma104_b06). The kernel-checked forward implication gives only EQMemP48 (canonical scalar fingerprint); no proof of SharpPSubsetFP40 or PPEqP43 is available because EQMemP48 supplies pairwise equality but no canonicalization or count recovery. Escapes needing hAbs/hPP by occupying the strict middle; the booked YonedaUniversalInvariant101_unpaid_reverse obligation is never inhabited, and thresholdComparisonEQ49 is deliberately not used ([C] unbundle-vs-import)."
+  },
+  {
+   "bond_name": "MyBond92_Newtonian_dynamics_02",
+   "field": "Newtonian dynamics",
+   "faces_touched": "neither",
+   "lean_statement": "JacobiMetricArcLength101 (k : ℕ)",
+   "escape_circumstance": "Genuine NEW-ATOM-CANDIDATE: neither unconditionally inhabited nor refutable in closure(Gamma104_b07). The kernel-checked forward implication gives only EQMemP48 (canonical scalar fingerprint); no proof of SharpPSubsetFP40 or PPEqP43 is available because EQMemP48 supplies pairwise equality but no canonicalization or count recovery. Escapes needing hAbs/hPP by occupying the strict middle; the booked JacobiMetricArcLength101_unpaid_reverse obligation is never inhabited, and thresholdComparisonEQ49 is deliberately not used ([C] unbundle-vs-import)."
+  },
+  {
+   "bond_name": "MyBond92_Solid_state_physics_02",
+   "field": "Solid state physics",
+   "faces_touched": "neither",
+   "lean_statement": "BlochTranslationInvariant101 (k : ℕ)",
+   "escape_circumstance": "Genuine NEW-ATOM-CANDIDATE: neither unconditionally inhabited nor refutable in closure(Gamma104_b07). The kernel-checked forward implication gives only EQMemP48 (canonical scalar fingerprint); no proof of SharpPSubsetFP40 or PPEqP43 is available because EQMemP48 supplies pairwise equality but no canonicalization or count recovery. Escapes needing hAbs/hPP by occupying the strict middle; the booked BlochTranslationInvariant101_unpaid_reverse obligation is never inhabited, and thresholdComparisonEQ49 is deliberately not used ([C] unbundle-vs-import)."
+  },
+  {
+   "bond_name": "MyBond92_Ergodic_theory_02",
+   "field": "Ergodic theory",
+   "faces_touched": "neither",
+   "lean_statement": "BirkhoffLimitInvariant101 (k : ℕ)",
+   "escape_circumstance": "Genuine NEW-ATOM-CANDIDATE: neither unconditionally inhabited nor refutable in closure(Gamma104_b07). The kernel-checked forward implication gives only EQMemP48 (canonical scalar fingerprint); no proof of SharpPSubsetFP40 or PPEqP43 is available because EQMemP48 supplies pairwise equality but no canonicalization or count recovery. Escapes needing hAbs/hPP by occupying the strict middle; the booked BirkhoffLimitInvariant101_unpaid_reverse obligation is never inhabited, and thresholdComparisonEQ49 is deliberately not used ([C] unbundle-vs-import)."
+  },
+  {
+   "bond_name": "MyBond92_Non_standard_analysis_01",
+   "field": "Non-standard analysis",
+   "faces_touched": "neither",
+   "lean_statement": "LosElementaryTransferInvariant101 (k : ℕ)",
+   "escape_circumstance": "Genuine NEW-ATOM-CANDIDATE: neither unconditionally inhabited nor refutable in closure(Gamma104_b07). The kernel-checked forward implication gives only EQMemP48 (canonical scalar fingerprint); no proof of SharpPSubsetFP40 or PPEqP43 is available because EQMemP48 supplies pairwise equality but no canonicalization or count recovery. Escapes needing hAbs/hPP by occupying the strict middle; the booked LosElementaryTransferInvariant101_unpaid_reverse obligation is never inhabited, and thresholdComparisonEQ49 is deliberately not used ([C] unbundle-vs-import)."
+  },
+  {
+   "bond_name": "MyBond92_Bacteriology_02",
+   "field": "Bacteriology",
+   "faces_touched": "hPP",
+   "lean_statement": "LuriaDelbruckVarianceSignature101 (k : ℕ)",
+   "escape_circumstance": "SUBSTANTIVE — does not escape: field-native statement is lifted to uniform CNF with exact integer/rational currency and proved toward a named interface atom; no hAbs/hPP hypothesis used."
+  },
+  {
+   "bond_name": "MyBond92_Imperative_programming_01",
+   "field": "Imperative programming",
+   "faces_touched": "hPP",
+   "lean_statement": "HoareLoopInvariantDigest101 (k : ℕ)",
+   "escape_circumstance": "SUBSTANTIVE — does not escape: field-native statement is lifted to uniform CNF with exact integer/rational currency and proved toward a named interface atom; no hAbs/hPP hypothesis used."
+  },
+  {
+   "bond_name": "MyBond92_Virology_02",
+   "field": "Virology",
+   "faces_touched": "hPP",
+   "lean_statement": "BaltimoreTaxonomySignature101 (k : ℕ)",
+   "escape_circumstance": "SUBSTANTIVE — does not escape: field-native statement is lifted to uniform CNF with exact integer/rational currency and proved toward a named interface atom; no hAbs/hPP hypothesis used."
+  }
+ ],
+ "crosses": 0,
+ "habs_inhabited": false,
+ "hpp_inhabited": false,
+ "settlement": "all 475 field-native statements kernel-tested; no inhabitant of hAbs or hPP; NEW-ATOM-CANDIDATE list is the live follow-up pool"
+}
