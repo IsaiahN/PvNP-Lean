@@ -1,0 +1,55 @@
+{
+ "source": "generative_bond_library_93.json (2606 bonds) + kernel_sweep_101_summary.json (475 kernel-swept) + constraint_sorted_field_priority_94.json (1303 fields)",
+ "library_2606_face_signal_counts": {
+  "hAbs": 1290,
+  "neither": 718,
+  "both": 4,
+  "hPP": 594
+ },
+ "library_2606_by_track": {
+  "A-baker": {
+   "hAbs": 349,
+   "neither": 350,
+   "both": 1
+  },
+  "B-babel": {
+   "hAbs": 589,
+   "hPP": 590,
+   "both": 1
+  },
+  "C-watson": {
+   "hAbs": 352,
+   "neither": 368,
+   "both": 2,
+   "hPP": 4
+  }
+ },
+ "kernel_sweep_475_faces_touched": {
+  "hAbs": 24,
+  "hPP": 61,
+  "neither": 390
+ },
+ "kernel_sweep_475_faces_by_verdict": {
+  "hAbs": {
+   "REDUCED-TO-NAMED-ATOM": 21,
+   "UNCONDITIONALLY-REFUTED": 2,
+   "UNCONDITIONALLY-INHABITED": 1
+  },
+  "hPP": {
+   "REDUCED-TO-NAMED-ATOM": 49,
+   "NEW-ATOM-CANDIDATE": 12
+  },
+  "neither": {
+   "UNCONDITIONALLY-INHABITED": 376,
+   "NEW-ATOM-CANDIDATE": 9,
+   "UNCONDITIONALLY-REFUTED": 5
+  }
+ },
+ "shadow_worlds": {
+  "Beigel1994": "hAbs TRUE and hPP TRUE simultaneously (compatibility; no world falsifies both, room 87 finding)",
+  "PSPACE_oracle": "hAbs FALSE (#P^A subseteq FP^A), hPP survives",
+  "folklore_oracle": "hAbs survives, hPP FALSE (P^A=NP^A, PP^A != P^A)",
+  "Green_Rothe": "hAbs survives, hPP via PP subseteq P^{C_=P} FALSE (PP^A not subset P^{C_=P^A})"
+ },
+ "structural_reading": "Structurally the two faces are compatible (both true in Beigel 1994), not mutually exclusive; each oracle world kills at most one face; C74 says one proof yielding both must carry two opposite non-relativization directions at once."
+}
