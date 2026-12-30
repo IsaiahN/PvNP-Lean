@@ -1,0 +1,418 @@
+{
+  "room": "anabelian_115",
+  "mode": "grounded",
+  "records_only": true,
+  "user_direction_verbatim": "so you dont think that 'Anabelian geometry' can help us",
+  "user_direction_context_verbatim": "check semantically too not just words",
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "fixed_budget_A": {
+    "declared_before_search": true,
+    "wall_seconds_max": 600,
+    "lean_builds": 0,
+    "git_commands": 0,
+    "edits_to_existing_files": 0,
+    "remaining_tasks_touch": 0,
+    "additive_tolerance": 0,
+    "refusal_booked": "refusal_scope_115: records-only wall <=600 s, 0 Lean builds; no re-widening, no 4th-compile analogue, no tolerance re-opening",
+    "forbidden_currencies": [
+      "richer oracle / free counts",
+      "super-polynomial size",
+      "approximation / randomness",
+      "different model"
+    ]
+  },
+  "closure_formal_condition_D": {
+    "definition": "ClosureGamma115 := FrontierThreshold110.ClosureGamma110 := FrontierUnlimited108.ClosureGamma108 := FrontierTierC49.ClosureGamma49",
+    "witness": "closureGamma110 (lean/FrontierThreshold110.lean:55); no new constant or axiom added in this room",
+    "unclosed_universe": "outside closure(Gamma115) the universe is unclosed, a compound of infinity; no statement about it is asserted",
+    "conditional_verdicts_only": true
+  },
+  "verified_coverage_gap": {
+    "method": "case-insensitive substring count of 'anabelian' over full JSON text, read-only",
+    "papers/constraint_sorted_field_priority_94.json": {
+      "fields": 1303,
+      "rows_matching_Anabelian_geometry": 0,
+      "substring_hits": 0
+    },
+    "papers/generative_bond_library_93.json": {
+      "bonds": 2606,
+      "rows_matching_Anabelian_geometry": 0,
+      "substring_hits": 0
+    },
+    "papers/watson_overlayA_coverage.json": { "substring_hits": 0 },
+    "papers/watson_overlayB_coverage.json": { "substring_hits": 0 },
+    "papers/watson_overlayC_coverage.json": { "substring_hits": 0 },
+    "papers/research_field_taxonomy_89.md": "no curated Anabelian geometry row; nearest rows are Algebraic geometry (MODEL, space+spectrum, AF-01 NETWORK-ROUTING, :261) and Number theory (MODEL, time+spectrum, AF-19 FORMAL-GROUNDING, :277); a dated taxonomy addendum is owed, never a silent edit",
+    "consequence": "Anabelian geometry never received a generative dossier, 9-slot self-insert binding, deeper-subcase expansion, or D1-D5 grading before this room",
+    "external_presence": {
+      "gln_top_level_folder": "https://github.com/constantterm/gln/tree/main/AnabelianGeometry (15 subfolders: AbsoluteGrothendieckConjecture, AtEveryPrime, CoveringTowers, Foundations, GrothendieckTeichmuller, HilbertianFields, PadicSection, ProPGrothendieckConjecture, ProPReciprocityLaw, ReciprocityLaw, RiemannExistence, SectionConjecture, TameKummerData, TeichmullerForms; plus Results folder)",
+      "gln_clause": "Challenge.lean, namespace Results, theorem section_conjecture_theorem : (SectionsAndComplements.SectionConjecture ∧ ... ∧ MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.ReciprocityLaw ∧ ... ∧ MainClauses.AnabelianReciprocity.ProP.CurveIsUniqueUpToUniqueIso) := sorry",
+      "gln_readme_verbatim": "Eclectic fun, too: cusp forms as covers, and play with anabelian reciprocity.",
+      "gln_upstream_theorem": "AnabelianGeometry/SectionConjecture/Statement/Main.lean: theorem SectionsAndComplements.sectionConjecture : SectionsAndComplements.SectionConjecture := sectionConjecture_good FunctionField₂.RiemannRochCurve.lib MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.section_riemannExistence MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.section_hom MainClauses.AnabelianReciprocity.PadicSection.goodReductionForm MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.localToGlobal",
+      "no_receipt_finding": "Results.section_conjecture_theorem ends in := sorry: it is a conjecture statement, not a receipt. The upstream sectionConjecture theorem lives inside the same Challenge.lean that declares many top-level theorems := sorry (e.g. ext_ev, ev_update_self, riemann_hypothesis_standard_and_pairs) and carries no EXIT=0 / trio-only axiom audit in closure(Gamma115); Wikipedia's 29 Dec 2026 claim of verification by Andrew Sutherland is secondary reporting, not a kernel receipt in this closure."
+    }
+  },
+  "exact_bottleneck": {
+    "file": "lean/FrontierThreshold110.lean:70-73",
+    "definition": "OrderPredicate110 := ∃ k : ℕ, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C,q) = true ↔ q ≤ SharpSAT C",
+    "kernel_relations": [
+      "orderPredicate110_iff_pPEqP43 (:164)",
+      "eqMemP48_and_orderPredicate110_iff_pPEqP43 (:428)",
+      "fingerprintBridge108_sandwich_110 (:386): FingerprintBridge108 → EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48 | EQMemP48)",
+      "eqOnly_adversary_no_halving (:486)",
+      "eqOnly_halving_failing_term (:451)",
+      "hAbs_iff_not_sharpPSubsetFP40_110 (:392)",
+      "hAbs_and_hPP_iff_not_PEqNP40 (FrontierConjunction112.lean:66)"
+    ],
+    "sole_unpaid_named_ingredient": "PPSubsetPCeqP48 ≡ thresholdComparisonEQ49",
+    "theorem_58_2_floor": "N = 2^n full-read floor: ≥ N actions and ≥ N(1+⌈log₂ N⌉) trace bits to recover #SAT from a decision trace over Ω_N",
+    "equality_half_we_have": [
+      "CanonicalFingerprint103 (lean/FrontierNewAtom103.lean:95)",
+      "EQMemP48 (lean/FrontierTierC48.lean)",
+      "FingerprintBridge108 (lean/FrontierUnlimited108.lean:140)"
+    ],
+    "order_half_we_lack": "degree-k deterministic polynomial-time decider D(C,q) ↔ q ≤ #SAT(C), granularity 1, additive 0, Set.univ, no richer oracle"
+  },
+  "generative_minimum": {
+    "template_source": "papers/self_insert_generative_overlay_92.md :11-23; papers/watson_mega_question_69.md §5 :262-325, §6 :329-341",
+    "candidate_bond_count": 2,
+    "deeper_subcase_count": 4,
+    "d1_d5_run_before_booking_status": true,
+    "bare_no_match_forbidden": true
+  },
+  "candidate_bonds": [
+    {
+      "id": "MyBond115_Anabelian_geometry_01",
+      "target_slot": "(A) hAbs : ValiantReceiptAbsence36 (#3SAT ∉ FP / ¬ SharpPSubsetFP40)",
+      "status": "INERTNESS-EqualityOnlyReconstruction115",
+      "slot_1_field_substrate": {
+        "field": "Anabelian geometry",
+        "specific_use_case": "Grothendieck section conjecture / rational points as sections of 1 → π₁(X_geom) → π₁(X) → Gal(k̄/k) → 1; Wikipedia 'Anabelian geometry' §Formulation of a conjecture of Grothendieck on curves + Wikipedia 'Section conjecture'; gln AnabelianGeometry/SectionConjecture/Statement/FundamentalGroups.lean (IsPoint, All, SectionHasLocalPoints) and Main.lean",
+        "closure_formal_condition_D": "ClosureGamma115 := FrontierThreshold110.ClosureGamma110; curve class restricted to smooth proper geometrically connected hyperbolic curves (2-2g-n < 0, g ≥ 2) over a field k finitely generated over ℚ; unclosed universe outside unasserted",
+        "fixed_tolerance_and_booked_refusals_A": "E = 0, fixed degree k, Set.univ; all four forbidden currencies refused without re-widening; refusal_scope_115 booked"
+      },
+      "slot_2_actors_currencies_anchor": {
+        "actors": "étale/profinite fundamental groups π₁(X), π₁(X_geom), absolute Galois group Gal(k̄/k), rational points X(k), splittings up to conjugacy",
+        "bits": "encCNF C, encNat q, encBool; curve/field descriptions in gln are profinite/topological and unpriced at CNF code level",
+        "actions": "degree-k deterministic evaluator of the proposed section-based predicate; no such evaluator is supplied",
+        "count": "[count] = conjugacy classes of sections |Sec(π₁(X)/Gal(k̄/k))| versus [count] = SharpSAT C = #SAT(C) over 2^n assignments (separate currencies, never summed)",
+        "precision": "granularity 1, additive 0 required at q = 2^(n-1)±1",
+        "other": "[conjugacy] / [isomorphism class] / [cover degree]",
+        "pinned_anchor": "q ≤ SharpSAT C and Theorem 58.2 N = 2^n; section bijectivity (X(k) ↔ Sec/conj) is NOT an anchor for #SAT"
+      },
+      "slot_3_existence_vs_multiplicity_map": {
+        "field_OR_existence_currency": "existence of a section splitting π₁(X) → Gal(k̄/k) with decomposition-group conjugacy (IsPoint); existence of an isomorphism π₁(X) ≅ π₁(Y)",
+        "field_exact_multiplicity_currency": "cardinality of the finite set X(k) / Sec(π₁(X)/Gal(k̄/k))/conj (finite by Faltings for g ≥ 2 over number fields, with no uniform polynomial-time bound)",
+        "exact_half_majority_boundary": "no 2^(n-1) counterpart; no threshold or majority predicate on #SAT arises from section data",
+        "OR_collapse_point": "the section bijection collapses distinct assignments to a point/isomorphism class; equality of section sets or equality of profinite π₁ determines X, never the count fiber of an arbitrary 3-CNF"
+      },
+      "slot_4_proposed_fix_mechanism_theorem": {
+        "ordinary_term": "MyBond115_Anabelian_geometry_01 (SECTION-RECONSTRUCTION FINGERPRINT BOND): [isomorphism class of profinite π₁(X) with Gal(k̄/k)-action] ≡ [conjugacy classes of splittings of 1 → π₁(X_geom) → π₁(X) → Gal(k̄/k) → 1] → [X(k)]",
+        "typed_bonds": "Fig 12 :46 typed reconstruction bond (equality/injectivity, seven bond types not interchangeable); room 66 RELATEDNESS ≠ EXCHANGEABLE-CURRENCY-BOND; analogous to CanonicalFingerprint103 / EQMemP48, NOT to OrderPredicate110",
+        "statement_proposed_for_testing": "Suppose a uniform polynomial-degree encoding C ↦ X_C/k and a polynomial-time procedure recovering |Sec(π₁(X_C)/Gal(k̄/k))/conj| = #SAT(C) exactly; derive ¬ SharpPSubsetFP40 (hAbs) by a granularity-1 lower bound on computing that section cardinality",
+        "typed_lean_shape_specification": "def MyBond115_Anabelian_geometry_01 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∃ k : ℕ, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C,q) = true ↔ q ≤ SharpSAT C  [specification placeholder only; no inhabitant claimed, no .lean declaration]",
+        "composition_target": "A-side granularity-1 lower-bound principle (C1/C7/C9/C14); NOT NonRelativizingSignPreservingUpperBond56, NOT CountLevelNegation67"
+      },
+      "slot_5_why_the_fix_worked": {
+        "load_bearing_property": "profinite anabelian reconstructibility: isomorphism of arithmetic fundamental groups with Galois action determines the hyperbolic curve / its rational points as sections; equality/injectivity only",
+        "preserved_under_arbitrary_encoding": "NO: no known uniform polynomial-degree map from arbitrary 3-CNF C on n variables to a hyperbolic curve X_C whose section-set cardinality is #SAT(C); C14 CodeLevelNonBlackBox fails",
+        "preserved_under_S1_S2_natural_proofs_algebrization": "NO: the group-theoretic reconstruction shape is oracle-relative and carries no non-relativizing component; C1/C7/C9 fail",
+        "effects_that_travel": "injectivity / equality-of-isomorphism-classes (Fig 6 :30), same effect shape as CanonicalFingerprint103 and EQMemP48",
+        "causes_that_do_not_travel": "profinite topology, cusp inertia, p-adic Hodge periods, decomposition groups, Galois cohomology, Grothendieck–Teichmüller group"
+      },
+      "slot_6_banked_wall_overcome": {
+        "status": "NONE OVERCOME",
+        "exact_failing_terms": [
+          "eqOnly_adversary_no_halving (FrontierThreshold110.lean:486) + eqOnly_halving_failing_term (:451)",
+          "C40 EqualityToOrderRequiresExponentialAnchorCover",
+          "C46 AdaptiveRigidTieQueriesDoNotSplitTheCountRange",
+          "C14 CodeLevelNonBlackBox",
+          "C1 NonRelativizingLiftFalsified, C7 NonAlgebrizing_EscapesAW3_16, C8 NonNatural_EscapesRR94, C9 OccurrenceObstructionExcluded_BIP16_n_ge_m25",
+          "Theorem 58.2 N = 2^n full-read floor",
+          "C48 EqualityOnlyMajorityWitnessEliminationNeedsHalfLineOrCodeLevelBond"
+        ]
+      },
+      "slot_7_price": {
+        "actions": "unpriced for any arbitrary 3-CNF: no degree-k section evaluator exists; fixed curve encoding X_C = X_0 gives constant |Sec| = r while SharpSAT ranges over 1..2^n",
+        "bits": "unpriced; profinite group encodings are not bounded by q1(desc_C) = 8d+32",
+        "precision": "0 (additive zero required, [A]); section reconstruction supplies equality only, no sign at 2^(n-1)±1",
+        "sign_collisions": "≥ 1 in every forced constant-curve encoding: tautFamily113 n (SharpSAT = 2^n) and forceFamily113 n (SharpSAT = 1) collide on |Sec(X_0)| = r, violating C4",
+        "q1_q2_bar": "FAIL: any enumeration of sections/covers over the 2^n assignment fiber exceeds q1(d) = 8d+32 / q2(d) = 2d+8 (Theorem 58.2)"
+      },
+      "slot_8_typed_lean_spec_and_guard": {
+        "spec": "def MyBond115_Anabelian_geometry_01 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := (see slot_4; specification placeholder, no receipt)",
+        "SUPPORT": 1,
+        "REACHABILITY": 0,
+        "NOVELTY": 0,
+        "guard_product": 0,
+        "guard_reason": "SUPPORT = 1 for real solved injectivity (Neukirch–Uchida 1969, Mochizuki 1996); REACHABILITY = 0 (C14/C40/C46, Theorem 58.2); NOVELTY = 0 relative to CanonicalFingerprint103 / EQMemP48 (same equality-only effect shape) ⇒ INERTNESS-EqualityOnlyReconstruction115"
+      },
+      "slot_9_falsifier_and_round_trip": {
+        "exact_falsifier": "Constant-curve pair: map tautFamily113 n (#SAT = 2^n) and forceFamily113 n (#SAT = 1) to the same fixed hyperbolic curve X_0 over ℚ; |Sec(π₁(X_0)/Gal(ℚ̄/ℚ))/conj| is identical on both, so any D(C,q) ↔ q ≤ |Sec| returns the same bit at q = 2 for all n ≥ 2 while q ≤ SharpSAT differs (2 ≤ 1 false for forceFamily113 n). Equality/injectivity of section data cannot separate the count fiber (C3/C4/C14/C46).",
+        "monty_hall_fractional_coverage_search_only_B": true,
+        "round_trip_gap_R_T": "unpriced; round trip from CNF count fiber to section set and back loses the order (R_T = total loss of [count] ordering, not a priced bit/action figure)",
+        "no_figure_line_governs": "no figure line governs whether an unrelativized polynomial-degree CNF→hyperbolic-curve encoding with #X_C(k) = #SAT(C) exists; declared as a gap for the Ground Maintainer, not a licence to assert existence or impossibility"
+      },
+      "d1_bucket": "(iv) named absence / refusal: INERTNESS-EqualityOnlyReconstruction115",
+      "d2_exact_finite_ground": "SURVIVES-FINITE on the equality/injectivity half only: for the genus-2 curve y² = x⁵ − x over ℚ, the section set is finite and the Grothendieck-conjecture bijection is an equality statement; no threshold/order claim survives. SURVIVES-FINITE is never promoted to proof.",
+      "d3_shadow_test": "FALSIFIED as a relativizing receipt in folklore oracle (P^A = NP^A, PP^A ≠ P^A) and S2 Beigel 1994 (Δ₂P^A ⊄ PP^A): any relativizing reconstruction-to-count lift collapses with an equality-only oracle; Lemma 56.1 forces a non-relativizing component that anabelian geometry does not supply (C1/C7/C9).",
+      "d4_guard_and_score": "SUPPORT × REACHABILITY × NOVELTY = 1 × 0 × 0 = 0; exact failing terms C1, C3, C4, C7, C8, C9, C14, C40, C46, C48, Theorem 58.2.",
+      "d5_settlement_boundary": "No kernel receipt, no published theorem body opened for a CNF→curve count encoding, no exact enumeration establishing the needed degree-k decider; gln Results.section_conjecture_theorem := sorry is a conjecture statement, not a receipt."
+    },
+    {
+      "id": "MyBond115_Anabelian_geometry_02",
+      "target_slot": "(B) hPP : PEqNP40 → PPEqP43, or typed atom (iii) OrderPredicate110",
+      "status": "OUT-OF-REACH",
+      "slot_1_field_substrate": {
+        "field": "Anabelian geometry",
+        "specific_use_case": "Mono-anabelian algorithmic restoration (Mochizuki, Topics in Absolute Anabelian Geometry I–III 2012/2013/2015; Hoshi Introduction to mono-anabelian geometry) + gln AnabelianGeometry/CoveringTowers (Defs.lean, Statement.lean, LiftingMain.lean), AnabelianGeometry/SectionConjecture/Hurwitz & GenusInequality, AnabelianGeometry/TameKummerData/FreeProPTower.lean; Riemann–Hurwitz / tame cover degree / section-tower count",
+        "closure_formal_condition_D": "ClosureGamma115 := FrontierThreshold110.ClosureGamma110; mono-anabelian strict Belyi type over number/local fields; cover tower finite étale tame/pro-p; unclosed universe outside unasserted",
+        "fixed_tolerance_and_booked_refusals_A": "E = 0, fixed degree k, Set.univ; four forbidden currencies refused; refusal_scope_115 booked"
+      },
+      "slot_2_actors_currencies_anchor": {
+        "actors": "covering towers X' → X, pro-p surface groups Δ, tame fundamental groups, cusp inertia, Hurwitz/GenusInequality cover degree d, Kummer data, Belyi maps",
+        "bits": "encProd encCNF encNat plus tower/group presentation; unpriced at CNF code level",
+        "actions": "proposed degree-k deterministic tower/section evaluator; actual enumeration of finite covers/sections grows beyond any fixed polynomial degree in desc_C",
+        "count": "[count] = cover degree d / number of open pro-p subgroups of index d / genus g' = 1 + d(g−1) + … (OR/existence/degree currency) versus [count] = SharpSAT C (exact multiplicity over 2^n assignments); separate currencies",
+        "precision": "granularity 1, additive 0 at 2^(n-1) required; tower degree supplies only integer index, no half-width sign",
+        "other": "[ramification] / [cusp inertia] / [pro-p index]",
+        "pinned_anchor": "q ≤ SharpSAT C and Theorem 58.2 N = 2^n; Riemann–Hurwitz genus is not an anchor for #SAT"
+      },
+      "slot_3_existence_vs_multiplicity_map": {
+        "field_OR_existence_currency": "existence of a finite étale cover with given Galois/monodromy group; existence of a pro-p subgroup of index d; existence of a section unramified outside S",
+        "field_exact_multiplicity_currency": "index d / degree of Hurwitz cover / number of branch points; no exact multiplicity over satisfying assignments",
+        "exact_half_majority_boundary": "no 2^(n-1) counterpart; no majority or threshold comparator",
+        "OR_collapse_point": "many distinct CNFs map to the same cover degree/genus scalar; existence of a cover collapses the 2^n assignment fiber to one index"
+      },
+      "slot_4_proposed_fix_mechanism_theorem": {
+        "ordinary_term": "MyBond115_Anabelian_geometry_02 (TAME-TOWER SECTION-COUNT THRESHOLD BOND): [tame cover / pro-p tower reconstruction (CoveringTowers, TameKummerData)] ≡ [cover degree d / section-tower count] → [decider D(C,q) ↔ q ≤ SharpSAT C]",
+        "typed_bonds": "Fig 12 :46 typed bond between [cover adjacency / inertia] and [arithmetic section count]; room 66 RELATEDNESS ≠ EXCHANGEABLE-CURRENCY-BOND: [cover index] does not exchange for [count of satisfying assignments] at granularity 1, fixed degree k, Set.univ",
+        "statement_proposed_for_testing": "A degree-k mono-anabelian reconstruction algorithm that reads a cover tower's section data could in principle output a sign at q ≤ SharpSAT C, supplying OrderPredicate110 or PEqNP40 → PPEqP43",
+        "typed_lean_shape_specification": "def MyBond115_Anabelian_geometry_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := OrderPredicate110  [specification placeholder only; no inhabitant claimed, no .lean declaration]",
+        "composition_target": "NonRelativizingSignPreservingUpperBond56 / CountLevelNegation67 / OrderPredicate110; all uninhabited in closure(Gamma115)"
+      },
+      "slot_5_why_the_fix_worked": {
+        "load_bearing_property": "mono-anabelian restoration is constructive (recovers curve/field from π₁) but on restricted Belyi-type hyperbolic curves and in existence/isomorphism currency; cover degrees obey Riemann–Hurwitz, not #SAT",
+        "preserved_under_arbitrary_encoding": "NO: no uniform polynomial-degree encoding from arbitrary 3-CNF to a tame tower whose index/count sign flips at q = SharpSAT C (C14)",
+        "preserved_under_S1_S2_natural_proofs_algebrization": "NO: tower enumeration is relativizing; no non-relativizing sign-preserving component (C1/C7/C9/C5)",
+        "effects_that_travel": "only injectivity/reconstructibility (equality); cover adjacency and section incidence do NOT travel into circuit query topology C14/C31/C40/C46",
+        "causes_that_do_not_travel": "pro-p freeness, Magnus algebra, Dwork lemma, p-adic uniformization, cuspidalization, Belyi maps, Kummer data"
+      },
+      "slot_6_banked_wall_overcome": {
+        "status": "NONE OVERCOME",
+        "exact_failing_terms": [
+          "C2 SignExactAtHalf_2^(n-1)_AdditiveHalfWidth<1/2",
+          "C3 FixedCostIndex_k_ComputableInPolyDeg",
+          "C4 MultiplicityFaithful_IntegralConstructive",
+          "C5 TP_PreservedAtEveryDownstreamQuotient",
+          "C14 CodeLevelNonBlackBox",
+          "C40 EqualityToOrderRequiresExponentialAnchorCover",
+          "C46 AdaptiveRigidTieQueriesDoNotSplitTheCountRange",
+          "Theorem 58.2 N = 2^n full-read floor",
+          "S1 folklore oracle + S2 Beigel 1994 + Green 1993/Rothe 1999 Thm 4.12"
+        ]
+      },
+      "slot_7_price": {
+        "actions": "exponential in |C| / in the count fiber: enumerating pro-p subgroups, covers or section splittings to read a sign at q = 2^(n-1) costs Ω(2^n) actions (Theorem 58.2)",
+        "bits": "tower/group presentations + 2^n trace bits (Theorem 58.2: ≥ N(1+⌈log₂ N⌉) bits); above q1(d) = 8d+32 and q2(d) = 2d+8",
+        "precision": "0 required ([A]); cover index is integral but polarity/assignment-blind",
+        "sign_collisions": "≥ 1: tautFamily113 n and forceFamily113 n produce the same cover-degree/genus scalar while SharpSAT differs by 2^n − 1 (C4/C14/C46)",
+        "q1_q2_bar": "FAIL — OUT-OF-REACH: exact tower/section enumeration exceeds q1/q2 at fixed degree k; no degree-k comparator is supplied"
+      },
+      "slot_8_typed_lean_spec_and_guard": {
+        "spec": "def MyBond115_Anabelian_geometry_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := OrderPredicate110 (see slot_4; specification placeholder, no receipt)",
+        "SUPPORT": 1,
+        "REACHABILITY": 0,
+        "NOVELTY": 0,
+        "guard_product": 0,
+        "guard_reason": "SUPPORT = 1 for mono-anabelian reconstruction algorithms on restricted Belyi type; REACHABILITY = 0 by C2/C3/C4/C5/C14/C40/C46 and Theorem 58.2; NOVELTY = 0 (same existence/equality shape as banked route-enumeration compositions in composition_113) ⇒ OUT-OF-REACH with exact price"
+      },
+      "slot_9_falsifier_and_round_trip": {
+        "exact_falsifier": "Forced syntactic tower encoding: any scalar f(X_C) determined by cover degree d or genus g' is invariant under the polarity/padding difference between tautFamily113 n (SharpSAT = 2^n) and forceFamily113 n (SharpSAT = 1); a decider D(C,q) ↔ q ≤ f(X_C) returns the same bit at q = 2 for all n ≥ 2, contradicting q ≤ SharpSAT. Compare relaySpanning_failing_term in composition_113 (polarity erasure).",
+        "monty_hall_fractional_coverage_search_only_B": true,
+        "round_trip_gap_R_T": "Ω(2^n) actions / ≥ 2^n(1+⌈log₂ 2^n⌉) bits to traverse the assignment fiber (Theorem 58.2); not payable inside fixed degree k",
+        "no_figure_line_governs": "no figure line governs the concrete degree of a hypothetical polynomial-degree mono-anabelian count encoder; gap for the Ground Maintainer, no existence/impossibility assertion outside closure(Gamma115)"
+      },
+      "d1_bucket": "(iv) named absence / refusal: OUT-OF-REACH (exact price above q1/q2)",
+      "d2_exact_finite_ground": "SURVIVES-FINITE on small tame cover/genus computations only (finite subgroup lists for small genus/prime p); no exact threshold at 2^(n-1)±1 survives. SURVIVES-FINITE is never promoted to proof.",
+      "d3_shadow_test": "FALSIFIED in folklore oracle (hAbs survives, hPP false: P^A = NP^A, PP^A ≠ P^A) and Green/Rothe (hPP via PP ⊆ P^{C_=P} false: PP^A ⊄ P^{C_=P^A}); Beigel 1994 Δ₂P^A ⊄ PP^A blocks the relativizing reconstruction lift. Lemma 56.1 forces a non-relativizing component absent from tower reconstruction.",
+      "d4_guard_and_score": "SUPPORT × REACHABILITY × NOVELTY = 1 × 0 × 0 = 0; exact failing terms C2, C3, C4, C5, C14, C40, C46, Theorem 58.2, C1/C7/C9.",
+      "d5_settlement_boundary": "No kernel receipt, no published theorem body supplying a polynomial-degree CNF→tame-tower count sign, no exact enumeration establishing OrderPredicate110; gln Results.section_conjecture_theorem := sorry is a conjecture statement, not a receipt."
+    }
+  ],
+  "deeper_subcases": [
+    {
+      "id": "Subcase115_MonoAnabelian_AlgorithmicRestoration",
+      "source_title": "Wikipedia 'Anabelian geometry' §Mono-anabelian geometry; Mochizuki 'Topics in Absolute Anabelian Geometry' I (2012), II (2013), III (2015); Hoshi 'Introduction to mono-anabelian geometry'; gln AnabelianGeometry/Foundations, PadicSection",
+      "effect_term_shape": "constructive reconstruction of curve/ground field from profinite π₁ (equality/injectivity), no order/comparison output",
+      "function_fig13_cell": "COMPUTE / RECONSTRUCT ; space+network (arithmetic space + profinite incidence network); taxonomy row absent — dated addendum owed, not silently inserted",
+      "P1_P10_touch": "P1 (query topology), P3 (multiplicity faithful), P4 (fixed cost index k), P5 (TP preservation), P6 (quantifier order), P9 (count-level +1) all fail; P7/P8/P10 not reached",
+      "status": "INERTNESS-EqualityOnlyReconstruction115"
+    },
+    {
+      "id": "Subcase115_CombinatorialAnabelian_Cuspidalization",
+      "source_title": "Wikipedia 'Anabelian geometry' §Combinatorial anabelian geometry (Mochizuki 2007 'A combinatorial version of the Grothendieck conjecture', 2010 'On the combinatorial cuspidalization of hyperbolic curves'; Hoshi–Mochizuki 2012–2013); gln AnabelianGeometry/SectionConjecture/CuspInertia, Hurwitz, GenusInequality",
+      "effect_term_shape": "combinatorial incidence/inertia data → scheme/ring reconstruction; cover adjacency does not travel into circuit query topology C14/C31/C40/C46",
+      "function_fig13_cell": "CONNECT ; space+network (incidence of cusps/inertia on arithmetic space); taxonomy row absent — dated addendum owed",
+      "P1_P10_touch": "P1, P3, P4, P5 fail (polarity-blind incidence; C3/C4/C14/C46); P7/P8/P10 not reached",
+      "status": "REFUTED-with-exact-term (polarity/incidence erasure; same shape as relaySpanning_failing_term in composition_113)"
+    },
+    {
+      "id": "Subcase115_BirationalAnabelian_Pop1994",
+      "source_title": "Wikipedia 'Anabelian geometry' External links: Florian Pop (1994) 'On Grothendieck's conjecture of birational anabelian geometry', Annals of Mathematics (2) 139(1):145–182; gln SectionsAndComplements.BirationalConjecture in Results.section_conjecture_theorem",
+      "effect_term_shape": "function field K(X) reconstructed up to isomorphism from absolute Galois group; valuation-theoretic equality only",
+      "function_fig13_cell": "MODEL ; time+spectrum / space+spectrum (function-field valuations); taxonomy row absent — dated addendum owed",
+      "P1_P10_touch": "P1, P3, P4, P5 fail; restricted birational closure [D], no uniform CNF encoding",
+      "status": "INERTNESS-EqualityOnlyReconstruction115"
+    },
+    {
+      "id": "Subcase115_TameKummerData_ProPTower",
+      "source_title": "gln AnabelianGeometry/TameKummerData (FreeProPTower.lean, DworkLemma.lean, MetabelianMagnusModel.lean), AnabelianGeometry/CoveringTowers (Defs.lean, Statement.lean, LiftingMain.lean), AnabelianGeometry/ProPReciprocityLaw; Wikipedia 'Anabelian geometry' §See also (Grothendieck–Teichmüller group, absolute Galois groups)",
+      "effect_term_shape": "pro-p cover tower / tame fundamental group index; OR/existence and degree currency, exponential tower enumeration",
+      "function_fig13_cell": "COMPUTE / CONNECT ; space+network; taxonomy row absent — dated addendum owed",
+      "P1_P10_touch": "P1, P3, P4, P5, P9 fail; C2/C3/C4/C5/C14/C40/C46 + Theorem 58.2",
+      "status": "OUT-OF-REACH"
+    }
+  ],
+  "semantic_audit": {
+    "question": "Does anabelian geometry's injectivity/reconstructibility shape contribute to (a) the equality/injectivity half we already have (CanonicalFingerprint103, EQMemP48) or (b) the order/comparison/effective polynomial-time half we lack (OrderPredicate110 / PPSubsetPCeqP48 ≡ thresholdComparisonEQ49)?",
+    "answer_a": "YES IN EFFECT SHAPE ONLY, WITH NO NOVELTY: profinite π₁ + Galois action determines the curve (Mochizuki 1996), and rational points correspond to sections of 1 → π₁(X_geom) → π₁(X) → Gal(k̄/k) → 1 up to conjugacy (section conjecture, Wikipedia/gln statement). This is an equality/injectivity/fingerprint shape, structurally identical to CanonicalFingerprint103 / EQMemP48: NOVELTY = 0 in closure(Gamma115), room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66.",
+    "answer_b": "NO: neither Grothendieck's injectivity conjecture nor mono-anabelian algorithmic restoration produces a degree-k deterministic polynomial-time decider D(C,q) ↔ q ≤ #SAT(C) at granularity 1 and additive 0 on arbitrary 3-CNFs. Section/tower scalars are point-existence, cover-degree, or genus quantities; they do not order the 2^n-assignment count fiber. Theorem 58.2 N = 2^n full-read floor and eqOnly_adversary_no_halving block the conversion.",
+    "four_forbidden_currencies_check": {
+      "richer_oracle_or_free_counts": "FAIL for any proposed import: section or count data would have to be given as an oracle/free #SAT count, which is the exact forbidden currency (C14/C40)",
+      "super_polynomial_size": "FAIL: enumerating covers/sections/traces to reach a count sign costs Ω(2^n) actions and ≥ 2^n(1+⌈log₂ 2^n⌉) bits (Theorem 58.2)",
+      "approximation_or_randomness": "FAIL: additive 0 and additive half-width < 1/2 at exact 2^(n-1) are fixed ([A]); no probabilistic/approximate section count qualifies (C2)",
+      "different_model": "FAIL: profinite/Galois cohomology model over hyperbolic curves over number fields is not the CNF ℕ / SharpSAT / ComputableInPolyDeg substrate; encoding C ↦ X_C with |X_C(k)| = #SAT(C) is exactly the unpaid bond (C32/C14)"
+    },
+    "theorem_58_2_floor": "N = 2^n full-read floor: any decision trace determining #SAT(C) over Ω_N must read ≥ N = 2^n actions and ≥ N(1+⌈log₂ N⌉) bits; anabelian section/tower data does not bypass this floor.",
+    "gln_no_receipt": "gln Results.section_conjecture_theorem ends in := sorry; it is a conjecture statement, not a receipt. No axiom audit or EXIT=0 receipt for it exists in closure(Gamma115). Wikipedia's 29 Dec 2026 report of a GitHub demonstration and Lean formalization verified by Andrew Sutherland is secondary corroboration only, never a kernel receipt (Fig 2 :40, D5).",
+    "plain_verdict": {
+      "OrderPredicate110": "NOT SUPPLIED / NOT ADVANCED (REACHABILITY = 0; equality/injectivity effect only)",
+      "hAbs": "NOT SUPPLIED (no granularity-1 lower-bound principle evading S1/S2/natural proofs/algebrization; NOVELTY = 0 relative to CanonicalFingerprint103/EQMemP48)",
+      "hPP": "NOT SUPPLIED (no sign-preserving polynomial-time threshold comparator; OUT-OF-REACH by C2/C3/C4/C14/C40/C46 and Theorem 58.2; shadow-falsified under folklore and Green/Rothe worlds)",
+      "unconditional_P_vs_NP_claim": "NONE"
+    }
+  },
+  "real_world_counterparts": [
+    {
+      "id": "RWC1_Neukirch_Uchida_1969",
+      "real_version_of_shape": "Number fields K and L are isomorphic iff their absolute Galois groups Gal(K̄/K) and Gal(L̄/L) are isomorphic as profinite groups (isomorphism/reconstructibility from group data)",
+      "real_solution": "Neukirch–Uchida theorem (1969), obtained by Jürgen Neukirch, Masatoshi Gündüz Ikeda, Kenkichi Iwasawa, Kôji Uchida via local-field characterization inside the absolute Galois group and class field theory",
+      "opened_source": "https://en.wikipedia.org/wiki/Anabelian_geometry (oldid=1391076429, lead + §Formulation; primary paper not opened in this room, cited via Wikipedia)",
+      "blocking_term": "C40 EqualityToOrderRequiresExponentialAnchorCover + C46 AdaptiveRigidTieQueriesDoNotSplitTheCountRange; equality of fields, no order on #SAT",
+      "escape_circumstance": "They never needed our bond: the target is an existence/isomorphism predicate on number fields with restricted local-field closure [D], not a degree-k comparator on #SAT(C) at 2^(n-1)±1.",
+      "fig6_30_transfer": "Effect (injectivity from group invariants) travels into CanonicalFingerprint103 / EQMemP48 only; local class-field-theory causes do not travel into circuit query topology C14/C31/C40/C46."
+    },
+    {
+      "id": "RWC2_Mochizuki_1996_Nakamura_Tamagawa",
+      "real_version_of_shape": "Hyperbolic curve C over a number field K (2−2g−n < 0) is determined up to K-isomorphism by its profinite étale fundamental group π₁(C) with Galois action; the Grothendieck conjecture on curves",
+      "real_solution": "First version solved by Hiroaki Nakamura and Akio Tamagawa for affine curves, completed by Shinichi Mochizuki ('The profinite Grothendieck conjecture for closed hyperbolic curves over number fields', J. Math. Sci. Univ. Tokyo 3(3):571–627, 1996); local-field results also recorded (Mochizuki 2003, Documenta Mathematica extra volume)",
+      "opened_source": "https://en.wikipedia.org/wiki/Anabelian_geometry (oldid=1391076429, §Formulation + notes 1, 5, 7); primary PDFs not opened in this room",
+      "blocking_term": "C14 CodeLevelNonBlackBox + C4 MultiplicityFaithful_IntegralConstructive + Theorem 58.2 N = 2^n; injectivity of π₁ ↦ curve gives equality only",
+      "escape_circumstance": "Got around needing our bond by restricting closure to hyperbolic curves over finitely generated/local fields [D] and proving an isomorphism-class injectivity theorem; no polynomial-time CNF→curve encoding whose section count equals #SAT(C) is constructed.",
+      "fig6_30_transfer": "Injectivity effect travels to EQMemP48 shape only; p-adic Hodge theory, cuspidalization and Galois action causes do not travel into q ≤ #SAT(C)."
+    },
+    {
+      "id": "RWC3_Pop_1994_Birational",
+      "real_version_of_shape": "Function fields of varieties over algebraically closed fields are reconstructed from their absolute Galois groups (birational anabelian geometry)",
+      "real_solution": "Florian Pop, 'On Grothendieck's conjecture of birational anabelian geometry', Annals of Mathematics (2) 139(1):145–182 (1994), via valuation-theoretic and division-algebra reconstruction",
+      "opened_source": "https://en.wikipedia.org/wiki/Anabelian_geometry (oldid=1391076429, §External links); primary Annals article not opened in this room",
+      "blocking_term": "C3 FixedCostIndex_k_ComputableInPolyDeg + C4 + C14; reconstruction is in function-field isomorphism currency",
+      "escape_circumstance": "Restricted birational closure [D] + equality/isomorphism target; never an exact multiplicity or threshold over the 2^n assignment fiber.",
+      "fig6_30_transfer": "Reconstructibility effect travels only to equality/fingerprint; valuation causes do not travel into C14/C31/C40/C46 query topology."
+    },
+    {
+      "id": "RWC4_Grothendieck_Section_Conjecture_and_gln",
+      "real_version_of_shape": "For a smooth proper curve X of genus ≥ 2 over a field k finitely generated over ℚ, X(k) is in bijection with conjugacy classes of splittings of π₁(X) → Gal(k̄/k) (equivalently sections of 1 → π₁(X_geom) → π₁(X) → Gal(k̄/k) → 1)",
+      "real_solution": "Introduced by Grothendieck in his 1983 letter to Faltings; Wikipedia reports a 29 Dec 2026 anonymous GitHub demonstration with a Lean formalization said to be verified by Andrew Sutherland (secondary report). In gln, SectionsAndComplements.sectionConjecture is derived in AnabelianGeometry/SectionConjecture/Statement/Main.lean, while Results.section_conjecture_theorem in Challenge.lean ends in := sorry (conjecture statement, not a receipt). Known partial local results exist for local fields (Wikipedia §Formulation, note 7).",
+      "opened_source": "https://en.wikipedia.org/wiki/Section_conjecture (oldid=1394033397); https://raw.githubusercontent.com/constantterm/gln/main/AnabelianGeometry/SectionConjecture/Statement/Main.lean; https://raw.githubusercontent.com/constantterm/gln/main/AnabelianGeometry/SectionConjecture/Statement/FundamentalGroups.lean; https://raw.githubusercontent.com/constantterm/gln/main/Challenge.lean (Results.section_conjecture_theorem)",
+      "blocking_term": "C2 + C40 + C46 + Theorem 58.2 N = 2^n + gln ':= sorry'; X(k) ↔ Sec/conj is a point-existence bijection, not a #SAT comparator",
+      "escape_circumstance": "The counterpart gets around needing our bond by working in point existence / decomposition-group conjugacy / finiteness (Faltings for g ≥ 2) over a restricted hyperbolic closure [D], never producing a degree-k deterministic D(C,q) ↔ q ≤ #SAT(C); gln's statement-level theorem is a conjecture clause ending in := sorry, not a kernel receipt.",
+      "fig6_30_transfer": "Section/conjugacy incidence effects travel into injectivity/equality (X(k) ↔ Sec/conj) only; they do NOT travel into circuit query topology C14/C31/C40/C46 or into the order predicate."
+    },
+    {
+      "id": "RWC5_MonoAnabelian_Hoshi_Mochizuki_2012_2015",
+      "real_version_of_shape": "Construct algorithms producing a curve up to isomorphism from its étale fundamental group, with simultaneous functorial restoration of the ground number field and its completion for strict Belyi type",
+      "real_solution": "Mochizuki, 'Topics in Absolute Anabelian Geometry' I (2012, J. Math. Sci. Univ. Tokyo 19:139–242), II (2013, 20:171–269), III (2015, 22:939–1156); surveyed by Yuichiro Hoshi, 'Introduction to mono-anabelian geometry' (2016)",
+      "opened_source": "https://en.wikipedia.org/wiki/Anabelian_geometry (oldid=1391076429, §Mono-anabelian geometry + notes 8–11); primary papers not opened in this room",
+      "blocking_term": "C2 + C3 + C5 + C14 + Theorem 58.2; algorithms output an isomorphism class on strict Belyi type, not a count sign at 2^(n-1)±1 on arbitrary 3-CNF",
+      "escape_circumstance": "Restricted strict Belyi type closure [D] and isomorphism-class output; avoids exact multiplicity and threshold entirely.",
+      "fig6_30_transfer": "Algorithmic reconstruction effect travels only into equality/reconstruction; absolute Teichmüller and inter-universal causes do not travel into the count fiber."
+    }
+  ],
+  "four_world_shadow_profile": {
+    "source": "papers/face_census_103.json /shadow_worlds (verbatim); papers/composition_113.md §3; papers/bridge_import_111.md §7",
+    "Beigel1994": "hAbs TRUE and hPP TRUE simultaneously (compatibility; no world falsifies both, room 87 finding)",
+    "PSPACE_oracle": "hAbs FALSE (#P^A subseteq FP^A), hPP survives",
+    "folklore_oracle": "hAbs survives, hPP FALSE (P^A=NP^A, PP^A != P^A)",
+    "Green_Rothe": "hAbs survives, hPP via PP subseteq P^{C_=P} FALSE (PP^A not subset P^{C_=P^A})",
+    "application_to_bonds": "Both MyBond115_Anabelian_geometry_01 and _02 are relativizing reconstructibility/combinatorial procedures; their lifts T^A are falsified as receipts in folklore and Green/Rothe worlds (hPP false) and PSPACE (hAbs false), while survival in Beigel1994 is compatibility/search only ([B], C19), never evidence. No world falsifies the unrelativized statements; all refusals are closure-relative ([D], Fig 8 :39)."
+  },
+  "fig6_30_effect_shape_transfer_test": {
+    "verbatim_rule": "outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms. (Fig 6 :30)",
+    "effects_that_travel": "injectivity / equality-of-isomorphism-classes / section existence ↔ rational points; same effect shape as CanonicalFingerprint103 and EQMemP48",
+    "effects_that_do_NOT_travel_into_circuit_query_topology": "adjacency of covers, section conjugacy, cusp inertia, covering-tower degree do not travel into C14 CodeLevelNonBlackBox / C31 DeterministicCommunicationCap / C40 EqualityToOrderRequiresExponentialAnchorCover / C46 AdaptiveRigidTieQueriesDoNotSplitTheCountRange, nor into q ≤ SharpSAT C",
+    "causes_that_do_not_travel": "profinite topology, p-adic Hodge periods, Dwork lemma, Magnus algebra, Grothendieck–Teichmüller group, class field theory",
+    "verdict": "Only into injectivity; not into order/comparison/effective polynomial-time."
+  },
+  "guard_S U P_x_R_x_N": {
+    "MyBond115_Anabelian_geometry_01": "1 × 0 × 0 = 0 ⇒ INERTNESS-EqualityOnlyReconstruction115",
+    "MyBond115_Anabelian_geometry_02": "1 × 0 × 0 = 0 ⇒ OUT-OF-REACH",
+    "constraint_signature": "C1, C2, C3, C4, C5, C7, C8, C9, C14, C31, C32, C40, C46, C48; Theorem 58.2 N = 2^n; room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66"
+  },
+  "between_room_moves_C": {
+    "unbundle": "Two independent named errors: (1) EQUALITY-ONLY RECONSTRUCTION ≠ ORDER/COMPARISON (fingerprint/injectivity effect mistaken for threshold decider, C40/C46, eqOnly_adversary_no_halving); (2) CONJECTURE STATEMENT ≠ KERNEL RECEIPT (gln Results.section_conjecture_theorem := sorry, Wikipedia secondary report mistaken for a proof obligation discharged)",
+    "import": "Import-or-absence evaluated separately: 5 real solved counterparts opened/recorded; none supplies a typed, priced, non-relativizing importable atom in closure(Gamma115); 0 atoms imported"
+  },
+  "manufacture": {
+    "decision": "REFUSED — no genuine new import path survives",
+    "reason": "Both generated candidate bonds score SUPPORT × REACHABILITY × NOVELTY = 0 and carry exact failing terms; negative-carve with exact terms instead of manufacturing a Fig 5 :65 receipt term",
+    "note": "The two MyBond115_* ordinary refusable terms are the generative-minimum candidates (Fig 5 :65 discipline), not a manufactured new import path or a kernel-settled inhabitant"
+  },
+  "negative_carving_additions": [
+    "REFUSAL-115-EQUALITY-ONLY-RECONSTRUCTION: profinite anabelian reconstructibility / section bijection is an equality-injectivity effect shape (CanonicalFingerprint103 / EQMemP48), not an order predicate; C40/C46/C14 + eqOnly_adversary_no_halving + Theorem 58.2",
+    "REFUSAL-115-CONJECTURE-NOT-RECEIPT: gln Results.section_conjecture_theorem := sorry and Wikipedia's secondary report do not supply a kernel receipt in closure(Gamma115); D5",
+    "REFUSAL-115-TAME-TOWER-COUNT-OUT-OF-REACH: tame/pro-p cover degree and genus are OR/existence/degree currencies; Ω(2^n) enumeration price exceeds q1/q2"
+  ],
+  "all_16_figure_compliance": [
+    { "row": "Fig 1", "line": ":19 'The residual is indexed by object slot, not aggregated.' ; :23 'The ground enters as the only metric.'", "application": "(A) hAbs and (B) hPP graded per bond and per subcase; ground = exact kernel relations in FrontierThreshold110 + opened Wikipedia/gln text; no aggregate 'anabelian helps' score" },
+    { "row": "Fig 2", "line": ":29 'An anchor is whatever settles the question and does not change its answer because of what any frame thinks.' ; :40 'disqualifying for a verdict: agreement about the world is worthless when the agreeing frames share an evidence pool'", "application": "pinned anchor q ≤ SharpSAT C / OrderPredicate110 / Theorem 58.2; Wikipedia's section-conjecture report and gln's statement share one evidence pool and are counted once, never averaged into a receipt" },
+    { "row": "Fig 3", "line": ":20 'The chain is ordered by dependency, not by importance.' ; :22 'A step whose input never arrives cannot be diagnosed, only its predecessor can.'", "application": "coverage gap → 9-slot generation → D1 unbundle → D2 finite ground → D3 shadow → D4 guard → D5 settlement; any hPP reading below C40/C46/Theorem 58.2 is a reading of nothing" },
+    { "row": "Fig 4", "line": ":20 'it or a thousand. Only the actors, the currency and the anchor change.' ; :30 'So take the round trip and measure the gap.'", "application": "Tether bond relations invariant while actors shift from circuits to profinite groups/covers; R_T priced as total loss of count ordering / Ω(2^n) actions, 0 crossings" },
+    { "row": "Fig 5", "line": ":65 'The remedy is a discipline rather than a branch: make the sought-for shape an ORDINARY TERM.' ; :70 'A term is settled when the ground pays for it.'", "application": "two MyBond115_* terms bound before D1-D5 testing; neither is settled by ground; MANUFACTURE refused" },
+    { "row": "Fig 6", "line": ":21 'MINT composes inside the closure and can never add an atom.' ; :22 'NOVEL means novel relative to atoms, not to the world. IMPORT adds an atom, and the added atom is what expands the closure.' ; :30 'outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.'", "application": "closure(Gamma115) declared [D]; CROSSES = 0, 0 atoms imported; effects travel only into injectivity, causes do not" },
+    { "row": "Fig 7", "line": ":36 'A chain of mirrors is one long room. The next room must differ from the last, and match the residual it surfaced.'", "application": "room 115 differs from composition_113 (network↔circuit compositions) and conjunction_112 (hAbs∧hPP equivalence) by the verified 0-row coverage gap for Anabelian geometry" },
+    { "row": "Fig 8", "line": ":32 'Closure is idempotent. Composing inside a closed set never leaves it, so no search, however long, adds an atom.' ; :39 'So a search that finds nothing is never a proof of absence.'", "application": "all refusals are formal conditions on closure(Gamma115), never impossibility claims about the unclosed universe [D]" },
+    { "row": "Fig 9", "line": ":5 'are not one hard question but several well-formed ones. Split it rather than search.' ; :54 'And when the split lands on a union rather than a partition, unbundle before you search again.' ; :60 'Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict.'", "application": "[C] splits (A) vs (B) and equality-vs-order and statement-vs-receipt; [B] fractional coverage is search only; kernel relations and shadow worlds are witnesses" },
+    { "row": "Fig 10", "line": ":45 'It does author conventions, because nothing else can see across a seam.' ; :46 'A convention makes no claim about the world; a verdict and an atom both do.'", "application": "9-slot template, closure(Gamma115) and fixed budget are conventions; INERTNESS/OUT-OF-REACH/CROSSES=0 are closure-relative verdicts" },
+    { "row": "Fig 11", "line": ":43 'The habitat is enumerated, never composed.' ; :66 'Isolation is not removal of the habitat. It is substitution of one habitat for another.'", "application": "habitat = Wikipedia 'Anabelian geometry' + 'Section conjecture' + gln AnabelianGeometry folder/Statement/Main.lean/FundamentalGroups.lean/Challenge.lean + imported corpus ledger; no claim about mechanisms outside" },
+    { "row": "Fig 12", "line": ":46 'A bond is the typed relation between two operands.' ; :97 'This is not an analogy. Chemistry hit it first: silver fulminate and silver cyanate have the same composition and different properties, which is what forced' ; :117 'isomer. Same atoms, different bond, different substance.' ; :125 'A composition costs in two currencies, and they do not add.' ; :126 'Bits price the description. Actions price finding out whether it holds.'", "application": "SECTION-RECONSTRUCTION FINGERPRINT BOND and TAME-TOWER SECTION-COUNT THRESHOLD BOND typed separately; room 66 RELATEDNESS ≠ EXCHANGEABLE-CURRENCY-BOND; [bits], [actions], [count], [precision] never summed" },
+    { "row": "Fig 13", "line": ":113 'So the array is unbounded and the reach is not.' ; :134 'So the system can report that it lacks something rather than producing an answer anyway. Unreachable is a verdict here, not a silence,'", "application": "in-closure paths from anabelian reconstructibility to OrderPredicate110 = 0; reported as named absences (INERTNESS / OUT-OF-REACH)" },
+    { "row": "Fig 14", "line": ":3 'Each reading is complete for one question and blind to what the others hold; the discarded readings re-enter the projection as noise.' ; :58 'The projection is never the web: indiscernibility is not identity, and the lineage is kept even when the copy is perfect (Fig 13 :127-130).' ; :210 'The readings apply at every stratum: a settled reading becomes an operand for whatever composes over it.'", "application": "existence/section reading, equality/isomorphism reading, cover-degree reading and exact-count/threshold reading kept separate; X(k) ↔ Sec/conj is not #SAT(C); gln statement is not a receipt" },
+    { "row": "Operators table", "line": ":48 'A produces B; B did not exist before' ; :75 'A bond costs what it could have been.' ; :67 'this does not hold'", "application": "⇒ would require a new decider/inhabitant (none); ≡ class equalities Lemma 17.7 / OrderPredicate110 ↔ PPEqP43 are not typed bonds; ¬ books CROSSES = 0 and exact failing terms; unpaid bond price = 2^n fiber / full-read floor" },
+    { "row": "Symbols table", "line": ":14 'closure(Γ)' ; :15 'the reach' ; :36 'R' ; :37 'the residual'", "application": "closure(Gamma115) formal condition [D]; R per object slot (bond_01, bond_02, subcase_1..4), never aggregated" }
+  ],
+  "five_named_failures_audit": {
+    "1_rooms_that_rename_a_closure": "Room 115 adds a previously untested field (0 rows in all five audited JSON corpora) with a new residual: semantic contribution of anabelian injectivity to the equality-vs-order gap. No re-run of rooms 110/112/113; all prior ledger results imported only.",
+    "2_the_anchor_read_too_narrowly": "Formal anchors get kernel receipts (FrontierThreshold110), real mathematical theorems get opened published/Wikipedia/GitHub text with provenance grade, gln's ':= sorry' is graded as statement-not-receipt, and secondary Wikipedia verification reporting is graded as search-level corroboration only.",
+    "3_inert_vocabulary": "Every term (OrderPredicate110, EQMemP48, CanonicalFingerprint103, C1..C48, Theorem 58.2, RELATEDNESS66, SUPPORT × REACHABILITY × NOVELTY, R_T, [A]-[D]) names a figure/step and decides a slot; field-local causes are explicitly excluded from the effect cast.",
+    "4_pricing_that_is_descriptive": "Every price names unit/count/source or is written 'unpriced' with the missing factor; [bits] and [actions] never summed; Ω(2^n) actions and ≥ 2^n(1+⌈log₂ 2^n⌉) bits cited from Theorem 58.2, not estimated.",
+    "5_repetition_as_traction": "One loop on the new field closure(Gamma115); two distinct fully bound bonds + four distinct deeper subcases + five distinct real counterparts, each independently graded; CROSSES = 0 honestly."
+  },
+  "explicit_no_receipt_statement": {
+    "CROSSES": 0,
+    "lean_builds": 0,
+    "new_kernel_receipts": 0,
+    "new_lean_declarations": 0,
+    "new_atoms_in_closure": 0,
+    "existing_files_edited": 0,
+    "git_commands": 0,
+    "remaining_tasks_touch": 0,
+    "claims": "No unconditional P = NP, P ≠ NP, #3SAT ∉ FP, #3SAT ∈ FP, hAbs, hPP, PPEqP43, OrderPredicate110, or PPSubsetPCeqP48 is proved or refuted. No claim that anabelian geometry cannot help in the unclosed universe outside closure(Gamma115); the verdict is closure-relative and semantic on the exact bottleneck."
+  }
+}
