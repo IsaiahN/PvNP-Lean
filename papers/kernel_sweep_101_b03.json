@@ -1,0 +1,940 @@
+{
+ "stage": "tierc_101 exhaustive kernel sweep b03",
+ "total": 50,
+ "faces": {
+  "hAbs": "ValiantReceiptAbsence36 (#3SAT not in FP)",
+  "hPP": "PEqNP40 -> PPEqP43 (P=NP => PP=P)"
+ },
+ "rows": [
+  {
+   "bond_name": "MyBond92_Counter_offensive_02",
+   "field": "Counter-offensive",
+   "lean_statement": "CounterOffensiveNarrativeIndex101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite case cardinality",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Own-currency exact case count: no code-level transform from a CNF to a historical counterattack fiber; C14 unpaid, so it escapes needing either hAbs or hPP.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Data_modeling_02",
+   "field": "Data modeling",
+   "lean_statement": "EntityRelationshipSchemaMap101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact; C3/C13 multiplicity collapse; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite schema cardinality",
+   "constraint_signature": "C1,C3,C13,C14",
+   "escape_circumstance": "Own-currency diagrammatic cardinality: collapses assignment multiplicity (C3/C13), so it escapes needing the count-level sign of hAbs or the half-cert of hPP.",
+   "batch": "b03",
+   "preserve_markers": [
+    "schema"
+   ],
+   "escape_markers": [
+    "schema"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Database_management_02",
+   "field": "Database management",
+   "lean_statement": "TwoPhaseLockSerialRank101 (k : ℕ)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP; EQMemP48; exact conflict-equivalent serial order (C1 SignExact, C14 paid by hypothesis)",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact conflict-equivalent 2PL serial rank / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "escape_circumstance": "The 2PL serializability hypothesis itself pays C14 on a uniform CNF domain and preserves exact order rather than recovering the #SAT count, so it escapes needing hAbs (no count recovery / no C58.2 floor violation) and escapes assuming hPP (hPP is the conclusion, not a hypothesis).",
+   "batch": "b03",
+   "preserve_markers": [
+    "2PL",
+    "serializability"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Dissemination_02",
+   "field": "Dissemination",
+   "lean_statement": "OneWayDisseminationReach101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (probabilistic); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite rational reach",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "One-way probabilistic reception framing explicitly excludes feedback and exact additive sign; C14 unpaid, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "probabil"
+   ],
+   "escape_markers": [
+    "probabil"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Distance_education_02",
+   "field": "Distance education",
+   "lean_statement": "PacedCohortSchedule101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite schedule cardinality",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Administrative pacing product on finite cohorts, no code-level CNF fiber; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Earthquake_engineering_02",
+   "field": "Earthquake engineering",
+   "lean_statement": "FrictionPendulumThreshold101 (k : ℕ)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exact pendulum squared-period threshold decider; C1 SignExact paid by rational closed form",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational pendulum-period threshold / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "escape_circumstance": "The squared-period inequality is an exact rational threshold with preset fail-safe beta, so it pays C1 without additive <1 at 2^(n-1); it escapes hAbs because only the threshold order q <= SharpSAT C is used (no count recovery), and escapes assuming hPP because hPP is the proved conclusion.",
+   "batch": "b03",
+   "preserve_markers": [
+    "pendulum",
+    "threshold"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Ecological_systems_theory_02",
+   "field": "Ecological systems theory",
+   "lean_statement": "BioecologicalNestingDepth101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite nested-cardinality sum",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Contextual taxonomy on nested finite lists; no CNF transform, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Engineering_geology_02",
+   "field": "Engineering geology",
+   "lean_statement": "GeohazardInventoryCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite inventory cardinality",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Site-specific hazard checklist; C14 unpaid, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Entrepreneurship_02",
+   "field": "Entrepreneurship",
+   "lean_statement": "KnightUncertaintyGap101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (unmeasurable uncertainty); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational gap",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Explicitly uninsurable non-quantifiable uncertainty; no exact code-level sign, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "empiric",
+    "probabil"
+   ],
+   "escape_markers": [
+    "empiric",
+    "probabil"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Experimental_economics_02",
+   "field": "Experimental economics",
+   "lean_statement": "DoubleAuctionConvergenceSpread101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (approximate empirical); C3; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational price spread",
+   "constraint_signature": "C1,C2,C3,C14",
+   "escape_circumstance": "Empirical approximate convergence with induced values; C1/C3 fail, [B] search coverage is not a proof obligation, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "approximat",
+    "empiric"
+   ],
+   "escape_markers": [
+    "approximat",
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Family_systems_theory_02",
+   "field": "Family systems theory",
+   "lean_statement": "PartsUnblendingCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite part count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Clinical construct with no exact code-level sign, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Financial_econometrics_02",
+   "field": "Financial econometrics",
+   "lean_statement": "VaRQuantileLoss101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (estimated quantile); C5 subadditivity; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational tail-quantile weight",
+   "constraint_signature": "C1,C2,C3,C5,C14",
+   "escape_circumstance": "Fixed confidence alpha on an estimated loss distribution; VaR fails subadditivity (C5), Monte-Carlo/probabilistic currency, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "monte carlo",
+    "probabil",
+    "relax"
+   ],
+   "escape_markers": [
+    "monte carlo",
+    "probabil",
+    "relax"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Financial_economics_02",
+   "field": "Financial economics",
+   "lean_statement": "BlackScholesHedgeResidual101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous model); C4; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational residual under idealized model",
+   "constraint_signature": "C1,C4,C14",
+   "escape_circumstance": "Continuous-trading idealized lognormal model; C4 UniformCircuitDomain fails, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "assum",
+    "continuous",
+    "idealiz"
+   ],
+   "escape_markers": [
+    "assum",
+    "continuous",
+    "idealiz"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_General_systems_theory_02",
+   "field": "General systems theory",
+   "lean_statement": "GeneralSystemBoundaryCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite boundary count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Cross-disciplinary vocabulary with no single constructive theorem; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Geotechnical_engineering_02",
+   "field": "Geotechnical engineering",
+   "lean_statement": "ObservationalTriggerTable101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical triggers); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite trigger-table cardinality",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Empirical monitoring with pre-committed contingency triggers and declared tolerances; C14 unpaid, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "empiric",
+    "toleranc"
+   ],
+   "escape_markers": [
+    "empiric",
+    "toleranc"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Highway_engineering_02",
+   "field": "Highway engineering",
+   "lean_statement": "HighwaySightDistanceMargin101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical tolerances); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational safety margin",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Empirical accident-rate tolerances; no exact code-level sign, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "empiric",
+    "statistical",
+    "toleranc"
+   ],
+   "escape_markers": [
+    "empiric",
+    "statistical",
+    "toleranc"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Indexer_02",
+   "field": "Indexer",
+   "lean_statement": "TrackerPeerSampleCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (random OR/existence); C3/C13; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite peer-list cardinality",
+   "constraint_signature": "C1,C3,C13,C14",
+   "escape_circumstance": "Random peer sampling with OR/existence piece currency (C3/C13 collapse); escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "random"
+   ],
+   "escape_markers": [
+    "random"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Industrial_and_labor_relations_02",
+   "field": "Industrial and labor relations",
+   "lean_statement": "IndustrialRelationsFrameCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite frame count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Interpretive frameworks with no exact constructive theorem; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "assum"
+   ],
+   "escape_markers": [
+    "assum"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Infrastructure_02",
+   "field": "Infrastructure",
+   "lean_statement": "SustainableInfrastructureCriteria101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (multi-criteria); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite criteria cardinality",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Multi-criteria policy impacts unpriced; no exact count/half sign, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Instructional_design_02",
+   "field": "Instructional design",
+   "lean_statement": "BloomTaxonomyLevel101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (ordinal rubric); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite ordinal level",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Ordinal qualitative rubric rather than a counting algorithm; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Instructional_simulation_02",
+   "field": "Instructional simulation",
+   "lean_statement": "VirtualWorldScenarioCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (approximate fidelity); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite scenario cardinality",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Approximate pedagogical fidelity, no exact code-level sign; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "approximat"
+   ],
+   "escape_markers": [
+    "approximat"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_JEL_classification_codes_in_searching_fo_02",
+   "field": "JEL classification codes in searching for articles by fields in economics journals",
+   "lean_statement": "JELCodeShelf101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (subject code); C3/C13; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite code cardinality",
+   "constraint_signature": "C1,C3,C13,C14",
+   "escape_circumstance": "Subject-code classification abstracts away paper content (C3/C13); escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "approximat"
+   ],
+   "escape_markers": [
+    "approximat"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Knowledge_engineering_02",
+   "field": "Knowledge engineering",
+   "lean_statement": "ClosedWorldAtomicQueryCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (nonmonotonic CWA); C5/C37; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite atomic-query cardinality",
+   "constraint_signature": "C1,C5,C37,C14",
+   "escape_circumstance": "Nonmonotonic default / proof failure is not code(D) sign (C14), C5/C37 nonmonotonicity; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "assum"
+   ],
+   "escape_markers": [
+    "assum"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Logic_in_computer_science_01",
+   "field": "Logic in computer science",
+   "lean_statement": "DpllCanonicalTrace101 (k : ℕ)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "EQMemP48 (conditional hPP-facing); reverse DpllCanonicalTrace101_unpaid_reverse unpaid; not reducible to any named atom",
+   "currency_preserving": false,
+   "faces_touched": "hPP",
+   "currency": "exact canonical DPLL split-trace scalar / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14,C58.2",
+   "escape_circumstance": "DPLL split-trace injectivity is stated as a field-native canonical scalar invariant: it neither reduces to HalfCertShape/ExactEqualityDecider nor is provable/refutable in closure(Gamma101) (unpaid reverse). It escapes hAbs because injectivity on #SAT equality needs no count recovery, and escapes assuming hPP because only EQMemP48 is derived.",
+   "batch": "b03",
+   "preserve_markers": [
+    "DPLL",
+    "canonical-trace"
+   ],
+   "escape_markers": [
+    "approximat",
+    "oracle"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Mathematical_biology_02",
+   "field": "Mathematical biology",
+   "lean_statement": "TuringDiffusionGrowthRate101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous PDE); C4; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational dispersion growth rate",
+   "constraint_signature": "C1,C4,C14",
+   "escape_circumstance": "Continuous PDE stability threshold with random symmetry-breaking trigger; C4 fails, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "continuous",
+    "random"
+   ],
+   "escape_markers": [
+    "continuous",
+    "random"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Mathematical_game_02",
+   "field": "Mathematical game",
+   "lean_statement": "RetrogradeGameValueSign101 (k : ℕ)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via ternary retrograde game-value / proof-number sign decider",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact ternary win/draw/loss sign plus integral proof-number surplus / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "escape_circumstance": "The ternary game-value bound and exact proof-number surplus supply C1 SignExact on a uniform CNF domain while deciding only q <= SharpSAT C; it escapes hAbs (no count recovery) and escapes assuming hPP (hPP is the conclusion).",
+   "batch": "b03",
+   "preserve_markers": [
+    "retrograde",
+    "proof-number"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Mathematical_puzzle_02",
+   "field": "Mathematical puzzle",
+   "lean_statement": "AlgorithmXExactCoverCount101 (k : ℕ)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "SharpPSubsetFP40 (¬hAbs) at every k; hAbs refutes AlgorithmXExactCoverCount101 k; C58.2 full-read floor",
+   "currency_preserving": false,
+   "faces_touched": "hAbs",
+   "currency": "exact DLX exact-cover enumeration count / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C14,C58.2",
+   "escape_circumstance": "DLX exact-cover enumeration on the encoded 0/1 matrix recovers the exact #SAT integer count, so it needs neither hAbs nor hPP as a hypothesis (it implies ¬hAbs outright). Escaping hPP requires no threshold/half-cert: exact count recovery is strictly stronger than order.",
+   "batch": "b03",
+   "preserve_markers": [
+    "DLX",
+    "exact-cover"
+   ],
+   "escape_markers": [
+    "heuristic"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Microeconomics_02",
+   "field": "Microeconomics",
+   "lean_statement": "NashBestResponseSimplexMass101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (OR/existence); C3/C13; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite support cardinality",
+   "constraint_signature": "C1,C3,C13,C14",
+   "escape_circumstance": "Existence/OR currency via Kakutani/Brouwer collapses multiplicity (C3/C13); escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "assum",
+    "continuous",
+    "convexity"
+   ],
+   "escape_markers": [
+    "assum",
+    "continuous",
+    "convexity"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Mining_engineering_02",
+   "field": "Mining engineering",
+   "lean_statement": "LerchsGrossmannClosureValue101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (optimization/OR); C3/C13; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite block-weight sum",
+   "constraint_signature": "C1,C3,C13,C14",
+   "escape_circumstance": "Optimization/OR currency collapses assignment multiplicity (C3/C13); C14 unpaid, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "oracle"
+   ],
+   "escape_markers": [
+    "oracle"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_New_Cybernetics_02",
+   "field": "New Cybernetics",
+   "lean_statement": "ParticipantObserverReflexivity101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite observer order",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Reflexive epistemological stance with no exact constructive theorem; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Program_semantics_01",
+   "field": "Program semantics",
+   "lean_statement": "DenotationalLeastFixedPointRank101 (k : ℕ)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP; EQMemP48; exact least-fixed-point denotation order",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact denotational lfp integer rank / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C7,C9,C13,C14",
+   "escape_circumstance": "The Scott-domain least-fixed-point stabilization hypothesis pays C14 on uniform CNF and preserves exact integer order without recovering #SAT, so it escapes hAbs (no count recovery) and escapes assuming hPP (hPP is derived).",
+   "batch": "b03",
+   "preserve_markers": [
+    "least-fixed-point",
+    "denotational"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Public_policy_by_country_02",
+   "field": "Public policy by country",
+   "lean_statement": "NationalCompetitionPolicyCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite instrument count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Jurisdiction-specific policy portfolio, no exact count/half sign; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Quantum_information_01",
+   "field": "Quantum information",
+   "lean_statement": "ShorSyndromeWeight101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (physical noise); C4; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite syndrome weight",
+   "constraint_signature": "C1,C4,C14",
+   "escape_circumstance": "Discretized syndrome under physical noise assumptions; C4 UniformCircuitDomain fails, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "assum",
+    "continuous",
+    "no-cloning"
+   ],
+   "escape_markers": [
+    "assum",
+    "continuous",
+    "no-cloning"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Structural_engineering_02",
+   "field": "Structural engineering",
+   "lean_statement": "HasoferLindReliabilityIndex101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (FORM approximation); C3; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational standardized distance",
+   "constraint_signature": "C1,C2,C3,C14",
+   "escape_circumstance": "First-order linearization of a continuous failure surface with approximate P_f; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "approximat",
+    "assum",
+    "continuous"
+   ],
+   "escape_markers": [
+    "approximat",
+    "assum",
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Supply_chain_management_02",
+   "field": "Supply chain management",
+   "lean_statement": "EchelonBaseStockFractile101 (k : ℕ)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exact echelon critical-fractile signed margin",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational news-vendor critical fractile plus integral stock surplus / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "escape_circumstance": "The exact rational critical fractile b/(b+h') supplies C1 SignExact without additive slack; it escapes hAbs because only the integral threshold sign q <= SharpSAT C is used (no count recovery), and escapes assuming hPP because hPP is the conclusion.",
+   "batch": "b03",
+   "preserve_markers": [
+    "echelon",
+    "critical-fractile"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Transport_economics_02",
+   "field": "Transport economics",
+   "lean_statement": "DiscountedNPV101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (estimated flows); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational discounted net benefit",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Estimated/projected monetary flows with chosen discount rate; C14 unpaid, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "assum"
+   ],
+   "escape_markers": [
+    "assum"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Transport_geography_02",
+   "field": "Transport geography",
+   "lean_statement": "SpatialScienceModelCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical statistics); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite model count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Empirical statistical paradigm shift, no exact theorem of our shapes; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "empiric",
+    "statistical"
+   ],
+   "escape_markers": [
+    "empiric",
+    "statistical"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Type_theory_01",
+   "field": "Type theory",
+   "lean_statement": "MartinLofUniverseLevel101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (proof-theoretic); C4; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite universe index",
+   "constraint_signature": "C1,C4,C14",
+   "escape_circumstance": "Proof-theoretic equality rather than additive sign at 2^(n-1); C4 fails, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "oracle"
+   ],
+   "escape_markers": [
+    "oracle"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Vehicles_02",
+   "field": "Vehicles",
+   "lean_statement": "RightOfWayEasementCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite easement count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Legal access regime with no exact count/half sign; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Accounting_02",
+   "field": "Accounting",
+   "lean_statement": "DoubleEntryLedgerInvariant101 (k : ℕ)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "EQMemP48 (conditional hPP-facing); reverse DoubleEntryLedgerInvariant101_unpaid_reverse unpaid; not reducible to any named atom",
+   "currency_preserving": false,
+   "faces_touched": "hPP",
+   "currency": "exact conserved double-entry debit=credit ledger plus canonical audit margin / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C14,C23,C32,C40,C46,C49,C58.2",
+   "escape_circumstance": "The conserved ledger balance plus canonical audit-margin injectivity is field-native and neither reduces to ExactEqualityFromCode56 nor is provable/refutable in closure(Gamma101) (unpaid reverse). It escapes hAbs (equality-only invariant, no count recovery) and escapes assuming hPP (only EQMemP48 derived).",
+   "batch": "b03",
+   "preserve_markers": [
+    "debit=credit",
+    "conserved"
+   ],
+   "escape_markers": [
+    "relativiz"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Apiology_02",
+   "field": "Apiology",
+   "lean_statement": "ApiologyColonyCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite colony count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Empirical observational biology, no exact code-level sign; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "communication",
+    "empiric"
+   ],
+   "escape_markers": [
+    "communication",
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Applied_economics_02",
+   "field": "Applied economics",
+   "lean_statement": "AppliedEconomicsCritiqueCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite critique count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Historiographical/methodological debate with no constructive theorem; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Arachnology_02",
+   "field": "Arachnology",
+   "lean_statement": "FitchParsimonyChangeCount101 (k : ℕ)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP; EQMemP48; exact Fitch minimum-change integer rank",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact Fitch intersection/union minimum-change count / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "escape_circumstance": "The fixed-tree Fitch intersection/union recursion gives a poly-bounded exact integer minimum-change statistic whose order matches SharpSAT; it escapes hAbs (order-only, no count recovery) and escapes assuming hPP (hPP is derived).",
+   "batch": "b03",
+   "preserve_markers": [
+    "Fitch",
+    "parsimony"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Archival_science_02",
+   "field": "Archival science",
+   "lean_statement": "OAISPackageCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (syntax/fixity); C13; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite package cardinality",
+   "constraint_signature": "C1,C13,C14",
+   "escape_circumstance": "Syntax/fixity equality with metadata abstraction collapsing semantic multiplicity (C13); escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "syntax/fixity"
+   ],
+   "escape_markers": [
+    "syntax/fixity"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Archivist_02",
+   "field": "Archivist",
+   "lean_statement": "ISADGEssentialElementCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (descriptive schema); C13; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite essential-element count",
+   "constraint_signature": "C1,C13,C14",
+   "escape_circumstance": "Descriptive-schema equality with hierarchical abstraction (C13); escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "schema"
+   ],
+   "escape_markers": [
+    "schema"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Arms_control_02",
+   "field": "Arms control",
+   "lean_statement": "ArmsControlVerificationCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite provision count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Qualitative strategic theory, no exact computational theorem; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Arthropodology_02",
+   "field": "Arthropodology",
+   "lean_statement": "ArthropodSubfieldCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite subfield count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Taxonomic discipline definition, no exact count/half sign; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Automotive_engineering_02",
+   "field": "Automotive engineering",
+   "lean_statement": "AutomotiveVModelCycleCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (simulation-based); C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite V-cycle count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Simulation-driven validation process with approximate fidelity; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "approximat"
+   ],
+   "escape_markers": [
+    "approximat"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Batrachology_02",
+   "field": "Batrachology",
+   "lean_statement": "BatrachologyTaxonCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C14 CodeLevelNonBlackBox",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact finite taxon count",
+   "constraint_signature": "C1,C2,C14",
+   "escape_circumstance": "Descriptive taxonomic field, no exact constructive theorem; escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Behavioural_economics_02",
+   "field": "Behavioural economics",
+   "lean_statement": "QuantalResponseLogit101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (logit approximation); C4; C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact rational stochastic response",
+   "constraint_signature": "C1,C2,C4,C14",
+   "escape_circumstance": "Logit-noise approximation with estimated lambda; C4 UniformCircuitDomain fails, escapes both faces.",
+   "batch": "b03",
+   "preserve_markers": [
+    "approximat",
+    "empiric",
+    "random",
+    "statistical"
+   ],
+   "escape_markers": [
+    "approximat",
+    "empiric",
+    "random",
+    "statistical"
+   ]
+  }
+ ]
+}
