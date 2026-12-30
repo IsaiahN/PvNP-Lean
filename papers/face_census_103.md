@@ -56,6 +56,19 @@ Across 770 kernel-tested field-native statements: `REDUCED-TO-NAMED-ATOM` 156, `
 
 Across 1,294 kernel-tested field-native statements: `REDUCED-TO-NAMED-ATOM` 680, `NEW-ATOM-CANDIDATE` 31, `UNCONDITIONALLY-INHABITED` 571, `UNCONDITIONALLY-REFUTED` 12. All 680 reductions remain conditional on their own field-native antecedents (none inhabited); `hAbs : hPP ≈ 6.9 : 1` after recovering the excluded pool. Still no single statement implies both faces, neither face is inhabited, `CROSSES = 0`, `REACHABILITY(hAbs, hPP) = 0`. Caveat (Fig 2 :40): the recovered rows share generative templates and evidence pools, so their unanimity is not independent confirmation of any hardness claim. Untested residue of the 1,897 excluded rows: **1,314** graded `WEAK`/`NONE`.
 
+### Final closure after `residue_123` — ALL 2,606 library bonds kernel-tested
+
+`residue_123` kernel-tested the final **1,314 `WEAK`/`NONE` rows**: **1,314/1,314 `REDUCED-TO-NAMED-ATOM`** (839 `hAbs` → `SharpPSubsetFP40`, 475 `hPP` → `PPEqP43` / `PEqNP_imp_PPEqP45`; 25 `EXIT=0` batches, 2,661/2,661 axiom prints strictly within trio, `0 sorryAx`, 0 refusals). Reconciliation: **59 `MISLABELLED-TIP` + 522 `PLAUSIBLE` `hAbs` + 2 `PLAUSIBLE` `hPP` + 1,314 `WEAK`/`NONE` = 1,897** — **every single excluded row was a genuine reduction**; Stage-2 paper-judgment exclusions were wrong on 100% of the excluded pool. **0 untested rows remain in the 2,606-bond library.**
+
+| `faces_touched` | 709 TIP | 1,897 recovered excluded | **Total 2,606** |
+|---|---:|---:|---:|
+| `hAbs` | 35 | 1,420 | **1,455** |
+| `hPP` | 85 | 477 | **562** |
+| `neither` | 589 | 0 | **589** |
+| `both` | 0 | 0 | **0** |
+
+Across **2,606 kernel-tested field-native statements**: `REDUCED-TO-NAMED-ATOM` **1,992**, `NEW-ATOM-CANDIDATE` 31, `UNCONDITIONALLY-INHABITED` 571, `UNCONDITIONALLY-REFUTED` 12 (`hAbs : hPP ≈ 2.59 : 1`). All 1,992 reductions remain conditional on their own uninhabited field-native antecedents; **neither face is inhabited**, `both = 0`, `CROSSES = 0`, `REACHABILITY(hAbs, hPP) = 0`. Caveat (Fig 2 :40): the recovered rows share generative templates and evidence pools, so their unanimity is not independent confirmation.
+
 ## Full 2,606-bond generative library (textual face signal — NOISY, not authoritative)
 
 Caution: these counts are keyword matches over the full self-insert template text (`nine_slots` names both `(A)` and `(B)` targets in every row), so they over-count and are **not** a reliable face census. The authoritative breakdown is the kernel-swept 475 `faces_touched` table above, taken from the verified Lean verdicts.
