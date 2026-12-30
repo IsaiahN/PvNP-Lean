@@ -54,14 +54,21 @@ Caution: these counts are keyword matches over the full self-insert template tex
 | hPP | 594 |
 | both | 4 |
 
-## Four-world structural compatibility
+## Oracle shadow profiles — CORRECTED (2026-12-30, citation + vacuity audit)
 
-| World | `hAbs` | `hPP` |
-|---|---|---|
-| Beigel 1994 | TRUE | TRUE |
-| PSPACE oracle | FALSE | survives |
-| folklore oracle | survives | FALSE |
-| Green/Rothe fourth world | survives | FALSE (via `PP ⊄ P^{C_=P}`) |
+**Prior error booked and fixed.** The earlier table wrote "Beigel 1994: `hAbs` TRUE, `hPP` TRUE" and "Green/Rothe fourth world: `hPP` FALSE", which conflated two different Beigel 1994 papers and glossed over vacuity. Beigel did not err; our ledger did.
 
-**Reading:** the two faces are structurally compatible, not one-or-the-other; no oracle world falsifies both. C74: a single proof yielding both must be non-relativizing in two opposite directions at once. In the kernel-swept 475, `hPP` appears 61 times vs `hAbs` 24 times, with `both = 0` in the *reduction targets* (each field-native statement implies at most one face, consistent with C25 direction asymmetry).
+- The oracle separation `P^{NP^A} ⊄ PP^A` (i.e. `Δ₂P^A ⊄ PP^A`) is **R. Beigel, "Perceptrons, PP, and the polynomial hierarchy", Computational Complexity 4:339–349 (1994), DOI 10.1007/BF01263422** — the "Beigel all-purpose oracle". Beigel's *other* 1994 paper in the same volume, "When do extra majority gates help? Polylog(N) majority gates are equivalent to one" (4:314–324, DOI 10.1007/BF01263420), is about AC⁰ majority gates and proves no oracle separation. Our papers previously cited the latter's title implicitly.
+- In Beigel's all-purpose oracle, `P^{NP^A} ⊄ PP^A` forces `P^A ≠ NP^A` (else `P^{NP^A} = P^A ⊆ PP^A`) and `PP^A ≠ P^A`. Hence `hAbs` (`#3SAT^A ∉ FP^A`) is TRUE, and `hPP` (`P^A = NP^A → PP^A = P^A`) is **TRUE VACUOUSLY** — not a world where `P = NP` and `PP = P` coexist with exact counting hard.
+- The only oracle profile that makes `hPP` genuinely FALSE is the **folklore oracle** `P^A = NP^A`, `PP^A ≠ P^A` (which also forces `hAbs` TRUE). This is a folklore construction, not a named theorem pinned to Beigel 1994.
+- **Green 1993 / Rothe 1999 Thm 4.12** (`PP^A ⊄ P^{C_=P^A}`, vs published `PP ⊆ NP^{C_=P}`) kills the *bridge* `PPSubsetPCeqP48` and implies `PP^A ≠ P^A` (hence `hAbs` TRUE), but does **not** by itself falsify `hPP`; falsifying `hPP` additionally requires `P^A = NP^A`. The earlier "Green/Rothe fourth world: `hPP` FALSE" row was an overclaim and is withdrawn.
+
+| World | Governing separation | `hAbs` | `hPP` |
+|---|---|---|---|
+| Beigel 1994 all-purpose oracle | `P^{NP^A} ⊄ PP^A` ⇒ `P^A ≠ NP^A`, `PP^A ≠ P^A` | TRUE | **TRUE (vacuous)** |
+| PSPACE-complete oracle | `P^A = NP^A = PSPACE^A`, `#P^A ⊆ FP^A` | FALSE | TRUE |
+| folklore oracle | `P^A = NP^A`, `PP^A ≠ P^A` | TRUE | **FALSE (non-vacuous)** |
+| Green 1993 / Rothe 1999 | `PP^A ⊄ P^{C_=P^A}` ⇒ `PP^A ≠ P^A` | TRUE | depends on `P^A =? NP^A` |
+
+**Governing relation (logical consequence of receipted `valiantReceiptAbsence36_iff_not_sharpPSubsetFP40` + Lemma 17.7 + `NP ⊆ PP`; not a new Lean receipt):** `hAbs ∧ hPP ↔ ¬ PEqNP40` (uniform `P ≠ NP`), hence `¬(hAbs ∧ hPP) ↔ PEqNP40` (`P = NP`). All four oracle rows satisfy this relation; no oracle falsifies both faces. `both = 0` in the 770 kernel-tested rows is a statement about *reduction targets* (C25 direction asymmetry, room 66 currency separation), not about mutual exclusivity of `hAbs` and `hPP`; C74: a single unrelativized proof yielding both needs two opposite non-relativization directions at once.
 
