@@ -1,0 +1,1097 @@
+{
+  "room": "threshold_110",
+  "mode": "grounded",
+  "closure": {
+    "name": "closure(Γ110)",
+    "definition": "FrontierThreshold110.ClosureGamma110 := FrontierUnlimited108.ClosureGamma108 := FrontierTierC49.ClosureGamma49",
+    "witness": "FrontierThreshold110.closureGamma110",
+    "verbatim_caveat_D": "[D] unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room."
+  },
+  "starting_point": {
+    "lean_file": "lean/FrontierUnlimited108.lean",
+    "receipt": "EXIT=0 receipt 227e6531, 78/78 trio-only",
+    "anchors": {
+      "FingerprintBridge108": "lean/FrontierUnlimited108.lean:106",
+      "fingerprintBridge108_imp_EQMemP48": "lean/FrontierUnlimited108.lean:110",
+      "pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48": "lean/FrontierUnlimited108.lean:130",
+      "fingerprintBridge108_of_pPEqP43": "lean/FrontierUnlimited108.lean:140",
+      "fingerprintBridge108_of_namedBridge": "lean/FrontierUnlimited108.lean:146",
+      "namedBridge_sandwich": "lean/FrontierUnlimited108.lean:154",
+      "unpaid_reverse_iff_of_constructor": "lean/FrontierUnlimited108.lean:162",
+      "epsilonNetHalfSign101_unpaid_sign_exact_unconditional": "lean/FrontierUnlimited108.lean:252",
+      "epsilonNetHalfSign101_unpaid_sign_exact_iff_strictMajority": "lean/FrontierUnlimited108.lean:284",
+      "StrictMajorityAtPolynomial108": "lean/FrontierUnlimited108.lean:311",
+      "epsilonNetHalfSign101_pinned_signExact_iff": "lean/FrontierUnlimited108.lean:333",
+      "unpaid_reverse_iff_fingerprintBridge108": "30 theorems from lean/FrontierUnlimited108.lean:415"
+    }
+  },
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "compile_receipt": {
+    "owner": "threshold-110",
+    "sliderule_declared": "3 x 180 s per batch, 2 batches if needed (fixed in advance [A])",
+    "batches_used": 2,
+    "attempts": 6,
+    "attempt_grades": [
+      "EXIT=1",
+      "EXIT=1",
+      "EXIT=1",
+      "EXIT=1",
+      "EXIT=1",
+      "EXIT=0"
+    ],
+    "final_grade": "EXIT=0",
+    "errors": 0,
+    "warnings": 0,
+    "print_axioms_lines": 92,
+    "print_axioms_trio_only": 92,
+    "axioms_allowed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorryAx": 0,
+    "sorry": 0,
+    "admit": 0,
+    "axiom_declarations": 0,
+    "native_decide": 0,
+    "sole_in_repo_import": "FrontierUnlimited108",
+    "lean_file": "lean/FrontierThreshold110.lean",
+    "lean_lines": 874,
+    "lean_bytes": 41177,
+    "lean_sha256_prefix8": "86b6c05a",
+    "olean_file": "lean/FrontierThreshold110.olean",
+    "olean_bytes": 634104,
+    "refusal_runtime_budget_110_booked": false
+  },
+  "implication_lattice": {
+    "atoms": [
+      "EQMemP48",
+      "PPSubsetPCeqP48",
+      "thresholdComparisonEQ49",
+      "FingerprintBridge108",
+      "HalfCertShape k",
+      "ExactCertShape k",
+      "SharpPSubsetFP40",
+      "SharpPEqFP43",
+      "PPEqP43",
+      "PEqNP40",
+      "ValiantReceiptAbsence36",
+      "hPP (PEqNP40 → PPEqP43)",
+      "StrictMajorityAtPolynomial108 p k"
+    ],
+    "atom_count": 13,
+    "total_directed_pairs": 169,
+    "off_diagonal_pairs": 156,
+    "derivable_off_diagonal": 45,
+    "derivable_reflexive": 13,
+    "not_derivable_off_diagonal": 111,
+    "matrix": {
+      "EQMemP48": {
+        "EQMemP48": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); exact failing term: FrontierThreshold110.eqOnly_adversary_no_halving + eqOnly_halving_failing_term (equality supplies tie only, no deterministic halving order)"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); exact failing term: FrontierThreshold110.eqOnly_adversary_no_halving + eqOnly_halving_failing_term (equality supplies tie only, no deterministic halving order)"
+        },
+        "FingerprintBridge108": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "SharpPSubsetFP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "SharpPEqFP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "PPEqP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "PEqNP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "compatible with hAbs in relativized worlds (Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle); no unconditional hAbs or ¬hAbs follows"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        }
+      },
+      "PPSubsetPCeqP48": {
+        "EQMemP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPSubsetPCeqP48_thresholdComparisonEQ49_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "FingerprintBridge108": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "SharpPSubsetFP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "SharpPEqFP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "PPEqP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "PEqNP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "compatible with hAbs in relativized worlds (Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle); no unconditional hAbs or ¬hAbs follows"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        }
+      },
+      "thresholdComparisonEQ49": {
+        "EQMemP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_thresholdComparisonEQ49_PPSubsetPCeqP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "FingerprintBridge108": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "SharpPSubsetFP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "SharpPEqFP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "PPEqP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "PEqNP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "compatible with hAbs in relativized worlds (Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle); no unconditional hAbs or ¬hAbs follows"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "Beigel 1994 (Δ2P^A ⊄ PP^A); Green 1993 / Rothe 1999 Thm 4.12; exact failing term: pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48 as hypothesis"
+        }
+      },
+      "FingerprintBridge108": {
+        "EQMemP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_FingerprintBridge108_EQMemP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "FingerprintBridge108": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "SharpPSubsetFP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "SharpPEqFP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "PPEqP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "PEqNP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "compatible with hAbs in relativized worlds (Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle); no unconditional hAbs or ¬hAbs follows"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        }
+      },
+      "HalfCertShape k": {
+        "EQMemP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_EQMemP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_PPSubsetPCeqP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_thresholdComparisonEQ49_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "FingerprintBridge108": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_FingerprintBridge108_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "HalfCertShape k": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "degree-index mismatch: HalfCertShape k' → ∃ k'', ExactCertShape k'' via sharpP_mem_FP_of_threshold_mem_P (FrontierTierC46.lean:358-359), and ExactCertShape k' → ∃ k'', HalfCertShape k'' via PPEqP43 (TierC46.lean:378); no same-index derivation"
+        },
+        "SharpPSubsetFP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_SharpPSubsetFP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "SharpPEqFP43": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_SharpPEqFP43_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPEqP43": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_PPEqP43_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PEqNP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_PEqNP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "incompatible with hAbs (halfCertShape_imp_sharpPEqFP43 / exactCertShape_imp_sharpPEqFP43), hence hAbs is not implied"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_HalfCertShape_hPP_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "pinned p may fail ∀ C, SharpSAT C ≤ 2^p.eval(|encCNF C|); strictMajorityAtPolynomial108_succ_of_halfCertShape_110 supplies the comparator only at p+1 for a count bound at p (or at some ∃ p), not at an arbitrary fixed p,k"
+        }
+      },
+      "ExactCertShape k": {
+        "EQMemP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_EQMemP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_PPSubsetPCeqP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_thresholdComparisonEQ49_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "FingerprintBridge108": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_FingerprintBridge108_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "degree-index mismatch: HalfCertShape k' → ∃ k'', ExactCertShape k'' via sharpP_mem_FP_of_threshold_mem_P (FrontierTierC46.lean:358-359), and ExactCertShape k' → ∃ k'', HalfCertShape k'' via PPEqP43 (TierC46.lean:378); no same-index derivation"
+        },
+        "ExactCertShape k": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "SharpPSubsetFP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_SharpPSubsetFP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "SharpPEqFP43": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_SharpPEqFP43_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPEqP43": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_PPEqP43_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PEqNP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_PEqNP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "incompatible with hAbs (halfCertShape_imp_sharpPEqFP43 / exactCertShape_imp_sharpPEqFP43), hence hAbs is not implied"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_ExactCertShape_hPP_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "pinned p may fail ∀ C, SharpSAT C ≤ 2^p.eval(|encCNF C|); strictMajorityAtPolynomial108_succ_of_halfCertShape_110 supplies the comparator only at p+1 for a count bound at p (or at some ∃ p), not at an arbitrary fixed p,k"
+        }
+      },
+      "SharpPSubsetFP40": {
+        "EQMemP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPSubsetFP40_EQMemP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPSubsetFP40_PPSubsetPCeqP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPSubsetFP40_thresholdComparisonEQ49_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "FingerprintBridge108": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPSubsetFP40_FingerprintBridge108_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "degree loss at fixed k: pPEqP43_imp_exists_halfCertShape (FrontierTierC46.lean:378) and sharpPEqFP43_imp_exists_exactCertShape (:224) give only ∃ k', not a uniform bound at the given k"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "degree loss at fixed k: pPEqP43_imp_exists_halfCertShape (FrontierTierC46.lean:378) and sharpPEqFP43_imp_exists_exactCertShape (:224) give only ∃ k', not a uniform bound at the given k"
+        },
+        "SharpPSubsetFP40": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "SharpPEqFP43": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPSubsetFP40_SharpPEqFP43_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPEqP43": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPSubsetFP40_PPEqP43_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PEqNP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPSubsetFP40_PEqNP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "incompatible with hAbs (hAbs_iff_not_sharpPSubsetFP40_110), hence hAbs is not implied"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPSubsetFP40_hPP_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "pinned p may fail ∀ C, SharpSAT C ≤ 2^p.eval(|encCNF C|); strictMajorityAtPolynomial108_succ_of_halfCertShape_110 supplies the comparator only at p+1 for a count bound at p (or at some ∃ p), not at an arbitrary fixed p,k"
+        }
+      },
+      "SharpPEqFP43": {
+        "EQMemP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPEqFP43_EQMemP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPEqFP43_PPSubsetPCeqP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPEqFP43_thresholdComparisonEQ49_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "FingerprintBridge108": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPEqFP43_FingerprintBridge108_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "degree loss at fixed k: pPEqP43_imp_exists_halfCertShape (FrontierTierC46.lean:378) and sharpPEqFP43_imp_exists_exactCertShape (:224) give only ∃ k', not a uniform bound at the given k"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "degree loss at fixed k: pPEqP43_imp_exists_halfCertShape (FrontierTierC46.lean:378) and sharpPEqFP43_imp_exists_exactCertShape (:224) give only ∃ k', not a uniform bound at the given k"
+        },
+        "SharpPSubsetFP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPEqFP43_SharpPSubsetFP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "SharpPEqFP43": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "PPEqP43": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPEqFP43_PPEqP43_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PEqNP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPEqFP43_PEqNP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "incompatible with hAbs (hAbs_iff_not_sharpPSubsetFP40_110), hence hAbs is not implied"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_SharpPEqFP43_hPP_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "pinned p may fail ∀ C, SharpSAT C ≤ 2^p.eval(|encCNF C|); strictMajorityAtPolynomial108_succ_of_halfCertShape_110 supplies the comparator only at p+1 for a count bound at p (or at some ∃ p), not at an arbitrary fixed p,k"
+        }
+      },
+      "PPEqP43": {
+        "EQMemP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPEqP43_EQMemP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPEqP43_PPSubsetPCeqP48_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPEqP43_thresholdComparisonEQ49_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "FingerprintBridge108": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPEqP43_FingerprintBridge108_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "degree loss at fixed k: pPEqP43_imp_exists_halfCertShape (FrontierTierC46.lean:378) and sharpPEqFP43_imp_exists_exactCertShape (:224) give only ∃ k', not a uniform bound at the given k"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "degree loss at fixed k: pPEqP43_imp_exists_halfCertShape (FrontierTierC46.lean:378) and sharpPEqFP43_imp_exists_exactCertShape (:224) give only ∃ k', not a uniform bound at the given k"
+        },
+        "SharpPSubsetFP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPEqP43_SharpPSubsetFP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "SharpPEqFP43": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPEqP43_SharpPEqFP43_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "PPEqP43": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "PEqNP40": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPEqP43_PEqNP40_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "incompatible with hAbs (hAbs_iff_not_sharpPSubsetFP40_110), hence hAbs is not implied"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "derivable",
+          "theorem": "FrontierThreshold110.imp_PPEqP43_hPP_110",
+          "file_line": "lean/FrontierThreshold110.lean"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "pinned p may fail ∀ C, SharpSAT C ≤ 2^p.eval(|encCNF C|); strictMajorityAtPolynomial108_succ_of_halfCertShape_110 supplies the comparator only at p+1 for a count bound at p (or at some ∃ p), not at an arbitrary fixed p,k"
+        }
+      },
+      "PEqNP40": {
+        "EQMemP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "FingerprintBridge108": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "SharpPSubsetFP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "SharpPEqFP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "PPEqP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "PEqNP40": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "P=NP compatible with hAbs in folklore/PSPACE oracle worlds; open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "open leg P=NP ⇒ PP=P (hPP): only the Toda direction #P=FP ⇒ P=NP is proved (FrontierTierC40.lean:180); blocked by folklore P^A=NP^A, PP^A≠P^A and PSPACE oracle"
+        }
+      },
+      "ValiantReceiptAbsence36": {
+        "EQMemP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "FingerprintBridge108": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "SharpPSubsetFP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "SharpPEqFP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "PPEqP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "PEqNP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "ValiantReceiptAbsence36 = ¬ SharpPSubsetFP40 (FrontierTierC40.lean:149) is a negative atom: no positive consequence alone; only compound hAbs ∧ PPEqP43 → False (hAbs_and_pPEqP43_explosion_110)"
+        }
+      },
+      "hPP (PEqNP40 → PPEqP43)": {
+        "EQMemP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "FingerprintBridge108": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "SharpPSubsetFP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "SharpPEqFP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "PPEqP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "PEqNP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "hPP110 = PEqNP40 → PPEqP43 is a conditional; without PEqNP40 it supplies no positive atom; only compound hPP110_imp_not_PEqNP40_and_hAbs_110"
+        }
+      },
+      "StrictMajorityAtPolynomial108 p k": {
+        "EQMemP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "PPSubsetPCeqP48": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "thresholdComparisonEQ49": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "FingerprintBridge108": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "HalfCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "ExactCertShape k": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "SharpPSubsetFP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "SharpPEqFP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "PPEqP43": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "PEqNP40": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "ValiantReceiptAbsence36": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "hPP (PEqNP40 → PPEqP43)": {
+          "status": "not_derivable_in_closure_Gamma110",
+          "theorem": null,
+          "blocker": "single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle"
+        },
+        "StrictMajorityAtPolynomial108 p k": {
+          "status": "derivable_reflexive",
+          "theorem": "Iff.rfl",
+          "file_line": "kernel"
+        }
+      }
+    },
+    "conditional_and_negative_facts": [
+      "FrontierThreshold110.eqMemP48_imp_pPEqP43_iff_pPSubsetPCeqP48_110 : EQMemP48 → (PPEqP43 ↔ PPSubsetPCeqP48)",
+      "FrontierThreshold110.fingerprintBridge108_sandwich_110 : FingerprintBridge108 → EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48)",
+      "FrontierThreshold110.hAbs_iff_not_sharpPSubsetFP40_110 : ValiantReceiptAbsence36 ↔ ¬ SharpPSubsetFP40",
+      "FrontierThreshold110.hAbs_imp_not_pPEqP43_110 : ValiantReceiptAbsence36 → ¬ PPEqP43",
+      "FrontierThreshold110.eqMemP48_imp_hAbs_imp_not_pPSubsetPCeqP48_110 : EQMemP48 → ValiantReceiptAbsence36 → ¬ PPSubsetPCeqP48",
+      "FrontierThreshold110.hPP110_imp_not_PEqNP40_and_hAbs_110 : hPP110 → ¬ (PEqNP40 ∧ ValiantReceiptAbsence36)",
+      "FrontierThreshold110.hAbs_and_pPEqP43_explosion_110 : ValiantReceiptAbsence36 → PPEqP43 → False"
+    ],
+    "ascii_diagram": "                        [PPEqP43] <==> [SharpPSubsetFP40] <==> [SharpPEqFP43]\n                        (Arora-Barak Lemma 17.7, TierC45.lean:122)\n                          |      |       |        |        |         |\n                exists k' |      |       |        |        |         | Toda\n                          v      v       v        v        v         v\n               [HalfCertShape k]  [ExactCertShape k]      [PEqNP40]  [hPP]\n                          \\       /\n                           \\     /  (via PPEqP43)\n                            v   v\n                    [OrderPredicate110]  (plain Prop: ∃ k D, D(C,q) ↔ q ≤ SharpSAT C)\n                            ^\n                            |  *** SINGLE UNPAID LINK ***\n                            |  EQMemP48 + OrderPredicate110 <-> PPEqP43\n                            |  EQMemP48 alone supplies only the tie predicate\n                            |\n  [EQMemP48] <---- [FingerprintBridge108] ----> (PPEqP43 <-> PPSubsetPCeqP48 | EQMemP48)\n       ^                    |\n       | tie only           | injective equality-only scalar, NO order\n       |                    v\n  [PPSubsetPCeqP48] <==> [thresholdComparisonEQ49]   *** SOLE UNPAID NAMED INGREDIENT ***\n                                  (TierC49.lean:232)\n\n  [ValiantReceiptAbsence36] = ¬[SharpPSubsetFP40]: negative atom, no positive edge;\n  [StrictMajorityAtPolynomial108 p k]: one pinned threshold only, strictly below\n  [OrderPredicate110]; no edge upward without the missing order at arbitrary q.\n  Isolated (no outgoing positive edges): EQMemP48, PPSubsetPCeqP48,\n  thresholdComparisonEQ49, FingerprintBridge108, PEqNP40, hPP110,\n  ValiantReceiptAbsence36, StrictMajorityAtPolynomial108 p k."
+  },
+  "equality_vs_order_gap": {
+    "order_predicate": {
+      "name": "FrontierThreshold110.OrderPredicate110",
+      "statement": "∃ k : ℕ, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C,q) = true ↔ q ≤ SharpSAT C",
+      "smuggled_named_atoms": []
+    },
+    "exact_minimal_relation": [
+      "FrontierThreshold110.orderPredicate110_iff_exists_halfCertShape : OrderPredicate110 ↔ ∃ k, HalfCertShape k",
+      "FrontierThreshold110.orderPredicate110_iff_pPEqP43 : OrderPredicate110 ↔ PPEqP43",
+      "FrontierThreshold110.eqMemP48_and_orderPredicate110_iff_pPEqP43 : EQMemP48 ∧ OrderPredicate110 ↔ PPEqP43",
+      "FrontierThreshold110.eqMemP48_and_orderPredicate110_imp_fingerprintBridge108 : EQMemP48 ∧ OrderPredicate110 → FingerprintBridge108",
+      "FrontierThreshold110.fingerprintBridge108_sandwich_110 : FingerprintBridge108 → EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48)",
+      "NOT derivable: FingerprintBridge108 → OrderPredicate110 (injective equality-only canonical fingerprint; Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle)"
+    ],
+    "failing_terms": [
+      "FrontierThreshold110.eqOnly_halving_failing_term : ∀ {lo j}, 2 ≤ j → ∃ s, lo + 2^(j-1) ≤ s ∧ s < lo + 2^j ∧ s ≠ lo + 2^(j-1)",
+      "FrontierThreshold110.eqOnly_halving_omega_counterexample : 0 + 2^(2-1) ≤ 3 ∧ 3 < 0 + 2^2 ∧ 3 ≠ 0 + 2^(2-1)",
+      "FrontierThreshold110.eqOnly_adversary_no_halving : any Boolean D determined by Q.length + 2 ≤ 2^(j-1) equality queries s = K cannot decide lo + 2^(j-1) ≤ s on [lo, lo + 2^j)"
+    ],
+    "tolerance_widening_A": false
+  },
+  "pinned_vs_unpinned_epsilon_net": {
+    "relation": {
+      "PPEqP43_to_exists_pinned": "FrontierThreshold110.exists_strictMajorityAtPolynomial108_of_pPEqP43_110 : PPEqP43 → ∃ p k, StrictMajorityAtPolynomial108 p k",
+      "HalfCertShape_to_pinned_succ": "FrontierThreshold110.strictMajorityAtPolynomial108_succ_of_halfCertShape_110 : (∀ C, SharpSAT C ≤ 2^p.eval) → HalfCertShape k' → ∃ k, StrictMajorityAtPolynomial108 (p+1) k",
+      "FingerprintBridge108_and_bridge_to_pinned": "FrontierThreshold110.fingerprintBridge108_and_pPSubsetPCeqP48_imp_exists_strictMajority_110",
+      "StrictMajorityAtPolynomial108_to_PPSubsetPCeqP48": "NOT derivable: single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle",
+      "StrictMajorityAtPolynomial108_to_FingerprintBridge108": "NOT derivable: single pinned threshold 2^p.eval(|encCNF C|): no free q and no order at other K; exact failing term eqOnly_adversary_no_halving; OrderPredicate110 (∀ C q, q ≤ SharpSAT C) is not supplied; relativized lift blocked by Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle",
+      "FingerprintBridge108_to_exists_StrictMajorityAtPolynomial108": "NOT derivable without PPSubsetPCeqP48: CanonicalFingerprint103 is an injective equality-only integer scalar with no monotonicity requirement; fingerprintBridge108_sandwich_110 gives only EQMemP48 ∧ (PPEqP43 ↔ PPSubsetPCeqP48); Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}); Beigel 1994 (Δ2P^A ⊄ PP^A); folklore (P^A=NP^A ∧ PP^A≠P^A); PSPACE oracle",
+      "exact_relation_verdict": "StrictMajorityAtPolynomial108 p k is strictly weaker than PPSubsetPCeqP48 / OrderPredicate110 / PPEqP43 (one pinned threshold at p only, no free q); strictly stronger than the unpinned StrictMajorityAtDeg108 k once p is pinned to a tight count bound"
+    },
+    "degenerate_witness": {
+      "unpinned_witness": "p := q + 1, D := fun _ => false (FrontierUnlimited108.lean:252, :290)",
+      "loose_bound_condition": "FrontierThreshold110.LooseSatBound110 p := ∀ C, 2 * SharpSAT C ≤ 2 ^ p.eval(|encCNF C|)",
+      "tight_bound_condition": "FrontierThreshold110.TightSatBound110 p := (∀ C, SharpSAT C ≤ 2^p.eval) ∧ ∃ C, 2^p.eval < 2 * SharpSAT C",
+      "theorem_loose_of_q_plus_one": "FrontierThreshold110.looseSatBound110_of_q_plus_one",
+      "theorem_const_false_iff_loose": "FrontierThreshold110.const_false_comparator_iff_looseSatBound110",
+      "theorem_tight_excludes_const_false": "FrontierThreshold110.pinned_tightSatBound110_excludes_const_false : TightSatBound110 p → ∀ D, (∀ C, D C = true ↔ 2^p.eval < 2 * SharpSAT C) → ∃ C, D C = true",
+      "theorem_zero_tolerance_positive": "FrontierThreshold110.pinned_zero_tolerance_estimator_positive",
+      "theorem_pinned_signExact_nonvacuous": "FrontierThreshold110.pinned_signExact_zero_tolerance_nonvacuous",
+      "honesty_caveat": "Pinning p alone (without tightness) does not exclude D := false: a loose pinned p with slack ≥ 2 still admits the constant-false comparator. The exact condition killing the degenerate witness is TightSatBound110 p (non-vacuity at the pinned p), with tolerance E = 0 fixed in advance [A]."
+    }
+  },
+  "corpus_cross_check": {
+    "verdict": "NONE EXISTS",
+    "searched_files": [
+      "papers/complement_in_lean_103.json",
+      "papers/substitute_hPP_106.json",
+      "papers/substitute_hAbs_105.json",
+      "papers/non_tip_rescreen_107.json",
+      "papers/kernel_sweep_104_verdicts.json",
+      "papers/mislabel_109_verdicts.json",
+      "770 kernel-tested statements (papers/face_census_103.md:44; papers/non_tip_rescreen_107.json; papers/mislabel_109_verdicts.json)",
+      "all lean/Frontier*.lean theorem signatures"
+    ],
+    "unconditional_suppliers_found": [],
+    "nearest_non_suppliers": [
+      {
+        "theorem": "FrontierRealImport100.lean:344 shannonSwitchingAlgebra98_imp_thresholdComparisonEQ49",
+        "direction": "ShannonSwitchingAlgebra98 k → thresholdComparisonEQ49 (field-native ⇒ named atom; antecedent uninhabited)",
+        "corpus_record": "papers/complement_in_lean_103.json:3 (MyBond92_VLSI_design_02, pair_verdict still_owes_unpriced_atom)"
+      },
+      {
+        "theorem": "FrontierTranslation95.lean:292 combinatoricsEnumerative95_imp_thresholdComparisonEQ49",
+        "direction": "CombinatoricsEnumerative95 k → thresholdComparisonEQ49 (field-native ⇒ named atom; antecedent uninhabited)"
+      },
+      {
+        "theorem": "FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49",
+        "direction": "equivalence between the two names of the SAME unpaid atom; supplies no inhabitant"
+      },
+      {
+        "theorem": "FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48",
+        "direction": "PP ⊆ NP^{EQOracle48}: only the published nondeterministic inclusion"
+      },
+      {
+        "theorem": "FrontierSubstituteHPP106.lean:133 HalfThresholdTieSubstitute106",
+        "direction": "manufactured substitute requiring S, D, tie simultaneously; UNPAID / NOT INHABITED / hAbs-refuted conditionally (substitute_hPP_106.json manufactured_substitutes S1)"
+      },
+      {
+        "theorem": "FrontierSubstituteHPP106.lean:176 CanonicalFingerprintTieSubstitute106",
+        "direction": "manufactured substitute adding deterministic comparison leg L; UNPAID / NOT INHABITED (S2)"
+      },
+      {
+        "theorem": "FrontierUnlimited108.lean:252 epsilonNetHalfSign101_unpaid_sign_exact_unconditional",
+        "direction": "inhabits only the unpinned degenerate shape p := q+1, D := false with zero #SAT content"
+      }
+    ],
+    "exact_obstruction": "No corpus statement supplies PPSubsetPCeqP48 / thresholdComparisonEQ49 / StrictMajorityAtPolynomial108 without smuggling it: every theorem with that conclusion either takes an uninhabited field-native antecedent (import direction), restates the same unpaid atom, or is an unproved manufactured substitute. The deterministic threshold comparison is not a published theorem; Green 1993 / Rothe 1999 Thm 4.12 (PP^A ⊄ P^{C_=P^A}) refutes its relativized lift. papers/complement_in_lean_103.json states verbatim in 21 bond records: 'The deterministic threshold step is NOT supplied'."
+  },
+  "four_world_shadow_profile_per_link": {
+    "sole_unpaid_link_EqMemP48_plus_OrderPredicate110_to_PPEqP43": {
+      "W1_Beigel1994": "Δ2P^A ⊄ PP^A: PP^A ≠ P^A; exact equality and order are not interchangeable; link falsified in relativized lift",
+      "W2_PSPACE_oracle": "P^A = NP^A = PSPACE^A ⊋ PP^A: P=NP holds but PP≠P; hPP falsified, link falsified",
+      "W3_folklore": "P^A = NP^A ∧ PP^A ≠ P^A: kills P=NP ⇒ PP=P and ExactEqualityFromCode56; link falsified",
+      "W4_Green1993_Rothe1999_Thm4_12": "PP^A ⊄ P^{C_=P^A}: exact C_=P equality oracle supplies tie only, no deterministic threshold; link falsified"
+    },
+    "conditional_link_EQMemP48_and_PPSubsetPCeqP48_to_FingerprintBridge108": {
+      "status": "kernel-receipted (FrontierUnlimited108.lean:146, FrontierThreshold110.lean b_EQMemP48_bridge_PP_110 + b_PP_FingerprintBridge108_110)",
+      "four_world_note": "conditional on two uninhabited named conditions; shadow worlds above falsify at least one of the two antecedents, so no unconditional crossing"
+    },
+    "open_leg_PEqNP40_to_hPP": {
+      "status": "not derivable in closure(Γ110)",
+      "four_world_note": "W2/W3 falsify P=NP ∧ PP≠P in relativized lift; W1/W4 block the equality/order bridge"
+    },
+    "pinned_strictMajority_to_PPSubsetPCeqP48": {
+      "status": "not derivable in closure(Γ110)",
+      "four_world_note": "single pinned threshold has no PP-hardness at arbitrary K; eqOnly_adversary_no_halving is the exact finite failing term"
+    }
+  },
+  "guard": {
+    "SUPPORT": 1,
+    "NOVELTY": 1,
+    "REACHABILITY_hAbs_hPP": 0,
+    "CROSSES": 0,
+    "unconditional_P_eq_NP_claim": false,
+    "unconditional_P_ne_NP_claim": false,
+    "edits_to_existing_files": 0,
+    "git_commands": 0,
+    "REMAINING_TASKS_md_touch": false
+  }
+}
