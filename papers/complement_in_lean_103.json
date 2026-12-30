@@ -1,0 +1,632 @@
+[
+  {
+    "bond_name": "MyBond92_Graph_theory_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b01.lean:261 KirchhoffLaplacianDet101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierRealImport100.lean:173 kirchhoffMatrixTreeEffect98_univ_iff_multiplicityFaithfulBasis98",
+    "what_it_supplies": "Supplies the equivalent interface form for the same field: the Kirchhoff determinant exact counter lifted to Set.univ is definitionally MultiplicityFaithfulBasis98 k, whose uncosted union is SharpPSubsetFP40 (FrontierRealImport100.lean:124 multiplicityFaithfulBasis98_iff_sharpPSubsetFP40); kirchhoffMatrixTreeEffect98_restricted_does_not_lift (:194) is the C4 domain-shift wall. [C] UNBUNDLE: reduction to SharpPSubsetFP40 and this equivalence are two moves, not a crossing.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "SharpPSubsetFP40 (equivalently exists k, MultiplicityFaithfulBasis98 k); F(k) unpaid reverse; under hAbs, FrontierKernelSweep101_b01.lean:265 KirchhoffLaplacianDet101_refuted_by_hAbs."
+  },
+  {
+    "bond_name": "MyBond92_Decision_science_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:280 VNMUtilityThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierRealImport100.lean:278 vnmUniformLottery98_iff_bond56",
+    "what_it_supplies": "Supplies the exact interface equivalence of the field-native uniform-lottery sign shape with NonRelativizingSignPreservingUpperBond56 hD (E1), plus the PPEqP43 half-cert form decisionScienceExpectedUtility95_iff_PPEqP43 (FrontierTranslation95.lean:130). [C] UNBUNDLE: the hPP reduction and the E1 sign-bond translation are distinct named obligations, not one solution.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "NonRelativizingSignPreservingUpperBond56 hD (E1, FrontierTierC46.lean:518); graphTheoryKirchhoff95_unpaid_bridge (FrontierTranslation95.lean:196) blocks bond56 -> PPEqP43; hPP uninhabited."
+  },
+  {
+    "bond_name": "MyBond92_Surveying_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b01.lean:294 GaussMarkovNormalEquations101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierRealImport100.lean:304 gaussMarkovNormalEquations98_iff_kirchhoff",
+    "what_it_supplies": "Supplies [C] UNBUNDLE of the compound surveying residue into TWO named errors: (i) exact rational solve = KirchhoffMatrixTreeEffect98 Set.univ k = MultiplicityFaithfulBasis98 k = SharpPSubsetFP40 (gaussMarkovNormalEquations98_refuted_by_hAbs :318); (ii) quadratic-loss tolerance = ApproxMultiplicativeOne98, unconditionally inhabited (gaussQuadraticLoss98_trivial :314).",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "SharpPSubsetFP40 on the exact-solve half; the tolerance half is inert and supplies no complement; hAbs not closed."
+  },
+  {
+    "bond_name": "MyBond92_VLSI_design_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b01.lean:310 ShannonTruthTable101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierRealImport100.lean:337 shannonSwitchingAlgebra98_iff_PPEqP43",
+    "what_it_supplies": "Supplies the field-matched hPP-facing interface form for switching algebra: exists k, ShannonSwitchingAlgebra98 k <-> PPEqP43 (via CombinatoricsEnumerative95, FrontierTranslation95.lean:284) and shannonSwitchingAlgebra98_imp_thresholdComparisonEQ49 (:344). [C] UNBUNDLE: b01 reduction to SharpPSubsetFP40 (exact 2^n truth-table count) and this threshold-form translation are two named errors on one field, never blended.",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "F(k) unpaid reverse toward SharpPSubsetFP40; separately PPEqP43 / thresholdComparisonEQ49 remain uninhabited; no face-merger."
+  },
+  {
+    "bond_name": "MyBond92_Decision_theory_02",
+    "reduction_target": "NonRelativizingSignPreservingUpperBond56 hD | lean/FrontierKernelSweep101_b01.lean:431 UniformLotteryHalfSign101_imp_bond56",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierRealImport100.lean:278 vnmUniformLottery98_iff_bond56",
+    "what_it_supplies": "Supplies the exact equivalence of the field-native uniform rational lottery shape with NonRelativizingSignPreservingUpperBond56 hD, using vnm_eu_sign_iff_strict_majority (:230) / vnm_eu_sign_iff_strict_majority101 (FrontierKernelSweep101_b01.lean:234): additive half-width < 1 at 2^p with zero slack.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "NonRelativizingSignPreservingUpperBond56 hD (E1) and its unpaid bridge to PPEqP43 (FrontierTranslation95.lean:196); hPP uninhabited."
+  },
+  {
+    "bond_name": "MyBond92_Econometrics_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:449 LinearAggregationComparator101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTranslation95.lean:284 combinatoricsEnumerative95_iff_PPEqP43",
+    "what_it_supplies": "Supplies the exact equivalent threshold-decider interface (exists k, CombinatoricsEnumerative95 k <-> PPEqP43), matching the D threshold decider in LinearAggregationComparator101; FrontierRealImport100.lean:288-295 records the Gauss-Markov evidence-pool alias under [C] without claiming a second atom.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43; hPP = PEqNP40 -> PPEqP45 not closed."
+  },
+  {
+    "bond_name": "MyBond92_Statistical_classification_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:503 SeparatingHyperplaneSign101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Animal_communications_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:533 SignalingCostDifferential101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg SignalingCostDifferential101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Bibliographic_databases_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:600 WeightedTermRanking101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg WeightedTermRanking101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Celestial_cartography_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b01.lean:665 AstrometricLeastSquares101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b01.lean:669 AstrometricLeastSquares101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b02.lean:84 countMap101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Construction_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b01.lean:772 DAGCriticalPathCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b01.lean:776 DAGCriticalPathCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b02.lean:84 countMap101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Control_systems_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:791 NyquistWindingThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Control_theory_02",
+    "reduction_target": "NonRelativizingSignPreservingUpperBond56 hD | lean/FrontierKernelSweep101_b01.lean:807 HurwitzSignVariation101_imp_bond56",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTranslation95.lean:189 graphTheoryKirchhoff95_iff_bond56",
+    "what_it_supplies": "Supplies the exact interface identification of the strict-majority sign shape with NonRelativizingSignPreservingUpperBond56 hD (FrontierTierC46.lean:518), and graphTheoryKirchhoff95_unpaid_bridge (:196) as the named wall against an unpriced bond56 -> PPEqP43 lift.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "NonRelativizingSignPreservingUpperBond56 hD (E1); E1 sign-bond price papers/watson_two_phase_principle_88.md:253; hPP uninhabited."
+  },
+  {
+    "bond_name": "MyBond92_Development_geography_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:880 HDINormalizedIndex101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg HDINormalizedIndex101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Formal_methods__Formal_verification_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:967 HoareFloydSpecChecker101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTranslation95.lean:332 formalMethodsSpecification95_iff_PPEqP43",
+    "what_it_supplies": "Supplies the definitionally matching interface equivalence: FormalMethodsSpecification95 k = HalfCertShape k (FrontierTranslation95.lean:327) and exists k, HalfCertShape k <-> PPEqP43 (FrontierTierC46.lean:399); hoareFloydLogic98_iff_shannon (FrontierRealImport100.lean:595) aliases the same threshold shape. [C] the non-authoring checker V is a Fig 10 convention-level guard, not a second kernel atom.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse (the degree-k D threshold decider plus TieCert); hPP = PEqNP40 -> PPEqP45 still uninhabited; CROSSES = 0."
+  },
+  {
+    "bond_name": "MyBond92_Geographic_information_systems_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b01.lean:979 MinCostGeometricPath101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg MinCostGeometricPath101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Logistics_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b02.lean:355 BranchAndCutRouting101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg BranchAndCutRouting101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Mathematical_system_theory_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b02.lean:417 TransitionMatrixRankTest101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Soil_geography_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b02.lean:606 SoilDecisionKey101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg SoilDecisionKey101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Space_logistics_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b02.lean:622 MinCostCommodityFlow101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg MinCostCommodityFlow101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Telecommunications_engineering_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b02.lean:651 StoreForwardRouting101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg StoreForwardRouting101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Time_geography_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b02.lean:667 SpaceTimePrismPathCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b02.lean:671 SpaceTimePrismPathCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b02.lean:84 countMap101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Wireless_computing_Mobile_computing_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b02.lean:755 ShannonCapacityThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Clinical_pathology_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b02.lean:859 WestgardControlRule101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg WestgardControlRule101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Communication_physics_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b02.lean:875 HuffmanPrefixCost101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg HuffmanPrefixCost101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Database_management_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b03.lean:101 TwoPhaseLockSerialRank101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg TwoPhaseLockSerialRank101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Earthquake_engineering_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b03.lean:146 FrictionPendulumThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Mathematical_game_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b03.lean:361 RetrogradeGameValueSign101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Mathematical_puzzle_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b03.lean:376 AlgorithmXExactCoverCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierRealImport100.lean:577 algorithmXDLX98_iff_multiplicityFaithfulBasis98",
+    "what_it_supplies": "Supplies the second field-native exact-cover (DLX) encoding of the SAME named atom MultiplicityFaithfulBasis98 k, whose uncosted union is SharpPSubsetFP40 (FrontierRealImport100.lean:124); two distinct field mechanisms, one named obligation, no new atom.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "SharpPSubsetFP40; under hAbs both AlgorithmXExactCoverCount101 (FrontierKernelSweep101_b03.lean:382) and MultiplicityFaithfulBasis98 k (:130) are refuted."
+  },
+  {
+    "bond_name": "MyBond92_Program_semantics_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b03.lean:434 DenotationalLeastFixedPointRank101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg DenotationalLeastFixedPointRank101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Supply_chain_management_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b03.lean:490 EchelonBaseStockFractile101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Arachnology_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b03.lean:611 FitchParsimonyChangeCount101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg FitchParsimonyChangeCount101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Bibliometrics_02",
+    "reduction_target": "PPEqP43 | lean/FrontierKernelSweep101_b04.lean:280 HIndexRankFixedPoint101_imp_PPEqP43",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTranslation95.lean:284 combinatoricsEnumerative95_iff_PPEqP43",
+    "what_it_supplies": "Supplies the equivalent threshold-decider interface for the HIndexCitationDecider101 construction (FrontierKernelSweep101_b04.lean:283): exists k, CombinatoricsEnumerative95 k <-> PPEqP43, equivalently exists k, HalfCertShape k (FrontierTierC46.lean:399).",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43; hPP = PEqNP40 -> PPEqP45 not closed."
+  },
+  {
+    "bond_name": "MyBond92_Coding_theory_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b04.lean:498 HammingBallVolumeCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierTranslation95.lean:234 codingTheoryHammingBound95_iff_sharpPSubsetFP40",
+    "what_it_supplies": "Supplies the exact interface equivalence of multiplicity-faithful coding bases with SharpPSubsetFP40, plus the restricted-domain wall hammingSpherePacking98_iff_kirchhoff (FrontierRealImport100.lean:586) and kirchhoffMatrixTreeEffect98_restricted_does_not_lift (:194): restriction to fixed code parameters is unconditionally inhabited and cannot lift under hAbs.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "SharpPSubsetFP40; F(k) unpaid reverse; under hAbs, FrontierKernelSweep101_b04.lean:504 HammingBallVolumeCount101_refuted_by_hAbs."
+  },
+  {
+    "bond_name": "MyBond92_Library_classification_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b05.lean:613 CallNumberShelvingRank101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg CallNumberShelvingRank101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Mathematical_logic_01",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b05.lean:776 HenkinTermModelCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b05.lean:782 HenkinTermModelCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b02.lean:84 countMap101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Network_science_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:100 DriverNodeMatching101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg DriverNodeMatching101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Quantum_physics_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:172 CHSHBellBound101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg CHSHBellBound101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Actuarial_science_01",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b06.lean:228 CommutationFunctionExactCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b06.lean:232 CommutationFunctionExactCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b06.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Algebraic_geometry_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:249 IdealMembershipCriterion101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Automata_theory__Formal_languages_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:298 MyhillNerodeAcceptance101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Finite_geometry_01",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b06.lean:371 ProjectivePlanePointCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b06.lean:375 ProjectivePlanePointCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b06.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Fourier_analysis_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:392 FourierVarianceThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Galois_geometry_01",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b06.lean:410 GaussianBinomialSubspaceCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b06.lean:414 GaussianBinomialSubspaceCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b06.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Information_theory_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:431 KraftHuffmanBound101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Mathematical_statistics_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:463 CramerRaoVarianceBound101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTranslation95.lean:314 mathematicalStatisticsFibrePartition95_imp_PPEqP43",
+    "what_it_supplies": "Supplies the equality-fibre complement: MathematicalStatisticsFibrePartition95 k = ExactEqualityDecider k (:305), uncosted union = EQMemP48 (:309), and with the unproved deterministic bridge PPSubsetPCeqP48 it yields PPEqP43 (FrontierTierC48.lean:229).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48, which by FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 is exactly thresholdComparisonEQ49 (non-relativizing, refusal_partial_bridge_49); also F(k) unpaid reverse."
+  },
+  {
+    "bond_name": "MyBond92_Matrix_mechanics_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:481 EhrenfestCommutatorOrder101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg EhrenfestCommutatorOrder101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Statistical_mechanics_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:580 SelfDualPercolationThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Algebraic__symbolic__computation_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:620 BuchbergerMembershipDecider101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Commutative_algebra_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b06.lean:684 HilbertBasisOrder101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg HilbertBasisOrder101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Hamiltonian_mechanics_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b06.lean:748 LiouvillePhaseVolumeCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b06.lean:752 LiouvillePhaseVolumeCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b06.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Hydrogenation_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b07.lean:97 GibbsEquilibriumThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Laser_physics_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b07.lean:124 DirichletModeCombCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b07.lean:128 DirichletModeCombCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b07.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Mathematical_chemistry_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b07.lean:145 DeficiencyZeroThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Acoustical_engineering_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b07.lean:281 DFTCircularConvolutionCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b07.lean:285 DFTCircularConvolutionCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b07.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Analytical_chemistry_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b07.lean:302 NyquistNoiseThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Bioinformatics_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b07.lean:338 BellmanAlignmentOrder101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg BellmanAlignmentOrder101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Block_design_and_Analysis_of_variance_01",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b07.lean:356 DesignDoubleCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b07.lean:360 DesignDoubleCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b07.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Computational_geometry_01",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b07.lean:392 EulerTriangulationCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b07.lean:396 EulerTriangulationCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b07.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Data_structures_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b07.lean:410 UnionFindAmortizedOrder101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg UnionFindAmortizedOrder101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Electrochemistry_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b07.lean:431 NernstPotentialThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Lagrangian_mechanics_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b07.lean:480 NoetherDiscreteChargeThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Relational_databases_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b07.lean:565 ArmstrongFDInference101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Stochastic_processes_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b07.lean:592 ChapmanKolmogorovCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b07.lean:596 ChapmanKolmogorovCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b07.lean:66 countOracle101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Chemical_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b08.lean:530 TitrationEquivalenceThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Chess_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b08.lean:552 AlphaBetaMinimaxDeterminacy101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b08.lean:558 AlphaBetaMinimaxDeterminacy101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b02.lean:84 countMap101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Functional_programming_01",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b09.lean:410 BetaNormalFormUniqueness101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b09.lean:416 BetaNormalFormUniqueness101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b02.lean:84 countMap101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  },
+  {
+    "bond_name": "MyBond92_Heat_transfer_02",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b09.lean:447 LumpedBiotCoolingThreshold101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC46.lean:399 halfCertShape_iff_PPEqP43",
+    "what_it_supplies": "Equivalent interface form: the reduction's degree-k threshold decider D plus lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider constructs HalfCertShape k (FrontierTierC46.lean:340), whose uncosted union is exactly PPEqP43. The missing reverse (proving F(k) from closure(Gamma49)) still owes the granularity-1 sign bond NonRelativizingSignPreservingUpperBond56 (FrontierTierC46.lean:518, E1) priced at papers/watson_two_phase_principle_88.md:253 and :295; lean/FrontierTierC49.lean:225 thresholdComparisonEQ49 is the distinct deterministic EQ-oracle wall.",
+    "pair_verdict": "reduces_to_named_obligation",
+    "remaining_obligation": "F(k) unpaid reverse toward PPEqP43 / HalfCertShape k; hPP : PEqNP40 -> PPEqP45 remains uninhabited (CROSSES = 0)."
+  },
+  {
+    "bond_name": "MyBond92_Programming_language_semantics_01",
+    "reduction_target": "PEqNP_imp_PPEqP45 (hPP) | lean/FrontierKernelSweep101_b09.lean:745 DenotationalLFPOrder101_imp_hPP",
+    "face": "hPP",
+    "complementary_piece": "lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43",
+    "what_it_supplies": "Pairs with the reduction's second leg DenotationalLFPOrder101_imp_EQMemP48 (monotone order comparator => EQMemP48, exact equality only) via lean/FrontierTierC48.lean:229 exactEqualityDecider_imp_PPEqP43 and lean/FrontierTierC48.lean:138 EQMemP48_iff_EQLanguage_mem_P. The deterministic threshold step is NOT supplied: lean/FrontierTierC49.lean:232 PPSubsetPCeqP48_iff_thresholdComparisonEQ49 identifies it as thresholdComparisonEQ49, and lean/FrontierTierC49.lean:208 pp_subset_NPWithOracle_EQOracle48 is only the nondeterministic published inclusion (Green 1993 / Rothe 1999 wall).",
+    "pair_verdict": "still_owes_unpriced_atom",
+    "remaining_obligation": "PPSubsetPCeqP48 == thresholdComparisonEQ49 (FrontierTierC49.lean:225), plus F(k) unpaid reverse; equality-only EQMemP48 never closes hPP ([C])."
+  },
+  {
+    "bond_name": "MyBond92_Systematics_02",
+    "reduction_target": "SharpPSubsetFP40 | lean/FrontierKernelSweep101_b10.lean:289 FitchParsimonyStepCount101_imp_sharpPSubsetFP40",
+    "face": "hAbs",
+    "complementary_piece": "lean/FrontierKernelSweep101_b10.lean:295 FitchParsimonyStepCount101_refuted_by_hAbs",
+    "what_it_supplies": "Named wall (conditional hAbs refutation): pairs with the reduction lean/FrontierKernelSweep101_b02.lean:84 countMap101_imp_sharpPSubsetFP40 to show the field-native exact count map cannot be paid under hAbs : ValiantReceiptAbsence36; lean/FrontierTierC46.lean:232 exactCertShape_iff_sharpPSubsetFP40 is the equivalent interface form and lean/FrontierTranslation95.lean:112 exactCertShape95_refuted_by_hAbs is the banked general wall. No complement inside closure(Gamma49) supplies an unconditional proof of not-SharpPSubsetFP40 or not-F(k).",
+    "pair_verdict": "named_wall_no_complement_in_closure",
+    "remaining_obligation": "hAbs : ValiantReceiptAbsence36 (equivalently an unconditional proof of ¬SharpPSubsetFP40 or ¬F(k)); F(k) unpaid reverse; 0 crossings."
+  }
+]
