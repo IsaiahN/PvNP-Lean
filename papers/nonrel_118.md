@@ -245,12 +245,14 @@ Artifacts:
 - **No sum of currencies** (Fig 12 :125-126; room 66 `RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66`).
 - **Theorem 58.2 `N = 2^n` full-read floor**: `unboundedSharpSAT101 w : ∃ C, w < SharpSAT C`; paired with each mechanism in `arithmetization_full_read_floor118`, `diagonal_search_full_read_floor118`, `countingFiberTransfer_full_read_floor118`.
 
-## 6. Four-world shadow profile (`papers/face_census_103.json` /shadow_worlds, verbatim)
+## 6. Four-world shadow profile (CORRECTED — `papers/face_census_103.md:66-71`)
 
-- **W1 Beigel1994**: `"hAbs TRUE and hPP TRUE simultaneously (compatibility; no world falsifies both, room 87 finding)"` — `OrderPredicate110` (≡ `PPEqP43`) TRUE here; Mechanism 1/2's substrate specificity is compatible with W1, and its sign-sum identity holds.
-- **W2 PSPACE_oracle**: `"hAbs FALSE (#P^A subseteq FP^A), hPP survives"` — exact count computable relative to the oracle, but no substrate-specific canonical bijection is guaranteed; `OrderPredicate110` survives.
-- **W3 folklore_oracle**: `"hAbs survives, hPP FALSE (P^A=NP^A, PP^A != P^A)"` — `OrderPredicate110` FALSE here; a relativizing arithmetization cannot separate this world (Mechanism 1's substrate specificity is exactly what a relativizing method lacks).
-- **W4 Green_Rothe**: `"hAbs survives, hPP via PP subseteq P^{C_=P} FALSE (PP^A not subset P^{C_=P^A})"` — the equality-oracle / counting-fiber transfer route (Mechanism 3) fails relativistically, matching our cone's exact failing term `countingFiberTransfer_full_read_floor118`.
+**Correction (2026-12-30):** this section originally quoted the withdrawn `shadow_worlds` field of `papers/face_census_103.json`; the corrected oracle table is `papers/face_census_103.md:66-71` (commit `e8462f57`). No kernel receipt in §2-§5 changes.
+
+- **W1 Beigel 1994 all-purpose oracle** (`P^{NP^A} ⊄ PP^A` ⇒ `P^A ≠ NP^A`, `PP^A ≠ P^A`): `hAbs` TRUE, `hPP` TRUE **vacuously** (antecedent `P^A = NP^A` false); `OrderPredicate110` fails here (since `PP^A ≠ P^A` ⇒ `#P^A ⊄ FP^A`), so Mechanism 1/2's substrate specificity cannot be replaced by a relativizing sign-sum.
+- **W2 PSPACE-complete oracle** (`P^A = NP^A = PSPACE^A`, `#P^A ⊆ FP^A`): `hAbs` FALSE, `hPP` TRUE non-vacuously; exact count computable relative to the oracle, but no substrate-specific canonical bijection is guaranteed.
+- **W3 folklore oracle** (`P^A = NP^A`, `PP^A ≠ P^A`): `hAbs` TRUE, `hPP` FALSE non-vacuously; `OrderPredicate110` FALSE here, so a relativizing arithmetization cannot separate this world (Mechanism 1's substrate specificity is exactly what a relativizing method lacks).
+- **W4 Green 1993 / Rothe 1999 Thm 4.12** (`PP^A ⊄ P^{C_=P^A}` ⇒ `PP^A ≠ P^A`): `hAbs` TRUE; kills the *bridge* `PPSubsetPCeqP48` / equality-oracle transfer (Mechanism 3), while `hPP` depends on `P^A =? NP^A`; matching our cone's exact failing term `countingFiberTransfer_full_read_floor118`.
 
 **No world is claimed to hold inside `closure(Γ118)` / `closure(Γ118B)`** ([D]). All four worlds share the finding that no kernel-receipted degree-`k` deterministic sign/order evaluator on `Set.univ` was produced in this room.
 
