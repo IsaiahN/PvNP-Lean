@@ -1,0 +1,238 @@
+{
+  "room": "composition_113",
+  "mode": "grounded",
+  "user_direction_verbatim": "The one genuinely untried move is a new cross-field composition outside the 14 already-audited ones — try it. Target: OrderPredicate110 from network↔circuit core components.",
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "target": {
+    "file": "lean/FrontierThreshold110.lean:70-73",
+    "definition": "OrderPredicate110 := ∃ k : ℕ, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C, q) = true ↔ q ≤ SharpSAT C",
+    "minimal_step": "EQMemP48 ∧ OrderPredicate110 ↔ (PPEqP43 → FingerprintBridge108) (receipted in threshold_110, eqMemP48_and_orderPredicate110_iff_pPEqP43)",
+    "anti_alias": "no def Foo := OrderPredicate110, PPSubsetPCeqP48, HalfCertShape k, PPEqP43, thresholdComparisonEQ49, ExactEqualityFromCode56"
+  },
+  "closure_formal_condition_D": {
+    "definition": "ClosureGamma113 := FrontierThreshold110.ClosureGamma110 := FrontierUnlimited108.ClosureGamma108 := FrontierTierC49.ClosureGamma49",
+    "witness": "closureGamma113 (b01) / closureGamma113b02 (b02), no added constant",
+    "unclosed_universe": "outside closure(Gamma113) the universe is unclosed, a compound of infinity; no statement about it is asserted"
+  },
+  "field_pool": {
+    "source": "papers/constraint_sorted_field_priority_94.json /fields[*].network_circuit_transfer = true",
+    "size": 90,
+    "signatures": "C14/C31/C40/C46",
+    "real_mechanism_index": "papers/real_solution_import_index_98.json /candidates[*], papers/solved_problems_matching_shapes_96.json, papers/realcheck_97_wave{1..5}.json",
+    "bond_library": "papers/generative_bond_library_93.json (2606 rows; 55 network/circuit/coding/graph/computer/cryptography TIP kernel-tested in papers/kernel_sweep_101_*.json, papers/kernel_sweep_104_verdicts.json, papers/mislabel_109_verdicts.json)"
+  },
+  "excluded_already_audited": {
+    "derivation_combination_attempts": "papers/bridge_import_111.json /derivation_combination_attempts[0..13] (D01-D14)",
+    "complement_pairs": "papers/complement_in_lean_103.json (70 pairs)",
+    "manufactured_substitutes": "papers/substitute_hPP_106.json (3 substitutes), papers/substitute_hAbs_105.json (ExactCalibratedWitness103)"
+  },
+  "compositions": [
+    {
+      "id": "C1",
+      "name": "IncidenceAdjacencyMinCut113",
+      "fields": ["Graph theory", "Network science", "Computer communications (networks)"],
+      "field_pool_ranks": [5, 25, 73],
+      "operand_mechanisms": [
+        {
+          "field": "Graph theory",
+          "source": "papers/real_solution_import_index_98.json /candidates[bond_name=MyBond92_Graph_theory_02] (Kirchhoff's circuit laws)",
+          "native_mechanism": "clause/variable literal-incidence adjacency: C.distinctVars, (C.getD j []).any (fun l => l.1 = C.distinctVars.getD i 0)",
+          "blocking_term_verbatim": "C4 UniformCircuitDomain + C14 CodeLevelNonBlackBox + C2 q1/q2 bar (the determinant computes tau(G) for Kirchhoff incidence graphs only; Theorem 58.2 exponential fiber expansion blocks sign at 2^(n-1)); C7/C9 S1-S2."
+        },
+        {
+          "field": "Network science",
+          "source": "papers/real_solution_import_index_98.json /candidates[bond_name=MyBond92_Network_science_02] (Network controllability)",
+          "native_mechanism": "directed capacitated source-sink assignment network: unit s->var capacities, (m+1) var->clause incidence capacities, unit clause->t demands (assignNet113)",
+          "blocking_term_verbatim": "C1 SignExact (structural linear dynamics, not additive <1 at 2^(n-1)), C14 CodeLevelNonBlackBox, C4 UniformCircuitDomain (linear time-invariant network with unknown link weights), C2 q1/q2 (nonlinear/energy costs ignored), C7/C9."
+        },
+        {
+          "field": "Computer communications (networks)",
+          "source": "papers/real_solution_import_index_98.json /candidates[bond_name=MyBond92_Computer_communications_networks_02] (Congestion control)",
+          "native_mechanism": "source-sink min-cut capacity bottleneck of the routing topology (validCuts113, cutCap113, minCut113)",
+          "blocking_term_verbatim": "C1 SignExact (continuous convex optimum, no additive <1 at 2^(n-1)), C14 CodeLevelNonBlackBox, C3 MultiplicityFaithful, C2 q1/q2 (continuous dynamics)."
+        }
+      ],
+      "exact_typed_bond": "ADJACENCY-INDUCED CAPACITY-CUT BOND: [literal-incidence adjacency (Graph theory)] ≡ [unit/large capacity matrix on a directed s-t network (Network science)] -> [min-cut capacity scalar of the routing topology (Computer communications)]; room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66: [capacity]/[flow] in units of variables+clauses does not exchange for [count] over 2^n assignments at granularity 1, fixed degree k, Set.univ.",
+      "fig6_30_effect_cast": "effects travel, causes do not: adjacency -> capacity -> min-cut -> circuit query topology (C14/C31/C40/C46); local causes (link weights, congestion prices, physical flow) do NOT travel to q <= SharpSAT C",
+      "forbidden_currency_audit": {
+        "richer_oracle_or_free_counts": "PASS: no oracle, no free counts; minCut113 is a plain deterministic Nat on assignNet113 C",
+        "super_polynomial_size": "PASS: nodeCount = 2 + C.numVars + C.length, linear in |C|; min-cut ≤ min(|vars|,|clauses|)",
+        "approximation_or_randomness": "PASS: exact integer min-cut over Finset cuts, no tolerance, no randomness ([A] zero tolerance fixed in advance)",
+        "different_model": "PASS: same CNF ℕ / SharpSAT / ComputableInPolyDeg substrate; failure is internal to the composed capacity currency"
+      },
+      "lean_definitions": ["CapNet113", "src113", "snk113", "validCuts113", "cutCap113", "minCut113", "assignNet113", "sinkSideCut113", "minCut113_le_cutCap113", "srcCutCap113", "sinkSideCutCap113", "assignNet_minCut_le"],
+      "theorem_names": ["assignNet_minCut_le", "assignNet_minCut_failing_term"],
+      "verdict": "EXACT FAILING TERM — CAPACITY SATURATION",
+      "failing_term": {
+        "statement": "∀ D : CNF ℕ × ℕ → Bool, (∀ C q, D (C,q)=true ↔ q ≤ minCut113 (assignNet113 C)) → ∀ n ≥ 1, D (tautFamily113 n, n+1) = false ∧ n+1 ≤ SharpSAT (tautFamily113 n)",
+        "kernel_receipt": "FrontierComposition113_b02.lean, EXIT=0 attempt 3/3, axioms [propext, Classical.choice, Quot.sound]",
+        "mechanism": "minCut113(assignNet113 C) ≤ min(C.numVars, C.length) while SharpSAT(tautFamily113 n) = 2^n and n+1 ≤ 2^n for n ≥ 1; capacity currency saturates at poly(|C|) and cannot carry the #SAT count fiber (C14/C40/C46, Theorem 58.2 N=2^n)"
+      },
+      "hypothetical_face": "hAbs-leaning (exact integer scalar from a code(D)-built network would give count recovery / SharpPSubsetFP40), but refuted for this min-cut composition"
+    },
+    {
+      "id": "C2",
+      "name": "RelayPolarityKirchhoffTau113",
+      "fields": ["VLSI design", "Graph theory", "Cryptography"],
+      "field_pool_ranks": [109, 5, 57],
+      "operand_mechanisms": [
+        {
+          "field": "VLSI design",
+          "source": "papers/real_solution_import_index_98.json /candidates[bond_name=MyBond92_VLSI_design_02] (Logic gate)",
+          "native_mechanism": "series-parallel relay switching network realizing a CNF: clauses in series, literal contacts (var, normallyOpen) in parallel (RelayContact113, relayNetOfCNF113)",
+          "blocking_term_verbatim": "C2 q1/q2 action bar (2^n canonical truth-table expansion violates q1(d)=8d+32 / q2(d)=2d+8), C14 CodeLevelNonBlackBox, C7/C9 S1/S2 and C8 TP; C46 adaptive tie queries."
+        },
+        {
+          "field": "Graph theory",
+          "source": "papers/real_solution_import_index_98.json /candidates[bond_name=MyBond92_Graph_theory_02] (Kirchhoff's circuit laws)",
+          "native_mechanism": "Kirchhoff spanning-tree multiplicity of a series-parallel network: parallel bank of b contacts has b spanning trees, series composition multiplies (spTau113)",
+          "blocking_term_verbatim": "C4 UniformCircuitDomain + C14 CodeLevelNonBlackBox + C2 q1/q2 bar (the determinant computes tau(G) for Kirchhoff incidence graphs only; Theorem 58.2 exponential fiber expansion blocks sign at 2^(n-1)); C7/C9 S1-S2."
+        },
+        {
+          "field": "Cryptography",
+          "source": "papers/constraint_sorted_field_priority_94.json rank 57, core [14,47,48], AF-18 SIGNAL-ENCODING",
+          "native_mechanism": "literal polarity encoded as contact type normallyOpen ∈ Bool (signal-encoding operand erased by the undirected spanning-tree count)"
+        }
+      ],
+      "exact_typed_bond": "CONTACT-TOPOLOGY / SPANNING-TREE MULTIPLICITY BOND: [literal polarity -> normally-open/closed relay contact (VLSI + Cryptography)] ≡ [series-parallel undirected graph (VLSI)] -> [Kirchhoff spanning-tree multiplicity spTau113 (Graph theory)]; room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66: [spanning-tree count on underlying undirected graph] is insensitive to [contact polarity], hence cannot price [count of satisfying assignments] at granularity 1.",
+      "fig6_30_effect_cast": "effects travel, causes do not: contact adjacency -> series-parallel topology -> spanning-tree multiplicity -> circuit query topology (C3/C14/C31/C46); contact polarity is a local cause that does NOT travel through the undirected Laplacian cofactor",
+      "forbidden_currency_audit": {
+        "richer_oracle_or_free_counts": "PASS: spTau113 is an exact product of clause lengths, no oracle or free counts",
+        "super_polynomial_size": "PASS: relayNetOfCNF113 C has size linear in |C|",
+        "approximation_or_randomness": "PASS: exact integer spanning-tree multiplicity, zero tolerance ([A])",
+        "different_model": "PASS: same CNF ℕ / SharpSAT substrate; collision is between two CNFs in Set.univ"
+      },
+      "lean_definitions": ["RelayContact113", "RelayBank113", "RelayNet113", "relayNetOfCNF113", "spTau113", "spTau113_relayNetOfCNF", "spTau113_polarity_invariant"],
+      "theorem_names": ["spTau113_polarity_invariant", "spTau113_taut_eq_force", "relaySpanning_failing_term", "relaySpanning_failing_term_orderRefutation"],
+      "verdict": "EXACT FAILING TERM — POLARITY ERASURE (C3 / C14)",
+      "failing_term": {
+        "statement": "∀ D : RelayNet113 × ℕ → Bool, (∀ N q, D (N,q)=true ↔ q ≤ spTau113 N) → ∀ n ≥ 2, D (relayNetOfCNF113 (forceFamily113 n), 2) = true ∧ ¬ (2 ≤ SharpSAT (forceFamily113 n)) ∧ D (relayNetOfCNF113 (forceFamily113 n), 2) = D (relayNetOfCNF113 (tautFamily113 n), 2)",
+        "kernel_receipt": "FrontierComposition113_b02.lean, EXIT=0 attempt 3/3, axioms [propext, Classical.choice, Quot.sound] (also trio-only in b01 attempt 3)",
+        "mechanism": "tautFamily113 n and forceFamily113 n have identical clause-length lists (all 2) hence identical spTau113 = 2^n, but SharpSAT = 2^n vs 1; at q=2 the composed relay/Kirchhoff scalar answers TRUE on forceFamily113 n (false order bit) and identically on both (C3 MultiplicityFaithful, C14 CodeLevelNonBlackBox)"
+      },
+      "hypothetical_face": "hAbs-leaning (exact spanning-tree count is an integer polynomial-time field scalar), refuted by polarity erasure"
+    },
+    {
+      "id": "C3",
+      "name": "GeometricRouteCriticalPath113",
+      "fields": ["Geographic information systems", "Time geography", "Telecommunications engineering"],
+      "field_pool_ranks": [275, 355, 80],
+      "operand_mechanisms": [
+        {
+          "field": "Geographic information systems",
+          "source": "papers/real_solution_import_index_98.json /candidates[bond_name=MyBond92_Geographic_information_systems_02] (Geometric networks)",
+          "native_mechanism": "geometric-network routing decisions over an assignment DAG; complete forwarding-choice vectors are the elements of routeTable113 C",
+          "blocking_term_verbatim": "C1 SignExact (OR/optimization currency collapses multiplicity, C3/C13), C14 CodeLevelNonBlackBox, C2 q1/q2 bar, C7/C9 S1/S2."
+        },
+        {
+          "field": "Time geography",
+          "source": "papers/real_solution_import_index_98.json /candidates[bond_name=MyBond92_Time_geography_02] (Critical path analysis)",
+          "native_mechanism": "clause precedence chain clausePrecedence113 C and its longest-chain scalar critPath113 C = C.length",
+          "blocking_term_verbatim": "C1 SignExact (OR/existence schedule currency, C3/C13), C14 CodeLevelNonBlackBox (no SharpSAT-preserving path encoding), C2 q1/q2, C7/C9."
+        },
+        {
+          "field": "Telecommunications engineering",
+          "source": "papers/real_solution_import_index_98.json /candidates[bond_name=MyBond92_Telecommunications_engineering_02] (Computer networks and the Internet)",
+          "native_mechanism": "hot-potato store-and-forward route table: Finset of complete routing-decision assignments whose path reaches the sink (routeTable113 C), card = SharpSAT C",
+          "blocking_term_verbatim": "C1 SignExact (routing/existence currency collapses count multiplicity, C3/C13), C14 CodeLevelNonBlackBox, C2 q1/q2, C7/C9."
+        }
+      ],
+      "exact_typed_bond": "ROUTE-ENUMERATION / CRITICAL-PATH BOND: [geometric-network adjacency (GIS)] ≡ [clause precedence chain and critical-path length (Time geography)] -> [store-and-forward route table and its cardinality (Telecommunications)]; room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66: [longest-chain length] is an OR/existence scalar, [route-table cardinality] is exact multiplicity, and reading q ≤ card needs an exact majority/threshold comparator at granularity 1 (C46 ties unsplit).",
+      "fig6_30_effect_cast": "effects travel, causes do not: network adjacency -> precedence/critical path -> route enumeration -> circuit query topology (C14/C31/C40/C46); local causes (packet schedules, terrain weights, link failures) do NOT travel",
+      "forbidden_currency_audit": {
+        "richer_oracle_or_free_counts": "PASS: routeTable113 C is a deterministic Finset; card_routeTable113 is rfl to SharpSAT C; no majority oracle is assumed",
+        "super_polynomial_size": "FAIL-BOOKED AS EXACT FAILING TERM: routeTable_exponential_size_failing_term proves ∀ k ∃ n, (n+1)^(k+1) < (routeTable113 (tautFamily113 n)).card = 2^n; explicit Ω(2^n) routes/edges needed at fixed degree k",
+        "approximation_or_randomness": "PASS: exact Finset cardinality, zero additive tolerance ([A])",
+        "different_model": "PASS: same CNF ℕ / SharpSAT substrate, Set.univ, granularity 1"
+      },
+      "lean_definitions": ["clausePrecedence113", "critPath113", "routeTable113", "card_routeTable113", "poly_lt_two_pow_113"],
+      "theorem_names": ["critPath113_taut_eq_force", "critPath113_failing_term", "four_d_sq_add_one_lt_two_pow", "poly_lt_two_pow_113", "routeTable_exponential_size_failing_term"],
+      "verdict": "TWO EXACT FAILING TERMS — CRITICAL-PATH COLLAPSE AND Ω(2^n) ROUTE SIZE",
+      "failing_terms": [
+        {
+          "statement": "∀ D : CNF ℕ × ℕ → Bool, (∀ C q, D (C,q)=true ↔ q ≤ critPath113 C) → ∀ n ≥ 2, D (forceFamily113 n, 2) = true ∧ ¬ (2 ≤ SharpSAT (forceFamily113 n))",
+          "kernel_receipt": "FrontierComposition113_b02.lean, EXIT=0 attempt 3/3, axioms [propext, Classical.choice, Quot.sound]",
+          "mechanism": "critPath113 = C.length = n on both witness families; D says TRUE at q=2 while SharpSAT(forceFamily113 n)=1 (C1/C3/C14 OR-currency collapse)"
+        },
+        {
+          "statement": "∀ k : ℕ, ∃ n : ℕ, (n+1)^(k+1) < (routeTable113 (tautFamily113 n)).card",
+          "kernel_receipt": "FrontierComposition113_b02.lean, EXIT=0 attempt 3/3, axioms [propext, Classical.choice, Quot.sound]",
+          "mechanism": "card_routeTable113 = SharpSAT = 2^n; poly_lt_two_pow_113 via 4d²+1 < 2^(4d-1) gives strict super-polynomial route count at every fixed degree k (Theorem 58.2 N=2^n actions)"
+        }
+      ],
+      "hypothetical_face": "hPP-leaning (an exact additive-0 order comparator on route-table cardinality would land OrderPredicate110 / PPEqP43), refuted by critical-path collapse and Ω(2^n) route size"
+    }
+  ],
+  "shared_field_witnesses": {
+    "defs": ["tautClause113", "forceClause113", "tautFamily113", "forceFamily113"],
+    "theorems": ["sharpSAT_tautFamily113", "sharpSAT_forceFamily113", "succ_le_two_pow_113"],
+    "content": "∀ n, SharpSAT (tautFamily113 n) = 2^n and SharpSAT (forceFamily113 n) = 1, with identical clause lengths (all 2) and identical variable sets (range n)"
+  },
+  "cross_comparison": {
+    "hAbs_leaning": {
+      "compositions": ["C1", "C2"],
+      "shared_mechanism": "exact polynomial-time integer scalar on a finite incidence/switching graph built from CNF syntax (min-cut capacity; Kirchhoff series-parallel spanning-tree multiplicity), granularity 1 in own field currency, [actions] ≤ poly(|C|)",
+      "constraint_signature": "C1,C2,C3,C4,C5,C14,C31,C40,C46; Theorem 58.2 N=2^n actions",
+      "four_world_shadow_profile": {
+        "Beigel1994": {"hAbs": true, "hPP": true, "reading": "compatibility; no world falsifies both"},
+        "PSPACE_oracle": {"hAbs": false, "hPP": "survives", "reading": "#P^A ⊆ FP^A => PP^A = P^A; search-only survival ([B])"},
+        "folklore_oracle": {"hAbs": "survives", "hPP": false, "reading": "P^A = NP^A, PP^A ≠ P^A"},
+        "Green_Rothe_fourth_world": {"hAbs": "survives", "hPP": false, "reading": "PP^A ⊄ P^{C_=P^A}; falsifies the relativized lift of thresholdComparisonEQ49"}
+      },
+      "exact_missing_ingredient": "a degree-k CodeLevelNonBlackBox (C14) transform from (C,q) to an own-currency scalar whose sign flips exactly at q = SharpSAT C; C1 saturates at min(|vars|,|clauses|), C2 erases literal polarity (spTau depends only on clause lengths). Under Lemma 17.7, an hAbs-leaning inhabitant plus an hPP inhabitant would refute hAbs."
+    },
+    "hPP_leaning": {
+      "compositions": ["C3"],
+      "shared_mechanism": "exact additive-0 order/threshold on an enumerated route/count fiber over Set.univ with granularity 1 and fixed degree k",
+      "constraint_signature": "C1,C2,C3,C5,C14,C40,C46,C49; Theorem 58.2 N=2^n actions",
+      "four_world_shadow_profile": {
+        "Beigel1994": {"hAbs": true, "hPP": true, "reading": "direct comparator compatible"},
+        "PSPACE_oracle": {"hAbs": false, "hPP": "survives", "reading": "#P^A ⊆ FP^A => PP^A = P^A"},
+        "folklore_oracle": {"hAbs": "survives", "hPP": false, "reading": "P^A = NP^A, PP^A ≠ P^A"},
+        "Green_Rothe_fourth_world": {"hAbs": "survives", "hPP": false, "reading": "relativized lift falsified (C1/C37); no relativizing construction of the comparator"}
+      },
+      "exact_missing_ingredient": "an exact majority/threshold comparator at granularity 1 (C46 ties unsplit, C40 |S_{n,q}| ≥ 2^n−q+1) that reads route-table cardinality without enumerating Ω(2^n) routes; exact orderPredicate110 is the unpaid step under EQMemP48"
+    },
+    "shared_across_pools": "C1 SignExact (own-currency exactness), C14 CodeLevelNonBlackBox, uniform CNF ℕ domain, granularity 1, zero additive slack, fixed degree k, Set.univ, separate [bits]/[actions]/[count]/[precision] currencies",
+    "currency_difference": "hAbs-leaning prices [capacity]/[spanning-tree count] on finite graph objects; hPP-leaning prices [route multiplicity]/[threshold sign] on the count fiber; room 66 forbids conversion between them"
+  },
+  "guard": {"SUPPORT": 1, "REACHABILITY": 0, "NOVELTY": 1, "product": 0, "CROSSES": 0},
+  "lean_builds": {
+    "declared_sliderule": "3 x 180 s per batch, 2 batches declared before first compile [A]; serialized slot -Owner composition-113; no 4th compile",
+    "b01": {
+      "file": "lean/FrontierComposition113_b01.lean",
+      "attempts": 3,
+      "receipts": [
+        {"attempt": "1/3", "EXIT": 1, "exact_errors": ["FrontierComposition113_b01.lean:77:9 unsolved goals CNF.vars [] = []", ":112:22 Application type mismatch rfl", ":121:4 simp made no progress", ":194:52 unknown identifier i", ":334:2 Type mismatch encProd encNat (encList ...) vs CapNet113 ↪ List Bool", ":393:6 omega could not prove the goal", ":440:17 unsolved goals", ":539:2 contradiction failed"]},
+        {"attempt": "2/3", "EXIT": 1, "exact_errors": [":74:55 invalid field vars on List", ":86:8 rewrite failed Did not find (tautFamily113 n).vars", ":117:62 unsolved goals ∃ a < n, forceClause113 a = forceClause113 v", ":250:53 unsolved Option.map getD goal", ":294:17 type expected got List.map ...", ":303:17 unexpected token ')'", ":583:4 fun_prop unable to prove RelayContact113.mk"]},
+        {"attempt": "3/3", "EXIT": 1, "exact_errors": [":224:9 failed to prove index is valid j < List.length C", ":249:2 unsolved goals (if ∃ i < C.numVars, 1+C.numVars+C.length = 1+i ...)", ":253:9 failed to prove index is valid j < List.length C", ":266:4 omega could not prove the goal (snk113 subtraction)", ":274:4 constructor failed: no applicable constructor found 0 ∈ sinkSideCut113 C", ":340:10 rewrite failed Did not find occurrence in (Finset.range ...).erase ...", ":363:16 Application type mismatch j < List.length C vs j ∈ Finset.range", ":375:16 introN failed: no additional binders (Finset.card_image_of_injective)"], "booked_refusal": "refusal_runtime_budget_113_b01"}
+      ],
+      "status": "REFUSED (3/3 EXIT=1); no .olean; C2 relay-spanning theorems printed trio-only in attempt 3 but batch is not kernel grade",
+      "refusal_runtime_budget_113_b01": "BOOKED — exact errors above; no 4th compile [A]"
+    },
+    "b02": {
+      "file": "lean/FrontierComposition113_b02.lean",
+      "olean": "lean/FrontierComposition113_b02.olean (1333848 bytes)",
+      "attempts": 3,
+      "receipts": [
+        {"attempt": "1/3", "EXIT": 1, "error_count": 7},
+        {"attempt": "2/3", "EXIT": 1, "error_count": 4},
+        {"attempt": "3/3", "EXIT": 0, "print_axioms_lines": 37, "trio_only": 37, "sorryAx": 0, "warnings": 1, "warning_text": "FrontierComposition113_b02.lean:258:37: warning: This simp argument is unused: Finset.mem_singleton", "sole_in_repo_import": "FrontierThreshold110"}
+      ],
+      "axiom_audit": {"total": 37, "full_trio": 24, "propext_only": 8, "propext_Quot_sound": 5, "sorryAx": 0, "all_within_trio": true},
+      "status": "KERNEL GRADE (EXIT=0 attempt 3/3, 37/37 trio-only, 0 sorryAx)"
+    }
+  },
+  "no_receipt_statement": "OrderPredicate110 NOT ADVANCED. No composition lands OrderPredicate110 with EXIT=0, trio-only axioms, 0 sorryAx; all three land exact composition-specific failing terms. CROSSES = 0; REACHABILITY(hAbs, hPP) = 0. No smuggled hAbs/hPP/PPSubsetPCeqP48/OrderPredicate110 as a hypothesis of a claimed unconditional bridge; no unconditional P=NP or P≠NP claim; 0 git commands; 0 edits to existing files; no REMAINING_TASKS.md touch.",
+  "deliverables": [
+    "lean/FrontierComposition113_b01.lean (refused, refusal_runtime_budget_113_b01 booked)",
+    "lean/FrontierComposition113_b02.lean + lean/FrontierComposition113_b02.olean (kernel grade)",
+    "papers/composition_113.json",
+    "papers/composition_113.md"
+  ]
+}
