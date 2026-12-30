@@ -19,7 +19,9 @@ MODE: grounded. Records-only census; 0 Lean edits, 0 builds, 0 kernel receipts, 
 | both | 0 | 0 | 0 | 0 |
 | neither | 0 | 9 | 376 | 5 |
 
-## Full 2,606-bond generative library (textual face signal)
+## Full 2,606-bond generative library (textual face signal — NOISY, not authoritative)
+
+Caution: these counts are keyword matches over the full self-insert template text (`nine_slots` names both `(A)` and `(B)` targets in every row), so they over-count and are **not** a reliable face census. The authoritative breakdown is the kernel-swept 475 `faces_touched` table above, taken from the verified Lean verdicts.
 
 | Face signal | Count |
 |---|---:|
