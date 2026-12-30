@@ -6,6 +6,10 @@ This sweep puts **every one of the 475** through Lean against `FrontierRealImpor
 targeting `hAbs ∧ hPP` and the supporting `ExactEqualityFromCode56` / `thresholdComparisonEQ49`.
 475 candidates, 10 batches of 50; 83 flagged currency-preserving by the first screen.
 
+## Cross-comparison axis (user clarification)
+
+Target `hAbs ∧ hPP` is a logical AND for `P encCNF ≠ NP encCNF`, but **either face found individually is a first-class landmark result**. Every sweep verdict therefore records `faces_touched` (`hAbs`, `hPP`, both, or neither) plus `constraint_signature` and `currency`. Once any candidate yields a kernel-checked implication toward one face, cross-compare it against the opposite face's candidate pool: shared mechanism, shared constraint signature, compatible shadow profile (Beigel 1994 both true; PSPACE kills `hAbs`; folklore kills `hPP`), and what exact additional ingredient the opposite face would need. This turns a single-face find into an immediate shortlist for the other.
+
 | Batch | Candidates | First 5 |
 |---|---:|---|
 | b01 | 50 | MyBond92_Graph_theory_02, MyBond92_Decision_science_02, MyBond92_Surveying_02, MyBond92_VLSI_design_02, MyBond92_Affect_control_theory_02 |
