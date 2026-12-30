@@ -1,0 +1,334 @@
+{
+  "room": "boundary_117",
+  "mode": "grounded",
+  "user_direction_verbatim": "do the prove and the non relativizing construct in separate rooms",
+  "room_role": "the prove",
+  "sibling_room": "nonrel_118",
+  "closure": {
+    "condition_name": "ClosureGamma117",
+    "definition": "FrontierThreshold110.ClosureGamma110",
+    "chain": "ClosureGamma117 := ClosureGamma117b02 := FrontierThreshold110.ClosureGamma110 := FrontierUnlimited108.ClosureGamma108 := FrontierTierC49.ClosureGamma49",
+    "witnesses": [
+      "FrontierBoundary117_b01.closureGamma117",
+      "FrontierBoundary117_b02.closureGamma117b02"
+    ],
+    "added_constants": 0,
+    "unclosed_universe": "compound of infinity; no statement asserted outside closure(Gamma117)"
+  },
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "application_verbatim_questions": {
+    "A": "3 x 180 s per batch, 2 batches declared before compile 1, serialized -Owner boundary-117; additive E=0, granularity 1, Set.univ, fixed degree k, four forbidden currencies refused up front; 0 refusals booked, 0 tolerance turns, no 4th compile",
+    "B": "fractional coverage of candidate translations is search/filter instrument only (Fig 9 :60), never a proof obligation",
+    "C": "UNBUNDLE separates tie-only bond (EQMemP48) from order bond (OrderPredicate110 / thresholdComparisonEQ49) and count recovery from order recovery; IMPORT of field-native predicates stays a separate move (0 atoms imported)",
+    "D": "ClosureGamma117 declared and witnessed with no added constant; outside it the universe is unclosed and unasserted"
+  },
+  "sole_in_repo_import": "FrontierThreshold110",
+  "deliverables": {
+    "lean_b01": {
+      "path": "lean/FrontierBoundary117_b01.lean",
+      "lines": 409,
+      "bytes": 18944,
+      "sha256_prefix": "655C2E28",
+      "olean": "lean/FrontierBoundary117_b01.olean",
+      "olean_bytes": 344280,
+      "olean_sha256": "4CFCE2F26925E0D48F8D94DCDDEE6E8C939ECC9BCA96EAC546626943AD75E6A2"
+    },
+    "lean_b02": {
+      "path": "lean/FrontierBoundary117_b02.lean",
+      "lines": 324,
+      "bytes": 15916,
+      "sha256_prefix": "936CBA0D",
+      "olean": "lean/FrontierBoundary117_b02.olean",
+      "olean_bytes": 380008,
+      "olean_sha256": "ACD09DD8279355260F751328CC74F2E5773E88BA4EF11A9F24239BD5334991EB"
+    },
+    "paper": "papers/boundary_117.md",
+    "ledger": "papers/boundary_117.json"
+  },
+  "compile_receipts": {
+    "sliderule_fixed_in_advance": "3 x 180 s per batch, 2 batches, serialized -Owner boundary-117, no 4th compile, refusal_runtime_budget_117_b<nn> on overrun",
+    "batch_b01": [
+      {
+        "attempt": 1,
+        "exit": 1,
+        "errors": 6,
+        "root_causes": [
+          "hDcorr/hEcorr curried pair form vs forall x : _ x _ (:200, :238)",
+          "computableInPolyDeg_zero_of_const expects constant b : beta, not predicate (:266)",
+          "ComputableInPolyDeg has no .prod field (:270)",
+          "simp no-progress on decide (:274)",
+          "unfold of already-introduced EqualityOnlyProfile117 (:326)"
+        ]
+      },
+      {
+        "attempt": 2,
+        "exit": 1,
+        "errors": 3,
+        "root_causes": [
+          "redundant rw [decide_eq_true_eq] after dsimp only [P, ttr] (:285)",
+          "hr rewritten only at s/t, leaving s = SharpSAT (r K) and t = SharpSAT (r K) (:342, :344)"
+        ]
+      },
+      {
+        "attempt": 3,
+        "exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "print_axioms_commands": 20,
+        "print_axioms_within_trio": 20,
+        "sorryAx": 0,
+        "final_graded_state": true
+      }
+    ],
+    "batch_b02": [
+      {
+        "attempt": 1,
+        "exit": 1,
+        "errors": 3,
+        "root_causes": [
+          "unqualified ValiantReceiptAbsence36 name collision (Sort u_1 from open FrontierTierC.TierC40) vs FrontierTierC.TierC36.ValiantReceiptAbsence36 : Prop (:203, :204, :283)"
+        ]
+      },
+      {
+        "attempt": 2,
+        "exit": 0,
+        "errors": 0,
+        "warnings": 0,
+        "print_axioms_commands": 14,
+        "print_axioms_within_trio": 14,
+        "sorryAx": 0,
+        "final_graded_state": true
+      }
+    ],
+    "total_compile_attempts": 5,
+    "total_batches": 2,
+    "refusals_booked": [],
+    "overrun": false
+  },
+  "axiom_audit": {
+    "allowed": ["propext", "Classical.choice", "Quot.sound"],
+    "print_axioms_commands_total": 34,
+    "strictly_within_allowed": 34,
+    "sorryAx": 0,
+    "code_hygiene": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom_declarations": 0,
+      "native_decide": 0,
+      "note": "mentions occur only in header audit line; one doc comment in b01 uses the ordinary verb 'admit'"
+    },
+    "representative_lines": [
+      "'FrontierBoundary117_b01.orderBond117_iff_orderPredicate' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FrontierBoundary117_b01.tieBond117_iff_EQMemP48' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FrontierBoundary117_b01.eqMemP48_iff_orderBond117_thresholdComparisonEQ49' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FrontierBoundary117_b01.tieQueryDecider117_adversary_no_halving' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FrontierBoundary117_b02.barrierTable117b02_length' does not depend on any axioms",
+      "'FrontierBoundary117_b02.crossesZeroCondition117b02' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FrontierBoundary117_b02.crossesZeroCondition117b02_compatible_with_order' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'FrontierBoundary117_b02.boundary117_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ]
+  },
+  "interface_117": {
+    "file": "lean/FrontierBoundary117_b01.lean",
+    "declarations": {
+      "FieldPredicate117": "structure { alpha : Type; encF : alpha ↪ List Bool; F : alpha → Prop; decF : alpha → Bool; hdec : ComputableInPolyDeg k' decF encF encBool; hcorr : ∀ x, decF x = true ↔ F x }",
+      "OrderTranslation117": "structure { T : CNF ℕ × ℕ → P.alpha; hT : ComputableInPolyDeg k T (encProd encCNF encNat) P.encF }",
+      "TieTranslation117": "structure { TT : CNF ℕ × CNF ℕ → P.alpha; hTT : ComputableInPolyDeg k TT (encProd encCNF encCNF) P.encF }",
+      "OrderBond117": "∀ C : CNF ℕ, ∀ q : ℕ, P.F (tr.T (C, q)) ↔ q ≤ SharpSAT C",
+      "TieBond117": "∀ C C' : CNF ℕ, P.F (ttr.TT (C, C')) ↔ SharpSAT C = SharpSAT C'",
+      "Price117": "structure { bits : ℕ; actions : ℕ }",
+      "FullReadFloor117": "2^n ≤ pr.actions ∧ 2^n * (1 + n) ≤ pr.bits",
+      "EqualityOnlyProfile117": "∀ s t : ℕ, (∀ K ∈ Q, (s = K ↔ t = K)) → D s = D t",
+      "tieQueryDecider117": "(Q.map (fun K => P.decF (ttr.TT (r s, r K)))).any id"
+    },
+    "pricing": {
+      "currencies_separate": ["bits", "actions", "count", "precision"],
+      "theorem_58_2_floor": "N = 2^n: ≥ N actions and ≥ N(1+ceil(log2 N)) = N(1+n) trace bits (papers/watson_trace_to_count_58.md:184-192, Cor 58.3)",
+      "action_bars": ["q1(d)=8d+32", "q2(d)=2d+8"],
+      "kernel_receipts": [
+        "FrontierBoundary117_b01.price117_currencies_do_not_add",
+        "FrontierBoundary117_b01.polyDeg_budget_below_fullReadFloor117",
+        "FrontierBoundary117_b02.barrier_superPolynomial_below_58_2_floor117b02"
+      ]
+    }
+  },
+  "proved_boundary_theorems": {
+    "b01": [
+      {"name": "closureGamma117", "statement": "ClosureGamma117"},
+      {"name": "fieldPredicate_comp_orderTranslation_polyTime", "statement": "ComputableInPolyTime (fun x => P.decF (tr.T x)) (encProd encCNF encNat) encBool"},
+      {"name": "fieldPredicate_comp_tieTranslation_polyTime", "statement": "ComputableInPolyTime (fun x => P.decF (ttr.TT x)) (encProd encCNF encCNF) encBool"},
+      {"name": "exists_polyDeg_identity_cnf_nat", "statement": "∃ k₀, ComputableInPolyDeg k₀ id (encProd encCNF encNat) (encProd encCNF encNat)"},
+      {"name": "exists_polyDeg_identity_cnf_pair", "statement": "∃ k₀, ComputableInPolyDeg k₀ id (encProd encCNF encCNF) (encProd encCNF encCNF)"},
+      {"name": "orderBond117_imp_orderPredicate", "statement": "OrderBond117 P tr → OrderPredicate110"},
+      {"name": "orderPredicate_imp_orderBond117", "statement": "OrderPredicate110 → ∃ k k' P tr, OrderBond117 P tr"},
+      {"name": "orderBond117_iff_orderPredicate", "statement": "(∃ k k' P tr, OrderBond117 P tr) ↔ OrderPredicate110"},
+      {"name": "tieBond117_imp_EQMemP48", "statement": "TieBond117 P ttr → EQMemP48"},
+      {"name": "eqMemP48_imp_tieBond117", "statement": "EQMemP48 → ∃ k k' P ttr, TieBond117 P ttr"},
+      {"name": "tieBond117_iff_EQMemP48", "statement": "(∃ k k' P ttr, TieBond117 P ttr) ↔ EQMemP48"},
+      {"name": "canonicalFingerprint103_imp_tieBond117", "statement": "CanonicalFingerprint103 k → ∃ dT dF P ttr, TieBond117 P ttr"},
+      {"name": "orderBond117_iff_pPEqP43", "statement": "(∃ k k' P tr, OrderBond117 P tr) ↔ PPEqP43"},
+      {"name": "orderBond117_imp_pPSubsetPCeqP48", "statement": "(∃ k k' P tr, OrderBond117 P tr) → PPSubsetPCeqP48"},
+      {"name": "orderBond117_imp_thresholdComparisonEQ49", "statement": "(∃ k k' P tr, OrderBond117 P tr) → thresholdComparisonEQ49"},
+      {"name": "eqMemP48_iff_orderBond117_thresholdComparisonEQ49", "statement": "EQMemP48 → ((∃ k k' P tr, OrderBond117 P tr) ↔ thresholdComparisonEQ49)"},
+      {"name": "tieQueryDecider117_profile", "statement": "TieBond117 P ttr → EqualityOnlyProfile117 Q (tieQueryDecider117 P ttr r Q)"},
+      {"name": "tieQueryDecider117_adversary_no_halving", "statement": "2 ≤ j → Q.length + 2 ≤ 2^(j-1) → ¬ (∀ x ∈ [lo, lo+2^j), tieQueryDecider117 P ttr r Q x = true ↔ lo + 2^(j-1) ≤ x)"},
+      {"name": "price117_currencies_do_not_add", "statement": "p.bits ≤ q.bits → q.actions < p.actions → p ≠ q"},
+      {"name": "polyDeg_budget_below_fullReadFloor117", "statement": "c*(n+1)^k < 2^n → ¬ ∃ pr, pr.actions ≤ c*(n+1)^k ∧ FullReadFloor117 n pr"}
+    ],
+    "b02": [
+      {"name": "closureGamma117b02", "statement": "ClosureGamma117b02"},
+      {"name": "barrierTable117b02_length", "statement": "barrierTable117b02.length = 4"},
+      {"name": "barrierTable117b02_four_distinct_receipts", "statement": "four consecutive currency classes pairwise distinct"},
+      {"name": "barrier_richerOracle_no_halving117b02", "statement": "EqualityOnlyProfile117b02 Q D → ¬ halving on [lo, lo+2^j) when Q.length + 2 ≤ 2^(j-1)"},
+      {"name": "barrier_superPolynomial_below_58_2_floor117b02", "statement": "c*(n+1)^k < 2^n → ¬ ∃ pr, pr.actions ≤ c*(n+1)^k ∧ FullReadFloor117b02 n pr"},
+      {"name": "barrier_approximation_zero_tolerance117b02", "statement": "TightSatBound110 p → (∀ C, |A C - (2*#SAT C - 2^p.eval)| ≤ 0) → ∃ C, 0 < A C"},
+      {"name": "barrier_differentModel_directionAsymmetry117b02", "statement": "FrontierTierC.TierC36.ValiantReceiptAbsence36 → EQMemP48 → ¬ PPEqP43 ∧ ¬ PPSubsetPCeqP48"},
+      {"name": "guard_zero_reachability117b02", "statement": "g.reachability = 0 → guardProduct117b02 g = 0"},
+      {"name": "tieQueryDecider117b02_profile", "statement": "TieBond117b02 P ttr → EqualityOnlyProfile117b02 Q (tieQueryDecider117b02 P ttr r Q)"},
+      {"name": "crossesZeroCondition117b02", "statement": "CrossesZeroCondition117b02 (formal [D] condition for CROSSES = 0 over closure(Gamma117))"},
+      {"name": "crossesZeroCondition117b02_compatible_with_order", "statement": "OrderPredicate110 → CrossesZeroCondition117b02"},
+      {"name": "boundary117_ledger", "statement": "conjunction of ClosureGamma117b02, EQMemP48 ∧ OrderPredicate110 ↔ PPEqP43, EQMemP48 → (PPEqP43 ↔ PPSubsetPCeqP48), PPSubsetPCeqP48 ↔ thresholdComparisonEQ49, FingerprintBridge108 sandwich, OrderPredicate110 → PPSubsetPCeqP48, hAbs → ¬ PPEqP43, CrossesZeroCondition117b02"},
+      {"name": "crossingTechnique117b02_iff_bridge_under_eq", "statement": "EQMemP48 → (CrossingTechnique117b02 ↔ thresholdComparisonEQ49)"},
+      {"name": "crossingTechnique117b02_imp_pPSubsetPCeqP48", "statement": "CrossingTechnique117b02 → PPSubsetPCeqP48"}
+    ]
+  },
+  "formal_crosses_zero_condition": {
+    "definition": "CrossesZeroCondition117b02",
+    "file": "lean/FrontierBoundary117_b02.lean",
+    "line": 244,
+    "theorem": "crossesZeroCondition117b02",
+    "theorem_line": 253,
+    "compatibility_theorem": "crossesZeroCondition117b02_compatible_with_order",
+    "interpretation": "Protocol-relative no-derivation from tie-only bonds; NOT ¬ OrderPredicate110, NOT an unconditional impossibility of P=NP or P≠NP"
+  },
+  "barrier_taxonomy": [
+    {
+      "class": "richerOracleOrFreeCounts",
+      "constraints": ["C1 NonRelativizingLiftFalsified", "C14 CodeLevelNonBlackBox", "C40 EqualityToOrderRequiresExponentialAnchorCover", "C46 AdaptiveRigidTieQueriesDoNotSplitTheCountRange"],
+      "failing_terms": [
+        "eqOnly_adversary_no_halving (FrontierThreshold110.lean:486)",
+        "eqOnly_halving_failing_term (FrontierThreshold110.lean:451)",
+        "sharpSATExact_mem_PWithOracle_EQOracle48 (FrontierTierC49.lean:180, tie only)",
+        "tieQueryDecider117_adversary_no_halving (FrontierBoundary117_b01.lean:356)",
+        "barrier_richerOracle_no_halving117b02 (FrontierBoundary117_b02.lean:169)",
+        "Green 1993 / Rothe 1999 Thm 4.12 PP^A ⊄ P^{C_=P^A}",
+        "Beigel 1994 P^{NP^A} ⊄ PP^A",
+        "folklore oracle P^A=NP^A, PP^A≠P^A",
+        "PSPACE oracle #P^A ⊆ FP^A",
+        "C40 |S_{n,q}| ≥ 2^n - q + 1 = 2^(n-1) at q = 2^(n-1)"
+      ]
+    },
+    {
+      "class": "superPolynomialSize",
+      "constraints": ["C3 FixedCostIndex_k_ComputableInPolyDeg", "separate [bits]/[actions]"],
+      "failing_terms": [
+        "Theorem 58.2 N = 2^n full-read floor (>= N actions, >= N(1+ceil(log2 N)) bits)",
+        "Cor 58.3",
+        "q1(d)=8d+32 / q2(d)=2d+8",
+        "polyDeg_budget_below_fullReadFloor117",
+        "barrier_superPolynomial_below_58_2_floor117b02"
+      ]
+    },
+    {
+      "class": "approximationOrRandomness",
+      "constraints": ["C2 SignExactAtHalf_2^(n-1)_AdditiveHalfWidth<1/2", "C1 SignExact", "C4 MultiplicityFaithful_IntegralConstructive", "[A] additive 0, granularity 1"],
+      "failing_terms": [
+        "eqOnly_halving_failing_term (FrontierThreshold110.lean:451)",
+        "pinned_tightSatBound110_excludes_const_false (FrontierThreshold110.lean:681)",
+        "tightSatBound110_imp_not_looseSatBound110 (FrontierThreshold110.lean:692)",
+        "pinned_zero_tolerance_estimator_positive (FrontierThreshold110.lean:703)",
+        "barrier_approximation_zero_tolerance117b02"
+      ]
+    },
+    {
+      "class": "differentModel",
+      "constraints": ["C14 CodeLevelNonBlackBox", "C25 ShadowDirectionAsymmetry_ALowerVsBUpper", "room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66"],
+      "failing_terms": [
+        "Lemma 56.1 / Cor 56.2/56.3 TP erasure under downstream quotients",
+        "face_census_103.md:66-71 corrected four worlds",
+        "hAbs_imp_not_pPEqP43_110 (FrontierThreshold110.lean:397)",
+        "eqMemP48_imp_hAbs_imp_not_pPSubsetPCeqP48_110 (FrontierThreshold110.lean:403)",
+        "barrier_differentModel_directionAsymmetry117b02"
+      ]
+    }
+  ],
+  "structural_reachability_zero": {
+    "room_66": "RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66 (papers/watson_currency_exchange_bond_66.md:110-160,:172)",
+    "C25": "ShadowDirectionAsymmetry_ALowerVsBUpper (papers/watson_babel_aside_75.md:493)",
+    "guard": "SUPPORT = 1, NOVELTY = 1, REACHABILITY(hAbs, hPP) = 0 => product = 0 (guard_zero_reachability117b02)",
+    "reason": "MINT composes inside closure and never adds an atom (Fig 6 :21); class equalities such as Lemma 17.7 are not currency exchanges; A-side and B-side faces have opposite falsification worlds"
+  },
+  "four_world_profile": {
+    "source": "papers/face_census_103.md:66-73 (CORRECTED 2026-12-30)",
+    "prior_error_booked": "Earlier table wrote 'Beigel 1994: hAbs TRUE, hPP TRUE' and 'Green/Rothe fourth world: hPP FALSE'; withdrawn as conflation of two Beigel 1994 papers and vacuity gloss",
+    "rows": [
+      {"world": "Beigel 1994 all-purpose oracle", "separation": "P^{NP^A} ⊄ PP^A ⇒ P^A ≠ NP^A, PP^A ≠ P^A", "hAbs": "TRUE", "hPP": "TRUE (vacuous)"},
+      {"world": "PSPACE-complete oracle", "separation": "P^A = NP^A = PSPACE^A, #P^A ⊆ FP^A", "hAbs": "FALSE", "hPP": "TRUE"},
+      {"world": "folklore oracle", "separation": "P^A = NP^A, PP^A ≠ P^A", "hAbs": "TRUE", "hPP": "FALSE (non-vacuous)"},
+      {"world": "Green 1993 / Rothe 1999", "separation": "PP^A ⊄ P^{C_=P^A} ⇒ PP^A ≠ P^A", "hAbs": "TRUE", "hPP": "depends on P^A =? NP^A"}
+    ],
+    "governing_relation": "hAbs ∧ hPP ↔ ¬ PEqNP40 (uniform P ≠ NP), hence ¬(hAbs ∧ hPP) ↔ PEqNP40"
+  },
+  "not_derivable": [
+    {"claim": "EQMemP48 → OrderPredicate110 / PPSubsetPCeqP48", "blockers": ["eqOnly_adversary_no_halving", "eqOnly_halving_failing_term", "Green 1993 / Rothe 1999 Thm 4.12", "Beigel 1994", "folklore oracle", "PSPACE oracle"]},
+    {"claim": "FingerprintBridge108 → OrderPredicate110", "blockers": ["CanonicalFingerprint103 equality-only scalar with no monotonicity", "fingerprintBridge108_sandwich_110", "Green/Rothe", "Beigel 1994", "folklore", "PSPACE"]},
+    {"claim": "PPSubsetPCeqP48 / thresholdComparisonEQ49 → PPEqP43 unconditionally", "blockers": ["pPEqP43_iff_pPSubsetPCeqP48_of_eqMemP48 requires EQMemP48", "Green/Rothe", "folklore", "Beigel 1994"]},
+    {"claim": "PEqNP40 → PPEqP43 (hPP)", "blockers": ["only Toda #P=FP ⇒ P=NP proved", "folklore", "PSPACE oracle", "C25"]},
+    {"claim": "StrictMajorityAtPolynomial108 p k → PPSubsetPCeqP48", "blockers": ["single pinned threshold, no free q", "eqOnly_adversary_no_halving", "tightSatBound110_imp_not_looseSatBound110"]},
+    {"claim": "unconditional P=NP or P≠NP", "blockers": ["hAbs ∧ hPP ↔ ¬ PEqNP40", "neither face inhabited in closure(Gamma117)"]}
+  ],
+  "sixteen_figure_verbatim_compliance": {
+    "rows": 16,
+    "source_rows": "papers/composition_113.md:145-160; papers/bridge_import_111.md:449-464; papers/anabelian_115.md:193-212; papers/missing_core_fields_116.md:462-481",
+    "triangulation_strain_test_verbatim": "adjacency is not duration, an ordering is not a pathway (Fig 13 :35-36) vs The projection is never the web: indiscernibility is not identity, and the lineage is kept even when the copy is perfect (Fig 13 :127-130). (Fig 14 :58)",
+    "explicit_figure_silence": "No figure line governs the truth of OrderPredicate110 / PPSubsetPCeqP48 in the unclosed universe, nor the concrete degree k of a hypothetical crossing technique."
+  },
+  "guard": {
+    "support": 1,
+    "reachability": 0,
+    "novelty": 1,
+    "product": 0,
+    "verdict": "PROPOSAL / INERTNESS",
+    "CROSSES": 0,
+    "kernel_receipt": "guard_zero_reachability117b02"
+  },
+  "shape_rule": {
+    "verbatim": "outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.",
+    "fixed_shape": "granularity 1, additive 0, half-width < 1/2 at 2^(n-1), fixed degree k, Set.univ, separate [bits]/[actions]/[count]/[precision], C1..C49, Theorem 58.2 N = 2^n, S1/S2 shadow survival",
+    "room_66_bond_separation": "RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66"
+  },
+  "five_failures_audit": [
+    "Rooms that rename a closure: inherited ClosureGamma117 with no added constant",
+    "The anchor read too narrowly: kernel receipts exact EXIT/attempt/trio/0 sorryAx/byte counts/SHA; published theorems opened-body grade; [A]-[D] verbatim user-word grade",
+    "Inert vocabulary: every operative term is a declared Lean constant deciding a slot",
+    "Pricing that is descriptive: [bits]/[actions] separate against Theorem 58.2 and q1/q2; HOURS separate from coverage",
+    "Repetition as traction: two bond modes and four barrier classes, one kernel ledger; fingerprint tie mode not counted as crossing"
+  ],
+  "no_crossing_statement": "OrderPredicate110 and PPSubsetPCeqP48 NOT advanced; CROSSES = 0; REACHABILITY(hAbs, hPP) = 0; 0 refusals booked; no smuggled hAbs/hPP/PPSubsetPCeqP48/OrderPredicate110 as hypothesis of a claimed unconditional bridge; no unconditional P=NP or P≠NP claim; boundary concerns this translation protocol only",
+  "what_would_be_required_to_cross": {
+    "technique": "non-relativizing counting/order technique consuming code non-black-box (C14 ExactEqualityFromCode56, NonRelativizingSignPreservingUpperBond56, CountLevelNegation67), TP-preserving at every downstream quotient, granularity 1, additive 0, Set.univ, fixed degree k, beating C40/C46 2^(n-1) anchor cover and Theorem 58.2 >= 2^n action floor",
+    "formal_obligation": "CrossingTechnique117b02 := OrderPredicate110; under EQMemP48 equivalent to thresholdComparisonEQ49; implies PPSubsetPCeqP48",
+    "sibling_room": "nonrel_118",
+    "sibling_room_outcome": {
+      "paper": "papers/nonrel_118.md",
+      "kernel_graded": true,
+      "CROSSES": 0,
+      "landmark_faces_advanced": 0,
+      "compile": "both batches EXIT=0 on attempt 1/3, 34/34 #print axioms strictly within [propext, Classical.choice, Quot.sound], 0 sorryAx",
+      "positive_receipts_confined_to": [
+        "canonicalFiberSign118_eq_sharpSAT",
+        "gapSignOrder118",
+        "canonical_nonFirst_false118",
+        "producer_hits_odd_counts118",
+        "constantFiberOrder118_correct (restricted constant-CNF fiber only)"
+      ],
+      "floor": "countingFiberTransfer_full_read_floor118: exact transfer pays 2^(3*m+1) deterministic actions",
+      "provenance_note": "nonrel_118.md:248-255 quotes the withdrawn four-world table; this room uses corrected face_census_103.md:66-71"
+    }
+  }
+}
