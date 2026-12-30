@@ -1,0 +1,229 @@
+{
+  "room": "hinge_121",
+  "mode": "grounded",
+  "user_direction_verbatim": "work on 1-3",
+  "room_role": "item 3 = Gap 1 directly: genuinely NEW non-relativizing counting/order techniques via code-level self-reducibility of CNF syntax, attempting to inhabit OrderPredicate110 / PPSubsetPCeqP48 = thresholdComparisonEQ49",
+  "sole_authored_in_repo_import": "FrontierBoundary117_b02",
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "fixed_target_and_tolerance_A": {
+    "target": "OrderPredicate110",
+    "target_locator": "lean/FrontierThreshold110.lean:70",
+    "target_statement": "∃ k D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C, q) = true ↔ q ≤ SharpSAT C",
+    "granularity": 1,
+    "additive_slack": 0,
+    "domain": "Set.univ",
+    "cost_index": "fixed polynomial degree k",
+    "price_currencies": ["bits", "actions"],
+    "full_read_floor": "Theorem 58.2 N = 2^n, FrontierTierC49.exists_cnfOfCount49 (FrontierTierC49.lean:117)",
+    "never_widened": true
+  },
+  "closure_declaration_D": {
+    "b01": "ClosureGamma121 := FrontierBoundary117_b02.ClosureGamma117b02",
+    "b02": "ClosureGamma121B := FrontierBoundary117_b02.ClosureGamma117b02",
+    "chain": "FrontierTierC49.ClosureGamma49 = FrontierUnlimited108.ClosureGamma108 = FrontierThreshold110.ClosureGamma110 = FrontierBoundary117_b02.ClosureGamma117b02",
+    "kernel_receipted_witness": "FrontierHinge121_b02.closureGamma121B",
+    "b01_witness_note": "FrontierHinge121_b01.closureGamma121 appears in refused source only; no b01.olean",
+    "outside_closure": "unclosed, a compound of infinity; no statement asserted"
+  },
+  "compile_receipts_A": {
+    "sliderule_declared_before_first_compile": "3 x 180 s per batch, 2 batches, serialized slot -Owner hinge-121",
+    "batches_declared": 2,
+    "compiles_used": 6,
+    "refusals_booked": ["refusal_runtime_budget_121_b01"],
+    "b01": {
+      "attempts_used": "3/3",
+      "EXIT": 1,
+      "final_exact_error": "FrontierHinge121_b01.lean:375:15: error: invalid 'by' tactic, expected type has not been provided",
+      "earlier_errors_summary": [
+        "attempt 1/3: unsolved hf/hP goals; change failures at :240/:265; 200000-heartbeat timeout at :283 (fun_prop); rfl failure at :303; Nat.mul_div_right rewrite at :338; omega failures at :355/:357; List.mem_filterMap at :387; divisibility witness orientation at :395/:398; unknown unboundedSharpSAT101 at :410",
+        "attempt 2/3: rfl at :189; dif_pos at :194; binary_two_pow expects encUnary exponent at :300; binary_le operand order at :301; Nat.mul_div_right orientation at :350; simpa using ih at :375"
+      ],
+      "olean_exists": false,
+      "kernel_grade": false,
+      "sorryAx_note": "sorryAx prints in failed b01 output are Lean error-recovery artifacts, NOT kernel receipts; repaired M1 is kernel-graded in b02",
+      "file_bytes": 20485,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner hinge-121 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierHinge121_b01.lean -o FrontierHinge121_b01.olean\""
+    },
+    "b02": {
+      "attempt_1_3": "EXIT=1 (3 M2 errors: :424 Fintype.sum_bool order, :441 invalid projection, :496 acceptCount_verifier .symm orientation; M1 clean)",
+      "attempt_2_3": {
+        "EXIT": 0,
+        "errors": 0,
+        "warnings": 0,
+        "timeouts": 0,
+        "axiom_prints": "38/38 strictly within [propext, Classical.choice, Quot.sound]",
+        "sorryAx": 0,
+        "slot_released": "build-1.lock"
+      },
+      "attempt_3_3": {
+        "EXIT": 0,
+        "errors": 0,
+        "warnings": 0,
+        "timeouts": 0,
+        "axiom_prints": "38/38 strictly within [propext, Classical.choice, Quot.sound]",
+        "sorryAx": 0,
+        "slot_released": "build-1.lock",
+        "verification_recompile": true
+      },
+      "kernel_grade": true,
+      "file_bytes": 23243,
+      "olean_bytes": 541464,
+      "lines": 575,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner hinge-121 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierHinge121_b02.lean -o FrontierHinge121_b02.olean\""
+    }
+  },
+  "axiom_audit": {
+    "total_prints_b02": 38,
+    "within_trio_b02": 38,
+    "axiom_free_prints_b02": 7,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "sorryAx_b02": 0,
+    "source_lexical_audit": {
+      "sorry": 0,
+      "sorryAx": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0
+    }
+  },
+  "mechanisms": [
+    {
+      "id": "M1",
+      "name": "Code-level tautological-variable padding (syntax-driven count amplification)",
+      "batch": "FrontierHinge121_b02.lean (repaired from refused FrontierHinge121_b01.lean)",
+      "field_native_terms": ["tautClause121", "padTautAt121", "padBase121", "padTautIter121", "paddedFiberOrder121", "paddedTargets121"],
+      "construction": "Insert a tautological clause [(v,false),(v,true)] into the clause list of CNF Nat; exact doubling SharpSAT = 2 * SharpSAT C holds iff v is absent from C.vars, proved via CNF.modelCount_eq_card_filter with image type (C.vars.toFinset -> Bool) x Bool; iterate along a provably fresh ladder padBase121 C + i.",
+      "direction": "1 (code-level self-reducibility of CNF syntax, C14 non-black-box)",
+      "non_relativizing_status": "GENUINELY NON-RELATIVIZING IN SUBSTRATE, BLOCKED AT THE ORDER GAP",
+      "exact_property_of_encCNF_SharpSAT_lacking_in_oracle": "padTautAt121_freshness_signal: v ∉ C.vars ↔ (padTautAt121 C v).vars.toFinset.card = C.vars.toFinset.card + 1 — freshness gated by the occurring-variable list of the actual CNF clause syntax; an arbitrary C_=P^A / EQMemP48 equality oracle exposes no clause list, no CNF.vars, and no fresh-variable test",
+      "relativization_obstruction_literature": [
+        "Green 1993 / Rothe 1999 Thm 4.12 PP^A ⊄ P^{C_=P^A}",
+        "Beigel 1994 ODD-MAX-BIT lower bound"
+      ],
+      "proved_results": [
+        "eval_tautClause121",
+        "eval_padTautAt121",
+        "vars_padTautAt121",
+        "padTautAt121_freshness_signal",
+        "sharpSAT_padTautAt121",
+        "sharpSAT_padTautIter121",
+        "paddedFiberOrder121_polyTime",
+        "paddedFiberOrder121_deg",
+        "paddedFiberOrder121_correct",
+        "padding_ladder_equality_cancels121",
+        "padding_ladder_order_cancels121",
+        "padded_equality_iff_of_dvd121",
+        "length_paddedTargets121_le",
+        "padding_ladder_no_halving121",
+        "padding_ladder_full_read_floor121"
+      ],
+      "restricted_positive_result": {
+        "theorem": "paddedFiberOrder121_correct",
+        "degree_theorem": "paddedFiberOrder121_deg",
+        "scope": "syntactically padded parsimonious fiber padTautIter121 (r K) t with unary padding length; NOT Set.univ; NOT a landmark"
+      },
+      "exact_failing_terms": [
+        "padding_ladder_no_halving121: padding-ladder equality queries 2^t * s = K project to ordinary equality targets via paddedTargets121 and cannot decide lo + 2^(j-1) ≤ s on [lo, lo+2^j) when Q.length + 2 ≤ 2^(j-1)",
+        "padding_ladder_equality_cancels121 and padding_ladder_order_cancels121: syntax doubling cancels under exact equality and preserves order difficulty",
+        "padding_ladder_full_read_floor121: exists_cnfOfCount49 makes counts unbounded while the padding/equality ladder pays 2^m / Q.length actions"
+      ],
+      "advances_OrderPredicate110": false
+    },
+    {
+      "id": "M2",
+      "name": "Canonical-prefix Shannon descent on SharpSAT.verifier (acceptCount_add)",
+      "batch": "FrontierHinge121_b02.lean",
+      "field_native_terms": ["suffixVerifier121", "suffixCount121", "ofFn_fin_one_append121"],
+      "construction": "Split the canonical #SAT certificate trie at bit 0 via acceptCount_add SharpSAT.verifier C 1 n, using Equiv.funUnique (Fin 1) Bool and Fintype.sum_bool; branch skeleton is determined by SharpSAT.isFirst on C.vars, giving exact 0/1 pruning of non-first-occurrence certificate bits.",
+      "direction": "1 (code-level self-reducibility of CNF syntax, C14 non-black-box)",
+      "non_relativizing_status": "GENUINELY NON-RELATIVIZING IN SUBSTRATE, BLOCKED AT THE COUNT-CARRYING DESCENT",
+      "exact_property_of_encCNF_SharpSAT_lacking_in_oracle": "canonical_nonFirst_zero_branch121: SharpSAT.isFirst C 0 = false → suffixCount121 C true n = 0, from SharpSAT.canonical_eq_true_iff and the first-occurrence order of C.vars under encCNF; an arbitrary oracle exposes no first-occurrence certificate positions",
+      "relativization_obstruction_literature": [
+        "Green 1993 / Rothe 1999 Thm 4.12 PP^A ⊄ P^{C_=P^A}",
+        "Beigel 1994 ODD-MAX-BIT lower bound"
+      ],
+      "proved_results": [
+        "canonical_shannon_split121",
+        "canonical_nonFirst_zero_branch121",
+        "canonical_shannon_needs_count121",
+        "canonical_nonFirst_conserves_count121",
+        "canonical_shannon_full_read_floor121",
+        "canonical_shannon_equality_failing_term121"
+      ],
+      "restricted_positive_result": {
+        "theorem": "canonical_nonFirst_conserves_count121",
+        "scope": "non-first-occurrence bit-0 pruning: suffixCount121 C false n = SharpSAT C; NOT Set.univ; NOT a landmark"
+      },
+      "exact_failing_terms": [
+        "canonical_shannon_needs_count121: q ≤ SharpSAT C ↔ q ≤ suffixCount121 C false n ∨ q - suffixCount121 C false n ≤ suffixCount121 C true n — the deterministic descent requires the exact false-branch sub-count; it is count-driven, not order-driven",
+        "canonical_shannon_equality_failing_term121: equality-only information at prefix nodes inherits padding_ladder_no_halving121 and cannot halve the count range",
+        "canonical_shannon_full_read_floor121: 2^(encCNF C).length trie leaves with unbounded SharpSAT C"
+      ],
+      "advances_OrderPredicate110": false
+    }
+  ],
+  "explicitly_excluded_mechanisms_not_repeated": [
+    "nonrel_118: canonical GapP/arithmetization sign (canonicalFiberSign118_nonneg), uniform diagonalization (diagonal_shift_gives_no_witness118), counting-fiber/PCP/derandomization transfer (countingFiberTransfer_full_read_floor118)",
+    "unlimited_108: equality-only binary search (eqOnly_adversary_no_halving)",
+    "boundary_117: field-native translation protocol (CrossesZeroCondition117b02)"
+  ],
+  "price_ledger": {
+    "bits": ["padBase121 C + m (padding_ladder_full_read_floor121)", "(encCNF C).length (canonical_shannon_full_read_floor121)", "unary t (paddedFiberOrder121)"],
+    "actions": ["2^m syntactic padding doublings / Q.length padded equality queries (padding_ladder_no_halving121)", "2^(encCNF C).length canonical trie leaves (canonical_shannon_full_read_floor121)"],
+    "count": "SharpSAT C, granularity 1, additive 0",
+    "precision": 0,
+    "no_sum_of_currencies": true,
+    "full_read_floor": "FrontierTierC49.exists_cnfOfCount49 (FrontierTierC49.lean:117), Theorem 58.2 N = 2^n"
+  },
+  "four_world_shadow_profile": {
+    "source": "papers/face_census_103.md:66-71 (CORRECTED, citation + vacuity audit)",
+    "Beigel1994": "hAbs TRUE, hPP TRUE (vacuous); P^{NP^A} ⊄ PP^A ⇒ P^A ≠ NP^A, PP^A ≠ P^A",
+    "PSPACE_oracle": "hAbs FALSE, hPP TRUE; P^A = NP^A = PSPACE^A, #P^A ⊆ FP^A",
+    "folklore_oracle": "hAbs TRUE, hPP FALSE (non-vacuous); P^A = NP^A, PP^A ≠ P^A",
+    "Green_Rothe": "hAbs TRUE, hPP depends on P^A =? NP^A; PP^A ⊄ P^{C_=P^A} kills the bridge and equality-ladder transfer",
+    "governing_relation": "hAbs ∧ hPP ↔ ¬ PEqNP40 (face_census_103.md:73)",
+    "world_claimed_in_closure": false
+  },
+  "sixteen_figure_compliance": {
+    "rows": ["Fig 1", "Fig 2", "Fig 3", "Fig 4", "Fig 5", "Fig 6", "Fig 7", "Fig 8", "Fig 9", "Fig 10", "Fig 11", "Fig 12", "Fig 13", "Fig 14", "Operators table", "Symbols table"],
+    "verbatim_governing_lines_in": "papers/hinge_121.md §7",
+    "shape_rule_Fig6_line30": "outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.",
+    "bond_separation": "RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66"
+  },
+  "guard": {
+    "SUPPORT": 1,
+    "NOVELTY": 1,
+    "REACHABILITY_hAbs_hPP": 0,
+    "SUPPORT_x_REACHABILITY_x_NOVELTY": 0,
+    "verdict": "PROPOSAL / INERTNESS",
+    "CROSSES": 0,
+    "no_crossing": true,
+    "git_commands": 0,
+    "edits_to_existing_files": 0,
+    "REMAINING_TASKS_md_touch": 0
+  },
+  "five_failures_audit": {
+    "rooms_that_rename_a_closure": "PASS: no alias of any named atom; all defs authored from M1/M2 syntax mechanisms",
+    "anchor_read_too_narrowly": "PASS: exact EXIT/attempt/38-of-38 trio-only/0 sorryAx/.olean byte receipts; b01 refusal exact error; error-recovery sorryAx disqualified; literature obstructions separate evidence pool",
+    "inert_vocabulary": "PASS: every operative term names a declared Lean constant, closure condition, or ledger field",
+    "pricing_that_is_descriptive": "PASS: separate [bits]/[actions]/[count]/[precision] over Theorem 58.2 full-read floor, no currency sum",
+    "repetition_as_traction": "PASS: two distinct code-level mechanisms, 38 declarations, distinct kernel-checked failing terms, 1 honest refusal booked, 0 tolerance turns"
+  },
+  "landmark_faces": {
+    "OrderPredicate110": "UNINHABITED / NOT ADVANCED",
+    "PPSubsetPCeqP48": "UNINHABITED / NOT ADVANCED",
+    "thresholdComparisonEQ49": "UNINHABITED / NOT ADVANCED",
+    "HalfCertShape_k": "UNINHABITED / NOT ADVANCED",
+    "ExactCertShape_k": "UNINHABITED / NOT ADVANCED",
+    "hAbs": "UNINHABITED / NOT ADVANCED",
+    "hPP": "UNINHABITED / NOT ADVANCED",
+    "faces_advanced": 0,
+    "unconditional_P_eq_NP_claim": false,
+    "unconditional_P_ne_NP_claim": false
+  }
+}
