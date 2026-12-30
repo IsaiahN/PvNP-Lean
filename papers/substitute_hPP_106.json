@@ -1,0 +1,418 @@
+{
+  "room": "substitute_hpp_106",
+  "mode": "grounded",
+  "sibling_room": "substitute_hAbs_105",
+  "sole_in_repo_import": "lean/FrontierNewAtom104.lean",
+  "closure": {
+    "condition": "ClosureGamma106 := FrontierNewAtom103.ClosureGamma103 (= FrontierTierC49.ClosureGamma49)",
+    "witness": "closureGamma106",
+    "witness_file_line": "lean/FrontierSubstituteHPP106.lean:72",
+    "unclosed_universe": "declared unclosed and a compound of infinity ([D]); no statement asserted outside closure(Gamma106)"
+  },
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "fixed_sliderule": {
+    "budget": "3 compile attempts x 180 s, serialized slot -Owner substitute-hpp-106, declared before first compile",
+    "tolerance": "additive 0: sign-exact strict majority 2^p(|encCNF C|) < 2 * SharpSAT C at exact half 2^(p-1) with TieCert",
+    "refusal_tag": "refusal_runtime_budget_106_hpp",
+    "refusal_booked": false,
+    "attempts_used": 3,
+    "fourth_compile": false
+  },
+  "inputs": [
+    "papers/inhabited_bypass_pattern_103.md",
+    "papers/inhabited_bypass_pattern_103.json",
+    "papers/face_census_103.md",
+    "papers/face_census_103.json",
+    "papers/complement_in_lean_103.md",
+    "papers/complement_in_lean_103.json",
+    "papers/newatom_104.md",
+    "lean/FrontierNewAtom104.lean",
+    "lean/FrontierTierC46.lean",
+    "lean/FrontierTierC48.lean",
+    "lean/FrontierTierC49.lean",
+    "lean/FrontierKernelSweep101_b{01_repaired,02,03_repaired,04,05,06_repaired,07,08,09,10}.lean"
+  ],
+  "denominators": {
+    "authoritative_face_census_709": {
+      "hPP": 85,
+      "hAbs": 35,
+      "neither": 589,
+      "both": 0
+    },
+    "witness_bypass_census_377": {
+      "BM3_order_only_fixed_threshold_decide": 6,
+      "hPP_facing_rows_ranked": 85,
+      "bm3_rows_ranked": 6,
+      "total_ranking_pool": 91
+    },
+    "complements": {
+      "rows": 70,
+      "distinct_pieces": 28,
+      "halfCertShape_iff_PPEqP43_interfaces": 21,
+      "exactEqualityDecider_imp_PPEqP43_interfaces": 21
+    }
+  },
+  "anchors": {
+    "constraints": ["C1", "C2", "C3", "C4", "C7", "C9", "C14", "C48", "C58.2"],
+    "theorem_58_2_floor": {
+      "statement": "N = 2^n full-read floor; no uniform bound on #SAT",
+      "lean_term": "unboundedSharpSAT101",
+      "file_line": "lean/FrontierKernelSweep101_b10.lean:74"
+    },
+    "priced_currencies": {
+      "bits": "length of encCNF C, encNat q, encBool outputs, and polynomial p",
+      "actions": "fixed degree-k evaluator actions for each priced Boolean/integer bond",
+      "count": "exact integer SharpSAT C at granularity 1",
+      "precision": "additive 0 tolerance; half-width < 1 at 2^(p-1) with TieCert",
+      "no_sum": true
+    },
+    "named_atoms_uninhabited": [
+      "hAbs : ValiantReceiptAbsence36",
+      "hPP : PEqNP40 -> PPEqP43",
+      "HalfCertShape k",
+      "ExactCertShape k",
+      "PPEqP43",
+      "PEqNP40",
+      "SharpPSubsetFP40",
+      "EQMemP48",
+      "ExactEqualityDecider k",
+      "ExactEqualityFromCode56",
+      "thresholdComparisonEQ49",
+      "PPSubsetPCeqP48",
+      "NonRelativizingSignPreservingUpperBond56",
+      "CountLevelNegation67"
+    ],
+    "exact_calibrated_witness_103": {
+      "file": "papers/inhabited_bypass_pattern_103.md:62-71",
+      "count_bond": "ComputableInPolyDeg k enc encCNF encI ∧ ComputableInPolyDeg k val encI encNat ∧ ∀ C, val (enc C) = SharpSAT C = ExactCertShape k (C46:199)",
+      "hpp_variant": "HalfCertShape k (C46:340)",
+      "cross_comparison": "hPP substitutes require sign-exact majority threshold at 2^(n-1) with TieCert (C46:261, :279) vs ExactCalibratedWitness103 exact integer count; [C] UNBUNDLE and IMPORT kept separate"
+    }
+  },
+  "manufactured_substitutes": [
+    {
+      "id": "S1",
+      "name": "HalfThresholdTieSubstitute106",
+      "file_line": "lean/FrontierSubstituteHPP106.lean:133",
+      "calibrated_from": "BM3 order_only_fixed_threshold_decide (6/377, e.g. Neuroethology101_inhabited b09:577 witness fun p => decide (p.1 <= p.2)) + BM4 presence_only_boolean_conjunction",
+      "not_an_alias_of": ["HalfCertShape k", "TieCert", "PPEqP43", "PEqNP40"],
+      "slots": ["k : ℕ", "p : Polynomial ℕ", "S : CNF ℕ → Bool", "D : CNF ℕ × ℕ → Bool", "tie : CNF ℕ × ℕ → Bool"],
+      "bonds": [
+        "ComputableInPolyDeg k S encCNF encBool (C14)",
+        "ComputableInPolyDeg k D (encProd encCNF encNat) encBool (C14)",
+        "ComputableInPolyDeg k tie (encProd encCNF encNat) encBool (C14)",
+        "∀ C, SharpSAT C ≤ 2 ^ p.eval (encCNF C).length (C2 polynomial exponential bound)",
+        "∀ C, S C = true ↔ 2 ^ p.eval (encCNF C).length < 2 * SharpSAT C (C1 sign-exact majority at 2^(n-1), additive 0)",
+        "∀ C q, D (C, q) = true ↔ q ≤ SharpSAT C (C3 integral threshold, granularity 1)",
+        "∀ C q, tie (C, q) = true ↔ SharpSAT C = q (C48 exact tie / TieCert at half 2^(p-1))"
+      ],
+      "price": {
+        "bits": "encCNF, encNat, encBool and p at fixed degree k",
+        "actions": "one degree-≤k evaluator for each of S, D, tie over N = 2^n full-read floor (Theorem 58.2, b10:74; q1(d), q2(d))",
+        "separate_currencies": true
+      },
+      "falsifier": {
+        "structural": "unboundedSharpSAT101 w (b10:74) above any fixed own-currency bound; fun p => decide (p.1 ≤ p.2) and E.all id cannot track SharpSAT C on Set.univ",
+        "conditional": "halfThresholdTieSubstitute106_refuted_by_valiant (FrontierSubstituteHPP106.lean:158) under ValiantReceiptAbsence36 via Lemma 17.7 (C45) and exactCertShape_iff_sharpPSubsetFP40 (C46:232)",
+        "oracle_worlds": ["Beigel 1994 Δ2P^A ⊄ PP^A", "folklore oracle P^A = NP^A, PP^A ≠ P^A", "Green 1993 / Rothe 1999 PP^A ⊄ P^{C_=P^A}"]
+      },
+      "forward_theorems": [
+        "halfThresholdTieSubstitute106_imp_PPEqP43 (FrontierSubstituteHPP106.lean:145)",
+        "halfThresholdTieSubstitute106_imp_exists_halfCertShape (FrontierSubstituteHPP106.lean:151)"
+      ],
+      "status_in_closure_106": "UNPAID / NOT INHABITED / NOT PROVED / hAbs-REFUTED CONDITIONALLY / forward implication kernel-checked",
+      "advanced_toward_hPP": false
+    },
+    {
+      "id": "S2",
+      "name": "CanonicalFingerprintTieSubstitute106",
+      "file_line": "lean/FrontierSubstituteHPP106.lean:176",
+      "calibrated_from": "EQMemP48 + Lemma 17.7 canonical-fingerprint path (CanonicalFingerprint103, FrontierNewAtom104.lean:95; 21 exactEqualityDecider_imp_PPEqP43 complements in complement_in_lean_103.json)",
+      "not_an_alias_of": ["EQMemP48", "ExactEqualityDecider k", "thresholdComparisonEQ49", "CanonicalFingerprint103 k", "PPEqP43", "PEqNP40"],
+      "slots": ["k : ℕ", "score : CNF ℕ → ℤ", "p : Polynomial ℕ", "E : CNF ℕ × CNF ℕ → Bool", "L : CNF ℕ × CNF ℕ → Bool"],
+      "bonds": [
+        "ComputableInPolyDeg k score encCNF encIntBin (C14)",
+        "∀ C, |score C| ≤ 2 ^ p.eval (encCNF C).length (canonical exponential magnitude)",
+        "∀ C C', score C = score C' ↔ SharpSAT C = SharpSAT C' (C1/C3 canonical integer fingerprint, C ↦ (SharpSAT C : ℤ))",
+        "ComputableInPolyDeg k E (encProd encCNF encCNF) encBool ∧ ∀ C C', E (C,C') = true ↔ SharpSAT C = SharpSAT C' (EQMemP48 / ExactEqualityDecider leg)",
+        "ComputableInPolyDeg k L (encProd encCNF encCNF) encBool ∧ ∀ C C', L (C,C') = true ↔ SharpSAT C ≤ SharpSAT C' (deterministic threshold comparison leg)"
+      ],
+      "price": {
+        "bits": "encCNF, encIntBin, encBool on CNF pairs at fixed degree k",
+        "actions": "three degree-≤k evaluators (score, E, L) over N = 2^n full-read floor (Theorem 58.2, b10:74) and room 60's 2^n nonmonotone-EQ-query floor (C48:214)",
+        "separate_currencies": true
+      },
+      "falsifier": {
+        "literature": "Green 1993 / Rothe 1999 Thm 4.12 PP^A ⊄ P^{C_=P^A}; published deterministic bridge is only PP ⊆ NP^{C_=P} / UP^{C_=P} (C49:203-211); Beigel 1994 Δ2P^A ⊄ PP^A; folklore oracle kills ExactEqualityFromCode56 (C48:213-215)",
+        "conditional": "canonicalFingerprintTieSubstitute106_refuted_by_valiant (FrontierSubstituteHPP106.lean:206)",
+        "structural": "unboundedSharpSAT101 (b10:74)"
+      },
+      "forward_theorems": [
+        "canonicalFingerprintTieSubstitute106_imp_EQMemP48 (FrontierSubstituteHPP106.lean:187) [C] equality leg only",
+        "canonicalFingerprintTieSubstitute106_imp_PPEqP43 (FrontierSubstituteHPP106.lean:194) via orderComparator101_imp_PPEqP43 (b10:126) + exists_cnfOfCount49 (C49:117)",
+        "canonicalFingerprintTieSubstitute106_imp_exists_halfCertShape (FrontierSubstituteHPP106.lean:200)"
+      ],
+      "status_in_closure_106": "UNPAID / NOT INHABITED / NOT PROVED / hAbs-REFUTED CONDITIONALLY / forward implication kernel-checked",
+      "advanced_toward_hPP": false
+    },
+    {
+      "id": "S3",
+      "name": "HalfSignZeroToleranceSubstitute106",
+      "file_line": "lean/FrontierSubstituteHPP106.lean:224",
+      "calibrated_from": "EpsilonNetHalfSign101 0 k -> PPEqP43 (FrontierNewAtom104.lean:760, :807, :815, :824) + UniformLotteryHalfSign101 -> NonRelativizingSignPreservingUpperBond56 (b01_repaired:428, :435; FrontierRealImport100.lean:278)",
+      "not_an_alias_of": ["EpsilonNetHalfSign101 0 k", "NonRelativizingSignPreservingUpperBond56 hD", "HalfCertShape k", "PPEqP43", "PEqNP40"],
+      "slots": ["k : ℕ", "p : Polynomial ℕ", "A : CNF ℕ → ℤ", "S : CNF ℕ → Bool"],
+      "bonds": [
+        "ComputableInPolyDeg k A encCNF encIntBin (C14)",
+        "ComputableInPolyDeg k S encCNF encBool (C14)",
+        "∀ C, SharpSAT C ≤ 2 ^ p.eval (encCNF C).length",
+        "∀ C, |A C - (2 * (SharpSAT C : ℤ) - ((2 : ℕ) ^ p.eval (encCNF C).length : ℤ))| ≤ 0 ([A] fixed additive zero tolerance)",
+        "∀ C, S C = true ↔ 2 ^ p.eval (encCNF C).length < 2 * SharpSAT C (C1 sign-exact strict majority at 2^(n-1))"
+      ],
+      "price": {
+        "bits": "encCNF, encIntBin, encBool at fixed degree k",
+        "actions": "two degree-≤k evaluators (A, S) over N = 2^n full-read floor (Theorem 58.2, b10:74)",
+        "separate_currencies": true
+      },
+      "falsifier": {
+        "tolerance_refusal": "epsilonNetHalfSign101_signExact_refusal (FrontierNewAtom104.lean:835) at E ≥ 1; unpaid E -> 0 sign-exact step, no re-widening ([A])",
+        "structural": "unboundedSharpSAT101 (b10:74)",
+        "conditional": "halfSignZeroToleranceSubstitute106_refuted_by_valiant (FrontierSubstituteHPP106.lean:249)",
+        "oracle_worlds": ["Beigel 1994", "folklore oracle", "Green 1993 / Rothe 1999"]
+      },
+      "forward_theorems": [
+        "halfSignZeroToleranceSubstitute106_imp_PPEqP43 (FrontierSubstituteHPP106.lean:235) via EpsilonNetHalfSign101_zero_imp_PPEqP43",
+        "halfSignZeroToleranceSubstitute106_imp_exists_halfCertShape (FrontierSubstituteHPP106.lean:243)"
+      ],
+      "status_in_closure_106": "UNPAID / NOT INHABITED / NOT PROVED / hAbs-REFUTED CONDITIONALLY / forward implication kernel-checked",
+      "advanced_toward_hPP": false
+    }
+  ],
+  "ranking_pool": {
+    "hPP_facing_reductions": 85,
+    "bm3_rows": 6,
+    "total": 91,
+    "distance_rule": "number of priced bonds of the nearest substitute (S1/S2/S3) not already present field-natively; ties broken by complement strength",
+    "bm3_rows_ranked_11_to_16": [
+      {"witness_theorem": "KoppenFixedThresholdClassifier101_inhabited", "file_line": "lean/FrontierKernelSweep101_b01_repaired.lean:698", "witness_term": "fun x => decide (x.1 ≥ 18 ∧ x.2 > 0)", "distance_to_S1": 3},
+      {"witness_theorem": "AnomalyThresholdProfile101_inhabited", "file_line": "lean/FrontierKernelSweep101_b02.lean:456", "witness_term": "fun p => decide (|p.1 - p.2| ≥ 3)", "distance_to_S1": 3},
+      {"witness_theorem": "SBMLSchemaParse101_inhabited", "file_line": "lean/FrontierKernelSweep101_b02.lean:904", "witness_term": "fun L => decide (L.length ≥ 0)", "distance_to_S1": 3},
+      {"witness_theorem": "Neuroethology101_inhabited", "file_line": "lean/FrontierKernelSweep101_b09.lean:577", "witness_term": "fun p => decide (p.1 ≤ p.2)", "distance_to_S1": 3},
+      {"witness_theorem": "Real_estate_economics101_inhabited", "file_line": "lean/FrontierKernelSweep101_b09.lean:784", "witness_term": "fun p => decide (p.1 ≤ p.2)", "distance_to_S1": 3},
+      {"witness_theorem": "Systems_immunology101_inhabited", "file_line": "lean/FrontierKernelSweep101_b10.lean:362", "witness_term": "fun p => decide (p.1 ≤ p.2)", "distance_to_S1": 3}
+    ]
+  },
+  "top10_candidates": [
+    {
+      "rank": 1,
+      "candidate": "EpsilonNetHalfSign101 0 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b01_repaired.lean:343",
+      "reduction_file_line": "lean/FrontierNewAtom104.lean:807 EpsilonNetHalfSign101_zero_imp_PPEqP43; :815 ..._imp_exists_halfCertShape; :824 ..._refuted_by_hAbs; :760 sharpSAT_computable_of_epsilonNetHalfSign_zero",
+      "nearest_substitute": "S3",
+      "distance": 1,
+      "bonds_present": ["ComputableInPolyDeg k A encCNF encIntBin", "additive tolerance 0 at 2^(p-1)", "polynomial bound p"],
+      "single_missing_condition": "explicit strict-majority sign comparator S at exact half 2^(p-1)",
+      "tightened_def": "EpsilonNetHalfSignTightened106 (lean/FrontierSubstituteHPP106.lean:261)",
+      "attempted_theorem": "epsilonNetHalfSignTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:270); epsilonNetHalfSignTightened106_imp_exists_halfCertShape (:276)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": null,
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted by pPEqP43_refuted_by_valiant (:98)"
+    },
+    {
+      "rank": 2,
+      "candidate": "HoareFloydSpecChecker101 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b01.lean:958 (b01_repaired:962)",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b01.lean:967 HoareFloydSpecChecker101_imp_hPP (b01_repaired:971); complement lean/FrontierTranslation95.lean:332 formalMethodsSpecification95_iff_PPEqP43; lean/FrontierTierC46.lean:279 tieCert_of_threshold_decider",
+      "nearest_substitute": "S1",
+      "distance": 1,
+      "bonds_present": ["ComputableInPolyDeg k Spec encCNF encCNF", "ComputableInPolyDeg k V", "ComputableInPolyDeg k D (encProd encCNF encNat) encBool", "∀ C q, D (C,q) = true ↔ q ≤ SharpSAT C"],
+      "single_missing_condition": "polynomial bound p and explicit TieCert / tie decider at exact half 2^(p-1)",
+      "tightened_def": "HoareFloydTieTightened106 (lean/FrontierSubstituteHPP106.lean:284)",
+      "attempted_theorem": "hoareFloydTieTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:296)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": null,
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted"
+    },
+    {
+      "rank": 3,
+      "candidate": "TitrationEquivalenceThreshold101 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b08.lean:522",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b08.lean:530 TitrationEquivalenceThreshold101_imp_hPP; :537 TitrationEquivalenceThreshold101_imp_PPEqP43",
+      "nearest_substitute": "S1",
+      "distance": 1,
+      "bonds_present": ["p bound", "ComputableInPolyDeg k moleExcess encIntBin", "ComputableInPolyDeg k D encBool", "D ↔ 0 ≤ moleExcess ↔ q ≤ SharpSAT C"],
+      "single_missing_condition": "explicit tie decider / TieCert at exact half",
+      "tightened_def": "TitrationTieTightened106 (lean/FrontierSubstituteHPP106.lean:304)",
+      "attempted_theorem": "titrationTieTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:315)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": null,
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted"
+    },
+    {
+      "rank": 4,
+      "candidate": "LumpedBiotCoolingThreshold101 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b09.lean:436",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b09.lean:447 LumpedBiotCoolingThreshold101_imp_hPP",
+      "nearest_substitute": "S1",
+      "distance": 1,
+      "bonds_present": ["coolingStep rational law", "p bound", "thermalExcess", "ComputableInPolyDeg k D", "D ↔ q ≤ SharpSAT C"],
+      "single_missing_condition": "explicit tie decider / TieCert at exact half",
+      "tightened_def": "LumpedBiotTieTightened106 (lean/FrontierSubstituteHPP106.lean:324)",
+      "attempted_theorem": "lumpedBiotTieTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:338)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": null,
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted"
+    },
+    {
+      "rank": 5,
+      "candidate": "VNMUtilityThreshold101 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b01_repaired.lean:276",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b01_repaired.lean:284 VNMUtilityThreshold101_imp_hPP; rational arithmetic b01_repaired:250 rat_eu_threshold_iff101; complement lean/FrontierRealImport100.lean:278 vnmUniformLottery98_iff_bond56",
+      "nearest_substitute": "S1",
+      "distance": 1,
+      "bonds_present": ["ComputableInPolyDeg k D encBool", "rational EU threshold equivalent to q ≤ SharpSAT C"],
+      "single_missing_condition": "p bound and exact tie decider / TieCert at exact half",
+      "tightened_def": "VNMUtilityTieTightened106 (lean/FrontierSubstituteHPP106.lean:347)",
+      "attempted_theorem": "vnmUtilityTieTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:357)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": null,
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted"
+    },
+    {
+      "rank": 6,
+      "candidate": "UniformLotteryHalfSign101 hD k",
+      "def_file_line": "lean/FrontierKernelSweep101_b01_repaired.lean:428",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b01_repaired.lean:435 UniformLotteryHalfSign101_imp_bond56; complement lean/FrontierRealImport100.lean:278 vnmUniformLottery98_iff_bond56; wall lean/FrontierTranslation95.lean:196 graphTheoryKirchhoff95_unpaid_bridge",
+      "nearest_substitute": "S1",
+      "distance": 1,
+      "bonds_present": ["hD : SAT ∈ P encCNF field-native", "p bound", "ComputableInPolyDeg k D encBool", "D ↔ SharpSAT C / 2^p > 1/2"],
+      "single_missing_condition": "full integral threshold D(C,q) and exact tie decider / TieCert at exact half ([C] sign-only bond56 unbundled from half-cert)",
+      "tightened_def": "UniformLotteryHalfTieTightened106 (lean/FrontierSubstituteHPP106.lean:372)",
+      "attempted_theorem": "uniformLotteryHalfTieTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:383)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": "graphTheoryKirchhoff95_unpaid_bridge (lean/FrontierTranslation95.lean:196) for the untightened sign-only bond56",
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted"
+    },
+    {
+      "rank": 7,
+      "candidate": "FrictionPendulumThreshold101 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b03.lean:135",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b03.lean:146 FrictionPendulumThreshold101_imp_hPP",
+      "nearest_substitute": "S1",
+      "distance": 1,
+      "bonds_present": ["radius, g, β", "isolationMargin", "ComputableInPolyDeg k D", "D ↔ q ≤ SharpSAT C"],
+      "single_missing_condition": "explicit tie decider / TieCert at exact half",
+      "tightened_def": "FrictionPendulumTieTightened106 (lean/FrontierSubstituteHPP106.lean:391)",
+      "attempted_theorem": "frictionPendulumTieTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:404)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": null,
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted"
+    },
+    {
+      "rank": 8,
+      "candidate": "EchelonBaseStockFractile101 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b03.lean:479",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b03.lean:490 EchelonBaseStockFractile101_imp_hPP",
+      "nearest_substitute": "S1",
+      "distance": 1,
+      "bonds_present": ["b, h', echelonFractile", "stockSurplus", "ComputableInPolyDeg k D", "D ↔ q ≤ SharpSAT C"],
+      "single_missing_condition": "explicit tie decider / TieCert at exact half",
+      "tightened_def": "EchelonFractileTieTightened106 (lean/FrontierSubstituteHPP106.lean:413)",
+      "attempted_theorem": "echelonFractileTieTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:426)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": null,
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted"
+    },
+    {
+      "rank": 9,
+      "candidate": "DenotationalLFPOrder101 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b09.lean:739",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b09.lean:745 DenotationalLFPOrder101_imp_hPP; :751 DenotationalLFPOrder101_imp_EQMemP48",
+      "nearest_substitute": "S2",
+      "distance": 1,
+      "bonds_present": ["ComputableInPolyDeg k lfpValue encCNF encIntBin", "|lfpValue C| ≤ 2^p", "exact monotone order ↔ SharpSAT order (EQMemP48)"],
+      "single_missing_condition": "explicit equality oracle E and deterministic order comparator L (unbundled thresholdComparisonEQ49 leg)",
+      "tightened_def": "DenotationalLFPCanonicalTightened106 (lean/FrontierSubstituteHPP106.lean:437)",
+      "attempted_theorem": "denotationalLFPCanonicalTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:448); ..._imp_EQMemP48 (:453)",
+      "verdict": "TIGHTENING-REDUCES",
+      "failing_term": null,
+      "unpaid_kernel_obligation": "inhabitation of the tightened condition itself; hAbs-refuted"
+    },
+    {
+      "rank": 10,
+      "candidate": "LuriaDelbruckVarianceSignature101 k",
+      "def_file_line": "lean/FrontierKernelSweep101_b08.lean:316",
+      "reduction_file_line": "lean/FrontierKernelSweep101_b08.lean:323 LuriaDelbruckVarianceSignature101_imp_EQMemP48; :329 LuriaDelbruckVarianceSignature101_unpaid_reverse",
+      "nearest_substitute": "S2",
+      "distance": 1,
+      "bonds_present": ["poissonNull", "ComputableInPolyDeg k cultureIndex encCNF encIntBin", "|cultureIndex C| ≤ 2^p", "injectivity on SharpSAT values (EQMemP48)"],
+      "single_missing_condition": "deterministic order comparator L (thresholdComparisonEQ49 leg deliberately withheld)",
+      "tightened_def": "LuriaDelbruckEqualityOnlyTightened106 (lean/FrontierSubstituteHPP106.lean:466)",
+      "attempted_theorem": "luriaDelbruckEqualityOnlyTightened106_imp_EQMemP48 (:476); luriaDelbruckEqualityOnlyTightened106_imp_PPEqP43_under_bridge (:485) only under explicit PPSubsetPCeqP48",
+      "verdict": "NEW-SUBSTITUTE-CANDIDATE",
+      "failing_term": "thresholdComparisonEQ49 (lean/FrontierTierC49.lean:225)",
+      "unpaid_kernel_obligation": "SharpSATAtLeast ∈ PWithOracle EQOracle48 encSharpSATTarget ≡ FrontierTierC48.PPSubsetPCeqP48 (lean/FrontierTierC48.lean:205; equivalence lean/FrontierTierC49.lean:232), plus the independent code-level obligation ExactEqualityFromCode56 (lean/FrontierTierC48.lean:217)"
+    }
+  ],
+  "bm3_controls": [
+    {
+      "name": "NeuroethologyCNFTieTightened106",
+      "file_line": "lean/FrontierSubstituteHPP106.lean:511",
+      "source_witness": "Neuroethology101_inhabited (lean/FrontierKernelSweep101_b09.lean:577, fun p => decide (p.1 ≤ p.2))",
+      "theorem": "neuroethologyCNFTieTightened106_imp_PPEqP43 (lean/FrontierSubstituteHPP106.lean:519)",
+      "verdict": "TIGHTENING-REDUCES (BM3 calibration control, distance 3 to S1)"
+    },
+    {
+      "name": "BM3FixedCeilingTightened106",
+      "file_line": "lean/FrontierSubstituteHPP106.lean:529",
+      "theorem": "bm3FixedCeilingTightened106_refuted (lean/FrontierSubstituteHPP106.lean:534)",
+      "verdict": "TIGHTENING-REFUTED (unconditional, no hAbs)",
+      "failing_term": "unboundedSharpSAT101 T (lean/FrontierKernelSweep101_b10.lean:74)"
+    }
+  ],
+  "cross_comparison_hAbs": {
+    "hAbs_side_substitute": "ExactCalibratedWitness103 (papers/inhabited_bypass_pattern_103.md:62-71)",
+    "hAbs_bond": "ExactCertShape k (lean/FrontierTierC46.lean:199) = exact integer count SharpSAT C at granularity 1; hAbs : ValiantReceiptAbsence36 (FrontierTierC36.lean:181) refutes it",
+    "hPP_bond": "sign-exact majority threshold at 2^(n-1) (2 ^ p(|encCNF C|) < 2 * SharpSAT C) with TieCert at half 2^(p-1) (FrontierTierC46.lean:261, :279, :340), or exact equality + deterministic threshold comparison",
+    "C_unbundle": "EQMemP48 / canonical equality split from thresholdComparisonEQ49 / PPSubsetPCeqP48; sign-only NonRelativizingSignPreservingUpperBond56 split from HalfCertShape k + TieCert",
+    "C_import": "Lemma 17.7 (C45), tieCert_of_threshold_decider (C46:279), halfCertShape_iff_PPEqP43 (C46:399), thresholdDecider101_imp_PPEqP43 (b10:106), orderComparator101_imp_PPEqP43 (b10:126) imported only for explicitly assumed named bonds",
+    "moves_independent": true
+  },
+  "build_receipt": {
+    "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner substitute-hpp-106 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierSubstituteHPP106.lean -o FrontierSubstituteHPP106.olean\"",
+    "workdir": "C:\\Users\\Admin\\Desktop\\decode\\PvNP-Lean",
+    "serialized_slot": "substitute-hpp-106",
+    "attempts": [
+      {"attempt": 1, "exit": 1, "errors": 16, "cause": "unqualified FrontierKernelSweep101_10.* and FrontierKernelSweep101_b02.encRat101, two implicit-alpha metavariable mismatches, one constructor ascription precedence error", "tolerance_changed": false},
+      {"attempt": 2, "exit": 1, "errors": 2, "cause": "implicit-alpha metavariable mismatches on thresholdDecider101_imp_PPEqP43 and exactEqualityDecider_imp_PPEqP43", "tolerance_changed": false},
+      {"attempt": 3, "exit": 0, "errors": 0, "olean": "lean/FrontierSubstituteHPP106.olean", "olean_bytes": 291336}
+    ],
+    "print_axioms_lines": 29,
+    "axiom_set": ["propext", "Classical.choice", "Quot.sound"],
+    "sorryAx_count": 0,
+    "forbidden_constants_in_code": {"sorry": 0, "admit": 0, "axiom": 0, "native_decide": 0},
+    "refusal_runtime_budget_106_hpp_booked": false
+  },
+  "verdicts": {
+    "manufactured_substitutes_count": 3,
+    "manufactured_substitutes_inhabited": 0,
+    "manufactured_substitutes_refuted_inhabited": false,
+    "manufactured_substitutes_status": "UNPAID in closure(Gamma106); forward implication kernel-checked; hAbs-refuted conditionally; NONE proved or inhabited",
+    "tightening_verdict_counts": {"TIGHTENING-REDUCES": 9, "NEW-SUBSTITUTE-CANDIDATE": 1, "TIGHTENING-REFUTED": 0},
+    "bm3_control_verdict_counts": {"TIGHTENING-REDUCES": 1, "TIGHTENING-REFUTED": 1},
+    "any_substitute_advanced_toward_hPP": false,
+    "CROSSES": 0,
+    "REACHABILITY_hAbs_hPP": 0,
+    "hAbs_inhabited": false,
+    "hpp_inhabited": false,
+    "unconditional_P_eq_NP_or_P_neq_NP_claim": false,
+    "edits_to_existing_files": 0,
+    "git_commands": 0,
+    "remaining_tasks_md_touched": false
+  }
+}
