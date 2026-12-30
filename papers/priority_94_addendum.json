@@ -1,0 +1,2719 @@
+{
+  "source_taxonomy": "papers/research_field_taxonomy_89.md §7 (commit a3bc22bc; 44 added labels)",
+  "addendum_of": "papers/constraint_sorted_field_priority_94.json (pinned 1,303 rows UNCHANGED)",
+  "constraint_source": "papers/watson_promote_halflinetest_81.md :136 (C1..C48)",
+  "core_constraints": [
+    2,
+    4,
+    5,
+    7,
+    8,
+    9,
+    14,
+    24,
+    26,
+    37,
+    40,
+    46,
+    47,
+    48
+  ],
+  "total_addendum_fields": 44,
+  "rank_offset": "1304..1347",
+  "score_formula": "10*|c48_core| + 2*|c48_signature| + 12 (math_tier 1) + 8 (network_circuit_transfer)",
+  "math_tiers": {
+    "1": "base mathematics explicit",
+    "2": "applied mathematical/engineering practice",
+    "3": "other curated field"
+  },
+  "network_circuit_transfer": "Fig 6 :30 / C14+C31+C40+C46 rule: true iff the label’s effect shape is adjacency/capacity/cut/flow/query-topology bearing with C14, C31, C40 and C46 engaged (41/42 pinned scored rows with all four; Coding theory is the pinned multiplicity-erasure exception; four pinned non-C31 exceptions are geography/engineering/demography rows). Each label records its transfer_basis explicitly; effect terms travel, causes do not.",
+  "signature_method": "c48_signature = sorted(nearest pinned ledger row signature ∪ label-specific delta_constraints − withheld_constraints), with exact provenance per label; c48_core = c48_signature ∩ core_constraints; math_tier = 1 for all 44 (base mathematics / theoretical computer science explicit, matching pinned Pure/Applied mathematics and Logic tiers); priority_score = 10*|c48_core| + 2*|c48_signature| + 12 + 8*transfer; addendum ranks 1304..1347 are append-only offsets sorted by (-priority_score, taxonomy_row), leaving pinned ranks 1..1303 untouched.",
+  "diff_verification": {
+    "pinned_fields": 1303,
+    "added_labels": 44,
+    "overlap": 0,
+    "union": 1347,
+    "missing": 0,
+    "extra": 0,
+    "exact_44_from_taxonomy_section_7": true
+  },
+  "fields": [
+    {
+      "term": "Circuit complexity",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Circuit_complexity",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        11,
+        12,
+        14,
+        23,
+        24,
+        30,
+        31,
+        37,
+        39,
+        40,
+        46,
+        47,
+        48
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        14,
+        24,
+        37,
+        40,
+        46,
+        47,
+        48
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 156,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          2,
+          3,
+          4,
+          14,
+          23,
+          24,
+          30,
+          31,
+          40,
+          46,
+          47,
+          48
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature and size/depth adjacency-to-query topology (matches pinned Graph theory / Algebraic geometry; cf. MyBond116_Circuit_complexity_01/02)",
+      "rank": 1304,
+      "taxonomy_row": 1
+    },
+    {
+      "term": "PP (complexity)",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/PP_%28complexity%29",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        2,
+        4,
+        7,
+        11,
+        12,
+        14,
+        23,
+        24,
+        30,
+        31,
+        37,
+        39,
+        40,
+        46,
+        47,
+        48
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        14,
+        24,
+        37,
+        40,
+        46,
+        47,
+        48
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 154,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          12,
+          14,
+          23,
+          24,
+          30,
+          31,
+          40,
+          46,
+          47,
+          48
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; majority-witness threshold topology transfers to circuit query topology under the half-line guard (Fig 6 :30; C47/C48)",
+      "rank": 1305,
+      "taxonomy_row": 5
+    },
+    {
+      "term": "Counting complexity",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Counting_problem_%28complexity%29",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        2,
+        4,
+        7,
+        11,
+        12,
+        14,
+        23,
+        24,
+        31,
+        37,
+        39,
+        40,
+        46,
+        47,
+        48
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        14,
+        24,
+        37,
+        40,
+        46,
+        47,
+        48
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 152,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          14,
+          23,
+          24,
+          31,
+          40,
+          46,
+          47,
+          48
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; #P parsimonious-fiber adjacency transfers to circuit query topology (Fig 6 :30; cf. pinned Coding theory [14,23,31,47,48] net=True)",
+      "rank": 1306,
+      "taxonomy_row": 4
+    },
+    {
+      "term": "ABC conjecture",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Abc_conjecture",
+      "function": "MODEL",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 140,
+      "signature_basis": {
+        "pinned_ledger_field": "Number theory",
+        "pinned_base_signature": [
+          2,
+          4,
+          14,
+          24,
+          29,
+          30,
+          31,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          26,
+          27,
+          28,
+          35
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; Diophantine prime-valuation incidence transfers to circuit query topology at effect-shape grade only",
+      "rank": 1307,
+      "taxonomy_row": 24
+    },
+    {
+      "term": "Langlands program",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Langlands_program",
+      "function": "MODEL",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 140,
+      "signature_basis": {
+        "pinned_ledger_field": "Number theory",
+        "pinned_base_signature": [
+          2,
+          4,
+          14,
+          24,
+          29,
+          30,
+          31,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          26,
+          27,
+          28,
+          35
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; functorial L-group incidence transfers at effect grade only",
+      "rank": 1308,
+      "taxonomy_row": 28
+    },
+    {
+      "term": "Mordell conjecture",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Faltings%27_theorem",
+      "function": "MODEL",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 140,
+      "signature_basis": {
+        "pinned_ledger_field": "Number theory",
+        "pinned_base_signature": [
+          2,
+          4,
+          14,
+          24,
+          29,
+          30,
+          31,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          26,
+          27,
+          28,
+          35
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature (inherited from pinned Number theory); curve-arithmetic incidence transfers at effect grade",
+      "rank": 1309,
+      "taxonomy_row": 34
+    },
+    {
+      "term": "Galois representation",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Galois_representation",
+      "function": "MODEL",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 140,
+      "signature_basis": {
+        "pinned_ledger_field": "Number theory",
+        "pinned_base_signature": [
+          2,
+          4,
+          14,
+          24,
+          29,
+          30,
+          31,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          26,
+          27,
+          28,
+          35
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; Galois-action incidence transfers at effect grade only",
+      "rank": 1310,
+      "taxonomy_row": 36
+    },
+    {
+      "term": "Zilber-Pink conjecture",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Zilber%E2%80%93Pink_conjecture",
+      "function": "MODEL",
+      "fig13_cell": "space+spectrum",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        27,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 138,
+      "signature_basis": {
+        "pinned_ledger_field": "Algebraic geometry",
+        "pinned_base_signature": [
+          7,
+          9,
+          14,
+          27,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          24,
+          26
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; atypical-intersection incidence transfers at effect grade only",
+      "rank": 1311,
+      "taxonomy_row": 27
+    },
+    {
+      "term": "Mumford conjecture",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Mumford_conjecture",
+      "function": "MODEL",
+      "fig13_cell": "space+spectrum",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        27,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        26,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 138,
+      "signature_basis": {
+        "pinned_ledger_field": "Algebraic geometry",
+        "pinned_base_signature": [
+          7,
+          9,
+          14,
+          27,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          24,
+          26
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; moduli-curve incidence transfers at effect grade only",
+      "rank": 1312,
+      "taxonomy_row": 35
+    },
+    {
+      "term": "Anabelian geometry",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Anabelian_geometry",
+      "function": "MODEL",
+      "fig13_cell": "space+spectrum",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        1,
+        3,
+        4,
+        7,
+        8,
+        9,
+        14,
+        24,
+        27,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46,
+        48
+      ],
+      "c48_core": [
+        4,
+        7,
+        8,
+        9,
+        14,
+        24,
+        40,
+        46,
+        48
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 134,
+      "signature_basis": {
+        "pinned_ledger_field": "Algebraic geometry",
+        "pinned_base_signature": [
+          7,
+          9,
+          14,
+          27,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          1,
+          3,
+          4,
+          8,
+          24,
+          48
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED by anabelian_115: cover/inertia adjacency does not travel into circuit query topology C14/C31/C40/C46; C31 withheld",
+      "rank": 1313,
+      "taxonomy_row": 23
+    },
+    {
+      "term": "Arithmetic circuit complexity",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Arithmetic_circuit_complexity",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        2,
+        4,
+        7,
+        11,
+        12,
+        14,
+        24,
+        29,
+        31,
+        37,
+        39,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        14,
+        24,
+        37,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 128,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          14,
+          24,
+          29,
+          31,
+          40,
+          46
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; arithmetic-circuit gate adjacency and evaluation order transfer to circuit query topology (Fig 6 :30 effect shape only)",
+      "rank": 1314,
+      "taxonomy_row": 2
+    },
+    {
+      "term": "Boolean circuit",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Boolean_circuit",
+      "function": "COMPUTE",
+      "fig13_cell": "space+network",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        1,
+        2,
+        4,
+        7,
+        11,
+        12,
+        14,
+        24,
+        30,
+        31,
+        37,
+        39,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        14,
+        24,
+        37,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 128,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          14,
+          24,
+          30,
+          31,
+          40,
+          46
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; Boolean gate/wire adjacency and cut structure transfer to circuit query topology",
+      "rank": 1315,
+      "taxonomy_row": 3
+    },
+    {
+      "term": "Diophantine equation",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Diophantine_equation",
+      "function": "MODEL",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 128,
+      "signature_basis": {
+        "pinned_ledger_field": "Number theory",
+        "pinned_base_signature": [
+          2,
+          4,
+          14,
+          24,
+          29,
+          30,
+          31,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          27,
+          28,
+          35
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; equation-solution lattice adjacency transfers at effect grade only (matches pinned Number theory rank 13)",
+      "rank": 1316,
+      "taxonomy_row": 26
+    },
+    {
+      "term": "Automorphic form",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Automorphic_form",
+      "function": "MODEL",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        27,
+        28,
+        29,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 128,
+      "signature_basis": {
+        "pinned_ledger_field": "Number theory",
+        "pinned_base_signature": [
+          2,
+          4,
+          14,
+          24,
+          29,
+          30,
+          31,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          27,
+          28,
+          35
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; cusp/spectral incidence on arithmetic quotients transfers at effect grade only",
+      "rank": 1317,
+      "taxonomy_row": 29
+    },
+    {
+      "term": "Etale cohomology",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/%C3%89tale_cohomology",
+      "function": "MODEL",
+      "fig13_cell": "space+spectrum",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        23,
+        24,
+        27,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 128,
+      "signature_basis": {
+        "pinned_ledger_field": "Algebraic geometry",
+        "pinned_base_signature": [
+          7,
+          9,
+          14,
+          27,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          23,
+          24
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; etale cover incidence transfers at effect grade only (Fig 6 :30)",
+      "rank": 1318,
+      "taxonomy_row": 33
+    },
+    {
+      "term": "Motivic cohomology",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Motivic_cohomology",
+      "function": "MODEL",
+      "fig13_cell": "space+spectrum",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        23,
+        24,
+        27,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 128,
+      "signature_basis": {
+        "pinned_ledger_field": "Algebraic geometry",
+        "pinned_base_signature": [
+          7,
+          9,
+          14,
+          27,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          23,
+          24
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; motivic-cell incidence transfers at effect grade only",
+      "rank": 1319,
+      "taxonomy_row": 38
+    },
+    {
+      "term": "Ramsey theory",
+      "subtype": "Applied mathematics",
+      "group": "Combinatorics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Ramsey_theory",
+      "function": "COMPUTE",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        30,
+        31,
+        40,
+        42,
+        43,
+        46,
+        47
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46,
+        47
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 128,
+      "signature_basis": {
+        "pinned_ledger_field": "Combinatorics (outline)",
+        "pinned_base_signature": [
+          2,
+          4,
+          24,
+          40,
+          46,
+          47
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          14,
+          24,
+          30,
+          31,
+          40,
+          42,
+          43,
+          46,
+          47
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED by pinned Coding theory / Network science polarity-erasure precedent: Ramsey monochromatic existence is polarity-blind, not circuit query topology",
+      "rank": 1320,
+      "taxonomy_row": 42
+    },
+    {
+      "term": "Diophantine geometry",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Diophantine_geometry",
+      "function": "MODEL",
+      "fig13_cell": "space+spectrum",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        27,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 126,
+      "signature_basis": {
+        "pinned_ledger_field": "Algebraic geometry",
+        "pinned_base_signature": [
+          7,
+          9,
+          14,
+          27,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          24
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature (inherited from pinned Algebraic geometry rank 14); incidence/subvariety adjacency transfers at effect grade",
+      "rank": 1321,
+      "taxonomy_row": 25
+    },
+    {
+      "term": "Arithmetic geometry",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Arithmetic_geometry",
+      "function": "MODEL",
+      "fig13_cell": "space+spectrum",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        27,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 126,
+      "signature_basis": {
+        "pinned_ledger_field": "Algebraic geometry",
+        "pinned_base_signature": [
+          7,
+          9,
+          14,
+          27,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          24
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature (inherited from pinned Algebraic geometry rank 14)",
+      "rank": 1322,
+      "taxonomy_row": 30
+    },
+    {
+      "term": "Moduli space",
+      "subtype": "Pure mathematics",
+      "group": "Geometry (outline) and Topology",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Moduli_space",
+      "function": "MODEL",
+      "fig13_cell": "space+spectrum",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        27,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 126,
+      "signature_basis": {
+        "pinned_ledger_field": "Algebraic geometry",
+        "pinned_base_signature": [
+          7,
+          9,
+          14,
+          27,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          24
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; moduli-incidence and quotient structure transfers at effect grade only",
+      "rank": 1323,
+      "taxonomy_row": 37
+    },
+    {
+      "term": "Probabilistic method",
+      "subtype": "Applied mathematics",
+      "group": "Combinatorics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Probabilistic_method",
+      "function": "COMPUTE",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        1,
+        2,
+        4,
+        7,
+        9,
+        17,
+        23,
+        24,
+        37,
+        40,
+        46,
+        47
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        9,
+        24,
+        37,
+        40,
+        46,
+        47
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 126,
+      "signature_basis": {
+        "pinned_ledger_field": "Combinatorics (outline)",
+        "pinned_base_signature": [
+          2,
+          4,
+          24,
+          40,
+          46,
+          47
+        ],
+        "delta_constraints": [
+          1,
+          7,
+          9,
+          17,
+          23,
+          24,
+          37,
+          40,
+          46,
+          47
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C14/C31 absent; existence-via-probability has no adjacency/capacity/cut/flow query-topology transfer",
+      "rank": 1324,
+      "taxonomy_row": 41
+    },
+    {
+      "term": "Spectral graph theory",
+      "subtype": "Applied mathematics",
+      "group": "Combinatorics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Spectral_graph_theory",
+      "function": "CONNECT",
+      "fig13_cell": "space+network",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        2,
+        4,
+        7,
+        14,
+        24,
+        29,
+        30,
+        31,
+        40,
+        46,
+        47
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        14,
+        24,
+        40,
+        46,
+        47
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 122,
+      "signature_basis": {
+        "pinned_ledger_field": "Graph theory",
+        "pinned_base_signature": [
+          2,
+          4,
+          14,
+          24,
+          30,
+          31,
+          40,
+          46,
+          47
+        ],
+        "delta_constraints": [
+          7,
+          29
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature (inherited from pinned Graph theory rank 5); adjacency/eigenvalue cut shape transfers to circuit query topology",
+      "rank": 1325,
+      "taxonomy_row": 16
+    },
+    {
+      "term": "Profinite group",
+      "subtype": "Systems science",
+      "group": "Cybernetics",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Profinite_group",
+      "function": "MODEL",
+      "fig13_cell": "space+network",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        5,
+        7,
+        9,
+        11,
+        14,
+        24,
+        25,
+        27,
+        28,
+        30,
+        33,
+        35,
+        38,
+        40,
+        41,
+        45,
+        46
+      ],
+      "c48_core": [
+        5,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 116,
+      "signature_basis": {
+        "pinned_ledger_field": "Network science",
+        "pinned_base_signature": [
+          5,
+          11,
+          14,
+          25,
+          30,
+          31,
+          33,
+          38,
+          40,
+          41,
+          45,
+          46
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          24,
+          27,
+          28,
+          35
+        ],
+        "withheld_constraints": [
+          31
+        ]
+      },
+      "network_circuit_transfer_basis": "REFUSED by anabelian_115: C31 withheld because inverse-limit cover adjacency does not travel into circuit query topology",
+      "rank": 1326,
+      "taxonomy_row": 31
+    },
+    {
+      "term": "Fundamental group",
+      "subtype": "Systems science",
+      "group": "Cybernetics",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Fundamental_group",
+      "function": "MODEL",
+      "fig13_cell": "space+network",
+      "af_family": "AF-01 NETWORK-ROUTING",
+      "c48_signature": [
+        5,
+        7,
+        9,
+        11,
+        14,
+        24,
+        25,
+        27,
+        28,
+        30,
+        33,
+        35,
+        38,
+        40,
+        41,
+        45,
+        46
+      ],
+      "c48_core": [
+        5,
+        7,
+        9,
+        14,
+        24,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 116,
+      "signature_basis": {
+        "pinned_ledger_field": "Network science",
+        "pinned_base_signature": [
+          5,
+          11,
+          14,
+          25,
+          30,
+          31,
+          33,
+          38,
+          40,
+          41,
+          45,
+          46
+        ],
+        "delta_constraints": [
+          7,
+          9,
+          24,
+          27,
+          28,
+          35
+        ],
+        "withheld_constraints": [
+          31
+        ]
+      },
+      "network_circuit_transfer_basis": "REFUSED by anabelian_115 Subcase115_CombinatorialAnabelian_Cuspidalization: cover adjacency does not travel into circuit query topology (C31 withheld)",
+      "rank": 1327,
+      "taxonomy_row": 32
+    },
+    {
+      "term": "Combinatorial design",
+      "subtype": "Applied mathematics",
+      "group": "Combinatorics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Combinatorial_design",
+      "function": "COMPUTE",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        3,
+        4,
+        14,
+        23,
+        24,
+        30,
+        31,
+        40,
+        46,
+        47,
+        48
+      ],
+      "c48_core": [
+        2,
+        4,
+        14,
+        24,
+        40,
+        46,
+        47,
+        48
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 116,
+      "signature_basis": {
+        "pinned_ledger_field": "Combinatorics (outline)",
+        "pinned_base_signature": [
+          2,
+          4,
+          24,
+          40,
+          46,
+          47
+        ],
+        "delta_constraints": [
+          3,
+          14,
+          23,
+          24,
+          30,
+          31,
+          40,
+          46,
+          47,
+          48
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: block-incidence design erases assignment-specific multiplicity (C4/C46 blocked); no adaptive rigid tie queries (Coding theory / concentrator collision precedent)",
+      "rank": 1328,
+      "taxonomy_row": 44
+    },
+    {
+      "term": "Entropy (information theory)",
+      "subtype": "Computer science",
+      "group": "Robotics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Entropy_%28information_theory%29",
+      "function": "MEASURE",
+      "fig13_cell": "energy+spectrum",
+      "af_family": "AF-18 SIGNAL-ENCODING",
+      "c48_signature": [
+        2,
+        4,
+        6,
+        14,
+        19,
+        20,
+        23,
+        25,
+        27,
+        31,
+        35,
+        37,
+        40,
+        47,
+        48
+      ],
+      "c48_core": [
+        2,
+        4,
+        14,
+        37,
+        40,
+        47,
+        48
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 112,
+      "signature_basis": {
+        "pinned_ledger_field": "Information theory",
+        "pinned_base_signature": [
+          14,
+          23,
+          31,
+          47,
+          48
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          6,
+          19,
+          20,
+          25,
+          27,
+          35,
+          37,
+          40
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED by pinned Information theory / Coding theory multiplicity-erasure precedent: permutation-invariant type counts collapse 2^n words (MyBond116_Entropy_01/02)",
+      "rank": 1329,
+      "taxonomy_row": 10
+    },
+    {
+      "term": "Entropy",
+      "subtype": "Computer science",
+      "group": "Robotics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Entropy",
+      "function": "MEASURE",
+      "fig13_cell": "energy+spectrum",
+      "af_family": "AF-18 SIGNAL-ENCODING",
+      "c48_signature": [
+        2,
+        4,
+        6,
+        14,
+        19,
+        20,
+        23,
+        25,
+        27,
+        31,
+        35,
+        37,
+        40,
+        47,
+        48
+      ],
+      "c48_core": [
+        2,
+        4,
+        14,
+        37,
+        40,
+        47,
+        48
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 112,
+      "signature_basis": {
+        "pinned_ledger_field": "Information theory",
+        "pinned_base_signature": [
+          14,
+          23,
+          31,
+          47,
+          48
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          6,
+          19,
+          20,
+          25,
+          27,
+          35,
+          37,
+          40
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED by pinned Information theory / Coding theory multiplicity-erasure precedent (same signature and effect shape as Entropy (information theory))",
+      "rank": 1330,
+      "taxonomy_row": 12
+    },
+    {
+      "term": "Analytic combinatorics",
+      "subtype": "Applied mathematics",
+      "group": "Combinatorics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Analytic_combinatorics",
+      "function": "COMPUTE",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        3,
+        4,
+        14,
+        23,
+        24,
+        28,
+        30,
+        31,
+        40,
+        46,
+        47
+      ],
+      "c48_core": [
+        2,
+        4,
+        14,
+        24,
+        40,
+        46,
+        47
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 106,
+      "signature_basis": {
+        "pinned_ledger_field": "Combinatorics (outline)",
+        "pinned_base_signature": [
+          2,
+          4,
+          24,
+          40,
+          46,
+          47
+        ],
+        "delta_constraints": [
+          3,
+          14,
+          23,
+          28,
+          30,
+          31
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED by pinned Coding theory / Information theory multiplicity-erasure precedent: coefficient extraction is a generating-function currency, not adjacency/capacity/cut/flow query topology",
+      "rank": 1331,
+      "taxonomy_row": 39
+    },
+    {
+      "term": "Extremal combinatorics",
+      "subtype": "Applied mathematics",
+      "group": "Combinatorics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Extremal_combinatorics",
+      "function": "COMPUTE",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        14,
+        24,
+        28,
+        30,
+        31,
+        35,
+        40,
+        46,
+        47
+      ],
+      "c48_core": [
+        2,
+        4,
+        14,
+        24,
+        40,
+        46,
+        47
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 104,
+      "signature_basis": {
+        "pinned_ledger_field": "Combinatorics (outline)",
+        "pinned_base_signature": [
+          2,
+          4,
+          24,
+          40,
+          46,
+          47
+        ],
+        "delta_constraints": [
+          14,
+          24,
+          28,
+          30,
+          31,
+          35,
+          40,
+          46,
+          47
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED by pinned Coding theory multiplicity-erasure precedent: extremal edge-density bounds are polarity-blind capacity inequalities",
+      "rank": 1332,
+      "taxonomy_row": 43
+    },
+    {
+      "term": "Asymptotic analysis",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Asymptotic_analysis",
+      "function": "MODEL",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7,
+        11,
+        12,
+        24,
+        28,
+        29,
+        35,
+        37,
+        39
+      ],
+      "c48_core": [
+        2,
+        4,
+        7,
+        24,
+        37
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 98,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          2,
+          3,
+          4,
+          6,
+          24,
+          28,
+          29,
+          35
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; growth/cut asymptotics transfer to circuit query topology (matches pinned Approximation theory net=True; cf. MyBond116_Asymptotic_01/02)",
+      "rank": 1333,
+      "taxonomy_row": 14
+    },
+    {
+      "term": "Asymptotic notation",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Big_O_notation",
+      "function": "COMPUTE",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        1,
+        3,
+        7,
+        11,
+        12,
+        14,
+        30,
+        31,
+        37,
+        39,
+        40,
+        46
+      ],
+      "c48_core": [
+        7,
+        14,
+        37,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 94,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          3,
+          14,
+          30,
+          31,
+          40,
+          46
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; growth-rate cut/degree calculus transfers to circuit query topology (Fig 6 :30; cf. MyBond116_Asymptotic_02)",
+      "rank": 1334,
+      "taxonomy_row": 15
+    },
+    {
+      "term": "Communication complexity",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Communication_complexity",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        7,
+        11,
+        12,
+        14,
+        30,
+        31,
+        37,
+        39,
+        40,
+        46
+      ],
+      "c48_core": [
+        7,
+        14,
+        37,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 92,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          14,
+          30,
+          31,
+          40,
+          46
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; two-party partition/cut effect shape is the pinned C31 DeterministicCommunicationCap proxy",
+      "rank": 1335,
+      "taxonomy_row": 6
+    },
+    {
+      "term": "Enumerative combinatorics",
+      "subtype": "Applied mathematics",
+      "group": "Combinatorics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Enumerative_combinatorics",
+      "function": "COMPUTE",
+      "fig13_cell": "time+spectrum",
+      "af_family": "AF-19 FORMAL-GROUNDING",
+      "c48_signature": [
+        2,
+        4,
+        23,
+        24,
+        28,
+        31,
+        32,
+        40,
+        46,
+        47
+      ],
+      "c48_core": [
+        2,
+        4,
+        24,
+        40,
+        46,
+        47
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 92,
+      "signature_basis": {
+        "pinned_ledger_field": "Combinatorics (outline)",
+        "pinned_base_signature": [
+          2,
+          4,
+          24,
+          40,
+          46,
+          47
+        ],
+        "delta_constraints": [
+          4,
+          23,
+          24,
+          28,
+          31,
+          32
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C14 absent; closed-form counting on structured families is not circuit query topology (Coding theory precedent)",
+      "rank": 1336,
+      "taxonomy_row": 40
+    },
+    {
+      "term": "Maximum entropy principle",
+      "subtype": "Computer science",
+      "group": "Robotics (outline)",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Principle_of_maximum_entropy",
+      "function": "MEASURE",
+      "fig13_cell": "energy+spectrum",
+      "af_family": "AF-18 SIGNAL-ENCODING",
+      "c48_signature": [
+        2,
+        4,
+        6,
+        14,
+        23,
+        31,
+        40,
+        47,
+        48
+      ],
+      "c48_core": [
+        2,
+        4,
+        14,
+        40,
+        47,
+        48
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 90,
+      "signature_basis": {
+        "pinned_ledger_field": "Information theory",
+        "pinned_base_signature": [
+          14,
+          23,
+          31,
+          47,
+          48
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          6,
+          23,
+          40
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C31/C46 absent; constrained real optimization, no circuit query-topology effect",
+      "rank": 1337,
+      "taxonomy_row": 13
+    },
+    {
+      "term": "Time complexity",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Time_complexity",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        3,
+        7,
+        11,
+        12,
+        30,
+        31,
+        37,
+        39,
+        40,
+        46
+      ],
+      "c48_core": [
+        7,
+        37,
+        40,
+        46
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": true,
+      "priority_score": 82,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          3,
+          30,
+          31,
+          40,
+          46
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "C14+C31+C40+C46 signature; step-count/resource cut transfers to circuit query topology (matches pinned Approximation theory / Algebraic geometry transfer class)",
+      "rank": 1338,
+      "taxonomy_row": 8
+    },
+    {
+      "term": "Thermodynamic entropy",
+      "subtype": "Dynamics",
+      "group": "Thermodynamics",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Entropy_%28classical_thermodynamics%29",
+      "function": "MEASURE",
+      "fig13_cell": "energy+spectrum",
+      "af_family": "AF-03 SPECTRAL-ORDERING",
+      "c48_signature": [
+        2,
+        4,
+        6,
+        19,
+        20,
+        23,
+        25,
+        27,
+        35,
+        37,
+        40
+      ],
+      "c48_core": [
+        2,
+        4,
+        37,
+        40
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 74,
+      "signature_basis": {
+        "pinned_ledger_field": "Thermodynamics",
+        "pinned_base_signature": [
+          19,
+          20,
+          25,
+          27,
+          35,
+          37
+        ],
+        "delta_constraints": [
+          2,
+          4,
+          6,
+          23,
+          40
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C14/C31/C40+C46 gate not met (C31/C46 absent); macrostate volume is real-valued, no query-topology transfer",
+      "rank": 1339,
+      "taxonomy_row": 11
+    },
+    {
+      "term": "Arithmetical hierarchy",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Arithmetical_hierarchy",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        11,
+        12,
+        14,
+        37,
+        39,
+        41,
+        42,
+        43,
+        45
+      ],
+      "c48_core": [
+        7,
+        14,
+        37
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 70,
+      "signature_basis": {
+        "pinned_ledger_field": "Computability theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          3,
+          6,
+          10,
+          14,
+          39,
+          41,
+          42,
+          43,
+          45
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C31/C40/C46 absent; quantifier-alternation classification has no circuit query-topology transfer",
+      "rank": 1340,
+      "taxonomy_row": 19
+    },
+    {
+      "term": "Hyperarithmetical theory",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Hyperarithmetical_theory",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        11,
+        12,
+        14,
+        37,
+        39,
+        41,
+        42,
+        43,
+        45
+      ],
+      "c48_core": [
+        7,
+        14,
+        37
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 70,
+      "signature_basis": {
+        "pinned_ledger_field": "Computability theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          3,
+          6,
+          10,
+          14,
+          39,
+          41,
+          42,
+          43,
+          45
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C31/C40/C46 absent; transfinite recursion is an unbounded definability currency",
+      "rank": 1341,
+      "taxonomy_row": 21
+    },
+    {
+      "term": "Effective descriptive set theory",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Effective_descriptive_set_theory",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        11,
+        12,
+        14,
+        37,
+        39,
+        41,
+        42,
+        43,
+        45
+      ],
+      "c48_core": [
+        7,
+        14,
+        37
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 70,
+      "signature_basis": {
+        "pinned_ledger_field": "Computability theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          3,
+          6,
+          10,
+          14,
+          39,
+          41,
+          42,
+          43,
+          45
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C31/C40/C46 absent; lightface pointclass definability is not circuit query topology",
+      "rank": 1342,
+      "taxonomy_row": 22
+    },
+    {
+      "term": "Spectrum (functional analysis)",
+      "subtype": "Pure mathematics",
+      "group": "Analysis",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Spectrum_%28functional_analysis%29",
+      "function": "MODEL",
+      "fig13_cell": "energy+spectrum",
+      "af_family": "AF-03 SPECTRAL-ORDERING",
+      "c48_signature": [
+        7,
+        9,
+        14,
+        27,
+        28,
+        30,
+        35,
+        40
+      ],
+      "c48_core": [
+        7,
+        9,
+        14,
+        40
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 68,
+      "signature_basis": {
+        "pinned_ledger_field": "Harmonic analysis",
+        "pinned_base_signature": [
+          7,
+          9,
+          27,
+          28,
+          30,
+          35
+        ],
+        "delta_constraints": [
+          14,
+          40
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C31/C46 absent; operator resolvent is infinite-dimensional spectral currency, not finite circuit query topology",
+      "rank": 1343,
+      "taxonomy_row": 17
+    },
+    {
+      "term": "Quantum complexity theory",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Quantum_complexity_theory",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        7,
+        9,
+        11,
+        12,
+        19,
+        20,
+        25,
+        27,
+        35,
+        37,
+        39
+      ],
+      "c48_core": [
+        7,
+        9,
+        37
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 66,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          9,
+          19,
+          20,
+          25,
+          27,
+          35,
+          37
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C31/C40/C46 absent; amplitude interference is a bounded-error probability shape, not adjacency/capacity/cut/flow query topology (Fig 6 :30)",
+      "rank": 1344,
+      "taxonomy_row": 7
+    },
+    {
+      "term": "Turing degree",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Turing_degree",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        3,
+        6,
+        7,
+        10,
+        11,
+        12,
+        14,
+        37,
+        39
+      ],
+      "c48_core": [
+        7,
+        14,
+        37
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 62,
+      "signature_basis": {
+        "pinned_ledger_field": "Computability theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          3,
+          6,
+          10,
+          14
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C31/C40/C46 absent; relative-computability equivalence classes have no circuit query-topology transfer",
+      "rank": 1345,
+      "taxonomy_row": 20
+    },
+    {
+      "term": "Eigenvalue",
+      "subtype": "Pure mathematics",
+      "group": "Analysis",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Eigenvalues_and_eigenvectors",
+      "function": "MODEL",
+      "fig13_cell": "energy+spectrum",
+      "af_family": "AF-03 SPECTRAL-ORDERING",
+      "c48_signature": [
+        7,
+        9,
+        14,
+        27,
+        28,
+        30,
+        35
+      ],
+      "c48_core": [
+        7,
+        9,
+        14
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 56,
+      "signature_basis": {
+        "pinned_ledger_field": "Harmonic analysis",
+        "pinned_base_signature": [
+          7,
+          9,
+          27,
+          28,
+          30,
+          35
+        ],
+        "delta_constraints": [
+          14,
+          30
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C31/C40/C46 absent; Perron-Frobenius monotonicity is a polarity-blind non-separating proxy (C30)",
+      "rank": 1346,
+      "taxonomy_row": 18
+    },
+    {
+      "term": "Computational hardness assumption",
+      "subtype": "Computer science",
+      "group": "Theory of computation",
+      "wikipedia_url": "https://en.wikipedia.org/wiki/Computational_hardness_assumption",
+      "function": "COMPUTE",
+      "fig13_cell": "energy+network",
+      "af_family": "AF-08 POWER-DISTRIBUTION",
+      "c48_signature": [
+        1,
+        7,
+        10,
+        11,
+        12,
+        17,
+        37,
+        38,
+        39
+      ],
+      "c48_core": [
+        7,
+        37
+      ],
+      "math_tier": 1,
+      "network_circuit_transfer": false,
+      "priority_score": 50,
+      "signature_basis": {
+        "pinned_ledger_field": "Computational complexity theory",
+        "pinned_base_signature": [
+          1,
+          7,
+          11,
+          12,
+          37,
+          39
+        ],
+        "delta_constraints": [
+          10,
+          17,
+          38
+        ],
+        "withheld_constraints": []
+      },
+      "network_circuit_transfer_basis": "REFUSED: C14/C31/C40/C46 absent; conditional premise currency, no circuit topology effect",
+      "rank": 1347,
+      "taxonomy_row": 9
+    }
+  ]
+}

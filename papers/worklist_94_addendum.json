@@ -1,0 +1,113 @@
+{
+  "stage": "GENERATIVE OVERLAY ORDER ADDENDUM (44 added taxonomy labels, C1..C48 uniform rescore)",
+  "addendum_of": "papers/generative_worklist_94.json (pinned 131 rooms / 1,303 labels UNCHANGED)",
+  "priority_source": "papers/priority_94_addendum.json",
+  "protocol_source": "papers/self_insert_generative_overlay_92.md + papers/generative_bond_library_93.md",
+  "batch_size": 10,
+  "total_addendum_labels": 44,
+  "total_addendum_rooms": 5,
+  "tracks": {
+    "C-watson-addendum": {
+      "protocol": "WATSON taxonomy-seeded deep dossier (append-only extension of C-watson)",
+      "constraint_range": "C200..C229 (unchanged; 0 new constraint IDs minted)",
+      "unique_count": 44,
+      "rooms": [
+        {
+          "room": "C-watson-ADD-G38",
+          "count": 10,
+          "labels": [
+            "Circuit complexity",
+            "PP (complexity)",
+            "Counting complexity",
+            "ABC conjecture",
+            "Langlands program",
+            "Mordell conjecture",
+            "Galois representation",
+            "Zilber-Pink conjecture",
+            "Mumford conjecture",
+            "Anabelian geometry"
+          ]
+        },
+        {
+          "room": "C-watson-ADD-G39",
+          "count": 10,
+          "labels": [
+            "Arithmetic circuit complexity",
+            "Boolean circuit",
+            "Diophantine equation",
+            "Automorphic form",
+            "Etale cohomology",
+            "Motivic cohomology",
+            "Ramsey theory",
+            "Diophantine geometry",
+            "Arithmetic geometry",
+            "Moduli space"
+          ]
+        },
+        {
+          "room": "C-watson-ADD-G40",
+          "count": 10,
+          "labels": [
+            "Probabilistic method",
+            "Spectral graph theory",
+            "Profinite group",
+            "Fundamental group",
+            "Combinatorial design",
+            "Entropy (information theory)",
+            "Entropy",
+            "Analytic combinatorics",
+            "Extremal combinatorics",
+            "Asymptotic analysis"
+          ]
+        },
+        {
+          "room": "C-watson-ADD-G41",
+          "count": 10,
+          "labels": [
+            "Asymptotic notation",
+            "Communication complexity",
+            "Enumerative combinatorics",
+            "Maximum entropy principle",
+            "Time complexity",
+            "Thermodynamic entropy",
+            "Arithmetical hierarchy",
+            "Hyperarithmetical theory",
+            "Effective descriptive set theory",
+            "Spectrum (functional analysis)"
+          ]
+        },
+        {
+          "room": "C-watson-ADD-G42",
+          "count": 4,
+          "labels": [
+            "Quantum complexity theory",
+            "Turing degree",
+            "Eigenvalue",
+            "Computational hardness assumption"
+          ]
+        }
+      ]
+    }
+  },
+  "track_range_disjointness_verification": {
+    "A_baker": "C130..C159",
+    "B_babel": "C160..C199",
+    "C_watson": "C200..C229",
+    "C_watson_addendum": "C200..C229 (same existing range, new room IDs C-watson-ADD-G38..G42 only)",
+    "pairwise_intersections": "C130..C159 ∩ C160..C199 = Ø; C160..C199 ∩ C200..C229 = Ø; C130..C159 ∩ C200..C229 = Ø",
+    "label_overlap_with_pinned_worklist": 0,
+    "new_constraint_ids_minted": 0,
+    "status": "PASS: track ranges disjoint; addendum stays inside C-watson range; 0 pinned room touched"
+  },
+  "reconciliation": {
+    "pinned_labels": 1303,
+    "addendum_labels": 44,
+    "union": 1347,
+    "missing": 0,
+    "extra": 0,
+    "overlap": 0,
+    "pinned_rooms": 131,
+    "addendum_rooms": 5,
+    "union_rooms": 136
+  }
+}
