@@ -1,0 +1,227 @@
+{
+  "room": "counting_fiber_114",
+  "mode": "grounded",
+  "user_direction": "one nice formalization pattern for the counting-fiber half ... bring in that nice to have",
+  "outward_import_candidate": true,
+  "outward_import_target": "counting-fiber half of ExactCalibratedWitness103 (future substitute room)",
+  "sole_authored_in_repo_import": "FrontierKernelSweep101_b10",
+  "closure": {
+    "condition": "ClosureGamma114",
+    "definition": "FrontierKernelSweep101_10.ClosureGamma10110",
+    "definitionally": "FrontierTierC49.ClosureGamma49",
+    "witness": "closureGamma114",
+    "added_constants": 0,
+    "outside": "unclosed and a compound of infinity"
+  },
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "source_pattern": {
+    "reference": "constantterm/gln ForMathlib/Circuit/WitnessCounting.lean HasCircuitOfLevel.exists_solutionCount_eq",
+    "importable": false,
+    "semantic_content": "exact multiplicity-faithful code-level counting transform with an explicit auxiliary-domain size bound; injective run plus Fintype.sum_of_injective; does not make the count computable in polynomial time",
+    "constraint_shapes": ["C1 SignExact", "C3 MultiplicityFaithful", "C14 CodeLevelNonBlackBox"]
+  },
+  "fixed_budget_declared_before_first_compile": {
+    "attempts_per_batch": 3,
+    "seconds_per_attempt": 180,
+    "batches": 2,
+    "owner": "counting-fiber-114",
+    "widened": false,
+    "fourth_compile": false
+  },
+  "compile_receipts": [
+    {
+      "batch": "b01",
+      "attempt": 1,
+      "exit": 1,
+      "errors": [
+        ":92:34 failed to synthesize instance of type class Fintype (AuxCell114 m)",
+        ":135:4 Type mismatch decide (↑l = ↑l') = decide True expected ↑l = ↑l'",
+        ":144:25 warning dif_pos deprecated",
+        ":144:2 Type mismatch Eq.symm hc",
+        ":164:4 Application type mismatch (∀ C ω, Decidable (p C ω)) has type Type (Type 1) but expected Prop",
+        "Fintype (BoundedWord114 m) / Fintype (AuxCell114 m → Bool) / Fintype (AuxCell114 m) synthesis failures at :194:12 :196:24 :209:15 :220:5 :221:12 :222:11 :223:10 :225:10 :242:12 :254:6 :256:10 :306:7 :311:12",
+        ":217:6 Type mismatch hy (Exists.intro w hw) has False expected 1 = 0",
+        ":295:4 Tactic introN failed",
+        ":352:8 warning declaration uses sorry"
+      ],
+      "sorryAx_axiom_prints": 8,
+      "total_axiom_prints": 14,
+      "timeouts": 0
+    },
+    {
+      "batch": "b01",
+      "attempt": 2,
+      "exit": 1,
+      "errors": [
+        ":144:2 Type mismatch Eq.symm hc has g i = f i but expected f i = g i",
+        ":218:4 invalid 'calc' step instDecidableEqSum vs Classical.propDecidable",
+        ":242:2 Type mismatch p vs h.choose",
+        ":288:45 unsolved goals ω.length ≤ Polynomial.eval (encCNF C).length Polynomial.X",
+        ":293:4 unexpected token 'have'; expected command",
+        ":329:6 Tactic rewrite failed wordOf114 m ⟨x, y⟩ vs List.ofFn f"
+      ],
+      "sorryAx_axiom_prints": 6,
+      "total_axiom_prints": 14,
+      "timeouts": 0
+    },
+    {
+      "batch": "b01",
+      "attempt": 3,
+      "exit": 1,
+      "errors": [
+        ":144:2 Type mismatch After simplification term hc has type g i = f i but is expected to have type f i = g i"
+      ],
+      "warnings": 2,
+      "sorryAx_axiom_prints": 5,
+      "total_axiom_prints": 14,
+      "timeouts": 0,
+      "refusal_booked": "refusal_runtime_budget_114_b01"
+    },
+    {
+      "batch": "b02",
+      "attempt": 1,
+      "exit": 1,
+      "errors": [
+        ":405:20 unknown identifier unboundedSharpSAT101",
+        ":405:9 Tactic rcases failed",
+        ":446:0 Invalid name after end Expected FrontierCountingFiber114_02 but found FrontierCountingFiber114_01"
+      ],
+      "sorryAx_axiom_prints": 1,
+      "total_axiom_prints": 18,
+      "timeouts": 0
+    },
+    {
+      "batch": "b02",
+      "attempt": 2,
+      "exit": 0,
+      "errors": [],
+      "warnings": 0,
+      "sorryAx_axiom_prints": 0,
+      "total_axiom_prints": 18,
+      "timeouts": 0,
+      "kernel_grade": true,
+      "olean": "lean/FrontierCountingFiber114_b02.olean",
+      "olean_bytes": 347168
+    }
+  ],
+  "artifacts": {
+    "refused_batch": {
+      "lean": "lean/FrontierCountingFiber114_b01.lean",
+      "bytes": 17769,
+      "lines": 392,
+      "olean": null,
+      "kernel_grade": false
+    },
+    "kernel_grade_batch": {
+      "lean": "lean/FrontierCountingFiber114_b02.lean",
+      "bytes": 20462,
+      "lines": 446,
+      "olean": "lean/FrontierCountingFiber114_b02.olean",
+      "olean_bytes": 347168,
+      "kernel_grade": true
+    },
+    "paper_md": "papers/counting_fiber_114.md",
+    "paper_json": "papers/counting_fiber_114.json"
+  },
+  "axiom_audit": {
+    "batch": "b02 attempt 2/3",
+    "print_axioms_total": 18,
+    "within_trio": 18,
+    "trio": ["propext", "Classical.choice", "Quot.sound"],
+    "zero_axiom_theorems": ["propIndicator114"],
+    "subset_theorems": {"run114_injective": ["propext", "Quot.sound"]},
+    "sorryAx": 0,
+    "lexical_scan_code_constants": {
+      "sorry": 0,
+      "sorryAx": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0
+    }
+  },
+  "proved_theorems": [
+    {"name": "FrontierCountingFiber114_02.closureGamma114", "statement": "ClosureGamma114", "role": "closure witness"},
+    {"name": "FrontierCountingFiber114_02.propIndicator114", "statement": "def (P : Prop) [Decidable P] : ℕ := if P then 1 else 0", "role": "granularity-1 indicator"},
+    {"name": "FrontierCountingFiber114_02.card_auxCell114", "statement": "∀ m, Fintype.card (AuxCell114 m) = 3 * m + 1", "role": "explicit auxiliary-domain size bound"},
+    {"name": "FrontierCountingFiber114_02.wordOf114_injective", "statement": "∀ m, Function.Injective (wordOf114 m)", "role": "bounded-word injectivity"},
+    {"name": "FrontierCountingFiber114_02.run114_injective", "statement": "∀ m, Function.Injective (run114 m)", "role": "injective run of the counting-fiber transform"},
+    {"name": "FrontierCountingFiber114_02.sum_propIndicator_eq_card_filter", "statement": "∀ {α} [Fintype α] (P : α → Prop) [DecidablePred P], (∑ x : α, propIndicator114 (P x)) = (Finset.univ.filter P).card", "role": "indicator/cardinality bridge"},
+    {"name": "FrontierCountingFiber114_02.satDecider114_eq_true_iff", "statement": "∀ C ω, satDecider114 (C, ω) = true ↔ satWitnessPred114 C ω", "role": "canonical decider correctness"},
+    {"name": "FrontierCountingFiber114_02.satDecider114_polyTime", "statement": "ComputableInPolyTime satDecider114 (encProd encCNF encBits) encBool", "role": "canonical decider polytime"},
+    {"name": "FrontierCountingFiber114_02.countFiber114_sat", "statement": "∃ k : ℕ, CountFiber114 k Polynomial.X", "role": "unconditional inhabitation of the counting-fiber interface"},
+    {"name": "FrontierCountingFiber114_02.sum_satWitnessPred114", "statement": "∀ C, (∑ w : BoundedWord114 (encCNF C).length, propIndicator114 (satWitnessPred114 C (wordOf114 _ w))) = SharpSAT C", "role": "exact landing on #SAT via SharpSAT.acceptCount_verifier"},
+    {"name": "FrontierCountingFiber114_02.exists_solutionCount_eq_114_core", "statement": "∀ k q p D, ComputableInPolyDeg k D (encProd encCNF encBits) encBool → (∀ C ω, D (C, ω) = true ↔ p C ω) → (∀ C ω, p C ω → ω.length ≤ q.eval (encCNF C).length) → ∀ m, ∃ (A : Type) (_ : Fintype A) (r : CNF ℕ → (A → Bool) → Prop), Fintype.card A = 3 * m + 1 ∧ ∀ C, q.eval (encCNF C).length ≤ m → (Finset.univ.filter (r C)).card = ∑ w : BoundedWord114 m, propIndicator114 (p C (wordOf114 m w))", "role": "main kernel-graded analogue via Fintype.sum_of_injective"},
+    {"name": "FrontierCountingFiber114_02.exists_solutionCount_eq_114", "statement": "∀ {k q}, CountFiber114 k q → ∀ m, ∃ p A _ r, Fintype.card A = 3*m+1 ∧ ∀ C, q.eval (encCNF C).length ≤ m → (Finset.univ.filter (r C)).card = ∑ w, propIndicator114 (p C (wordOf114 m w))", "role": "packaged size-sliced gln shape"},
+    {"name": "FrontierCountingFiber114_02.exists_solutionCount_eq_114_at", "statement": "∀ {k q}, CountFiber114 k q → ∀ C, ∃ A _ r p, Fintype.card A = 3 * q.eval (encCNF C).length + 1 ∧ (Finset.univ.filter r).card = ∑ w : BoundedWord114 (q.eval (encCNF C).length), propIndicator114 (p C (wordOf114 _ w))", "role": "at-C explicit polynomial bound"},
+    {"name": "FrontierCountingFiber114_02.exists_solutionCount_eq_114_sharpSAT", "statement": "∀ C, ∃ (A : Type) (_ : Fintype A) (r : (A → Bool) → Prop), Fintype.card A = 3 * (encCNF C).length + 1 ∧ (Finset.univ.filter r).card = SharpSAT C", "role": "canonical #SAT specialization"},
+    {"name": "FrontierCountingFiber114_02.fiberIndexBitsPrice114", "statement": "∀ m, Fintype.card (AuxCell114 m) = 3 * m + 1", "role": "[bits] price"},
+    {"name": "FrontierCountingFiber114_02.fiberSolutionActionsPrice114", "statement": "∀ m, Fintype.card (AuxCell114 m → Bool) = 2 ^ (3 * m + 1)", "role": "[actions] price"},
+    {"name": "FrontierCountingFiber114_02.fiber_full_read_floor114", "statement": "∀ w, ∃ C, w < SharpSAT C ∧ Fintype.card (AuxCell114 (encCNF C).length) = 3*(encCNF C).length + 1 ∧ Fintype.card (AuxCell114 (encCNF C).length → Bool) = 2^(3*(encCNF C).length + 1)", "role": "Theorem 58.2 full-read floor against fiber price"},
+    {"name": "FrontierCountingFiber114_02.nonBridge_price114", "statement": "∀ m, Fintype.card (AuxCell114 m) = 3 * m + 1 ∧ Fintype.card (AuxCell114 m → Bool) = 2 ^ (3 * m + 1)", "role": "explicit non-bridge price shape"}
+  ],
+  "authored_definitions": [
+    "propIndicator114", "AuxCell114", "BoundedWord114", "wordOf114", "run114",
+    "CountFiber114", "FiberRelation114", "satWitnessPred114", "satDecider114",
+    "ClosureGamma114"
+  ],
+  "semantic_mapping": {
+    "gln_bounded_circuit_decider": "CountFiber114 k q with ComputableInPolyDeg k D (encProd encCNF encBits) encBool",
+    "gln_finite_type_A_and_bound": "AuxCell114 m = Fin (m+1) ⊕ (Fin m × Bool), Fintype.card = 3*m+1",
+    "gln_injective_run": "run114 m : BoundedWord114 m → (AuxCell114 m → Bool), run114_injective",
+    "gln_Fintype_sum_of_injective": "Fintype.sum_of_injective (run114 m) (run114_injective m) in exists_solutionCount_eq_114_core",
+    "gln_solutionCount_identity": "(Finset.univ.filter (r C)).card = ∑ w : BoundedWord114 m, propIndicator114 (p C (wordOf114 m w))",
+    "gln_propIndicator": "propIndicator114",
+    "canonical_sharpSAT_landing": "satWitnessPred114 / satDecider114 / sum_satWitnessPred114 via SharpSAT.acceptCount_verifier",
+    "not_transferred": "polynomial-time computability of the count"
+  },
+  "non_bridge_ledger": {
+    "scope": "parsimonious reduction half only",
+    "not_supplied": [
+      "OrderPredicate110",
+      "PPSubsetPCeqP48",
+      "thresholdComparisonEQ49",
+      "SharpPSubsetFP40",
+      "HalfCertShape k",
+      "hAbs : ValiantReceiptAbsence36",
+      "hPP : PEqNP40 → PPEqP43",
+      "ExactCertShape k",
+      "ComputableInPolyTime SharpSAT encCNF encNat"
+    ],
+    "habs_inhabited": false,
+    "hpp_inhabited": false,
+    "habs_hpp_as_hypotheses": false,
+    "countMap101_imp_sharpPSubsetFP40_invoked": false,
+    "unconditional_P_eq_NP_claim": false,
+    "unconditional_P_ne_NP_claim": false,
+    "structural_witness": "countFiber114_sat proves ∃ k, CountFiber114 k Polynomial.X unconditionally; hardness is confined to evaluating the resulting finite count"
+  },
+  "price": {
+    "full_read_floor": "Theorem 58.2 N = 2^n via FrontierKernelSweep101_10.unboundedSharpSAT101",
+    "bits": "Fintype.card (AuxCell114 m) = 3*m+1",
+    "actions": "Fintype.card (AuxCell114 m → Bool) = 2^(3*m+1)",
+    "count": "SharpSAT C at granularity 1, zero additive slack",
+    "precision": 0,
+    "sum_of_currencies": false,
+    "bond_separation": "RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66"
+  },
+  "compliance": {
+    "sixteen_figure_verbatim_compliance": true,
+    "five_line_header": true,
+    "guard": "SUPPORT=1, NOVELTY=1, REACHABILITY(hAbs,hPP)=0, SUPPORT × REACHABILITY × NOVELTY = 0, CROSSES = 0",
+    "shape_rule": "Fig 6 :30 'outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.'",
+    "five_failures_audit": true,
+    "anti_alias_rule": "every definition authored from the counting-fiber mechanism; no def Foo := named atom",
+    "explicit_no_crossing": true,
+    "crosses": 0,
+    "reachability_hAbs_hPP": 0,
+    "counting_fiber_half_genuinely_brought_in": true,
+    "git_commands": 0,
+    "edits_to_existing_files": 0,
+    "remaining_tasks_touch": false
+  }
+}
