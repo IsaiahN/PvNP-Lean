@@ -1,0 +1,160 @@
+{
+  "room": "unlimited_108",
+  "mode": "grounded",
+  "user_explicit_override_verbatim": "i rather have the answer run it without limits in another subagent",
+  "override_scope": "3x180s compile-attempt cap removed for this room only; serialized build-slot wrapper -Owner unlimited-108 kept as machine resource; kernel grade, trio-only axiom audit, 0 sorryAx, anti-alias rule, no tolerance re-widening, no unconditional P=NP or P!=NP claim NOT overridden",
+  "verbatim_between_room_questions": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "closure": {
+    "name": "ClosureGamma108",
+    "definition": "FrontierTierC49.ClosureGamma49",
+    "witness": "closureGamma108",
+    "outside": "unclosed and a compound of infinity; no statement asserted ([D])"
+  },
+  "final_receipt": {
+    "attempt": "7/infinity",
+    "exit": 0,
+    "owner": "unlimited-108",
+    "errors": 0,
+    "warnings": 0,
+    "print_axioms_lines": 78,
+    "print_axioms_trio_only": 78,
+    "axioms_allowed": ["propext", "Classical.choice", "Quot.sound"],
+    "sorryAx": 0,
+    "sorry": 0,
+    "admit": 0,
+    "axiom_declarations": 0,
+    "native_decide": 0,
+    "olean_bytes": 499440,
+    "lean_file": "lean/FrontierUnlimited108.lean",
+    "lean_lines": 1163,
+    "lean_bytes": 60492
+  },
+  "compile_history": [
+    {
+      "attempt": 1,
+      "exit": 1,
+      "errors": 9,
+      "summary": "Equality-only binary search eqSearchStep attempted for EQMemP48 -> SharpPSubsetFP40; kernel omega counterexamples at eqSearchStep_iterate_eq:142, :168, sharpSAT_computable_of_eqMemP48:280 proved equality gives no order; plus congrArg direction :326, PPEqP43 sort :335/:364, missing EQOracle48 argument :350. Mathematical gap thresholdComparisonEQ49 recorded."
+    },
+    {"attempt": 2, "exit": 1, "summary": "First (c)-equivalence file: ~30 mechanical errors (rw direction, double Exists wrap, doc comment before end, Nat.mul commutation, omega missing bound, rw/change order, 0<m for cls=0, implicit k binder intros)."},
+    {"attempt": 3, "exit": 1, "summary": "~25 errors: rw direction, nlinarith commutation, extra rfl, unknown tactic x10 from term-mode bodies lacking exact, file truncation at :1020."},
+    {"attempt": 4, "exit": 1, "summary": "14 errors: omega missing local hqC at :307, unknown tactic x10, unexpected EOF at :1020; tail restored."},
+    {"attempt": 5, "exit": 0, "summary": "First clean kernel grade: 21/21 #print axioms trio-only, 0 warnings."},
+    {"attempt": 6, "exit": 0, "summary": "Extended axiom audit: 81 lines (3 duplicates), all trio-only, 0 warnings."},
+    {"attempt": 7, "exit": 0, "summary": "FINAL: 78 unique #print axioms lines, all strictly [propext, Classical.choice, Quot.sound], 0 sorryAx, 0 warnings."}
+  ],
+  "definitive_answer": {
+    "fingerprint_unpaid_reverses_30": {
+      "branch_a_unconditional_proof": false,
+      "branch_b_refutation": false,
+      "branch_c_exact_minimal_bridge": true,
+      "verdict": "EXACTLY EQUIVALENT to (EQMemP48 -> FingerprintBridge108), with named banked obligation PPSubsetPCeqP48 (equivalent to thresholdComparisonEQ49) strictly sufficient under EQMemP48",
+      "exact_minimal_bridge_statement": "X_unpaid_reverse <-> (EQMemP48 -> FingerprintBridge108)",
+      "fingerprintBridge108": "exists k : Nat, CanonicalFingerprint103 k",
+      "named_bridge_sufficiency": "(EQMemP48 -> PPSubsetPCeqP48) -> X_unpaid_reverse",
+      "sandwich": "EQMemP48 -> (EQMemP48 ∧ PPSubsetPCeqP48) -> FingerprintBridge108 -> EQMemP48",
+      "named_equivalence_under_EQMemP48": "EQMemP48 -> (PPEqP43 <-> PPSubsetPCeqP48)",
+      "stronger_equivalence_X_iff_named_bridge_provable": false,
+      "sole_remaining_unpaid_named_ingredient": "PPSubsetPCeqP48 (equivalent to thresholdComparisonEQ49)",
+      "published_oracle_separations": [
+        "Green 1993 / Rothe 1999 Thm 4.12: PP^A ⊄ P^{C_=P^A}",
+        "Beigel 1994: Delta_2 P^A ⊄ PP^A",
+        "folklore: P^A = NP^A and PP^A != P^A",
+        "PSPACE oracle: P^A = NP^A = PSPACE^A ⊋ PP^A"
+      ],
+      "separation_caveat": "Relativized separations rule out relativizing proofs of the bridge; they do not refute the unrelativized bridge or prove either face."
+    },
+    "epsilonNetHalfSign101_unpaid_sign_exact": {
+      "branch_a_unconditional_proof": true,
+      "verdict": "UNCONDITIONALLY INHABITED as formalized, by degenerate witness p := q + 1 and D := false; zero #SAT content because threshold polynomial p is unpinned from the estimator polynomial",
+      "proving_theorem": "epsilonNetHalfSign101_unpaid_sign_exact_unconditional",
+      "literal_exact_minimal_bridge": "EpsilonNetHalfSign101_unpaid_sign_exact E k <-> (EpsilonNetHalfSign101 E k -> StrictMajorityAtDeg108 k)",
+      "pinned_exact_minimal_bridge": "EpsilonNetHalfSign101_pinned_signExact E k <-> (forall p A, ComputableInPolyDeg k A -> additive tolerance E at p -> #SAT C <= 2^p.eval -> StrictMajorityAtPolynomial108 p k)",
+      "sole_unpaid_named_ingredient_pinned": "degree-k strict-majority comparator (HalfCertShape k / thresholdComparisonEQ49)",
+      "zero_tolerance_bridge_free_result": "EpsilonNetHalfSign101 0 k -> PPEqP43 -> hPP and refutes hAbs",
+      "honesty_note": "Degenerate witness settles the literal formal shape only, NOT the intended sign-exact epsilon -> 0 step; no tolerance re-widening ([A]); no Monty-Hall fractional coverage as proof ([B])."
+    }
+  },
+  "cross_comparison_hAbs_vs_hPP": {
+    "hPP_face": {
+      "statement": "PEqNP40 -> PPEqP43",
+      "inhabited": false,
+      "bridge_free_direct_implications": [
+        "epsilonNetHalfSign101_zero_imp_hPP : EpsilonNetHalfSign101 0 k -> PEqNP40 -> PPEqP43",
+        "Geodesy108_b01_imp_hPP and 13 further sweep-104 order-comparator *_imp_hPP theorems"
+      ],
+      "first_class_find": true
+    },
+    "hAbs_face": {
+      "statement": "ValiantReceiptAbsence36",
+      "inhabited": false,
+      "bridge_free_direct_refutations": [
+        "epsilonNetHalfSign101_zero_refutes_hAbs : EpsilonNetHalfSign101 0 k -> ¬ ValiantReceiptAbsence36",
+        "Geodesy108_b01_refutes_hAbs and 13 further sweep-104 order-comparator *_refutes_hAbs theorems"
+      ],
+      "conditional_bridge_refutations": [
+        "hAbs_refutes_eqMemP48_under_bridge (FrontierNewAtom104.lean:158)",
+        "hAbs_refutes_fingerprint_family_under_bridge (FrontierNewAtom104.lean:168)"
+      ],
+      "first_class_find": true
+    },
+    "asymmetry": "hPP consequent and ¬hAbs are reached bridge-free by the zero-tolerance ε-net estimator and order comparators; the 30 fingerprint families stop at EQMemP48 and require PPSubsetPCeqP48 for either face."
+  },
+  "verdicts": [
+    {"id": 1, "family": "sweep101_b08", "statement": "LuriaDelbruckVarianceSignature101", "obligation": "EQMemP48 -> exists k, LuriaDelbruckVarianceSignature101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "LuriaDelbruckVarianceSignature101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "LuriaDelbruckVarianceSignature101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 2, "family": "sweep101_b09", "statement": "HoareLoopInvariantDigest101", "obligation": "EQMemP48 -> exists k, HoareLoopInvariantDigest101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "HoareLoopInvariantDigest101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "HoareLoopInvariantDigest101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 3, "family": "sweep101_b10", "statement": "BaltimoreTaxonomySignature101", "obligation": "EQMemP48 -> exists k, BaltimoreTaxonomySignature101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "BaltimoreTaxonomySignature101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "BaltimoreTaxonomySignature101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 4, "family": "sweep101_b01_repaired", "statement": "EpsilonNetHalfSign101_unpaid_sign_exact", "obligation": "EpsilonNetHalfSign101 E k -> StrictMajorityAtDeg108 k", "verdict": "UNCONDITIONAL-DEGENERATE (a); pinned MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "epsilonNetHalfSign101_unpaid_sign_exact_unconditional", "pinned_iff_theorem": "epsilonNetHalfSign101_pinned_signExact_iff", "exact_minimal_bridge": "StrictMajorityAtPolynomial108 p k at the estimator's pinned p", "sole_named_ingredient": "HalfCertShape k / thresholdComparisonEQ49 (pinned)", "faces_touched": "neither (zero-tolerance estimator touches both faces)", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 5, "family": "sweep101_b01_repaired", "statement": "OnsagerReciprocalInvariant101", "obligation": "EQMemP48 -> exists k, OnsagerReciprocalInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "OnsagerReciprocalInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "OnsagerReciprocalInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 6, "family": "sweep101_b01_repaired", "statement": "ThermalNoisePSDScalar101", "obligation": "EQMemP48 -> exists k, ThermalNoisePSDScalar101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "ThermalNoisePSDScalar101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "ThermalNoisePSDScalar101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 7, "family": "sweep101_b02", "statement": "LorentzPseudorangeInvariant101", "obligation": "EQMemP48 -> exists k, LorentzPseudorangeInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "LorentzPseudorangeInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "LorentzPseudorangeInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 8, "family": "sweep101_b02", "statement": "LotkaVolterraConserved101", "obligation": "EQMemP48 -> exists k, LotkaVolterraConserved101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "LotkaVolterraConserved101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "LotkaVolterraConserved101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 9, "family": "sweep101_b02", "statement": "OptimumCycleLengthScalar101", "obligation": "EQMemP48 -> exists k, OptimumCycleLengthScalar101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "OptimumCycleLengthScalar101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "OptimumCycleLengthScalar101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 10, "family": "sweep101_b02", "statement": "ParetoOptimalityScalar101", "obligation": "EQMemP48 -> exists k, ParetoOptimalityScalar101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "ParetoOptimalityScalar101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "ParetoOptimalityScalar101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 11, "family": "sweep101_b03_repaired", "statement": "DpllCanonicalTrace101", "obligation": "EQMemP48 -> exists k, DpllCanonicalTrace101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "DpllCanonicalTrace101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "DpllCanonicalTrace101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 12, "family": "sweep101_b03_repaired", "statement": "DoubleEntryLedgerInvariant101", "obligation": "EQMemP48 -> exists k, DoubleEntryLedgerInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "DoubleEntryLedgerInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "DoubleEntryLedgerInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 13, "family": "sweep101_b04", "statement": "KirchhoffConductanceInvariant101", "obligation": "EQMemP48 -> exists k, KirchhoffConductanceInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "KirchhoffConductanceInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "KirchhoffConductanceInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 14, "family": "sweep101_b06_repaired", "statement": "SchmidtCoefficientInvariant101", "obligation": "EQMemP48 -> exists k, SchmidtCoefficientInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "SchmidtCoefficientInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "SchmidtCoefficientInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "neither", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 15, "family": "sweep101_b06_repaired", "statement": "EuclideanGcdInvariant101", "obligation": "EQMemP48 -> exists k, EuclideanGcdInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "EuclideanGcdInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "EuclideanGcdInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "neither", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 16, "family": "sweep101_b06_repaired", "statement": "SchroederBernsteinCardinal101", "obligation": "EQMemP48 -> exists k, SchroederBernsteinCardinal101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "SchroederBernsteinCardinal101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "SchroederBernsteinCardinal101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "neither", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 17, "family": "sweep101_b06_repaired", "statement": "YonedaUniversalInvariant101", "obligation": "EQMemP48 -> exists k, YonedaUniversalInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "YonedaUniversalInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "YonedaUniversalInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "neither", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 18, "family": "sweep101_b07", "statement": "JacobiMetricArcLength101", "obligation": "EQMemP48 -> exists k, JacobiMetricArcLength101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "JacobiMetricArcLength101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "JacobiMetricArcLength101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "neither", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 19, "family": "sweep101_b07", "statement": "BlochTranslationInvariant101", "obligation": "EQMemP48 -> exists k, BlochTranslationInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "BlochTranslationInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "BlochTranslationInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "neither", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 20, "family": "sweep101_b07", "statement": "BirkhoffLimitInvariant101", "obligation": "EQMemP48 -> exists k, BirkhoffLimitInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "BirkhoffLimitInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "BirkhoffLimitInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "neither", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 21, "family": "sweep101_b07", "statement": "LosElementaryTransferInvariant101", "obligation": "EQMemP48 -> exists k, LosElementaryTransferInvariant101 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "LosElementaryTransferInvariant101_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "LosElementaryTransferInvariant101_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "neither", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 22, "family": "sweep104_b01", "statement": "Foxhole108_b01", "obligation": "EQMemP48 -> exists k, Foxhole108_b01 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Foxhole108_b01_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Foxhole108_b01_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 23, "family": "sweep104_b01", "statement": "Geomatics108_b01", "obligation": "EQMemP48 -> exists k, Geomatics108_b01 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Geomatics108_b01_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Geomatics108_b01_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 24, "family": "sweep104_b02", "statement": "Interlibrary_loan108_b02", "obligation": "EQMemP48 -> exists k, Interlibrary_loan108_b02 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Interlibrary_loan108_b02_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Interlibrary_loan108_b02_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 25, "family": "sweep104_b02", "statement": "Linnaean_taxonomy108_b02", "obligation": "EQMemP48 -> exists k, Linnaean_taxonomy108_b02 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Linnaean_taxonomy108_b02_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Linnaean_taxonomy108_b02_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 26, "family": "sweep104_b03", "statement": "Military_law108_b03", "obligation": "EQMemP48 -> exists k, Military_law108_b03 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Military_law108_b03_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Military_law108_b03_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 27, "family": "sweep104_b03", "statement": "Phycology108_b03", "obligation": "EQMemP48 -> exists k, Phycology108_b03 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Phycology108_b03_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Phycology108_b03_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 28, "family": "sweep104_b04", "statement": "Protistology108_b04", "obligation": "EQMemP48 -> exists k, Protistology108_b04 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Protistology108_b04_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Protistology108_b04_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 29, "family": "sweep104_b04", "statement": "Records_management108_b04", "obligation": "EQMemP48 -> exists k, Records_management108_b04 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Records_management108_b04_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Records_management108_b04_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 30, "family": "sweep104_b05", "statement": "Structural_Biology108_b05", "obligation": "EQMemP48 -> exists k, Structural_Biology108_b05 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Structural_Biology108_b05_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Structural_Biology108_b05_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"},
+    {"id": 31, "family": "sweep104_b05", "statement": "Taxonomy108_b05", "obligation": "EQMemP48 -> exists k, Taxonomy108_b05 k", "verdict": "MINIMAL-BRIDGE-IFF (c)", "iff_theorem": "Taxonomy108_b05_unpaid_reverse_iff_fingerprintBridge108", "sufficiency_theorem": "Taxonomy108_b05_unpaid_reverse_of_namedBridgeFn", "exact_minimal_bridge": "EQMemP48 -> FingerprintBridge108", "sole_named_ingredient": "PPSubsetPCeqP48", "faces_touched": "hPP", "axiom_grade": "[propext, Classical.choice, Quot.sound]"}
+  ],
+  "guard": {
+    "support": 1,
+    "novelty": 1,
+    "reachability_hAbs_hPP": 0,
+    "crosses": 0,
+    "currency_preserving": "31/31",
+    "hAbs_inhabited": false,
+    "hpp_inhabited": false,
+    "eqMemP48_inhabited": false,
+    "fingerprintBridge108_inhabited": false,
+    "unconditional_P_eq_NP_claim": false,
+    "unconditional_P_neq_NP_claim": false,
+    "edits_to_existing_files": 0,
+    "git_commands": 0,
+    "remaining_tasks_touch": 0,
+    "no_receipt_no_crossing": "No receipt and no crossing for any unconditional fingerprint reverse, hAbs, hPP, EQMemP48, PPSubsetPCeqP48, thresholdComparisonEQ49, HalfCertShape k or ExactEqualityFromCode56."
+  },
+  "figure_compliance": "16-figure verbatim compliance (13 figures + Fig 14 + Operators + Symbols) in papers/unlimited_108.md §5; strain reported verbatim, never averaged; explicit figure silence stated.",
+  "five_failures_audit": "rooms that rename a closure: NO (compile 1 equality/order counterexample recorded); anchor read too narrowly: NO; inert vocabulary: NO; pricing that is descriptive: NO; repetition as traction: NO (one generic kernel, CROSSES=0)."
+}
