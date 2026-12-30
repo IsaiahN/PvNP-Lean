@@ -362,7 +362,11 @@ The full statement: [Why this program exists](docs/why.html).
 ## A note on honesty
 
 The figures and the method this record runs on (the Tether figures and WATSON) are cited in the
-record. Nothing here is a claim about the world; everything is either machine-checked, measured
+record. The Tether figures come in two layers: the V4 slides are the presentation layer, and the
+original long texts are the archival layer, kept verbatim as
+`figures/FIGURES_TEXT_ARCHIVE_pre-V4.md` in the tether and tether-lean repositories (source
+commit `9d5e269d`), so nothing depends on git history alone; where a slide and the archive
+disagree on a rule, the archive and the code outrank the slide. Nothing here is a claim about the world; everything is either machine-checked, measured
 at the Python ground, or explicitly marked as open and priced. When a result was wrong, the
 record says so and keeps the retraction (run 190 retracted its own first extraction verdict).
 The status header at the top of this file is the single source of truth for what is open and
