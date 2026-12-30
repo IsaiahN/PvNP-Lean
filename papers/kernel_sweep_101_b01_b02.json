@@ -1,0 +1,1623 @@
+{
+ "stage": "tierc_101 exhaustive kernel sweep b01+b02",
+ "total": 100,
+ "faces": {
+  "hAbs": "ValiantReceiptAbsence36 (#3SAT not in FP)",
+  "hPP": "PEqNP40 -> PPEqP43 (P=NP => PP=P)"
+ },
+ "rows": [
+  {
+   "bond_name": "MyBond92_Graph_theory_02",
+   "field": "Graph theory",
+   "lean_statement": "KirchhoffLaplacianDet101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "SharpPSubsetFP40; hAbs refutes at every k; C4 UniformCircuitDomain / C14 CodeLevelNonBlackBox",
+   "currency_preserving": true,
+   "faces_touched": "hAbs",
+   "currency": "exact-integer determinant / uniform CNF",
+   "constraint_signature": "C1,C2,C4,C14,C58.2",
+   "batch": "b01",
+   "preserve_markers": [
+    "determinant"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Decision_science_02",
+   "field": "Decision science",
+   "lean_statement": "VNMUtilityThreshold101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP; arithmetic rat_eu_threshold_iff101; C2 SignExact (2^n lottery)",
+   "currency_preserving": false,
+   "faces_touched": "hPP",
+   "currency": "exact rational additive lottery / uniform CNF",
+   "constraint_signature": "C1,C2,C5,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": [
+    "oracle"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Surveying_02",
+   "field": "Surveying",
+   "lean_statement": "GaussMarkovNormalEquations101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "SharpPSubsetFP40; hAbs refutes at every k; [C] second half ApproxMultiplicativeOne98 inert (fixed [A] tolerance)",
+   "currency_preserving": false,
+   "faces_touched": "hAbs",
+   "currency": "exact rational linear solve / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14,C58.2",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "toleranc"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_VLSI_design_02",
+   "field": "VLSI design",
+   "lean_statement": "ShannonTruthTable101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "SharpPSubsetFP40; hAbs refutes at every k; C2 q1/q2 bar (2^n expansion)",
+   "currency_preserving": true,
+   "faces_touched": "hAbs",
+   "currency": "exact Boolean truth table / uniform CNF",
+   "constraint_signature": "C1,C2,C8,C14,C58.2",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Affect_control_theory_02",
+   "field": "Affect control theory",
+   "lean_statement": "EPAThreeSpaceDeflection101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous R^3, no granularity-1 half), C2 empirical coefficients",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous real EPA / empirical survey",
+   "constraint_signature": "C1,C2,C3,C7,C9",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive",
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "continuous",
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Artificial_neural_networks_02",
+   "field": "Artificial neural networks",
+   "lean_statement": "EpsilonNetHalfSign101 (E k : \u2115)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "exact additive half-gap estimator at fixed E>=1; unpaid_sign_exact to NonRelativizingSignPreservingUpperBond56 at E=0; C1 SignExact, C2 width",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "exact additive integer half-gap / epsilon-net granularity E",
+   "constraint_signature": "C1,C2,C7,C8,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": [
+    "approximat",
+    "relativiz"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Complex_systems_02",
+   "field": "Complex systems",
+   "lean_statement": "WattsStrogatzCutStatistic101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (random-graph averaging), C3 MultiplicityFaithful, C2 rewiring distribution unpriced",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "random-graph average / rational statistics",
+   "constraint_signature": "C1,C2,C3,C7,C9",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "random"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Computer_engineering_outline_02",
+   "field": "Computer engineering (outline)",
+   "lean_statement": "TomasuloWidthSchedule101 (w k : \u2115)",
+   "verdict": "UNCONDITIONALLY-REFUTED",
+   "target_atom_or_failing_term": "Theorem 58.2 full-read floor via exists_cnfOfCount49: SharpSAT (r (w+1)) = w+1 > w; C2 fixed width",
+   "currency_preserving": true,
+   "faces_touched": "hAbs",
+   "currency": "fixed-width schedule / exact count claim",
+   "constraint_signature": "C1,C2,C14,C58.2",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Conceptual_systems_02",
+   "field": "Conceptual systems",
+   "lean_statement": "DiagonalPredicateRefusal101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "diagonal negation theorem is unconditionally true but carries no sign-at-half comparator; C7/C9",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "negative/rule-level diagonal negation",
+   "constraint_signature": "C7,C9,C10,C37",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": [
+    "relativiz"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Corporate_governance_02",
+   "field": "Corporate governance",
+   "lean_statement": "AuditTrailDueProcess101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C2 q1/q2 (no action law), C14 (no circuit code consumed), C1 SignExact",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "normative procedural log",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Counter_terrorism_02",
+   "field": "Counter-terrorism",
+   "lean_statement": "ContinuousEffortBestResponse101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous expected loss), C3 MultiplicityFaithful, C2 estimated parameters",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous expected-loss optimization / estimated",
+   "constraint_signature": "C1,C2,C3,C7,C9",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Decision_theory_02",
+   "field": "Decision theory",
+   "lean_statement": "UniformLotteryHalfSign101 (hD : SAT \u2208 P encCNF) (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "NonRelativizingSignPreservingUpperBond56 hD (hPP-facing sign comparator); arithmetic vnm_eu_sign_iff_strict_majority101",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational uniform lottery / strict majority",
+   "constraint_signature": "C1,C2,C5,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Econometrics_02",
+   "field": "Econometrics",
+   "lean_statement": "LinearAggregationComparator101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via TieCert; C2 SignExact (exact rational solve over 2^n observations), C3 projection collapses fibers",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational linear aggregation / additive comparator",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Mass_transit_02",
+   "field": "Mass transit",
+   "lean_statement": "LogitModeShare101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (stochastic choice), C3 MultiplicityFaithful, C2 estimated parameters; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "probabilistic discrete choice / real logit",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive",
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "probabil"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Perceptual_control_theory_02",
+   "field": "Perceptual control theory",
+   "lean_statement": "PCTReferenceTracking101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous signals), C2 q1/q2 (unpriced control), C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous physiological feedback",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": [
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Ranks_02",
+   "field": "Ranks",
+   "lean_statement": "RankStratificationGuard101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C4 UniformCircuitDomain (encoding-level guard), C1 SignExact, C7/C9",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "encoding-level rank stratification",
+   "constraint_signature": "C1,C4,C7,C9",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": [
+    "non-relativizing"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Statistical_classification_02",
+   "field": "Statistical classification",
+   "lean_statement": "SeparatingHyperplaneSign101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP at exact (unrelaxed) granularity; C2 SignExact + C14 (soft-margin relaxation spent in reality)",
+   "currency_preserving": false,
+   "faces_touched": "hPP",
+   "currency": "exact rational separating hyperplane (unrelaxed idealization)",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "relax"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Transport_phenomena_02",
+   "field": "Transport phenomena",
+   "lean_statement": "OnsagerReciprocalInvariant101 (k : \u2115)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "EQMemP48 proved; unpaid_reverse EQMemP48 -> exists k OnsagerReciprocalInvariant101 k; OUT-OF-INTERFACE atom ReciprocalSignAtHalf(k) refused; [C] OnsagerUnbundled98 = SharpPSubsetFP40",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact conserved scalar equality / uniform CNF",
+   "constraint_signature": "C1,C3,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Animal_communications_02",
+   "field": "Animal communications",
+   "lean_statement": "SignalingCostDifferential101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C14/C1 (two-type game encoding unpaid)",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact integer order / uniform CNF",
+   "constraint_signature": "C1,C3,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Applied_physics_02",
+   "field": "Applied physics",
+   "lean_statement": "SparseIncoherentRecovery101 (S : Set (CNF \u2115)) (k : \u2115)",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "restricted domain S=\u2205 inhabited; no uniform lift under hAbs (C4 UniformCircuitDomain, C2 convex actions on 2^n pixels); [A] no tolerance re-widened",
+   "currency_preserving": false,
+   "faces_touched": "hAbs",
+   "currency": "restricted sparse-incoherence exact inversion / noisy tolerance",
+   "constraint_signature": "C1,C2,C4,C14,C58.2",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": [
+    "noisy",
+    "toleranc"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Architectural_engineering_02",
+   "field": "Architectural engineering",
+   "lean_statement": "EnvelopeSimulationSearch101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (heuristic), C2 q1/q2 (unpriced simulation calls), C3 fitness collapses configurations; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "heuristic continuous/discrete simulation",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "heuristic"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Behavioural_geography_02",
+   "field": "Behavioural geography",
+   "lean_statement": "LexicalSenseTaxonomy101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; search-grade analogy only ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "interpretive lexical taxonomy",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Bibliographic_databases_02",
+   "field": "Bibliographic databases",
+   "lean_statement": "WeightedTermRanking101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1 SignExact + C14 (corpus statistics not assignment fibers)",
+   "currency_preserving": false,
+   "faces_touched": "hPP",
+   "currency": "exact weighted-sum integer order / uniform CNF",
+   "constraint_signature": "C1,C3,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": [
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Biogeography_02",
+   "field": "Biogeography",
+   "lean_statement": "HaplotypeLineageSample101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C3 MultiplicityFaithful (sampling/coalescence), C2 sample sizes unpriced; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "sampling-based phylogenetic inference",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Biogeography_Phytogeography_02",
+   "field": "Biogeography / Phytogeography",
+   "lean_statement": "MaxEntPresenceDensity101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (statistical density), C3 MultiplicityFaithful, C2 grid counts unpriced; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "statistical max-entropy density",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "statistical"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Business_law_02",
+   "field": "Business law",
+   "lean_statement": "RebuttablePresumptionFlag101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2 (no action law), C14 (no circuit code consumed)",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "normative evidentiary presumption",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Cartography_outline_02",
+   "field": "Cartography (outline)",
+   "lean_statement": "CartographicMaxOffsetRule101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (fixed epsilon convention [A], not additive <1 at 2^(n-1)), C14, C2 q1/q2",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "fixed-tolerance geometric deviation / rational",
+   "constraint_signature": "C1,C2,C14,A",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": [
+    "toleranc"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Celestial_cartography_02",
+   "field": "Celestial cartography",
+   "lean_statement": "AstrometricLeastSquares101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "SharpPSubsetFP40; hAbs refutes at every k; C1 SignExact, C3 astrometric averaging collapses fibers",
+   "currency_preserving": true,
+   "faces_touched": "hAbs",
+   "currency": "exact rational weighted least squares / uniform CNF",
+   "constraint_signature": "C1,C3,C7,C9,C14,C58.2",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive",
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Children_s_geographies_02",
+   "field": "Children's geographies",
+   "lean_statement": "MentoringRelationGraph101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; causal/substrate terms do not travel ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "qualitative relational graph",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Climatology_Paleoclimatology_Palaeogeogr_02",
+   "field": "Climatology / Paleoclimatology / Palaeogeography",
+   "lean_statement": "KoppenFixedThresholdClassifier101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (Koppen thresholds, not additive <1 at 2^(n-1)), C14, C4 UniformCircuitDomain",
+   "currency_preserving": true,
+   "faces_touched": "neither",
+   "currency": "fixed-threshold deterministic rational classification",
+   "constraint_signature": "C1,C4,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Coastal_geography_02",
+   "field": "Coastal geography",
+   "lean_statement": "SedimentBalanceClosedForm101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical continuous equilibrium approximation), C3 MultiplicityFaithful, C2 geophysical parameters",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous empirical closed-form estimate",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "approximat",
+    "continuous",
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Coastal_geography_Oceanography_02",
+   "field": "Coastal geography / Oceanography",
+   "lean_statement": "CoastalProfileEstimate101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (high-uncertainty continuous approximation), C3, C2; duplicate pool counted once",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous empirical closed-form estimate",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "approximat",
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Cognitive_geography_02",
+   "field": "Cognitive geography",
+   "lean_statement": "CognitiveFieldMap101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; perceptual substrate does not travel ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "experimental cognitive field map",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Computer_architecture_02",
+   "field": "Computer architecture",
+   "lean_statement": "ScoreboardWidthSchedule101 (w k : \u2115)",
+   "verdict": "UNCONDITIONALLY-REFUTED",
+   "target_atom_or_failing_term": "Theorem 58.2 full-read floor via exists_cnfOfCount49: SharpSAT (r (w+1)) = w+1 > w; C2 fixed width",
+   "currency_preserving": true,
+   "faces_touched": "hAbs",
+   "currency": "fixed-width schedule / exact count claim",
+   "constraint_signature": "C1,C2,C14,C58.2",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Computer_science_02",
+   "field": "Computer science",
+   "lean_statement": "CodedPredicateDiagonal101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C7/C9 diagonal undecidability barrier, C8 TP, C1 SignExact; negative import only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "negative/rule-level diagonal negation",
+   "constraint_signature": "C7,C8,C9",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Construction_02",
+   "field": "Construction",
+   "lean_statement": "DAGCriticalPathCount101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "SharpPSubsetFP40; hAbs refutes at every k; C1 SignExact (OR/existence schedule currency), C14 no SharpSAT-preserving path encoding",
+   "currency_preserving": true,
+   "faces_touched": "hAbs",
+   "currency": "exact rational DAG critical path / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C14,C58.2",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Control_systems_02",
+   "field": "Control systems",
+   "lean_statement": "NyquistWindingThreshold101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via TieCert; C1 SignExact (stability sign), C14 no Nyquist-to-#SAT encoding",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact integer winding number / integral threshold",
+   "constraint_signature": "C1,C4,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Control_theory_02",
+   "field": "Control theory",
+   "lean_statement": "HurwitzSignVariation101 (hD : SAT \u2208 P encCNF) (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "NonRelativizingSignPreservingUpperBond56 hD (hPP-facing sign comparator); C14/C4 no coefficient encoding of #SAT sign",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational sign-variation / strict majority",
+   "constraint_signature": "C1,C2,C4,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Counter_attack_02",
+   "field": "Counter-attack",
+   "lean_statement": "LanchesterAttritionInvariant101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous ODE, estimated coefficients), C3 MultiplicityFaithful, C2",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous attrition ODE invariant",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Counter_insurgency_02",
+   "field": "Counter-insurgency",
+   "lean_statement": "CivilianInformingEstimate101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (statistical estimates), C3 MultiplicityFaithful, C2; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "statistical causal estimate",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "statistical"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Counter_intelligence_02",
+   "field": "Counter-intelligence",
+   "lean_statement": "BayesianDeceptionPosterior101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (estimated priors), C3 MultiplicityFaithful, C2 q1/q2, C7/C9",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "estimated Bayesian equilibrium",
+   "constraint_signature": "C1,C2,C3,C7,C9",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Cultural_geography_02",
+   "field": "Cultural geography",
+   "lean_statement": "CulturalNarrativeIndex101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; theoretical vocabulary does not travel ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "disciplinary narrative / taxonomy",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Development_geography_02",
+   "field": "Development geography",
+   "lean_statement": "HDINormalizedIndex101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1 SignExact, C3 population-fiber collapse",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact normalized weighted-sum integer order",
+   "constraint_signature": "C1,C3,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive",
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Ecological_engineering_02",
+   "field": "Ecological engineering",
+   "lean_statement": "FunctionalDesignChecklist101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2 (unpriced site context), C14; causal/substrate terms do not travel",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "qualitative prescriptive checklist",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Economic_geography_02",
+   "field": "Economic geography",
+   "lean_statement": "AggregateFlowRegression101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (econometric estimate), C3 MultiplicityFaithful, C2 estimated elasticities",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "econometric regression estimate",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Electronics_02",
+   "field": "Electronics",
+   "lean_statement": "ThermalNoisePSDScalar101 (k : \u2115)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "EQMemP48 proved; unpaid_reverse EQMemP48 -> exists k ThermalNoisePSDScalar101 k; C14/C1/C4",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact closed-form scalar equality / uniform CNF",
+   "constraint_signature": "C1,C4,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Environmental_geography_02",
+   "field": "Environmental geography",
+   "lean_statement": "DisciplinaryGenealogyRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; lineage is not a code-level effect term",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "historiographical genealogy",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Feminist_geography_02",
+   "field": "Feminist geography",
+   "lean_statement": "CriticalDefinitionRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; normative vocabulary does not travel ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "critical-theory definition",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b01",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Formal_methods__Formal_verification_01",
+   "field": "Formal methods (Formal verification)",
+   "lean_statement": "HoareFloydSpecChecker101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via TieCert; [C] non-authoring checker is a convention-level guard, not a second kernel atom",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact spec-level integral threshold / uniform CNF",
+   "constraint_signature": "C1,C2,C4,C5,C7,C9,C13,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Geographic_information_systems_02",
+   "field": "Geographic information systems",
+   "lean_statement": "MinCostGeometricPath101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1 OR/optimization currency, C14 no SharpSAT-preserving geometric encoding",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational min-cost path / integer order",
+   "constraint_signature": "C1,C3,C7,C9,C14",
+   "batch": "b01",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Geopolitics_Political_geography_02",
+   "field": "Geopolitics (Political geography)",
+   "lean_statement": "SeaPowerThesisIndex101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; substrate/narrative terms do not travel ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "historical-strategic narrative",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Health_geography_02",
+   "field": "Health geography",
+   "lean_statement": "TwoStageAccessibilityRatio101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous accessibility index), C3 ratio collapses population fibers, C14; [A] d0 fixed",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous rational accessibility index / fixed d0",
+   "constraint_signature": "C1,C3,C14,A",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive",
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Historical_geography_02",
+   "field": "Historical geography",
+   "lean_statement": "RegionalSynthesisRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; historiography is not a code-level comparator",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "historiographical synthesis",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Infographics_02",
+   "field": "Infographics",
+   "lean_statement": "LayoutEnergyLocalSearch101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (heuristic local optimum), C2 iterations/temperature unpriced, C3; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous heuristic layout energy",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "heuristic"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Instrumentation_engineering_02",
+   "field": "Instrumentation engineering",
+   "lean_statement": "PIDQuarterDecayLaw101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous dynamics / empirical gains), C2 plant parameters unpriced, C7/C9",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous PID / empirical tuning",
+   "constraint_signature": "C1,C2,C7,C9",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": [
+    "continuous",
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Intermodal_transportation_studies_02",
+   "field": "Intermodal transportation studies",
+   "lean_statement": "StochasticChoiceFlow101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (stochastic utility), C3 MultiplicityFaithful, C2 estimated utilities; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "stochastic choice equilibrium",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Language_geography_02",
+   "field": "Language geography",
+   "lean_statement": "AssociationTaxonomy101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; association metadata carries no effect term",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "metadata taxonomy",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Logistics_02",
+   "field": "Logistics",
+   "lean_statement": "BranchAndCutRouting101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1 minimization currency, C2 exponential branch-and-cut worst case",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational routing cost / integer order",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Marine_transportation_02",
+   "field": "Marine transportation",
+   "lean_statement": "BerthScheduleHeuristic101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (heuristic), C2 q1/q2 (exponential worst case), C3 MultiplicityFaithful",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "heuristic combinatorial scheduling",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "heuristic"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Marketing_geography_02",
+   "field": "Marketing geography",
+   "lean_statement": "LuceMarketShare101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (probabilistic share), C2 fitted exponents, C3; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "probabilistic Luce-choice share",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "empiric",
+    "probabil"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Mathematical_geography_02",
+   "field": "Mathematical geography",
+   "lean_statement": "LorentzPseudorangeInvariant101 (k : \u2115)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "EQMemP48 proved; unpaid_reverse EQMemP48 -> exists k LorentzPseudorangeInvariant101 k; C14/C1/C4",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact closed-form scalar equality / uniform CNF",
+   "constraint_signature": "C1,C4,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Mathematical_system_theory_02",
+   "field": "Mathematical system theory",
+   "lean_statement": "TransitionMatrixRankTest101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via TieCert; C14/C1 (reachability/existence currency, no #SAT-preserving rank encoding)",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact integer rank surplus / integral threshold",
+   "constraint_signature": "C1,C2,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Military_geography_02",
+   "field": "Military geography",
+   "lean_statement": "DoctrinalTerrainIndex101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; doctrinal causes do not travel ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "qualitative doctrinal analysis",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Navigation_02",
+   "field": "Navigation",
+   "lean_statement": "DoubleIntegrationDrift101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (numerical integration/drift), C2 step size unpriced, C3 MultiplicityFaithful",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous numerical integration / drift",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Network_security_02",
+   "field": "Network security",
+   "lean_statement": "AnomalyThresholdProfile101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (statistical false positives), C2 profile estimation unpriced, C3 MultiplicityFaithful",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "statistical anomaly threshold",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "statistical"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Network_centric_warfare_02",
+   "field": "Network-centric warfare",
+   "lean_statement": "InformationSuperiorityTenets101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; doctrine carries no count-preserving transform",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "doctrinal tenets",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Palaeogeography_02",
+   "field": "Palaeogeography",
+   "lean_statement": "StratigraphicReconstruction101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (reconstruction uncertainty), C2 q1/q2, C14; substrate terms do not travel",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "geological reconstruction / uncertain parameters",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Physical_geography_outline_02",
+   "field": "Physical geography (outline)",
+   "lean_statement": "PhysicalGeographyNarrative101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; narrative is not an effect term",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "historiographical narrative",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Planetary_cartography_02",
+   "field": "Planetary cartography",
+   "lean_statement": "MapProductGlossary101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; product categories carry no transform",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "product-type glossary",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Political_geography_and_Geopolitics_02",
+   "field": "Political geography and Geopolitics",
+   "lean_statement": "CriticalTerritoryFramework101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; critical vocabulary does not travel ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "critical-theory framework",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Population_biology_02",
+   "field": "Population biology",
+   "lean_statement": "LotkaVolterraConserved101 (k : \u2115)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "EQMemP48 proved; unpaid_reverse EQMemP48 -> exists k LotkaVolterraConserved101 k; C14/C1/C4",
+   "currency_preserving": false,
+   "faces_touched": "hPP",
+   "currency": "exact conserved scalar equality / uniform CNF",
+   "constraint_signature": "C1,C4,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive",
+    "invariant"
+   ],
+   "escape_markers": [
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Population_genetics_02",
+   "field": "Population genetics",
+   "lean_statement": "HMMHeterozygosityEstimate101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (statistical estimate), C3 sampling, C2; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "statistical HMM estimate",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "statistical"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Population_geography_02",
+   "field": "Population geography",
+   "lean_statement": "PopulationParadigmRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical statistical modeling), C2, C14; paradigm is not a comparator",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "methodological paradigm",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": [
+    "empiric",
+    "statistical"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Regional_geography_02",
+   "field": "Regional geography",
+   "lean_statement": "ArealDifferentiationRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; regional description is not a code-level effect term",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "regional description",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Religion_geography_02",
+   "field": "Religion geography",
+   "lean_statement": "TerritorialImaginaryRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; doctrinal causes do not travel ([B])",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "interpretive scholarship",
+   "constraint_signature": "C1,C2,C14,B",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Social_geography_02",
+   "field": "Social geography",
+   "lean_statement": "SocialHistoryRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; disciplinary history carries no count-preserving effect term",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "historiographical account",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Soil_geography_02",
+   "field": "Soil geography",
+   "lean_statement": "SoilDecisionKey101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1 fixed pedological thresholds, C4 UniformCircuitDomain",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact deterministic integer order / diagnostic thresholds",
+   "constraint_signature": "C1,C4,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Space_logistics_02",
+   "field": "Space logistics",
+   "lean_statement": "MinCostCommodityFlow101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1/C3 optimization currency, C2 MILP exponential worst case",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational flow cost / integer order",
+   "constraint_signature": "C1,C2,C3,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Strategic_geography_02",
+   "field": "Strategic geography",
+   "lean_statement": "SpatialAutocorrelationFilter101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical filter), C3 MultiplicityFaithful, C2 distance-decay parameters unpriced; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "empirical spatial autocorrelation filter",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Telecommunications_engineering_02",
+   "field": "Telecommunications engineering",
+   "lean_statement": "StoreForwardRouting101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1/C3 routing/existence currency, C14 no packet encoding of code(D)",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact integer routing cost / order",
+   "constraint_signature": "C1,C3,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Time_geography_02",
+   "field": "Time geography",
+   "lean_statement": "SpaceTimePrismPathCount101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "SharpPSubsetFP40; hAbs refutes at every k; C1 OR/existence schedule currency, C14 no SharpSAT-preserving path encoding",
+   "currency_preserving": true,
+   "faces_touched": "hAbs",
+   "currency": "exact rational space-time DAG path / uniform CNF",
+   "constraint_signature": "C1,C2,C3,C14,C58.2",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Topography_02",
+   "field": "Topography",
+   "lean_statement": "PlanarEulerFacetCount101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (fixed geometric tolerance [A], not additive <1 at 2^(n-1)), C14, C4",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "fixed-tolerance planar Euler count / rational",
+   "constraint_signature": "C1,C4,C14,A",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": [
+    "toleranc"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Tourism_geography_02",
+   "field": "Tourism geography",
+   "lean_statement": "InverseDistanceDecay101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical decay law), C3 MultiplicityFaithful, C2 calibrated parameters; [B] search only",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "calibrated empirical distance decay",
+   "constraint_signature": "C1,C2,C3,B",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "calibrat",
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Transportation_engineering_02",
+   "field": "Transportation engineering",
+   "lean_statement": "OptimumCycleLengthScalar101 (k : \u2115)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "EQMemP48 proved; unpaid_reverse EQMemP48 -> exists k OptimumCycleLengthScalar101 k; C1/C14/C4",
+   "currency_preserving": false,
+   "faces_touched": "hPP",
+   "currency": "exact closed-form scalar equality / uniform CNF",
+   "constraint_signature": "C1,C4,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": [
+    "approximat",
+    "calibrat"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Travel_02",
+   "field": "Travel",
+   "lean_statement": "MortalityRateRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical mortality rates), C2 q1/q2, C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "descriptive actuarial rate",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": [
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Urban_geography_02",
+   "field": "Urban geography",
+   "lean_statement": "InputOutputFlowBalance101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (estimated aggregate flows), C3 population aggregation, C2 per-capita coefficients unpriced",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "macroscopic resource balance / estimated",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Wireless_computing_Mobile_computing_02",
+   "field": "Wireless computing (Mobile computing)",
+   "lean_statement": "ShannonCapacityThreshold101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via TieCert; exact failing term C1 (asymptotic blocklength, arbitrarily small not zero error), C14/C4",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact closed-form capacity threshold / integral comparator",
+   "constraint_signature": "C1,C2,C4,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Accounting_research_02",
+   "field": "Accounting research",
+   "lean_statement": "RegressionExplanatoryFit101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (empirical/econometric), C3 MultiplicityFaithful, C2",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "empirical regression fit",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Accounting_scholarship_02",
+   "field": "Accounting scholarship",
+   "lean_statement": "ParetoOptimalityScalar101 (k : \u2115)",
+   "verdict": "NEW-ATOM-CANDIDATE",
+   "target_atom_or_failing_term": "EQMemP48 proved; unpaid_reverse EQMemP48 -> exists k ParetoOptimalityScalar101 k; C1 continuous utility, C14/C4",
+   "currency_preserving": false,
+   "faces_touched": "hPP",
+   "currency": "exact optimization scalar equality / uniform CNF",
+   "constraint_signature": "C1,C4,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": [
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Anarchist_economics_02",
+   "field": "Anarchist economics",
+   "lean_statement": "OrganizationalDoctrineRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; doctrine carries no effect term",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "organizational doctrine",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Biochemical_systems_theory_02",
+   "field": "Biochemical systems theory",
+   "lean_statement": "PowerLawApproximation101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (power-law approximation), C3 concentration averaging, C2 empirical kinetic orders",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous power-law approximation",
+   "constraint_signature": "C1,C2,C3",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "approximat",
+    "continuous",
+    "empiric"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Biological_02",
+   "field": "Biological",
+   "lean_statement": "InterdisciplinaryReviewRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; model-local robustness is not an effect term",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "interdisciplinary review",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Business_administration_02",
+   "field": "Business administration",
+   "lean_statement": "ManagementFunctionTaxonomy101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; vocabulary carries no count-preserving effect term",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "management taxonomy",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Business_ethics_02",
+   "field": "Business ethics",
+   "lean_statement": "LegalPresumptionRecord101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact, C2 q1/q2, C14; duplicate evidence pool with b01 #26",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "normative evidentiary presumption",
+   "constraint_signature": "C1,C2,C14",
+   "batch": "b02",
+   "preserve_markers": [],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Clinical_pathology_02",
+   "field": "Clinical pathology",
+   "lean_statement": "WestgardControlRule101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1 estimated mean/s control limits [A], C14",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact threshold-rule integer order / control measurements",
+   "constraint_signature": "C1,C2,C14,A",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Communication_physics_02",
+   "field": "Communication physics",
+   "lean_statement": "HuffmanPrefixCost101 (k : \u2115)",
+   "verdict": "REDUCED-TO-NAMED-ATOM",
+   "target_atom_or_failing_term": "PPEqP43 -> hPP via exists_cnfOfCount49; EQMemP48; C1 expected-length optimization, C14/C4",
+   "currency_preserving": true,
+   "faces_touched": "hPP",
+   "currency": "exact rational tree-cost / integer order",
+   "constraint_signature": "C1,C4,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": []
+  },
+  {
+   "bond_name": "MyBond92_Computational_biology_02",
+   "field": "Computational biology",
+   "lean_statement": "FiniteSampleKernelClassifier101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (statistical generalization, soft-margin slack), C3 support-vector compression, C2 kernel feature space unpriced",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "statistical finite-sample classifier",
+   "constraint_signature": "C1,C2,C3,C7,C9",
+   "batch": "b02",
+   "preserve_markers": [
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "statistical"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Computational_systems_biology_02",
+   "field": "Computational systems biology",
+   "lean_statement": "SBMLSchemaParse101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (format syntax), C14 no SharpSAT-preserving encoding, C13 schema abstraction collapses semantic multiplicity",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "restricted formal markup syntax",
+   "constraint_signature": "C1,C13,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive",
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "schema"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Computer_communications_networks_02",
+   "field": "Computer communications (networks)",
+   "lean_statement": "LyapunovConvergenceCertificate101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous convex optimum), C3 MultiplicityFaithful, C2 continuous dynamics, C14",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous convex/Lyapunov optimization",
+   "constraint_signature": "C1,C2,C3,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive",
+    "multiplicity"
+   ],
+   "escape_markers": [
+    "continuous"
+   ]
+  },
+  {
+   "bond_name": "MyBond92_Control_systems_engineering_02",
+   "field": "Control systems engineering",
+   "lean_statement": "PontryaginHamiltonianMaximum101",
+   "verdict": "UNCONDITIONALLY-INHABITED",
+   "target_atom_or_failing_term": "C1 SignExact (continuous-time necessary condition), C4 UniformCircuitDomain, C14, C7/C9",
+   "currency_preserving": false,
+   "faces_touched": "neither",
+   "currency": "continuous-time extremal condition",
+   "constraint_signature": "C1,C4,C7,C9,C14",
+   "batch": "b02",
+   "preserve_markers": [
+    "additive"
+   ],
+   "escape_markers": [
+    "continuous"
+   ]
+  }
+ ]
+}
