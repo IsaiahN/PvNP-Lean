@@ -1,0 +1,104 @@
+{
+  "room": "metamath_124",
+  "mode": "grounded",
+  "user_direction_verbatim": "work on the meta-mathematics deliverable to help us get to the bottom of the p vs np problem. will it help us solve the problem from a new angle that we havent explored?",
+  "between_room_questions_verbatim": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "closure_condition": {
+    "name": "ClosureGamma124",
+    "definition": "FrontierBoundary117_b02.ClosureGamma117b02",
+    "witness": "closureGamma124",
+    "outside_universe": "unclosed, compound of ∞, unasserted"
+  },
+  "sole_pre_existing_in_repo_import": "FrontierBoundary117_b02",
+  "semantic_model_not_import": "hzyhhzy/large-cardinal-research (Bk.ZFProves, Bk.ZFEntails, Bk.zf_completeness)",
+  "sliderule": {
+    "batches": 3,
+    "attempts_per_batch": 3,
+    "seconds_per_attempt": 180,
+    "total_attempts_used": 9,
+    "owner": "metamath-124",
+    "no_fourth_compile_per_batch": true,
+    "no_tenth_compile": true,
+    "refusals_booked": ["refusal_runtime_budget_124_b01"]
+  },
+  "compile_receipts": [
+    {"batch": "b01", "attempt": 1, "exit": null, "status": "timeout_gt_180s", "diagnostics": "no diagnostics; lean PID 13296 killed at 4.7s CPU under machine I/O contention", "cleanup": "LEAN_PROCS=0"},
+    {"batch": "b01", "attempt": 2, "exit": 1, "status": "compile_errors", "error_count": 27, "exact_errors": ["substFm_id non-generalized IH", "closedTm_substTm unused simp args", "closedTm_of_safe_subst simp made no progress", "closedFm_substFm List.append_eq_nil_iff / List.filter_eq_nil_iff mismatch", "evalTm_congr non-generalized IH", "sat_agree List.mem_append_left/right orientation", "sat_agree reversed calc steps", "soundness124 h8 constructor-arity mismatch (cascading Alternative h4..gen not provided and sorryAx)"]},
+    {"batch": "b01", "attempt": 3, "exit": 1, "status": "compile_errors", "error_count": 11, "exact_errors": ["substFm_id imp needs congrArg2", "closedTm_of_safe_subst logically false for collapsing safe environments (removed)", "Or.v namespace inference in safeEnv_avoid", "evalTm_congr and sat_agree binder generalization", "composeEnv_update and composeEnv_substFm1 missing evalTm in simp", "soundness124 h3 Classical.byContradiction", "h8 alternative arity"]},
+    {"batch": "b02", "attempt": 1, "exit": 1, "status": "parse_error", "exact_errors": ["FrontierMetaMath124_b02.lean:1050:0: unterminated comment (header /- missing -/)"]},
+    {"batch": "b02", "attempt": 2, "exit": 1, "status": "compile_errors", "error_count_approx": 30, "exact_errors": ["Nat.iterate_succ_apply' unknown", "evalTm_closed IH arg order", "sat_agree binder introduction", "soundness124 h3", "Prov124.h1/h2/h3 given T positionally", "closedFm_not / closedFm_imp change at hypothesis", "deduction124 gen rename_i", "prov_extend_by_derived ax rfl", "deprecated push_neg", "qfmB_closed / qfmB_base induction", "QFm eq case", "decodeQFmB termination omega missing tag equation", "QSeq noncomputable", "Prov124.mp implicit phi", "sat_QTermModel_qf eval rewrite and IH arity", "completeness_qf124 initial set T ∪ {phi0} vs T ∪ {not phi0}", "missing closureGamma124b02"]},
+    {"batch": "b02", "attempt": 3, "exit": 1, "status": "compile_errors", "error_count": 8, "exact_errors": ["sat_agree binder introduction", "soundness124 h3 change/unfold made no reduction", "closedFm_not change at h", "deduction124 subst hEq eliminated phi", "consistent_add_neg prov_not_of_both alpha = psi not not psi", "QTermModel qdec rw transparency mismatch", "qstar_imp_law IH direction"]},
+    {"batch": "b03", "attempt": 1, "exit": 1, "status": "compile_errors", "error_count_approx": 40, "exact_errors": ["sat_agree binder introduction", "soundness124 h3", "qdec rw", "evalTm_std_num succ", "closedFm_peqnpSentence124 decide stuck on Classical.choice", "OfNat (Std124 D).carrier 0", "deprecated push_neg", "Cslib.Encoding.encCNF unknown (correct: Cslib.Complexity.encCNF)", "PEqNPCodingObligation124.trans", "models_Q124_CycleModel124 / not_sat_noCycle124_CycleModel124 / peqnpSentence124_not_qf simp reduction", "full_completeness_iff_countermodels124 environment"]},
+    {"batch": "b03", "attempt": 2, "exit": 1, "status": "compile_errors", "error_count": 8, "exact_errors": ["sat_agree revert e e' + induction introduced only first binder", "soundness124 h3 have-layout parse", "models_StdTheory124 simp [hcl] no progress", "full_completeness_iff_countermodels124 simp [hphi] no progress", "PEqNPCodingObligation124_iff_encCNF field notation on Prop-typed def", "qdec simp discrimination mismatch"]},
+    {"batch": "b03", "attempt": 3, "exit": 1, "status": "compile_errors", "error_count": 5, "exact_errors": ["sat_agree equation-style pattern mismatch", "soundness124 h3 alternative-layout parse", "downstream sat_agree call arity", "PEqNPCodingObligation124_iff_encCNF Iff.trans on Prop-typed def", "print axioms lines reported sorryAx for failed proofs"]}
+  ],
+  "kernel_grade": {
+    "exit_zero_obtained": false,
+    "olean_produced": false,
+    "axiom_audit_status": "FAILED / NOT GRADED (closureGamma124/b02/b03 and deduction124 reported only [propext, Classical.choice, Quot.sound]; remaining theorems reported sorryAx from failed elaboration; final in-file repairs are uncompiled)",
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "forbidden_tokens_in_final_code": {"sorry": 0, "admit": 0, "axiom": 0, "native_decide": 0},
+    "final_repairs_applied_without_compile": true
+  },
+  "coded_syntax": {
+    "terms": "Tm124 := v : ℕ → Tm124 | z | s : Tm124 → Tm124 | k : ℕ → Tm124",
+    "formulas": "Fm124 := eq : Tm124 → Tm124 → Fm124 | dec : Tm124 → Tm124 → Tm124 → Fm124 | bot | imp : Fm124 → Fm124 → Fm124 | all : ℕ → Fm124 → Fm124",
+    "derived": ["Fm124.not (abbrev)", "Fm124.and", "Fm124.or", "Fm124.top", "Fm124.ex"],
+    "proof_system": "Prov124 T φ (classical Hilbert: ax, h1-h3, h4-h6, h7-h8, mp, unrestricted gen)",
+    "semantics": "Model124, evalTm, Sat124, Models124, Entails124"
+  },
+  "theorems_declared_in_final_code_ungraded": [
+    {"name": "closureGamma124", "statement": "ClosureGamma124", "kernel_graded": false},
+    {"name": "soundness124", "statement": "Prov124 T φ → ∀ env, Sat124 M env φ (given Models124 T M)", "kernel_graded": false},
+    {"name": "prov_imp_entails124", "statement": "Prov124 T φ → Entails124 T φ", "kernel_graded": false},
+    {"name": "deduction124", "statement": "ClosedFm φ → Prov124 (T ∪ {φ}) ψ → Prov124 T (φ.imp ψ)", "kernel_graded": false},
+    {"name": "consistent_of_not_prov", "statement": "ClosedFm φ → ¬ Prov124 T φ → Consistent124 (T ∪ {not φ})", "kernel_graded": false},
+    {"name": "prov_iff_entails_qf124", "statement": "Prov124 T φ ↔ Entails124 T φ for closed base quantifier-free T, φ (term countermodel QTermModel)", "kernel_graded": false},
+    {"name": "std_peqnpSentence_iff_coded", "statement": "Sat124 (Std124 D) (anyEnv (Std124 D)) peqnpSentence124 ↔ CodedPEqNP124 D", "kernel_graded": false},
+    {"name": "entails_peqnpSentence_iff_coded", "statement": "Entails124 (StdTheory124 D) peqnpSentence124 ↔ CodedPEqNP124 D", "kernel_graded": false},
+    {"name": "bridge_entails_iff_PEqNP40", "statement": "PEqNPCodingObligation124 satVal → (Entails124 (StdTheory124 (D_arith124 satVal)) peqnpSentence124 ↔ FrontierTierC.TierC40.PEqNP40)", "kernel_graded": false},
+    {"name": "PEqNPCodingObligation124_iff_encCNF", "statement": "PEqNPCodingObligation124 satVal ↔ (CodedPEqNP124 (D_arith124 satVal) ↔ Cslib.Complexity.P Cslib.Complexity.encCNF = Cslib.Complexity.NP Cslib.Complexity.encCNF)", "kernel_graded": false},
+    {"name": "not_prov_Q124_noCycle124", "statement": "¬ Prov124 Q124 noCycle124 (via CycleModel124 : Option ℕ)", "kernel_graded": false},
+    {"name": "prov_Q124_plus_noCycle124", "statement": "Prov124 (Q124 ∪ {noCycle124}) noCycle124", "kernel_graded": false},
+    {"name": "peqnpSentence124_not_qf", "statement": "¬ QFm peqnpSentence124", "kernel_graded": false},
+    {"name": "full_completeness_iff_countermodels124", "statement": "FullCompleteness124b03 ↔ ∀ T φ closed, ¬Prov124 T φ → ∃ M, Models124 T M ∧ ¬Sat124 M (anyEnv M) φ", "kernel_graded": false},
+    {"name": "scope_ledger124", "statement": "conjunction of closure, QF prov_iff_entails, coded bridge, weak unprovability, conditional PEqNP40 bridge, obstruction characterization", "kernel_graded": false}
+  ],
+  "obligations_never_inhabited": [
+    "PEqNPCodingObligation124 (CodedPEqNP124 (D_arith124 satVal) ↔ PEqNP40)",
+    "IndependenceObligation124 (¬Prov124 (StdTheory124 D) peqnpSentence124 ∧ ¬Prov124 (StdTheory124 D) (not peqnpSentence124))",
+    "HenkinCompletenessCondition124b03",
+    "FullCompleteness124b03"
+  ],
+  "explicit_non_claims": [
+    "¬Prov_PA(peqnpSentence)",
+    "¬Prov_ZFC(peqnpSentence)",
+    "independence of PEqNP40 from PA or ZFC",
+    "OrderPredicate110",
+    "hAbs (ValiantReceiptAbsence36)",
+    "hPP (PEqNP40 → PPEqP43)",
+    "CrossesZeroCondition117b02 as a refutation of order",
+    "unconditional P=NP or P≠NP"
+  ],
+  "weak_system_verdict": {
+    "concrete_result": "not_prov_Q124_noCycle124 for induction-free Q124 with explicit nonstandard carrier Option ℕ",
+    "scope": "toy coded weak theory and toy Π₁ acyclicity sentence; NOT PA/ZFC/PV1/S2^1/APC1/IS2^1 and NOT peqnpSentence124",
+    "obstruction": "peqnpSentence124_not_qf + full_completeness_iff_countermodels124: a weak unprovability result for peqnpSentence124 requires full first-order completeness / an explicit countermodel falsifying a Σ₂ sentence"
+  },
+  "plain_answer_to_user": "Only a rigorous language for the open question, plus a protocol-relative weak-theory fact and an exact accounting of the coding-adequacy gap; no new proof-theoretic angle on P vs NP, no independence, no crossing. CROSSES = 0.",
+  "deliverables": [
+    "lean/FrontierMetaMath124_b01.lean",
+    "lean/FrontierMetaMath124_b02.lean",
+    "lean/FrontierMetaMath124_b03.lean",
+    "papers/metamath_124.md",
+    "papers/metamath_124.json"
+  ],
+  "no_edits_to_existing_files": true,
+  "git_commands": 0,
+  "remaining_tasks_touched": false
+}
