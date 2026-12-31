@@ -1,6 +1,6 @@
 # PvNP Lean
 
-> **P = NP ? : OPEN.** Every supporting link is proved unconditionally in Lean. This repository contains a Lean-checked conditional theorem `P ≠ NP`, modulo two clearly named open mathematical statements. No unconditional proof of `P = NP` or `P ≠ NP` exists here.
+> **This repository contains a Lean-checked conditional theorem `P ≠ NP`, modulo two clearly named open mathematical statements.** No unconditional proof of `P = NP` or `P ≠ NP` exists here.
 >
 > **FINAL CONDITIONAL P vs NP SYNTHESIS** — [Details](docs/TIER_STATUS.html)
 
