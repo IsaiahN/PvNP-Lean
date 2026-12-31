@@ -173,7 +173,7 @@ with every Lean receipt by brute force.
 
 ## Transcript and security
 
-- The full session transcript is published SANITIZED: [record/p_np_session_transcript_2026-12-07.txt](record/p_np_session_transcript_2026-12-07.txt) (28.2 MB, 15,366 messages, exact timestamps; every secret-shaped string redacted - Run 801).
+- The full session transcript is published SANITIZED (full export through 31 Dec 2026, session `ses_debb546a6ffeSRnqzUtLl94cfG`, 1,162,914 lines): repo copy [record/p_np_session_transcript_2026-12-31.md.gz](record/p_np_session_transcript_2026-12-31.md.gz) (28.2 MB gzip, replacing the 7 Dec 28.2 MB snapshot so repo weight is unchanged), and the plain 105 MB markdown as a [GitHub Release asset](https://github.com/IsaiahN/PvNP-Lean/releases/download/transcript-2026-12-31/pvnp-lean-proof-transcript_2026-12-31.md) (outside git history, avoiding GitHub's 100 MB per-file limit). Redaction pass: 2 distinct GitHub PATs (4 occurrences), 8 URL-credential strings, 133 secret-file path references, 10,964 local user paths, 5,085 session IDs, 1,239 automation IDs, 15 personal emails; 0 residual secret matches verified before commit.
 - The exposed token was ROTATED (the user action, confirmed); Push Protection is the last line of defense, not the first.
 - The redaction pass is a MANDATORY pipeline step for any future transcript export; no unsanitized artifact ever reaches the remote.
 

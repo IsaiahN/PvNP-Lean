@@ -2,7 +2,7 @@
 
 MODE: grounded. One well-formed question this loop. Document pass: ZERO builds, ZERO fresh compute, ZERO external fetches; the on-disk bytes only. Lane: the TRANSFER lane only; the demand lane untouched; the three-object lesson held. No em dashes. AN ANATOMY READ IS NOT A PROOF AND NOT A CLAIM: the no-claim check ran on this row itself (Section 6).
 
-SCOPE of every row: the on-disk text only - the record's banked rows (TETHER_VPVNP_TRANSFER_RECORD.md and its PvNP-Lean/record mirror), the composition spec's falsifier rows, and the transcript's banked verbatim excerpts (PvNP-Lean/record/p_np_session_transcript_2026-12-07.txt). The main session stamps the record; nothing is written there by this pass.
+SCOPE of every row: the on-disk text only - the record's banked rows (TETHER_VPVNP_TRANSFER_RECORD.md and its PvNP-Lean/record mirror), the composition spec's falsifier rows, and the transcript's banked verbatim excerpts (PvNP-Lean/record/p_np_session_transcript_2026-12-31.md.gz). The main session stamps the record; nothing is written there by this pass.
 
 ---
 
