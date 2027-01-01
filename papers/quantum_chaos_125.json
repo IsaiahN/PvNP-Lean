@@ -1,0 +1,481 @@
+{
+  "room": "quantum_chaos_125",
+  "mode": "grounded",
+  "records_only": true,
+  "user_direction_verbatim": "'quantum chaos' i believe this is the place we should be looking into",
+  "user_direction_context_verbatim": "following the correction that we must check semantically, not just by keywords",
+  "between_room_questions_verbatim": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "closure_condition": {
+    "name": "ClosureGamma125",
+    "definition": "FrontierBoundary117_b02.ClosureGamma117b02 := FrontierThreshold110.ClosureGamma110 := FrontierUnlimited108.ClosureGamma108 := FrontierTierC49.ClosureGamma49",
+    "declared_as_formal_condition": true,
+    "outside_universe": "unclosed, a compound of ∞, unasserted"
+  },
+  "coverage_gap_verified": {
+    "field": "Quantum chaos",
+    "rows_in_constraint_sorted_field_priority_94_json": 0,
+    "rows_in_generative_bond_library_93_json_phrase_match": 0,
+    "incidental_chaos_mentions_in_bond_library": 7,
+    "adjacent_rows": {
+      "Chaos theory": 1,
+      "quantum ergodicity": 0,
+      "random matrix": 0,
+      "spectral": 0
+    },
+    "prior_generative_dossier": "NONE",
+    "prior_D1_to_D5_grading": "NONE"
+  },
+  "taxonomy_index": {
+    "source": "papers/research_field_taxonomy_89.md",
+    "function": "COMPUTE (primary) / MEASURE (spectral statistics) / MODEL (ergodic dynamics)",
+    "fig13_cell": "energy+spectrum; secondary time+gradient",
+    "af_family": "AF-03 SPECTRAL-ORDERING (:4716-4724, 'A conserved budget resolved into an ordered distribution of levels, bands or intensities'; falsifier 'two members disagree on which measurement is being made once units are fixed') + AF-06 RESIDUAL-COMPOUNDING (:4746-4752, 'Each turn leaves a remainder that re-enters the next; compounding through an amplifying chain yields chaos, noise or irreversibility')",
+    "corollary": "none"
+  },
+  "exact_bottleneck": {
+    "def": "OrderPredicate110",
+    "location": "lean/FrontierThreshold110.lean:70",
+    "statement": "∃ k : ℕ, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C : CNF ℕ, ∀ q : ℕ, D (C, q) = true ↔ q ≤ SharpSAT C",
+    "discipline": "deterministic classical polynomial-time, granularity 1, additive 0, Set.univ, fixed degree k, E = 0",
+    "equivalences": [
+      "OrderPredicate110 ↔ PPEqP43 (FrontierThreshold110.lean:164)",
+      "EQMemP48 ∧ OrderPredicate110 ↔ PPEqP43 (FrontierThreshold110.lean:428)",
+      "EQMemP48 → (PPEqP43 ↔ PPSubsetPCeqP48)",
+      "PPSubsetPCeqP48 ↔ thresholdComparisonEQ49",
+      "OrderBond117 ↔ OrderPredicate110; TieBond117 ↔ EQMemP48 (papers/boundary_117.md:3.1)"
+    ],
+    "anchors": [
+      "hAbs : ValiantReceiptAbsence36 ↔ #P ⊄ FP, equivalently #3SAT ∉ FP",
+      "hPP : PEqNP40 → PPEqP43",
+      "hAbs ∧ hPP ↔ ¬ PEqNP40",
+      "canonicalFiberSign118_nonneg and gapSignOrder118 (papers/nonrel_118.md:134-141)",
+      "eqOnly_adversary_no_halving (FrontierThreshold110.lean:486)",
+      "eqOnly_halving_failing_term (FrontierThreshold110.lean:451)",
+      "Theorem 58.2 / Cor 58.3 full-read floor: ≥ N = 2^n actions, ≥ N(1+⌈log₂ N⌉) bits",
+      "q1(d) = 8d+32, q2(d) = 2d+8",
+      "room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66"
+    ],
+    "prior_negative_anchors": [
+      "papers/boundary_117.md (field-import fixed point, CrossesZeroCondition117b02)",
+      "papers/nonrel_118.md (direct non-relativizing constructs)",
+      "papers/hinge_121.md (syntax-level self-reducibility)",
+      "papers/anabelian_115.md (equality/injectivity-only reconstruction)",
+      "papers/missing_core_fields_116.md (ten core-field refusals)"
+    ]
+  },
+  "generated_candidate_bonds": [
+    {
+      "name": "MyBond125_Quantum_chaos_01",
+      "target_slot": "(A) hAbs : #3SAT ∉ FP",
+      "d1_bucket": "(ii) candidate lower-bound principle for A",
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum chaos",
+          "specific_wikipedia_use_case": "Wikipedia 'Quantum chaos' / 'Quantum ergodicity' §Quantum ergodicity theorem; 'Quantum scar' §Linear theory of scarring (Shnirelman 1974, Zelditch 1987, Colin de Verdière 1985; Heller 1984; Hassell exceptional stadium sequence; Rudnick–Sarnak QUE conjecture)",
+          "declared_closure": "ClosureGamma125 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1 additive < 1/2 at exact 2^(n−1) (E=0, granularity 1); B2 q1/q2; B3 granularity 1 for every explicit 3-CNF; B4 premise hD only; B5 S1/S2; B6 separate currencies; B7 fractional coverage search-only; B8 closure declared [D]. Never widened."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "Laplacian eigenfunctions φ_j on a closed hyperbolic surface or Bunimovich stadium, semiclassical parameter h → 0, phase-space pseudodifferential observable Op_h(a), spectral staircase N(E), density-zero scarred exceptional subsequence",
+          "bits": "surface/metric description + semiclassical window + observable index; unpriced for arbitrary CNF→surface encoding",
+          "actions": "eigen-solve / exact spectral-window integer level count; Hilbert-space dimension N(E) ~ Vol/(4πh²) with h ~ 2^(−n) gives Ω(2^(2n)) levels",
+          "count": "exact integer level multiplicity #{j : E_j ∈ I} and exact density-one subsequence index set",
+          "precision": "semiclassical o(1) convergence of ⟨Op_h(a)φ_j, φ_j⟩ to ∫a dµ_L along a density-one subsequence; NOT additive < 1/2 at 2^(n−1)",
+          "other": "Liouville measure µ_L, periodic-orbit instability exponent",
+          "pinned_anchor": "OrderPredicate110 / q ≤ SharpSAT C (FrontierThreshold110.lean:70); never updated by density-one spectral statistics"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "an eigenlevel exists in window I: N(E+Δ) − N(E) ≥ 1, equivalently ∫a dµ_L > 0 in the semiclassical limit",
+          "exact_multiplicity_currency": "exact integer level count N_I = #{j : E_j ∈ I}, or exact integer count of exceptional/scarred eigenstates in I",
+          "exact_half_majority_boundary": "2^(n−1) counterpart = half of the 2^n quantized phase-space cells / eigenlevels in a symmetric energy window",
+          "where_OR_collapses_distinct_multiplicities": "the smooth Weyl main term N(E) ~ Vol/(4πh²) fixes only the aggregate budget and discards the oscillating O(N) fluctuation that carries every discrete integer level count; quantum ergodicity's density-one convergence of expectation values collapses all multiplicities on the density-one subsequence into the single Liouville average"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond125_Quantum_chaos_01 (SparseScarSpectralLowerBound125)",
+          "statement": "A deterministic degree-k map C ↦ (Σ_C, I_C, tag_C) constructs, in polynomial degree from any explicit 3-CNF C, a closed chaotic quantization and an energy window whose exact level count equals SharpSAT C, placing all hard instances on the density-zero exceptional/scarred subsequence where Shnirelman–Zelditch–Colin de Verdière quantum ergodicity gives no prediction; therefore no deterministic polynomial-degree predictor of the exact spectral jump can exist at granularity 1.",
+          "typed_bonds_between_atoms": "(C14 code-level CNF→surface transform) ⇒ (exact integer level-count identity = SharpSAT C) ⋛ (granularity-1 sign at 2^(n−1)) ⇒ (hAbs). Density-one mass separation (Fig 12 :86 comparison bond ⋛) is the only imported effect term.",
+          "target_slot": "(A) hAbs : #3SAT ∉ FP"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Quantum ergodicity is a density-one theorem that explicitly leaves a density-zero exceptional set (scars / Hassell's generic stadium subsequence); the theorem's own silence on that sparse set is the claimed hard core.",
+          "preserved_under_arbitrary_encoding": "NO — the Riemannian metric, Weyl smooth density, and energy window are encoding-dependent; no code-level invariance receipt exists.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — spectral asymptotics are relativizing; the PSPACE-complete oracle gives #P^A ⊆ FP^A and falsifies any hAbs-leaning lift; C7/C8/C9 undischarged.",
+          "effects_that_travel": "density-one vs density-zero mass separation; smooth-budget vs discrete-multiplicity collapse (into EQMemP48 / CanonicalFingerprint103 shape ONLY, never into order)",
+          "causes_that_do_not_travel": "geodesic flow, Liouville measure, hyperbolic metric, periodic-orbit scarring, Ehrenfest time, semiclassical h → 0"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": [
+            "collision lemma / projection fiber",
+            "full-read theorem (Theorem 58.2)",
+            "< 1/2 half-width boundary at exact 2^(n−1)",
+            "non-relativization (S1 P^A=NP^A, PP^A≠P^A; S2 P^{NP} ⊄ PP)",
+            "other named wall: C4 granularity-1 worst-case over every explicit 3-CNF; C14/C32 count-producing encoding circularity; C17 average-to-worst-case absence"
+          ],
+          "exact_failing_terms": [
+            "C4 (density-one ≠ granularity-1; C17 no average-to-worst-case transfer)",
+            "C14 + C32 (CNF→chaotic quantization with prescribed level count is precisely the unpaid count-producing bond)",
+            "C25 (PSPACE oracle falsifies the A-side relativizing lift)",
+            "C40 + C46 + eqOnly_adversary_no_halving (T110:486)",
+            "Theorem 58.2 N = 2^n full-read floor (q1/q2 violated)",
+            "[B] density-one coverage is search/selection only, never a proof obligation"
+          ]
+        },
+        "7_PRICE": {
+          "actions": "Ω(2^(2n)) eigenlevels / Ω(2^n) deterministic reads at minimum; exceeds q1(d)=8d+32 and q2(d)=2d+8",
+          "bits": "≥ 2^(2n)(1+2n) trace/eigenvalue bits at full-read floor; ≥ 2^n(1+n) by Theorem 58.2",
+          "precision": "o(1) semiclassical density-one limit; additive 0 at 2^(n−1) NOT supplied",
+          "sign_collisions_zero_required_by_TP": "NO — no TP stage, no sign preservation across downstream quotients",
+          "q1_q2_bar_status": "FAIL (Theorem 58.2 / polyDeg_budget_below_fullReadFloor117)"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "def": "def MyBond125_Quantum_chaos_01 : Prop := ∃ k, ∃ E : CNF ℕ → Σ, ComputableInPolyDeg k E encCNF encSurf ∧ ∀ C : CNF ℕ, levelCount (spectrum (E C)) (window C) = SharpSAT C ∧ (∀ A, Relativizing E A → ¬ LowerBoundGranularityOne (E^A))",
+          "composition_target": "A-side granularity-1 lower-bound principle (NOT a restatement of hAbs or SharpPSubsetFP40)",
+          "SUPPORT_x_REACHABILITY_x_NOVELTY": "1 × 0 × 0 = 0",
+          "factor_justification": "SUPPORT=1 (Shnirelman/Zelditch/Colin de Verdière/Hassell theorems are real); REACHABILITY=0 (C4/C14/C17/C25/C32/C40/C46 + Theorem 58.2 + eqOnly_adversary_no_halving); NOVELTY=0 (density-vs-exactness duplicates CanonicalFingerprint103/EQMemP48 and refusal_116_ASYMPTOTIC_NONCONSTRUCTIVE)"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "exact_falsifier_pair": "two explicit 3-CNFs C, C' with SharpSAT C = 2^(n−1) − 1 and SharpSAT C' = 2^(n−1) + 1 whose associated quantizations have identical smooth Weyl main term and identical density-one expectation values ⟨Op_h(a)φ_j, φ_j⟩ to o(1) for every fixed classical observable a, but opposite strict-majority sign at 2^(n−1)",
+          "monty_hall_fractional_coverage_search_only": "Y (density-one coverage is a search diagnostic [B]/C19/C6)",
+          "round_trip_gap_R_T": "total loss of the granularity-1 integer jump N_I: the smooth Weyl term and density-one average discard O(2^n) discrete level multiplicity; 0 crossings",
+          "no_figure_line_governs_this_quantity": "whether a semiclassical density-one equidistribution theorem can be strengthened into a granularity-1 worst-case lower bound for arbitrary Boolean circuit instances — gap for the Ground Maintainer (Fig 10 :45-46, Fig 2 :40)"
+        }
+      },
+      "D1_D5": {
+        "D1": "(ii) candidate lower-bound principle for A; unbundled [C] from (B) — density-one coverage and exact integer level count are two named errors, not one",
+        "D2": "SURVIVES-FINITE on small stadium/hyperbolic spectral windows only (finite level lists, n ≤ 8); no threshold at 2^(n−1) ± 1; never promoted to proof",
+        "D3": "shadow test FIRST: PSPACE oracle falsifies hAbs-leaning relativizing lift (#P^A ⊆ FP^A); folklore oracle hAbs TRUE / hPP FALSE; Beigel 1994 hAbs TRUE / hPP TRUE (vacuous); Green/Rothe hAbs TRUE; Lemma 56.1 forces a non-relativizing component not supplied",
+        "D4": "guard product 1 × 0 × 0 = 0; failing terms C4, C14, C17, C25, C32, C40, C46, Theorem 58.2, eqOnly_adversary_no_halving",
+        "D5": "no kernel receipt, 0 Lean builds, 0 sorryAx audited in this room; published spectral theorems settled only at opened-body grade; no crossing"
+      },
+      "booked_status": "INERTNESS-DensityOneNotGranularityOne125",
+      "unpaid_kernel_obligation": "produce a degree-k code-level CNF→(chaotic quantization, energy window) transform whose exact integer level count equals SharpSAT C on EVERY explicit 3-CNF, with a granularity-1 non-relativizing lower bound surviving S1/S2, natural proofs, algebrization and Theorem 58.2 — absent in closure(Γ125)"
+    },
+    {
+      "name": "MyBond125_Quantum_chaos_02",
+      "target_slot": "(B) hPP / OrderPredicate110 (typed atom (iii): spectral-sign/inertia order bond)",
+      "d1_bucket": "(i) candidate algorithm for B, reduced by D3/D4 to (iv) named absence / OUT-OF-REACH",
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum chaos",
+          "specific_wikipedia_use_case": "Wikipedia 'Quantum chaos' §Random matrix theory and §Quantum ergodicity / GUE–Wigner–Dyson level statistics; Berry's conjecture (1977) and Bohigas–Giannoni–Schmit (1984); Montgomery–Dyson GUE pair correlation for Riemann zeta zeros and the Hilbert–Pólya spectral interpretation; exact spectral-sign/inertia eigenvalue counting (Sylvester's law of inertia, rational LDLᵀ)",
+          "declared_closure": "ClosureGamma125 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1 additive < 1/2 at exact 2^(n−1) (E=0, granularity 1); B2 q1/q2; B3 granularity 1 on Set.univ; B4 premise hD only; B5 S1/S2; B6 separate currencies; B7 [B] search-only; B8 closure [D]. Never widened."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "Hermitian/rational matrix H_C of dimension N = 2^n (quantized n-qubit Hilbert space) or poly-size rational matrix A_C, shift qI, inertia triple (n_+, n_0, n_−), GUE unfolded spectrum, spectral staircase N(E)",
+          "bits": "rational matrix entry description; ≥ N(1+⌈log₂ N⌉) trace/level bits at full-read floor",
+          "actions": "exact rational LDLᵀ congruence / negative-pivot count; Θ(N^3) arithmetic in N (polynomial in N, exponential in desc_C), or ≥ N = 2^n deterministic reads",
+          "count": "exact negative-eigenvalue count ν(A_C − qI) = #{λ_i < q}; target SharpSAT C",
+          "precision": "exact rational sign (0 error in inertia) IF dimension N = 2^n is paid; GUE/Weyl unfolding gives only o(1) distributional error",
+          "other": "eigenvalue density, unfolded mean spacing, symmetry class β ∈ {1,2,4}",
+          "pinned_anchor": "OrderPredicate110 / q ≤ SharpSAT C (FrontierThreshold110.lean:70); canonicalFiberSign118_nonneg and eqOnly_adversary_no_halving"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "a negative eigenvalue exists (ν > 0), equivalently det(A_C − qI) has sign (−1)^k or a level lies below q: N(q) ≥ 1",
+          "exact_multiplicity_currency": "ν(A_C − qI) = exact number of eigenvalues below q (Sylvester inertia); target exact q ≤ SharpSAT C",
+          "exact_half_majority_boundary": "q = 2^(n−1) = N/2 shift; strict-majority sign of ν(A_C − qI) − N/2 or of q ≤ SharpSAT C at 2^(n−1) ± 1",
+          "where_OR_collapses_distinct_multiplicities": "determinant sign alone gives only parity of ν (one bit), collapsing all multiplicities differing by 2; GUE level-spacing and unfolded staircase statistics collapse all integer level counts differing by o(N) into one distributional law"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond125_Quantum_chaos_02 (ChaoticSpectralInertiaOrderBond125)",
+          "statement": "A deterministic degree-k map C ↦ A_C produces a Hermitian rational matrix (dimension N = poly(desc_C), i.e. a poly-size chaotic quantization) such that for every C and every binary q, ν(A_C − qI) ≥ q ↔ q ≤ SharpSAT C; evaluating the exact inertia by rational LDLᵀ congruence in deterministic polynomial time would inhabit OrderPredicate110 / give hPP.",
+          "typed_bonds_between_atoms": "(C14 code-level C↦A_C) ⇒ (Sylvester inertia ≡ exact negative-eigenvalue count) ⋛ (sign at q = 2^(n−1)) ⇒ OrderPredicate110. The ⋛ comparison bond is the missing typed bond, not a + or ≡ on the same atoms (Fig 12 :46, :117).",
+          "target_slot": "(B) hPP / OrderPredicate110; typed atom (iii) if restricted to a stated spectral closure"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Sylvester's law of inertia turns an exact integer eigenvalue count into a finite sequence of rational determinant signs (LDLᵀ pivots), which are deterministic polynomial-time computable for a polynomial-size rational matrix; chaotic quantization supplies N = 2^n eigenvalues whose local statistics are GUE/Wigner–Dyson.",
+          "preserved_under_arbitrary_encoding": "NO — the matrix encoding A_C is the unpaid C14/C32 count-producing bond; encoding-invariance of inertia does not transfer to SharpSAT",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — folklore oracle P^A=NP^A, PP^A≠P^A and Green/Rothe PP^A ⊄ P^{C_=P^A} kill every relativizing determinant/inertia lift; Lemma 56.1 forces one non-relativizing component",
+          "effects_that_travel": "exact integer count ↔ inertia sign-sequence equivalence at FIXED matrix dimension (a real solved counterpart, into EQMemP48/PP-shape only); smooth-vs-fluctuation decomposition of a spectral staircase",
+          "causes_that_do_not_travel": "Hermitian positivity, GUE universality classes, random-matrix eigenvalue repulsion, self-adjointness of a Hilbert–Pólya operator, unfolding by Weyl density"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": [
+            "collision lemma / projection fiber",
+            "full-read theorem (Theorem 58.2: ≥ N actions, ≥ N(1+⌈log₂ N⌉) bits)",
+            "all-yes hitting set / MajLaw",
+            "< 1/2 half-width boundary at exact 2^(n−1)",
+            "non-relativization (S1/S2)",
+            "other named wall: canonicalFiberSign118_nonneg (sign of canonical GapP sum is constant nonnegative; no sign cancellation); eqOnly_adversary_no_halving (T110:486); C25 direction mismatch (determinant/inertia ∈ FP is the wrong direction)"
+          ],
+          "exact_failing_terms": [
+            "C14 + C32 (constructing A_C with inertia encoding SharpSAT C is the circular unpaid bond)",
+            "C1 + C7 + C11 + C12 (folklore and Green/Rothe shadow falsification)",
+            "C2 (GUE unfolding is o(1) distributional, not additive < 1/2 at 2^(n−1))",
+            "C3 + Theorem 58.2 (N = 2^n actions, N(1+n) bits > q2(d)=2d+8; polyDeg_budget_below_fullReadFloor117)",
+            "C25 (exact determinant/inertia in FP has the opposite direction from #P hardness; Valiant 1979 permanent vs determinant)",
+            "C40 + C46 + eqOnly_adversary_no_halving (T110:486)",
+            "canonicalFiberSign118_nonneg and countingFiberTransfer_full_read_floor118 (2^(3*m+1) deterministic actions)"
+          ]
+        },
+        "7_PRICE": {
+          "actions": "exact inertia of a dimension-N = 2^n quantized chaotic Hamiltonian: Ω(N) minimum deterministic reads, Θ(N^3) rational LDLᵀ arithmetic; violates q1(d)=8d+32 and q2(d)=2d+8",
+          "bits": "≥ N(1+⌈log₂ N⌉) = 2^n(1+n) trace/pivot bits; rational intermediate entries blow up polynomially in N",
+          "precision": "exact rational sign available ONLY at full N-dimension cost; distributional GUE/Weyl statistics give error ≫ 1 at 2^(n−1)",
+          "sign_collisions_zero_required_by_TP": "NO — determinant sign gives parity only (sign_collisions ≠ 0); TP not preserved across downstream quotients (Lemma 56.1 / Cor 56.2/56.3)",
+          "q1_q2_bar_status": "FAIL (Theorem 58.2 / polyDeg_budget_below_fullReadFloor117)"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "def": "def MyBond125_Quantum_chaos_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∃ k, ∃ A : CNF ℕ × ℕ → Matrix, ComputableInPolyDeg k A (encProd encCNF encNat) encMatrix ∧ ∀ C q, (q ≤ inertiaNeg (A (C, q)) ↔ q ≤ SharpSAT C) ∧ NonRelativizing A ∧ TP A",
+          "composition_target": "NonRelativizingSignPreservingUpperBond56 / OrderPredicate110 (via OrderBond117 ↔ OrderPredicate110, boundary_117.md:3.1)",
+          "SUPPORT_x_REACHABILITY_x_NOVELTY": "1 × 0 × 0 = 0",
+          "factor_justification": "SUPPORT=1 (Sylvester inertia and exact rational LDLᵀ are real polynomial-time algorithms; BGS/GUE statistics are real); REACHABILITY=0 (C14/C32/C40/C46 + Theorem 58.2 + S1/S2 + canonicalFiberSign118_nonneg + eqOnly_adversary_no_halving); NOVELTY=0 (sign/inertia route duplicates the already-banked determinant-vs-permanent and canonicalFiberSign118 atoms)"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "exact_falsifier_pair": "two explicit 3-CNFs C, C' with SharpSAT C = 2^(n−1) − 1 and SharpSAT C' = 2^(n−1) + 1 whose poly-size Hermitian encodings A_C, A_C' have identical determinant sign and identical leading Weyl/GUE smooth density (all o(1) spectral statistics agree) but opposite strict-majority sign; plus the determinant-sign parity collision of two multiplicities differing by 2",
+          "monty_hall_fractional_coverage_search_only": "Y (GUE level-spacing coverage and Weyl density are search/filter diagnostics [B]/C6/C19)",
+          "round_trip_gap_R_T": "N = 2^n full-read loss: exact inertia on a dimension-2^n quantization returns the integer count only after paying ≥ 2^n actions and ≥ 2^n(1+n) bits; rounding GUE/Weyl approximations loses the entire sign at 2^(n−1) ± 1; 0 crossings",
+          "no_figure_line_governs_this_quantity": "whether a self-adjoint Hilbert–Pólya-type operator with spectrum encoding an arbitrary Boolean function's solution count can exist at polynomial matrix dimension — gap for the Ground Maintainer; operator unconstructed (Fig 10 :45-46)"
+        }
+      },
+      "D1_D5": {
+        "D1": "(i) candidate algorithm for B via Sylvester inertia, unbundled [C] into (a) exact inertia evaluator (real, polynomial in dimension) and (b) CNF→poly-size Hermitian encoding (unpaid C14/C32 bond); after D3/D4 books (iv) OUT-OF-REACH",
+        "D2": "SURVIVES-FINITE on small rational matrices and finite GUE samples (e.g. N = 256 at n = 8: exact inertia agrees with Jacobi spectrum, Ω(256) actions); never promoted to proof; no granularity-1 threshold receipt at 2^(7) ± 1 from chaos",
+        "D3": "shadow test FIRST: folklore oracle hAbs TRUE / hPP FALSE (non-vacuous); Green/Rothe PP^A ⊄ P^{C_=P^A}; Beigel 1994 hAbs TRUE / hPP TRUE (vacuous); PSPACE oracle #P^A ⊆ FP^A; Lemma 56.1 forces a non-relativizing component; TP fails (determinant sign parity collisions)",
+        "D4": "guard product 1 × 0 × 0 = 0; failing terms C1/C2/C3/C7/C11/C12/C14/C25/C32/C40/C46, Theorem 58.2, canonicalFiberSign118_nonneg, eqOnly_adversary_no_halving",
+        "D5": "no kernel receipt, 0 Lean builds; opened-body grade for Sylvester/inertia, BGS/GUE, Montgomery–Odlyzko, BHMT, Beals et al., Aaronson; no crossing"
+      },
+      "booked_status": "OUT-OF-REACH",
+      "unpaid_kernel_obligation": "construct a degree-k deterministic code-level map C,q ↦ A_{C,q} of polynomial matrix dimension whose exact rational inertia negative-index equals [q ≤ SharpSAT C] at granularity 1, additive 0, Set.univ, with TP preserved on all downstream quotients and surviving S1/S2 — absent in closure(Γ125); any full N = 2^n quantization is priced above q1/q2 by Theorem 58.2"
+    }
+  ],
+  "deeper_subcases": [
+    {
+      "name": "Subcase125_GUE_WignerDyson_BerryBGS",
+      "exact_source_titles": ["M. V. Berry, Proc. R. Soc. Lond. A 356:375 (1977), 'Semiclassical theory of spectral quantum levels'", "O. Bohigas, M.-J. Giannoni, C. Schmit, Phys. Rev. Lett. 52:1 (1984), 'Characterization of chaotic quantum spectra and universality of level fluctuation laws'", "P. Bourgade, J. P. Keating, 'Quantum chaos, random matrix theory, and the Riemann ζ-function', Séminaire Poincaré XIV (2010)", "'Smooth spectral statistics of random perturbations of Schrödinger operators near Anosov energy levels', arXiv:2610.09869"],
+      "one_line_effect_term_shape": "unfold smooth Weyl spectral staircase by N̄(E), then fluctuation statistics converge in law to GOE/GUE sine-kernel correlations",
+      "function_fig13_cell": "MEASURE / energy+spectrum; AF-03 SPECTRAL-ORDERING",
+      "P1_P10_touch": "P1/P2/P4/P6/P9 fail; additive o(1) distributional tolerance, ensemble/spectral averaging, nonlinear unfolding destroys code-level granularity-1 sign",
+      "exact_failing_term": "C2 + C6 + C14 + Theorem 58.2; [B] unfolding/level-spacing coverage is search only",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "name": "Subcase125_HilbertPolya_ZetaZeros",
+      "exact_source_titles": ["H. L. Montgomery, 'The pair correlation of zeros of the zeta function', Proc. Sympos. Pure Math. 24:181–193 (1973)", "A. M. Odlyzko, 'On the distribution of spacings between zeros of the zeta function', Math. Comp. 48(177):273–308 (1987)", "Wikipedia 'Montgomery's pair correlation conjecture'", "P. Bourgade, J. P. Keating, Séminaire Poincaré XIV (2010)"],
+      "one_line_effect_term_shape": "hypothesized self-adjoint operator whose eigenvalues are the zeta zeros; N(T) = (T/2π)log(T/2π) − T/2π + S(T) + O(1) with pair correlation 1 − (sin πu/πu)²",
+      "function_fig13_cell": "MODEL / energy+spectrum; AF-03 SPECTRAL-ORDERING",
+      "P1_P10_touch": "P1/P3/P4/P5/P9 fail; operator unconstructed; pair correlation proven only on restricted support assuming RH; Riemann–von Mangoldt gives smooth zero density, not an exact integer count",
+      "exact_failing_term": "C4 + C14 + C32 + C2; conjectural existence ≠ kernel-settled inhabitant (D5)",
+      "status": "INERTNESS-ConjecturalOperatorNotConstructed125"
+    },
+    {
+      "name": "Subcase125_OTOC_Lyapunov_Scrambling",
+      "exact_source_titles": ["J. Maldacena, S. H. Shenker, D. Stanford, 'A bound on chaos', JHEP 08:106 (2016), arXiv:1503.01409", "'New bounds on chaos from a quantum chaos bound', JHEP 04:010 (2022)", "'On Computational Complexity of Unitary and State Design Properties', arXiv:2410.23353v4"],
+      "one_line_effect_term_shape": "OTOC F_d − F(t) ~ (c/N) e^{λ_L t} with λ_L ≤ 2π/β and scrambling time t* ~ (1/λ_L)log(1/ħ); exponential operator growth as a thermal average",
+      "function_fig13_cell": "MODEL / time+energy; AF-06 RESIDUAL-COMPOUNDING",
+      "P1_P10_touch": "P1/P2/P4/P6/P9 fail; continuous correlator with thermal average and analyticity assumptions, not a deterministic Boolean order at granularity 1; PP-hardness of *evaluating* OTOCs/design properties is a promise-gap hardness result, not an order predicate",
+      "exact_failing_term": "C2 + C4 + C14 + C17 + C25; Lemma 56.1 / TP erasure",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "name": "Subcase125_Scarring_ETH_ManyBody",
+      "exact_source_titles": ["E. J. Heller, 'Bound-State Eigenfunctions of Classically Chaotic Hamiltonian Systems: Scars of Periodic Orbits', Phys. Rev. Lett. 53:1515–1518 (1984)", "J. M. Deutsch, Phys. Rev. A 43:2046 (1991); M. Srednicki, Phys. Rev. E 50:888 (1994)", "Wikipedia 'Quantum scar', 'Eigenstate thermalization hypothesis'", "'Exact Quantum Many-body Scar States in the Rydberg-blockaded Atom Chain', arXiv:1810.00888v2"],
+      "one_line_effect_term_shape": "diagonal matrix elements of local observables converge to microcanonical ensemble along thermal eigenstates; density-zero scarred exceptions retain memory",
+      "function_fig13_cell": "MODEL / time+energy; AF-03 SPECTRAL-ORDERING + AF-06 RESIDUAL-COMPOUNDING",
+      "P1_P10_touch": "P1/P4/P6/P9 fail; exponentially small ETH fluctuations and density-zero exceptions, no worst-case code-level guarantee",
+      "exact_failing_term": "C4 + C17 + C2; [B] density-zero exception set is search/selection only",
+      "status": "INERTNESS-DensityZeroExceptionsUncontrolled125"
+    },
+    {
+      "name": "Subcase125_QuantumCircuitChaos_Pseudorandomness",
+      "exact_source_titles": ["F. G. S. L. Brandão, A. W. Harrow, M. Horodecki, 'Local random quantum circuits are approximate polynomial-designs' (2016)", "J. Haferkamp et al., 'Random quantum circuits are approximate unitary t-designs in depth O(n t^{5+o(1)})', arXiv:2203.16571 (2022)", "Z. Chen et al., 'Incompressibility and spectral gaps of random circuits', arXiv:2406.07478v1 (FOCS 2025)", "H. Ji, F. Liu, F. Song, 'Pseudorandom States, Non-Cloning Schemes and Quantum Money', CRYPTO 2018, arXiv:1711.00385; J. Ma, Q. Huang, 'How to Construct Random Unitaries', STOC 2025, arXiv:2410.10116", "Open Quantum Problems A27 'Random circuits as pseudorandom unitaries', https://openquantumproblems.com/p/A27"],
+      "one_line_effect_term_shape": "random-circuit moment operators converge to Haar t-designs (spectral gap Ω(1/poly(n))); pseudorandom-unitary equivalence with random circuits remains open on the order of quantifiers",
+      "function_fig13_cell": "COMPUTE / energy+network; AF-03 SPECTRAL-ORDERING + AF-06 RESIDUAL-COMPOUNDING",
+      "P1_P10_touch": "P1/P3/P4/P5/P9 fail; average-case over random circuits, computational indistinguishability / promise gaps, no worst-case exact #SAT sign",
+      "exact_failing_term": "C4 + C5 + C17 + C25; PRU random-circuit question OPEN (D5); B4 premise restriction",
+      "status": "REFUTED-with-exact-term"
+    }
+  ],
+  "real_counterparts_semantic_audit": {
+    "central_question": "Can any exact spectral/ergodic/chaotic mechanism produce a granularity-1 deterministic order on #SAT(C) at fixed polynomial cost, or does every real counterpart spend one of the four forbidden currencies?",
+    "verdict": "Every real counterpart spends at least one forbidden currency: (1) richer oracle/free counts (spectral oracles, postselection, quantum counting), (2) super-polynomial size (Ω(2^n) Hilbert-space dimension, Θ(N) exact inertia reads, 2^(3m+1) fiber enumeration), (3) approximation/randomness (density-one o(1), GUE distributional statistics, additive-error quantum counting, ETH exponential fluctuations), or (4) different model (quantum circuits / bounded-error quantum query model vs deterministic ComputableInPolyDeg). None supplies an inhabitant of OrderPredicate110 or a granularity-1 A-side lower-bound principle.",
+    "counterparts": [
+      {
+        "id": "RWC1_QuantumErgodicity_DensityOne",
+        "source": "Wikipedia 'Quantum ergodicity' https://en.wikipedia.org/wiki/Quantum_ergodicity; S. Zelditch, 'Quantum ergodicity and mixing of eigenfunctions', SNAP Lecture 3 https://cims.nyu.edu/~vt2234/SNAP2017/SNAP%20Lecture%203.pdf; 'Around quantum ergodicity', Anal. Math. Phys. https://link.springer.com/10.1007/s40316-021-00165-7; Shnirelman 1974, Zelditch 1987, Colin de Verdière 1985",
+        "real_version_of_shape": "On a compact Riemannian manifold with ergodic geodesic flow, a subsequence of Laplace eigenfunctions of density one satisfies ⟨Op_h(a)φ_j, φ_j⟩ → ∫a dµ_L for all semiclassical observables a.",
+        "real_solution": "Zelditch/Chebyshev integrated estimate + diagonal argument over a countable dense set of observables Ψ⁰; gives a full-density subsequence (Fig 8 :56's Montgomery–Dyson-type union-surplus style, but distributional).",
+        "how_it_got_around_need": "Spent forbidden currency (3) approximation/randomness: replaces the exact per-eigenstate integer level count by density-one convergence of expectation values with o(1) error, and [B] density-one fractional coverage as a search diagnostic only (C6/C19). Never outputs a granularity-1 sign at 2^(n−1); no CNF→surface encoding (C14/C32).",
+        "forbidden_currency": "3 (approximation/randomness) + 4 (different model)",
+        "blocking_term": "C2 + C4 + C14 + C17 + C25 + Theorem 58.2"
+      },
+      {
+        "id": "RWC2_Scarring_QUE_Failure",
+        "source": "Wikipedia 'Quantum scar' https://en.wikipedia.org/wiki/Quantum_scar; E. J. Heller, Phys. Rev. Lett. 53:1515–1518 (1984); B. Hassell, 'Scarring in the Bunimovich stadium' (exceptional generic aspect ratios); S. Zelditch, 'Eigenfunction.pdf' https://sites.math.northwestern.edu/~zelditch/Eigenfunction.pdf",
+        "real_version_of_shape": "Density-zero exceptional eigenfunctions concentrate on unstable periodic orbits; QUE (Rudnick–Sarnak) fails for some arithmetic quantum cat maps (Faure–Nonnenmacher).",
+        "real_solution": "Linear scarring theory / periodic-orbit projection and explicit exceptional sequences; quantum ergodicity itself permits them because their phase-space volume vanishes.",
+        "how_it_got_around_need": "Restricted closure [D] to a density-zero exceptional set with no worst-case or encoding-invariant guarantee; the existence of exceptions is a negative result about uniformity, not a hardness theorem for Boolean circuits (C4/C17).",
+        "forbidden_currency": "4 (different model) + [B] density-zero search-only",
+        "blocking_term": "C4 + C14 + C17 + C32"
+      },
+      {
+        "id": "RWC3_BGS_GUE_BerryStatistics",
+        "source": "O. Bohigas, M.-J. Giannoni, C. Schmit, Phys. Rev. Lett. 52:1 (1984); M. V. Berry 1977; P. Bourgade, J. P. Keating, https://math.nyu.edu/~bourgade/papers/PoincareSeminar.pdf; 'Smooth spectral statistics of random perturbations of Schrödinger operators near Anosov energy levels', https://arxiv.org/pdf/2610.09869.pdf; 'Quantum chaos in triangular billiards', Phys. Rev. Research 4:013138 (2022)",
+        "real_version_of_shape": "Unfold the spectral staircase by the smooth Weyl density N̄(E); the fluctuations of chaotic spectra converge in law to GOE/GUE local statistics (level repulsion, spectral rigidity, sine-kernel correlations), while integrable systems follow Poisson/Berry–Tabor.",
+        "real_solution": "Semiclassical trace formulas (Gutzwiller periodic-orbit sums) plus random-matrix universality; rigorous smooth-statistics results with smoothing width h² ≪ η ≪ δE.",
+        "how_it_got_around_need": "Spent forbidden currency (3) approximation/randomness: convergence in law of smoothed/unfolded statistics on an ensemble or spectral average, with smoothing width η ≫ h², cannot resolve an integer jump of 1 at 2^(n−1). Unfolding is a nonlinear operation on the staircase and is not a code-level degree-k map (C14).",
+        "forbidden_currency": "3 (approximation/randomness)",
+        "blocking_term": "C2 + C6 + C14 + Theorem 58.2"
+      },
+      {
+        "id": "RWC4_HilbertPolya_MontgomeryOdlyzko",
+        "source": "H. L. Montgomery, Proc. Sympos. Pure Math. 24:181–193 (1973); A. M. Odlyzko, Math. Comp. 48(177):273–308 (1987); Wikipedia 'Montgomery's pair correlation conjecture' https://en.wikipedia.org/wiki/Montgomery%27s_pair_correlation_conjecture; Bourgade–Keating, Séminaire Poincaré XIV (2010)",
+        "real_version_of_shape": "Montgomery's F(α) residual first (1972), Dyson's GUE frame second: pair correlation R₂(u) = 1 − (sin πu/πu)² under RH, supporting the Hilbert–Pólya conjecture that zeta zeros are eigenvalues of a self-adjoint operator.",
+        "real_solution": "Restricted-support pair-correlation theorem (Montgomery 1973), n-level extensions (Hejhal, Rudnick–Sarnak), and large-scale numerics (Odlyzko); the self-adjoint operator itself is NOT constructed and full GUE statistics remain conjectural.",
+        "how_it_got_around_need": "Spent forbidden currencies (3) asymptotic limit T → ∞ and (4) different model: zero-counting N(T) is a smooth Riemann–von Mangoldt density plus S(T), and the spectral interpretation concerns analytic L-functions, not arbitrary Boolean circuits. Hilbert–Pólya is a conjecture, hence no settled inhabitant (D5).",
+        "forbidden_currency": "3 (approximation/asymptotic) + 4 (different model)",
+        "blocking_term": "C4 + C14 + C32 + D5"
+      },
+      {
+        "id": "RWC5_SylvesterInertia_DeterminantSign",
+        "source": "Sylvester's law of inertia; M. May, G. Saunders, J. Woeginger, 'Rational product inertia', https://cs.uwaterloo.ca/~jpmay/docs/MaSaWo2007-Rational_Product_Inerita.pdf; 'Fast inertia algorithm for symmetric matrices', https://arxiv.org/pdf/1511.08547; 'Rational Jacobi Rotations', https://arxiv.org/html/2607.29386; L. G. Valiant, 'The complexity of computing the permanent', Theor. Comput. Sci. 8:189–201 (1979), https://math.cmu.edu/~af1p/Teaching/MCC17/Papers/permanent.pdf",
+        "real_version_of_shape": "Exact integer eigenvalue count below a shift σ equals the negative index of inertia ν(A − σI), computed by exact rational congruence (LDLᵀ / DSLU), and determinant sign gives only the parity of ν.",
+        "real_solution": "Polynomial-time exact rational congruence / leading-principal-minor sign changes (Sturm/Sylvester sequence) in the matrix dimension N and entry bit size.",
+        "how_it_got_around_need": "The real counterpart ALREADY SOLVES exact eigenvalue counting in polynomial time — which is precisely why it cannot encode #SAT at polynomial matrix dimension unless PP = P (C25 direction mismatch; Valiant: det ∈ FP while per is #P-complete). To encode 2^n truth assignments the quantized Hamiltonian needs Hilbert-space dimension N = 2^n, and exact inertia then costs Ω(N) actions and ≥ N(1+⌈log₂ N⌉) bits: forbidden currency (2) super-polynomial size in desc_C. Sign-only/determinant routes additionally hit canonicalFiberSign118_nonneg and eqOnly_adversary_no_halving.",
+        "forbidden_currency": "2 (super-polynomial size in desc_C) + 4 (direction mismatch C25)",
+        "blocking_term": "C14 + C25 + C32 + Theorem 58.2 + canonicalFiberSign118_nonneg + eqOnly_adversary_no_halving"
+      },
+      {
+        "id": "RWC6_QuantumCounting_AmplitudeEstimation_PostBQP",
+        "source": "G. Brassard, P. Høyer, A. Tapp, 'Quantum counting', ICALP 1998, arXiv:quant-ph/9805082; Brassard–Høyer–Mosca–Tapp, Contemporary Mathematics 305:53–74 (2002); R. Beals, H. Buhrman, R. Cleve, M. Mosca, R. de Wolf, JACM 48(4):778–797 (2001), https://homepages.cwi.nl/~rdewolf/publ/qc/focs98.pdf; A. Nayak, F. Wu (1999); 'A Note on Quantum Phase Estimation', https://arxiv.org/html/2304.02241v1; 'Simpler quantum counting', https://arxiv.org/pdf/1908.10846.pdf; S. Aaronson, 'Quantum Computing, Postselection, and Probabilistic Polynomial-Time', Proc. R. Soc. A 461:3473–3482 (2005), https://arxiv.org/pdf/quant-ph/0412187",
+        "real_version_of_shape": "Estimate M marked items among N = 2^n by phase estimation on the Grover iterate Q (sin²θ = M/N); BHT guarantee |M̃ − M| ≤ 2π√(M(N−M))/P + π²N/P² with P − 1 controlled-Grover queries and success ≥ 8/π²; PostBQP = PP with postselection.",
+        "real_solution": "Phase/amplitude estimation with O(1/ε) phase queries (CEMM98) and matching Nayak–Wu / Beals et al. exact-polynomial-degree lower bounds (Q_E(f) ≥ deg(f)/2; exact PARITY needs N/2 queries, exact non-constant symmetric functions ≥ n/2 − O(n^0.548)); Aaronson's one-page PostBQP = PP proof.",
+        "how_it_got_around_need": "At half-filling M ≈ N/2, resolving ±1 count needs angular precision O(1/N) and therefore P = Ω(N) = Ω(2^n) Grover queries, matching Theorem 58.2's N = 2^n full-read floor. Real quantum counting spends forbidden currency (3) additive/bounded error plus (1) quantum superposition query access; PostBQP = PP spends (1) postselection and (3) bounded error and is only a class-level equality (room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66), never a deterministic ComputableInPolyDeg order predicate.",
+        "forbidden_currency": "1 (richer oracle/postselection) + 3 (approximation/randomness) + 4 (different model)",
+        "blocking_term": "C1 + C2 + C3 + C14 + Theorem 58.2 + eqOnly_adversary_no_halving"
+      },
+      {
+        "id": "RWC7_QuantumCircuitChaos_Pseudorandomness",
+        "source": "J. Haferkamp et al., arXiv:2203.16571 (2022); Z. Chen et al., 'Incompressibility and spectral gaps of random circuits', arXiv:2406.07478v1 (FOCS 2025); H. Ji, F. Liu, F. Song, arXiv:1711.00385 (CRYPTO 2018); J. Ma, Q. Huang, arXiv:2410.10116 (STOC 2025); https://openquantumproblems.com/p/A27; 'On Computational Complexity of Unitary and State Design Properties', https://arxiv.org/html/2410.23353v4",
+        "real_version_of_shape": "Local random circuits of depth O(n t^{5+o(1)}) are ε-approximate unitary t-designs with moment-operator spectral gap Ω(1/poly(n)); computing state/unitary design properties and average OTOCs is BQP-/PP-complete at promise gaps Θ(1/poly(n)) / Θ(2^{−poly(n)}); whether random circuits are pseudorandom unitaries is open (order of quantifiers).",
+        "real_solution": "Spectral-gap / Clifford-commutant moment bounds and promise-gap hardness reductions for evaluating chaos diagnostics.",
+        "how_it_got_around_need": "Spends forbidden currency (3) ε-approximate designs and (1) average-case/random-circuit distributions and (4) quantum circuit model; the hardness results go the opposite direction (evaluating chaos diagnostics is PP-hard), and give no worst-case deterministic order on #SAT under premise hD only (C4/C5/C17/C25).",
+        "forbidden_currency": "1 (average-case/oracle) + 3 (approximation) + 4 (different model)",
+        "blocking_term": "C4 + C5 + C17 + C25 + B4"
+      },
+      {
+        "id": "RWC8_OTOC_MSSBound",
+        "source": "J. Maldacena, S. H. Shenker, D. Stanford, 'A bound on chaos', JHEP 08:106 (2016), https://arxiv.org/abs/1503.01409v1; JHEP 04:010 (2022), https://link.springer.com/content/pdf/10.1007/JHEP04(2022)010.pdf",
+        "real_version_of_shape": "Thermal OTOC F(t) = tr(y²V†y²V(t)†y²Vy²V(t)) obeys λ_L ≤ 2πk_BT/ħ with F_d − F(t) ~ (c/N)e^{λ_L t} and scrambling time t* ~ (1/λ_L)log(1/ħ).",
+        "real_solution": "Analyticity + positivity/monotonicity of thermal correlators on the strip; sharper multi-exponent bounds in JHEP 04:010 (2022).",
+        "how_it_got_around_need": "Spends forbidden currency (3) continuous thermal expectation values and asymptotic early-time growth; outputs a real Lyapunov exponent bounded by β, never an integer count or a threshold sign at 2^(n−1) (C2/C14).",
+        "forbidden_currency": "3 (approximation/continuum) + 4 (different model)",
+        "blocking_term": "C2 + C14 + C4"
+      }
+    ],
+    "explicit_tests": {
+      "i_spectral_sign_determinant_sign_eigenvalue_count_vs_canonicalFiberSign118_nonneg_and_eqOnly_adversary_no_halving": "Sylvester inertia is an exact integer eigenvalue count and is polynomial-time computable for poly-size rational matrices (RWC5); hence determinant/inertia sign cannot be #SAT-hard at poly matrix dimension without PP = P (C25 wrong direction; det ∈ FP vs per #P-complete, Valiant 1979). In our cone, canonicalFiberSign118_eq_sharpSAT lands exactly on #SAT but canonicalFiberSign118_nonneg shows all canonical GapP weights are +1 so the sign function is constant nonnegative with zero cancellation; evaluating gapSignOrder118 deterministically is definitionally OrderPredicate110 and costs 2^(3*m+1) actions (countingFiberTransfer_full_read_floor118). Even granting a tie/equality spectral sign (EQMemP48), eqOnly_adversary_no_halving (T110:486) proves no polynomial-size list Q of equality queries can halve the count range once Q.length + 2 ≤ 2^(j−1); determinant sign is weaker still (parity only). VERDICT: no contribution.",
+      "ii_quantum_counting_amplitude_estimation_vs_additive_error_and_Theorem_58_2": "BHT phase estimation on Q (sin²θ = M/N) gives additive count error 2π√(M(N−M))/P + π²N/P² at P−1 queries. At the exact-half boundary M ≈ N/2 = 2^(n−1), |M̃−M| < 1 forces P = Ω(N) = Ω(2^n), matching Nayak–Wu and Beals et al.'s exact polynomial-degree lower bounds and Theorem 58.2's ≥ N actions, ≥ N(1+⌈log₂ N⌉) bits (polyDeg_budget_below_fullReadFloor117). Beals et al. exact quantum query complexity of counting/EXACT/THRESHOLD remains linear at half-filling; bounded-error additive estimation spends forbidden currency (3) and quantum oracle access (1). PostBQP = PP (Aaronson 2005) is class-level relatedness via postselection (1), not a ComputableInPolyDeg order predicate. VERDICT: no contribution.",
+      "iii_quantum_chaos_pseudorandomness_circuit_complexity_vs_worst_case_exact_sharpSAT": "Random-circuit t-designs (Haferkamp et al. 2022, Chen et al. FOCS 2025) give average-case convergence to Haar moments and Ω(1/poly(n)) spectral gaps; PRU equivalence with random circuits is OPEN (A27, order of quantifiers). Hardness results for evaluating design properties / OTOCs are PP-/BQP-complete under promise gaps Θ(1/poly) or Θ(2^−poly), i.e. hardness of diagnosing chaos, not an algorithm for the strict-majority sign of #SAT(C) over arbitrary worst-case CNFs. Every result is average-case/ensemble/promise-gap (C4, C17, C5, C25) or in the quantum circuit model (4). VERDICT: no contribution."
+    }
+  },
+  "fig6_effect_shape_transfer": {
+    "verbatim_rule": "outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.",
+    "question": "Do spectral/ergodic/mixing effects travel into circuit query topology (C14/C31/C40/C46), or only into statistical/injectivity structure?",
+    "effects_that_travel": "density-one vs density-zero mass separation; smooth spectral budget vs discrete integer level multiplicity; exact inertia ↔ exact eigenvalue-count equivalence at fixed matrix dimension; OR/determinant-sign parity collapse of multiplicities differing by 2. All land ONLY in EQMemP48 / CanonicalFingerprint103 / statistical-injectivity structure (AF-03 SPECTRAL-ORDERING), never in q ≤ SharpSAT C.",
+    "effects_that_do_NOT_travel": "level repulsion, Wigner–Dyson/GUE universality, Weyl smooth density, quantum ergodicity's o(1) equidistribution, OTOC Lyapunov growth, t-design convergence — none travels into C14 code-level CNF→spectrum transform, C31 deterministic communication cap, C40 exponential anchor cover, C46 adaptive rigid tie-query splitting, or OrderPredicate110.",
+    "causes_that_do_not_travel": "geodesic flow, Liouville measure, hyperbolic metric, periodic-orbit scarring, Hilbert-space dimension 2^n, random-matrix ensembles, thermal analyticity, postselection",
+    "verdict": "ONLY into statistical/injectivity structure; circuit query topology C14/C31/C40/C46 remains untouched. room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66 holds."
+  },
+  "negative_carving_refusals_dated_addendum": [
+    {
+      "id": "REFUSAL-125-DENSITY-ONE-NOT-GRANULARITY-ONE",
+      "exact_terms": "Shnirelman–Zelditch–Colin de Verdière density-one o(1) convergence; density-zero scarred exception set; C4 + C14 + C17 + C25 + C32 + Theorem 58.2 + [B]",
+      "effect": "density-one spectral coverage is search/selection only and cannot supply a granularity-1 worst-case A-side lower bound"
+    },
+    {
+      "id": "REFUSAL-125-GUE-UNFOLDING-ADDITIVE-ERROR",
+      "exact_terms": "BGS/GUE unfolded fluctuation convergence in law with smoothing h² ≪ η ≪ δE; C2 + C6 + C14 + Theorem 58.2",
+      "effect": "statistical spectral universality cannot resolve additive < 1/2 at 2^(n−1)"
+    },
+    {
+      "id": "REFUSAL-125-EXACT-INERTIA-POLY-DIMENSION-DIRECTION",
+      "exact_terms": "Sylvester inertia exact rational LDLᵀ in FP at poly matrix dimension; det ∈ FP vs per #P-complete (Valiant 1979); canonicalFiberSign118_nonneg; eqOnly_adversary_no_halving; C14 + C25 + C32 + C40 + C46",
+      "effect": "exact eigenvalue-count/inertia sign is already polynomial-time at polynomial dimension and hence cannot encode #SAT there; at dimension 2^n it is priced above q1/q2"
+    },
+    {
+      "id": "REFUSAL-125-QUANTUM-COUNTING-FULL-READ",
+      "exact_terms": "BHT additive error 2π√(M(N−M))/P + π²N/P² at M ≈ N/2 ⇒ P = Ω(N); Beals et al. exact polynomial degree; Theorem 58.2 N = 2^n; C1 + C2 + C3 + C14",
+      "effect": "quantum counting/amplitude estimation buys additive error with a quantum oracle; exact half-filling precision costs the full N = 2^n read"
+    },
+    {
+      "id": "REFUSAL-125-AVERAGE-CASE-CHAOS-VS-WORST-CASE-COUNT",
+      "exact_terms": "random-circuit t-design average-case convergence; PRU order-of-quantifiers open (A27); promise-gap PP/BQP-hardness of OTOC/design evaluation; C4 + C5 + C17 + C25 + B4",
+      "effect": "quantum circuit chaos and pseudorandomness give neither a worst-case exact #SAT order predicate nor an hAbs lower bound"
+    }
+  ],
+  "guard": {
+    "SUPPORT": 1,
+    "REACHABILITY": 0,
+    "NOVELTY": 0,
+    "product": 0,
+    "verdict": "PROPOSAL / INERTNESS (no candidate minted)",
+    "CROSSES": 0,
+    "REACHABILITY_hAbs_hPP": 0,
+    "MANUFACTURE": "REFUSED — no genuine new path survives in closure(Γ125)",
+    "kernel_receipts_this_room": 0,
+    "lean_builds": 0,
+    "git_commands": 0,
+    "edits_to_existing_files": 0,
+    "remaining_tasks_touched": false
+  },
+  "four_world_shadow_profile_corrected": {
+    "source": "papers/face_census_103.md:66-71 (corrected) and papers/boundary_117.md §4",
+    "withdrawn_table_note": "papers/anabelian_115.md:178-185, papers/missing_core_fields_116.md:440-447 and papers/nonrel_118.md:248-255 quote the withdrawn table; this room uses the corrected table only",
+    "worlds": [
+      {
+        "world": "Beigel 1994 all-purpose oracle",
+        "separation": "P^{NP^A} ⊄ PP^A ⇒ P^A ≠ NP^A, PP^A ≠ P^A",
+        "hAbs": "TRUE",
+        "hPP": "TRUE (vacuous)",
+        "reading": "compatibility/search-only [B]/C19; survival is not evidence for a receipt"
+      },
+      {
+        "world": "PSPACE-complete oracle",
+        "separation": "P^A = NP^A = PSPACE^A, #P^A ⊆ FP^A",
+        "hAbs": "FALSE",
+        "hPP": "TRUE",
+        "reading": "falsifies every hAbs-leaning relativizing spectral/ergodic lower bound (Bond 01, Subcases 1/2/4)"
+      },
+      {
+        "world": "folklore oracle",
+        "separation": "P^A = NP^A, PP^A ≠ P^A",
+        "hAbs": "TRUE",
+        "hPP": "FALSE (non-vacuous)",
+        "reading": "falsifies every relativizing hPP-leaning spectral-sign/inertia/quantum-counting lift (Bond 02)"
+      },
+      {
+        "world": "Green 1993 / Rothe 1999 Thm 4.12",
+        "separation": "PP^A ⊄ P^{C_=P^A} ⇒ PP^A ≠ P^A",
+        "hAbs": "TRUE",
+        "hPP": "depends on P^A =? NP^A",
+        "reading": "kills equality-to-order aggregation / tie-query spectral bridges directly (C1/C37/C40/C46)"
+      }
+    ],
+    "governing_relation": "hAbs ∧ hPP ↔ ¬ PEqNP40; no oracle falsifies both faces"
+  },
+  "plain_semantic_verdict": {
+    "OrderPredicate110": "NOT SUPPLIED / NOT ADVANCED — REACHABILITY = 0; spectral/ergodic/chaotic mechanisms either live at polynomial dimension where exact inertia is already in FP (wrong direction C25) or at Hilbert-space dimension N = 2^n where Theorem 58.2 prices them above q1/q2; GUE/ergodic statistics spend additive o(1) and ensemble/density-one currencies; quantum counting needs Ω(N) queries at half-filling",
+    "hAbs": "NOT SUPPLIED — density-one quantum ergodicity and density-zero scarring give no granularity-1 non-relativizing/non-natural/non-algebrizing lower bound for every explicit 3-CNF; NOVELTY = 0 vs CanonicalFingerprint103/EQMemP48",
+    "hPP": "NOT SUPPLIED — no sign-preserving deterministic degree-k order comparator from spectral inertia, GUE statistics, OTOCs, or quantum circuit chaos survives S1/S2, canonicalFiberSign118_nonneg, eqOnly_adversary_no_halving, and Theorem 58.2",
+    "CROSSES": 0
+  },
+  "deliverables": [
+    "papers/quantum_chaos_125.json",
+    "papers/quantum_chaos_125.md"
+  ],
+  "explicit_non_claims": [
+    "unconditional P = NP",
+    "unconditional P ≠ NP",
+    "OrderPredicate110",
+    "hAbs inhabited",
+    "hPP inhabited",
+    "CrossesZeroCondition117b02 as a refutation of order in the unclosed universe",
+    "kernel receipt for any bond in this room"
+  ]
+}
