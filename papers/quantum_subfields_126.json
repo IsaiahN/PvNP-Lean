@@ -1,0 +1,1070 @@
+{
+  "room": "quantum_subfields_126",
+  "mode": "grounded",
+  "records_only": true,
+  "user_direction_verbatim": [
+    "any other quantum subfields you should check?",
+    "run a watson in a subagent room"
+  ],
+  "between_room_questions_verbatim": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "application_of_between_room_questions": {
+    "A": "Tolerance fixed BEFORE bond generation: B1 additive half-width < 1/2 at exact 2^(n-1) (E = 0, granularity 1, additive 0, Set.univ, fixed degree k); B2 q1(d)=8d+32, q2(d)=2d+8; B3 every explicit 3-CNF; B4 premise hD only; B5 S1/S2; B6 separate [bits]/[actions]/[count]/[precision]/[other]; B7 fractional coverage search-only; B8 closure declared. No refusal is re-widened to additive-error counting, bounded-error postselection, ensemble/density-one coverage, sampling hardness, or super-polynomial Hilbert/Fock dimension.",
+    "B": "BHT relative-error coverage, density-one thermal/Monte-Carlo coverage, Haar/random-circuit coverage, boson-sampling distributional coverage and smooth-entropy coverage are search/filter diagnostics only (C6/C19), never proof obligations and never witnesses.",
+    "C": "Two independent moves kept separate: UNBUNDLE splits (i) an exact partition-function/inertia/permanent evaluator from (ii) the code-level CNF -> Hamiltonian/optical/postselected-circuit encoding, and splits sampling/statistical hardness from granularity-1 deterministic order; IMPORT evaluates opened field theorems against our CNF ℕ / SharpSAT / ComputableInPolyDeg cone without blending the moves.",
+    "D": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02 := FrontierThreshold110.ClosureGamma110, declared as a formal condition per room; outside it the universe is unclosed, a compound of ∞, unasserted."
+  },
+  "closure_condition": {
+    "name": "ClosureGamma126",
+    "definition": "FrontierBoundary117_b02.ClosureGamma117b02 := FrontierThreshold110.ClosureGamma110 := FrontierUnlimited108.ClosureGamma108 := FrontierTierC49.ClosureGamma49",
+    "declared_as_formal_condition": true,
+    "outside_universe": "unclosed, a compound of ∞, unasserted",
+    "added_atoms": 0
+  },
+  "coverage_context": {
+    "ledger": "papers/constraint_sorted_field_priority_94.json",
+    "total_fields": 1303,
+    "quantum_computation_information_label_count_claimed": 65,
+    "kernel_tested_bonds": 2606,
+    "face_census_reference": "papers/face_census_103.md:66-71",
+    "face_census_counts": {
+      "REDUCED_TO_NAMED_ATOM": 1992,
+      "NEW_ATOM_CANDIDATE": 31,
+      "UNCONDITIONALLY_INHABITED": 571,
+      "UNCONDITIONALLY_REFUTED": 12,
+      "CROSSES": 0
+    },
+    "prior_semantic_quantum_dossier": "papers/quantum_chaos_125.md / .json (spectral/inertia analysis; cross-referenced, not duplicated)",
+    "gap_kind": "NOT a 0-row taxonomy gap like Quantum chaos. All prioritized subfields ARE represented in the 1,303 ledger and have 2 shallow template rows each in papers/generative_bond_library_93.json, but NO quantum subfield has received a semantic WATSON dossier aimed at the exact order gap (OrderPredicate110) with fully bound 9-slot bonds, D1-D5, and opened real counterparts.",
+    "ledger_rows_verified": {
+      "Quantum field theory": {"rank": 7, "priority_score": null, "function": "COMPUTE", "fig13_cell": "energy+spectrum", "af_family": "AF-03 SPECTRAL-ORDERING", "network_circuit_transfer": false, "bond_library_rows": 2},
+      "Quantum gravity": {"rank": 8, "bond_library_rows": 2},
+      "Quantum mechanics": {"rank": 9, "bond_library_rows": 2},
+      "Quantum statistical mechanics": {"rank": 49, "priority_score": 72, "function": "MEASURE", "fig13_cell": "energy+spectrum", "af_family": "AF-03 SPECTRAL-ORDERING", "network_circuit_transfer": false, "bond_library_rows": 2},
+      "Information theory": {"rank": 84, "bond_library_rows": 2},
+      "Computational complexity theory": {"rank": 118, "bond_library_rows": 2},
+      "Quantum acoustics": {"rank": 246, "bond_library_rows": 2},
+      "Quantum biology": {"rank": 247, "bond_library_rows": 2},
+      "Quantum chemistry": {"rank": 248, "bond_library_rows": 2},
+      "Quantum computing": {"rank": 250, "priority_score": 28, "function": "COMPUTE", "fig13_cell": "energy+spectrum", "af_family": "AF-03 SPECTRAL-ORDERING", "network_circuit_transfer": false, "bond_library_rows": 2},
+      "Quantum electrodynamics": {"rank": 251, "bond_library_rows": 2},
+      "Quantum information": {"rank": 252, "bond_library_rows": 2},
+      "Quantum optics": {"rank": 253, "bond_library_rows": 2},
+      "Quantum physics": {"rank": 254, "bond_library_rows": 2},
+      "Quantum technology": {"rank": 255, "bond_library_rows": 2},
+      "Relativistic quantum mechanics": {"rank": 256, "bond_library_rows": 2},
+      "Theory of computation": {"rank": 1278, "bond_library_rows": 2}
+    }
+  },
+  "exact_bottleneck": {
+    "def": "OrderPredicate110",
+    "location": "lean/FrontierThreshold110.lean:70",
+    "statement": "∃ k : ℕ, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C : CNF ℕ, ∀ q : ℕ, D (C, q) = true ↔ q ≤ SharpSAT C",
+    "discipline": "deterministic classical polynomial-time, granularity 1, additive 0, Set.univ, fixed degree k, E = 0 [A]",
+    "equivalences": [
+      "OrderPredicate110 ↔ PPEqP43 (FrontierThreshold110.lean:164)",
+      "EQMemP48 ∧ OrderPredicate110 ↔ PPEqP43 (FrontierThreshold110.lean:428)",
+      "EQMemP48 → (PPEqP43 ↔ PPSubsetPCeqP48)",
+      "PPSubsetPCeqP48 ↔ thresholdComparisonEQ49",
+      "OrderBond117 ↔ OrderPredicate110; TieBond117 ↔ EQMemP48 (papers/boundary_117.md:103-109/:208/:246)"
+    ],
+    "anchors": [
+      "hAbs : ValiantReceiptAbsence36 ↔ #P ⊄ FP, equivalently #3SAT ∉ FP",
+      "hPP : PEqNP40 → PPEqP43",
+      "hAbs ∧ hPP ↔ ¬ PEqNP40",
+      "canonicalFiberSign118_nonneg and gapSignOrder118 (papers/nonrel_118.md:135,:141)",
+      "eqOnly_adversary_no_halving (FrontierThreshold110.lean:486) and eqOnly_halving_failing_term (:451)",
+      "countingFiberTransfer_full_read_floor118 (2^(3*m+1) deterministic actions; papers/nonrel_118.md:169)",
+      "Theorem 58.2 / Cor 58.3 full-read floor (≥ N = 2^n actions, ≥ N(1+⌈log₂ N⌉) bits; papers/watson_trace_to_count_58.md:184-192)",
+      "q1(d) = 8d+32, q2(d) = 2d+8; polyDeg_budget_below_fullReadFloor117",
+      "room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66 (papers/watson_currency_exchange_bond_66.md)",
+      "CrossesZeroCondition117b02 (papers/boundary_117.md:91)"
+    ],
+    "prior_negative_anchors": [
+      "papers/boundary_117.md",
+      "papers/nonrel_118.md",
+      "papers/hinge_121.md",
+      "papers/quantum_chaos_125.md"
+    ]
+  },
+  "semantic_distance_rubric": {
+    "definition": "Semantic distance to OrderPredicate110 is NOT keyword similarity; it is the number and severity of forbidden currencies and shape mismatches that a subfield's native exact object must spend to be cast as a deterministic classical degree-k comparator q ≤ SharpSAT C on Set.univ at granularity 1, additive 0.",
+    "axes": {
+      "D_exactness": "native object is granularity-1 exact integer count/order (0) vs additive/bounded error (1) vs distributional/ensemble/smooth (2)",
+      "D_model": "deterministic classical degree-k evaluator (0) vs quantum circuit / postselection / optical sampling / Monte Carlo / continuum (1-2)",
+      "D_space": "same N = 2^n Boolean assignment space (0) vs exponential-but-different Hilbert/Fock/phase-space dimension (1) vs infinite-dimensional continuum (2)",
+      "D_direction": "directly supplies the (A) lower-bound or (B) order-bond direction (0) vs sampling/equality/class-level relatedness or opposite direction (1-2)"
+    },
+    "four_forbidden_currencies": [
+      "1: richer oracle / free counts / postselection / quantum superposition query access",
+      "2: super-polynomial size in desc_C (Hilbert space 2^n, Fock space C(m+n-1,n), continuum cutoff)",
+      "3: approximation / additive or bounded error / randomness / density-one or thermal smoothing",
+      "4: different model (sampling, interactive, quantum, continuum, oracle-only)"
+    ],
+    "theorem_58_2_floor": "On Ω_N = {0,1}^N with (index, bit)-event trace, any deterministic D reading #SAT must query every coordinate: ≥ N = 2^n actions, ≥ N(1+⌈log₂ N⌉) bits; under circuit encoding descC = Θ(n) this is exponential."
+  },
+  "subfield_ranking": [
+    {
+      "rank_by_closeness": 1,
+      "field": "Quantum computing",
+      "ledger_rank": 250,
+      "in_1303_ledger": true,
+      "bond_library_rows": 2,
+      "function_fig13_af": "COMPUTE / energy+spectrum / AF-03 SPECTRAL-ORDERING",
+      "semantic_distance_score": "D_exactness=1, D_model=1, D_space=0, D_direction=0 → CLOSEST",
+      "exact_reason": "Its native primitive is the exact same N = 2^n marked-set count t = |F⁻¹(1)| and the same strict-majority threshold t ≷ 2^(n−1) as OrderPredicate110. BHT quantum counting / amplitude estimation (Brassard–Høyer–Tapp 1998; BHMT 2002) estimates t with additive error (2π/P)√(tN) + (π²/P²)N; Beals–Buhrman–Cleve–Mosca–de Wolf exact polynomial degree Q_E(f) ≥ deg(f)/2 supplies an independent lower-bound machinery at the same N. Spends forbidden currencies (1) quantum superposition oracle and (3) additive/bounded error; at half-filling P = Ω(N) = Ω(2^n), which meets Theorem 58.2's full-read floor from the opposite direction rather than crossing it. Grover/Shor and 'quantum algorithms for #SAT' do not supply a deterministic classical degree-k comparator.",
+      "closest_real_anchor": "BHT Theorem 5 (arXiv:quant-ph/9805082); Beals et al. JACM 48(4):778-797 (2001)",
+      "prior_semantic_dossier": "NONE (only cross-references papers/quantum_chaos_125.md RWC6)"
+    },
+    {
+      "rank_by_closeness": 2,
+      "field": "Quantum statistical mechanics",
+      "ledger_rank": 49,
+      "in_1303_ledger": true,
+      "bond_library_rows": 2,
+      "function_fig13_af": "MEASURE / energy+spectrum / AF-03 SPECTRAL-ORDERING",
+      "semantic_distance_score": "D_exactness=0 (classical limit), D_model=1, D_space=0/1, D_direction=0 → SECOND",
+      "exact_reason": "The exact partition function Z = Σ_c exp(−βE(c)) over 2^n configurations is an exact granularity-1 generating/counting sum on the same Boolean configuration space; Barahona (1982) #P-completeness of the 3D Ising partition function and Jaeger–Vertigan–Welsh (1990) #P-hardness of exact Tutte/Jones/Potts evaluations are genuine exact-counting hardness results in the A-side direction, not approximations. The quantum extension adds a 2^n-dimensional Hamiltonian and the sign problem (Troyer–Wiese 2005 NP-hardness of a generic sign-free solver), spending (2) super-polynomial dimension and (3) thermal/Monte-Carlo error; the A-side hardness remains conditional (it is a reduction FROM #SAT, not an unconditional impossibility of FP). Phase transitions and critical exponents are thermodynamic-limit/approximation currencies.",
+      "closest_real_anchor": "Barahona, J. Phys. A 15:3241 (1982); Troyer–Wiese, PRL 94:170201 (2005), arXiv:cond-mat/0408370; JVW 1990 via arXiv:0907.1724v3",
+      "prior_semantic_dossier": "NONE"
+    },
+    {
+      "rank_by_closeness": 3,
+      "field": "Quantum optics (boson sampling / Gaussian vs non-Gaussian)",
+      "ledger_rank": 253,
+      "in_1303_ledger": true,
+      "bond_library_rows": 2,
+      "function_fig13_af": "COMPUTE / energy+spectrum / AF-03 SPECTRAL-ORDERING",
+      "semantic_distance_score": "D_exactness=0 (permanent kernel), D_model=2 (sampling), D_space=1 (Fock C(m+n−1,n)), D_direction=2 → HIGHEST-RANKED FURTHER SUBFIELD",
+      "exact_reason": "Highest-ranked of the further subfields because its load-bearing kernel is exactly the permanent — the same Valiant #P-complete object and the same determinant-vs-permanent asymmetry (C25) that killed Sylvester-inertia order in papers/quantum_chaos_125.md RWC5. Aaronson–Arkhipov linear-optical sampling probabilities are |Per(A_S)|²/∏s_i!. But the output is a SAMPLE, not an exact count or an order comparator; hardness relies on the unproven Permanent-of-Gaussians and Anti-Concentration conjectures; the Fock space has dimension C(m+n−1,n), not 2^n; Gaussian circuits are classically simulable (only non-Gaussian resources give the hardness). Spends (3) approximation/noise and (4) different sampling model.",
+      "closest_real_anchor": "Aaronson–Arkhipov, arXiv:1011.3245 (2011/2013); Clifford–Clifford, arXiv:1706.01260 (2017)",
+      "prior_semantic_dossier": "NONE"
+    },
+    {
+      "rank_by_closeness": 4,
+      "field": "Quantum information",
+      "ledger_rank": 252,
+      "in_1303_ledger": true,
+      "bond_library_rows": 2,
+      "function_fig13_af": "COMPUTE / energy+spectrum / AF-03 SPECTRAL-ORDERING",
+      "semantic_distance_score": "D_exactness=1, D_model=2, D_space=0, D_direction=1 (class-level PP) → FOURTH",
+      "exact_reason": "PostBQP = PP (Aaronson 2005) is a real, settled class-level coincidence with the exact majority class PP that OrderPredicate110 would collapse to P, and majority-SAT is PP-complete. This is the closest *complexity-class* statement of all four subfields. But postselection on an exponentially unlikely measurement outcome is precisely forbidden currency (1) plus bounded error (3), and Aaronson's proof runs in the direction 'postselected quantum ⊆ classical PP' — eliminating quantum as a source of extra power rather than supplying a deterministic degree-k order comparator. Entanglement/entropy and quantum channel capacities traffic in spectral averages, smooth min/max entropies and regularization (super-polynomial optimization), so room 66 RELATEDNESS ≠ EXCHANGEABLE-CURRENCY-BOND governs.",
+      "closest_real_anchor": "Aaronson, Proc. R. Soc. A 461:3473–3482 (2005), arXiv:quant-ph/0412187",
+      "prior_semantic_dossier": "NONE"
+    },
+    {
+      "rank_by_closeness": 5,
+      "field": "Quantum field theory (fermionic determinant sign / path integrals)",
+      "ledger_rank": 7,
+      "in_1303_ledger": true,
+      "bond_library_rows": 2,
+      "function_fig13_af": "COMPUTE / energy+spectrum / AF-03 SPECTRAL-ORDERING",
+      "semantic_distance_score": "D_exactness=1, D_model=2, D_space=2, D_direction=1 → FIFTH",
+      "exact_reason": "Fermionic sign and lattice-gauge determinant problems share the sign/cancellation obstruction of papers/nonrel_118.md canonicalFiberSign118_nonneg and the det∈FP vs per #P-complete asymmetry of papers/quantum_chaos_125.md RWC5; JVW's Jones-polynomial #P-hardness also lands here. But continuum regularization, infinite-dimensional path integrals and perturbative/renormalization currencies are farther from a finite deterministic degree-k Boolean comparator than any of ranks 1-4.",
+      "closest_real_anchor": "Jaeger–Vertigan–Welsh, Math. Proc. Camb. Phil. Soc. 108:35–53 (1990); Welsh survey",
+      "prior_semantic_dossier": "Shallow template rows MyBond92_Quantum_field_theory_01/_02 only (A-baker-G01)"
+    },
+    {
+      "rank_by_closeness": 6,
+      "field": "Quantum chemistry",
+      "ledger_rank": 248,
+      "in_1303_ledger": true,
+      "bond_library_rows": 2,
+      "semantic_distance_score": "D_exactness=2, D_model=2, D_space=2, D_direction=2",
+      "exact_reason": "Exact electronic structure / FCI scales as C(M,N) Slater determinants with fermionic sign; practical methods (DFT, coupled cluster, QMC) are approximate with functional/basis-set error. No granularity-1 #SAT order bond."
+    },
+    {
+      "rank_by_closeness": 7,
+      "field": "Quantum electrodynamics / Quantum chromodynamics",
+      "ledger_rank": "251 / 249",
+      "in_1303_ledger": true,
+      "bond_library_rows": 2,
+      "semantic_distance_score": "D_exactness=2, D_model=2, D_space=2, D_direction=2",
+      "exact_reason": "Perturbative gauge theory with divergent series and continuum cutoff; lattice QCD sign problem at finite chemical potential shares the QSM/QFT sign obstruction only as analogy (Fig 2 :40 one evidence pool)."
+    },
+    {
+      "rank_by_closeness": 8,
+      "field": "Relativistic quantum mechanics / Quantum physics (mechanics) / Quantum technology / Quantum acoustics / Quantum biology / Quantum gravity",
+      "ledger_rank": "256 / 254 & 9 / 255 / 246 / 247 / 8",
+      "in_1303_ledger": true,
+      "bond_library_rows": 2,
+      "semantic_distance_score": "D_exactness=2, D_model=2, D_space=2, D_direction=2",
+      "exact_reason": "Physical substrate, continuous variables, hardware/noise or unconstructed quantum-gravity regimes; none formats a finite Boolean assignment count at granularity 1. Counted as one low-overlap evidence pool under Fig 2 :40, not eight independent witnesses."
+    }
+  ],
+  "generated_candidate_bonds": [
+    {
+      "name": "MyBond126_Quantum_computing_01",
+      "subfield": "Quantum computing",
+      "target_slot": "(A) hAbs : #3SAT ∉ FP",
+      "generated_before_D1_D5": true,
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum computing",
+          "specific_use_case": "Wikipedia 'Quantum computing' §Algorithms / §Complexity / §Search problems; Brassard–Høyer–Tapp 'Quantum Counting' (ICALP 1998), Theorem 5; Beals–Buhrman–Cleve–Mosca–de Wolf 'Quantum Lower Bounds by Polynomials' (JACM 48(4):778-797, 2001)",
+          "declared_closure": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1 additive half-width < 1/2 at exact 2^(n−1) (E=0, granularity 1, additive 0, Set.univ, fixed degree k); B2 q1/q2; B3 every explicit 3-CNF; B4 premise hD only; B5 S1/S2; B6 separate currencies; B7 fractional coverage search-only; B8 closure declared [D]. Never widened."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "Grover iterate Q on N = 2^n basis states, phase-estimation register P, marked set F⁻¹(1) of size t = #SAT(C), classical degree-k comparator D",
+          "bits": "CNF description desc_C = Θ(n) plus q in binary; phase register log₂ P bits; NOT summed with actions",
+          "actions": "P−1 Grover/Q queries; exact quantum query degree Q_E(f) ≥ deg(f)/2; at t ≈ N/2 requires P = Ω(N) = Ω(2^n)",
+          "count": "exact integer t = |F⁻¹(1)| = SharpSAT C; BHT outputs t̃ with additive error",
+          "precision": "|t − t̃| < (2π/P)√(tN) + (π²/P²)N with probability ≥ 8/π²; NOT additive < 1/2 deterministically",
+          "other": "bounded error ≥ 8/π² per Count call; quantum superposition oracle O_F",
+          "pinned_anchor": "OrderPredicate110 / q ≤ SharpSAT C (FrontierThreshold110.lean:70); Theorem 58.2 ≥ N actions, ≥ N(1+⌈log₂ N⌉) bits"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "Grover finds a marked item when t ≥ 1 (quadratic speedup O(√(N/t)))",
+          "exact_multiplicity_currency": "exact integer t = |F⁻¹(1)|; strict-majority sign at t ≷ 2^(n−1)",
+          "exact_half_majority_boundary": "t = N/2 = 2^(n−1); BHT phase θ with sin²θ = t/N gives θ ≈ π/4, angular resolution O(1/N) needed for ±1 count",
+          "where_OR_collapses_distinct_multiplicities": "bounded-error amplitude estimation collapses all t differing by o(√N)/ε into one confidence interval; at t ≈ N/2 resolving ±1 forces P = Ω(N), and OR-existence is blind to t ≥ 1 vs t = N"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond126_Quantum_computing_01 (QuantumExactCountDegreeLowerBound126)",
+          "statement": "Claimed A-side lower-bound principle: the exact polynomial-degree quantum query lower bound Q_E(f) ≥ deg(f)/2 for the majority/count function on N = 2^n bits, combined with Theorem 58.2's full-read characterization, yields a granularity-1 non-relativizing lower bound on any deterministic degree-k classical comparator D(C,q) ↔ q ≤ SharpSAT C, hence #3SAT ∉ FP.",
+          "typed_bonds_between_atoms": "(C14 code-level CNF→marked-set oracle) ⇒ (exact degree lower bound on q ≤ t at N = 2^n) ⋛ (granularity-1 sign at 2^(n−1)) ⇒ hAbs",
+          "target_slot": "(A) hAbs : #3SAT ∉ FP"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Beals et al.'s polynomial method gives unconditional exact-degree lower bounds on the quantum query model, and Theorem 58.2 gives an exact iff for full trace read on Ω_N; both touch the exact N = 2^n count boundary.",
+          "preserved_under_arbitrary_encoding": "NO — query-model degree is oracle-relative to the encoding of F; no code-level (C14) invariance receipt.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — quantum query lower bounds relativize to the quantum oracle; the PSPACE-complete oracle gives #P^A ⊆ FP^A and falsifies the A-side lift; C7/C9 undischarged.",
+          "effects_that_travel": "additive-error vs granularity-1 exactness separation; N = 2^n full-read floor (into Theorem 58.2 / C40 / C46 only, NOT into an order bond)",
+          "causes_that_do_not_travel": "Grover iterate, QFT, amplitude amplification, superposition query access, bounded error"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": ["collision lemma / projection fiber (Lemma 58.1)", "full-read theorem (Theorem 58.2 / Cor 58.3)", "< 1/2 half-width at exact 2^(n−1)", "non-relativization S1/S2", "other named wall: C4/C14/C17/C25 direction asymmetry"],
+          "exact_failing_terms": ["C1+C7+C11+C12 (S1/S2 relativization; PSPACE oracle #P^A ⊆ FP^A)", "C4 (quantum bounded error ≠ deterministic granularity 1)", "C14 (query-model oracle ≠ code-level CNF comparator)", "C25 (quantum lower bound does not imply classical lower bound; opposite direction)", "Theorem 58.2 (≥ N = 2^n actions)", "[B] relative-error coverage search-only"]
+        },
+        "7_PRICE": {
+          "actions": "P−1 = Ω(N) = Ω(2^n) Grover queries at t ≈ N/2 for additive < 1; Q_E(f) ≥ deg(f)/2 in exact quantum model",
+          "bits": "≥ N(1+⌈log₂ N⌉) trace bits (Cor 58.3); phase register log₂ P = Ω(n) bits",
+          "count": "exact t = SharpSAT C demanded; only additive t̃ delivered",
+          "precision": "additive/bounded error, NOT additive 0",
+          "sign_collisions_TP": "NO: [sign_collisions] = 0 required by TP is not discharged; Lemma 56.1 / Cor 56.2/56.3 fail",
+          "q1_q2_bar_status": "FAIL (polyDeg_budget_below_fullReadFloor117)"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "lean_spec": "def MyBond126_Quantum_computing_01 : Prop := ∃ k, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ (∀ C q, D (C,q)=true ↔ q ≤ SharpSAT C) ∧ NonRelativizingLowerBoundGranularityOne126 D  -- 0 Lean edits; ordinary refusable term only",
+          "composition_target": "A-side granularity-1 lower-bound principle for hAbs (NOT a restatement of hAbs or SharpPSubsetFP40)",
+          "support_reachability_novelty": "SUPPORT=1 (BHT, Beals et al., Theorem 58.2 are real theorems) × REACHABILITY=0 (C1/C4/C7/C14/C25 + Theorem 58.2 + S1/S2) × NOVELTY=0 (full-read floor already in Theorem 58.2/Cor 58.3; additive-vs-exact already in quantum_chaos_125 RWC6) = 0"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "falsifier": "Explicit C, C′ with SharpSAT C = 2^(n−1)−1, SharpSAT C′ = 2^(n−1)+1 whose BHT Count(F,P) distributions overlap within 8/π² confidence for any P = poly(desc_C); plus PSPACE oracle A with #P^A ⊆ FP^A.",
+          "monty_hall_search_only": "Y — relative-error coverage is a filter (C6/C19), never a witness (Fig 9 :60)",
+          "round_trip_gap_R_T": "Ω(2^n) quantum queries and ≥ 2^n(1+n) trace bits at half-filling; loss of the granularity-1 ±1 sign; 0 crossings",
+          "ground_maintainer_gap": "No figure line governs whether an unconditional non-relativizing classical lower bound can be exported from quantum exact query degree; declared gap for the Ground Maintainer (Fig 10 :45-46)."
+        }
+      },
+      "D1_D5": {
+        "D1_bucket": "(ii) candidate lower-bound principle for A, reduced by D3/D4 to (iv) named absence",
+        "D2_finite_ground": "SURVIVES-FINITE on small truth-table domains n ≤ 4 (Theorem 58.2 finite exhaustive check at n ∈ {2,3,4}, 2^N formulas, watson_trace_to_count_58.md:77) and on exact BHT P−1 = N−1 phase-query instances; never promoted to proof.",
+        "D3_shadow_first": "Folklore oracle (P^A=NP^A, PP^A≠P^A): hAbs TRUE, hPP FALSE; PSPACE-complete oracle (P^A=NP^A=PSPACE^A, #P^A ⊆ FP^A): hAbs FALSE → kills relativizing A-side lift; Beigel 1994 hPP vacuously TRUE; S2 Beigel 1994 P^{NP} ⊄ PP; Lemma 56.1 unmet.",
+        "D4_guard_score": "1 × 0 × 0 = 0; exact failing terms C1+C4+C7+C14+C25 + Theorem 58.2 + S1/S2.",
+        "D5_settlement": "No kernel receipt (EXIT=0, [propext, Classical.choice, Quot.sound], 0 sorryAx), no exact enumeration settlement, no opened theorem body supplying the lift; CROSSES unchanged = 0."
+      },
+      "booked_status": "REFUTED-with-exact-term",
+      "unpaid_kernel_obligation": "A degree-k deterministic classical code-level transform + granularity-1 non-relativizing lower bound beating PSPACE oracle #P^A ⊆ FP^A and Theorem 58.2's N = 2^n floor; no quantum query degree theorem supplies it."
+    },
+    {
+      "name": "MyBond126_Quantum_computing_02",
+      "subfield": "Quantum computing",
+      "target_slot": "(B) hPP / OrderPredicate110 or typed atom (iii)",
+      "generated_before_D1_D5": true,
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum computing",
+          "specific_use_case": "Wikipedia 'Quantum computing' §Search problems / §Complexity; Brassard–Høyer–Tapp (ICALP 1998) §4 'Counting' and Theorem 5; Brassard–Høyer–Mosca–Tapp (BHMT 2002) approximate counting",
+          "declared_closure": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1–B8 fixed as in Bond 01; additive 0 at 2^(n−1) NEVER relaxed to relative error ε or bounded success probability 8/π²."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "Quantum Fourier transform over phase register P, controlled-Grover exponentiation, classical degree-k comparator D(C,q)",
+          "bits": "desc_C + binary q + log₂ P phase-register bits",
+          "actions": "P−1 controlled queries with P = Ω(N) at t ≈ N/2; classical deterministic degree-k budget q1/q2",
+          "count": "t̃ additive estimate of SharpSAT C vs exact integer comparison q ≤ SharpSAT C",
+          "precision": "BHT Theorem 5 additive error |t−t̃| < (2π/P)√(tN)+(π²/P²)N, success ≥ 8/π²; target additive 0, success 1",
+          "other": "quantum phase θ with sin²θ = t/N",
+          "pinned_anchor": "OrderPredicate110 / canonicalFiberSign118_nonneg / eqOnly_adversary_no_halving (T110:486)"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "phase peak f̃/P ≠ 0 indicates t ≥ 1",
+          "exact_multiplicity_currency": "exact integer t recovered only from exact phase θ = arcsin√(t/N)",
+          "exact_half_majority_boundary": "t = 2^(n−1) ⇒ θ = π/4 ⇒ phase resolution Δf/P = O(1/N) to separate 2^(n−1)−1 from 2^(n−1)+1",
+          "where_OR_collapses_distinct_multiplicities": "QFT bins phase into P values; every pair t, t′ with |t−t′| below the BHT error bar lands in the same measurement bin, collapsing opposite strict-majority signs."
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond126_Quantum_computing_02 (BHTPhaseOrderBond126)",
+          "statement": "A deterministic degree-k transform C,q ↦ (circuit for phase estimation on the Grover iterate with marked-set oracle built from C, threshold q) whose classical post-processing is claimed to output exactly [q ≤ SharpSAT C] at additive 0 and deterministic success 1; composing a deterministic classical simulation of that measurement would inhabit OrderPredicate110 / typed atom (iii) NonRelativizingSignPreservingUpperBond56.",
+          "typed_bonds_between_atoms": "(C14 C,q↦Q_C) ⇒ (QFT phase-estimation ⋛ exact count t) ⇒ (sign at q = 2^(n−1)) ⇒ OrderPredicate110",
+          "target_slot": "(B) hPP / OrderPredicate110 / typed atom (iii)"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Amplitude estimation concentrates the Grover eigenvalue e^{±2iθ} in a QFT register whose peak encodes t/N exactly in the limit P → ∞.",
+          "preserved_under_arbitrary_encoding": "NO — oracle construction O_C is the unpaid C14/C32 code-level bond; phase register size P is encoding-dependent.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — folklore oracle P^A=NP^A, PP^A≠P^A falsifies any relativizing hPP-leaning lift; Lemma 56.1 / TP fail.",
+          "effects_that_travel": "phase-bin resolution vs integer sign separation (into C40/C46 and Theorem 58.2 only)",
+          "causes_that_do_not_travel": "QFT, Grover iterate, quantum oracle access, bounded error, postselection"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": ["collision lemma / projection fiber", "full-read Theorem 58.2", "< 1/2 half-width at exact 2^(n−1)", "S1/S2", "eqOnly_adversary_no_halving (T110:486)", "canonicalFiberSign118_nonneg"],
+          "exact_failing_terms": ["C1+C2+C3 (forbidden currencies 1, 3, 4)", "C14+C32 (oracle construction)", "Theorem 58.2 (P = Ω(N) at half-filling)", "eqOnly_adversary_no_halving (T110:486)", "canonicalFiberSign118_nonneg", "C40+C46", "folklore oracle"]
+        },
+        "7_PRICE": {
+          "actions": "P−1 = Ω(N) = Ω(2^n) queries to resolve ±1 at t ≈ N/2; ≥ 2^(3*m+1) classical deterministic actions for countingFiberTransfer_full_read_floor118",
+          "bits": "≥ 2^n(1+n) trace bits (Cor 58.3)",
+          "count": "exact t unavailable at polynomial P",
+          "precision": "additive/bounded error, fails additive 0",
+          "sign_collisions_TP": "NO — [sign_collisions] = 0 required by TP fails Lemma 56.1 / Cor 56.2/56.3",
+          "q1_q2_bar_status": "FAIL"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "lean_spec": "def MyBond126_Quantum_computing_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∃ k, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C,q)=true ↔ q ≤ SharpSAT C ∧ NonRelativizing D ∧ TP D  -- 0 Lean edits",
+          "composition_target": "OrderPredicate110 via OrderBond117 ↔ OrderPredicate110 (boundary_117.md:208); NonRelativizingSignPreservingUpperBond56",
+          "support_reachability_novelty": "SUPPORT=1 (BHT Theorem 5 real) × REACHABILITY=0 (BHT additive error, P=Ω(N), Theorem 58.2, folklore oracle, T110:486) × NOVELTY=0 (duplicates quantum_chaos_125 RWC6) = 0"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "falsifier": "C, C′ with SharpSAT = 2^(n−1)±1; BHT Theorem 5 error at any P = poly(desc_C) is Θ(N/P) ≫ 1 at t ≈ N/2, so both instances produce overlapping phase distributions with opposite majority sign.",
+          "monty_hall_search_only": "Y — relative-error coverage is search only [B]",
+          "round_trip_gap_R_T": "full N = 2^n read plus quantum→classical determinization gap; 0 crossings",
+          "ground_maintainer_gap": "No figure line governs whether a deterministic classical degree-k simulation of exact phase estimation exists; declared gap for the Ground Maintainer."
+        }
+      },
+      "D1_D5": {
+        "D1_bucket": "(i) candidate algorithm for B, reduced by D3/D4 to (iv) named absence",
+        "D2_finite_ground": "SURVIVES-FINITE for fixed small N and P ≥ N on explicit 3-CNFs (n ≤ 8 truth tables), proving wiring of BHT phase→count only; never promoted to proof.",
+        "D3_shadow_first": "Folklore oracle P^A=NP^A, PP^A≠P^A kills hPP; Green 1993/Rothe 1999 kills equality-to-order bridges; Lemma 56.1 forces ≥1 non-relativizing component; TP fails.",
+        "D4_guard_score": "1 × 0 × 0 = 0; exact failing terms as in slot 6.",
+        "D5_settlement": "No kernel receipt; CROSSES unchanged = 0."
+      },
+      "booked_status": "OUT-OF-REACH",
+      "unpaid_kernel_obligation": "Deterministic classical degree-k comparator with additive 0 at 2^(n−1), Set.univ, surviving S1/S2, eqOnly_adversary_no_halving, canonicalFiberSign118_nonneg and Theorem 58.2; BHT supplies only additive-error quantum counting at Ω(2^n) half-filling cost."
+    },
+    {
+      "name": "MyBond126_Quantum_statistical_mechanics_01",
+      "subfield": "Quantum statistical mechanics",
+      "target_slot": "(A) hAbs : #3SAT ∉ FP",
+      "generated_before_D1_D5": true,
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum statistical mechanics",
+          "specific_use_case": "Wikipedia 'Quantum statistical mechanics' §Thermodynamic ensembles / §Canonical ensemble; F. Barahona, 'On the computational complexity of Ising spin glass models', J. Phys. A 15:3241 (1982); Jaeger–Vertigan–Welsh, Math. Proc. Camb. Phil. Soc. 108:35–53 (1990), quoted in arXiv:0907.1724v3 §1.2",
+          "declared_closure": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1–B8 fixed; exact integer Z at specified points only; NO relaxation to approximate partition function, β→∞ limit only, or planar/ferromagnetic special cases."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "spin configurations σ ∈ {±1}^n, couplings J_jk, inverse temperature β, partition function Z(β) = Σ_σ exp(−βE(σ)), Tutte/Jones/Potts evaluation points (x,y)",
+          "bits": "lattice/coupling description (poly in n for bounded-degree 3D); graph edge description",
+          "actions": "exact Z computation: polynomial on planar/2D ferromagnetic graphs, #P-hard in 3D spin glass (Barahona 1982); 2^n configuration sum in general",
+          "count": "exact integer/polynomial coefficient sum Z at granularity 1 (classical limit), i.e. exact multiplicity of configurations by energy",
+          "precision": "exact rational/algebraic value at fixed (x,y); Monte Carlo/thermal approximation currencies explicitly refused",
+          "other": "temperature T = 1/β; frustration; phase-transition thermodynamic limit",
+          "pinned_anchor": "OrderPredicate110 / hAbs : #3SAT ∉ FP (ValiantReceiptAbsence36)"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "ground state with E(σ) ≤ E₀ exists (Barahona NP-complete decision); a phase with nonzero order parameter exists",
+          "exact_multiplicity_currency": "exact Z(β) = Σ_c exp(−βE(c)) encodes the full energy-level multiplicity distribution, including the exact #SAT count at the appropriate coupling/energy encoding",
+          "exact_half_majority_boundary": "2^(n−1) = half of the 2^n spin configurations; exact Z at the encoding point distinguishes SharpSAT = 2^(n−1)−1 from 2^(n−1)+1 by an exact integer gap",
+          "where_OR_collapses_distinct_multiplicities": "ground-state existence sees only min E and collapses all counts above E₀; thermal/Monte-Carlo estimates Z within additive ε and collapse ±1 count differences; special JVW points (1,1),(0,−1),(−1,0),(−1,−1) and hyperbola H₁ are in FP and lose the count entirely"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond126_Quantum_statistical_mechanics_01 (ExactPartitionFunctionLowerBound126)",
+          "statement": "Claimed A-side lower-bound principle: because exact Ising/Tutte/Potts partition-function evaluation at granularity 1 is #P-hard via parsimonious polynomial-time reductions FROM #3SAT (Barahona 1982; JVW 1990), any deterministic degree-k evaluator for that exact partition function would compute #3SAT in FP; establish an unconditional non-relativizing impossibility of such an evaluator, giving hAbs.",
+          "typed_bonds_between_atoms": "(C14 code-level CNF→Ising coupling transform) ⇒ (exact Z at granularity 1 ≡ exact count) ⋛ (2^(n−1) integer gap) ⇒ hAbs",
+          "target_slot": "(A) hAbs : #3SAT ∉ FP"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "JVW/Barahona #P-hardness of exact evaluation at fixed rational points is a genuine granularity-1 exact-counting hardness theorem on a 2^n configuration space — the nearest real solved counterpart to an A-side #SAT count obstruction.",
+          "preserved_under_arbitrary_encoding": "NO — coupling-to-CNF parsimony is the unpaid C14/C32 bond; #P-hardness is a many-one reduction, not a lower bound on all deterministic degree-k evaluators.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — Barahona/JVW reductions relativize; PSPACE-complete oracle #P^A ⊆ FP^A falsifies any relativizing hAbs lift; C7/C9 undischarged.",
+          "effects_that_travel": "exact integer configuration-sum vs approximation separation (into EQMemP48 / CanonicalFingerprint103 only, NOT into an order bond)",
+          "causes_that_do_not_travel": "spin glass frustration, temperature, thermodynamic limit, phase transitions, lattice geometry"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": ["collision lemma / projection fiber", "full-read Theorem 58.2", "< 1/2 half-width at exact 2^(n−1)", "S1/S2", "C25 direction mismatch"],
+          "exact_failing_terms": ["C1+C7+C11+C12 (relativizing parsimonious reduction; PSPACE oracle #P^A ⊆ FP^A)", "C14+C32 (code-level coupling encoding unpaid)", "C25 (hardness of Z is a reduction from #SAT, NOT an unconditional lower bound on FP)", "Theorem 58.2 (≥ N = 2^n configuration reads in general)", "C4 (exact Z in FP is unknown, not refuted)"]
+        },
+        "7_PRICE": {
+          "actions": "exact 3D Ising Z: #P-hard, ≥ 2^n configurations in general; planar/2D special cases polynomial only on restricted graphs",
+          "bits": "coupling description poly(n) but trace/exact sum ≥ 2^n(1+n) bits under Theorem 58.2",
+          "count": "exact integer energy-multiplicity sum demanded",
+          "precision": "exact algebraic evaluation; not ε-approximation",
+          "sign_collisions_TP": "NO — canonicalFiberSign118_nonneg gives all +1 weights and zero sign cancellation; TP / Lemma 56.1 unmet",
+          "q1_q2_bar_status": "FAIL for arbitrary CNF-encoded instances"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "lean_spec": "def MyBond126_Quantum_statistical_mechanics_01 : Prop := ∃ k, ∃ E : CNF ℕ → LatticeCoupling, ComputableInPolyDeg k E encCNF encCoupling ∧ (∀ C, exactIsingZ (E C) = (SharpSAT C : ℚ)) ∧ NonRelativizingLowerBoundGranularityOne126 E  -- 0 Lean edits",
+          "composition_target": "A-side granularity-1 lower-bound principle for hAbs",
+          "support_reachability_novelty": "SUPPORT=1 (Barahona 1982, JVW 1990 real theorems) × REACHABILITY=0 (C1/C7/C14/C25/C32 + PSPACE oracle + Theorem 58.2 + C4) × NOVELTY=0 (exact #P-hardness already an atom in hAbs / ValiantReceiptAbsence36) = 0"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "falsifier": "PSPACE-complete oracle A with #P^A ⊆ FP^A makes every relativizing #P-hardness-to-hAbs lift false; also exact Z in FP would make #3SAT ∈ FP, which no receipt in closure(Γ126) refutes.",
+          "monty_hall_search_only": "Y — Monte Carlo/thermal coverage is search-only [B]",
+          "round_trip_gap_R_T": "parsimonious reduction runs #SAT → Z (right direction for conditional hardness, wrong direction for unconditional hAbs); ≥ 2^n exact sum cost; 0 crossings",
+          "ground_maintainer_gap": "No figure line governs whether non-relativizing #P-hardness of an exact partition function can be upgraded to an unconditional lower bound on FP; declared gap."
+        }
+      },
+      "D1_D5": {
+        "D1_bucket": "(ii) candidate lower-bound principle for A, reduced by D3/D4 to (iv) named absence",
+        "D2_finite_ground": "SURVIVES-FINITE on exact small-lattice Z enumerations (n ≤ 8 spins): exact Z reproduces SharpSAT under the Barahona coupling encoding, and planar special points agree with JVW FP cases; never promoted to proof.",
+        "D3_shadow_first": "PSPACE-complete oracle #P^A ⊆ FP^A kills the relativizing A-side lift; folklore oracle hAbs TRUE / hPP FALSE; Beigel 1994 hPP vacuously TRUE; Lemma 56.1 unmet.",
+        "D4_guard_score": "1 × 0 × 0 = 0; exact failing terms C1+C7+C14+C25+C32 + Theorem 58.2.",
+        "D5_settlement": "No kernel receipt; CROSSES unchanged = 0."
+      },
+      "booked_status": "REFUTED-with-exact-term",
+      "unpaid_kernel_obligation": "An unconditional non-relativizing proof that no deterministic degree-k evaluator computes exact 3D Ising Z (equivalently #3SAT ∉ FP), surviving PSPACE oracle and Theorem 58.2; the #P-hardness reductions are conditional, not that proof."
+    },
+    {
+      "name": "MyBond126_Quantum_statistical_mechanics_02",
+      "subfield": "Quantum statistical mechanics",
+      "target_slot": "(B) hPP / OrderPredicate110 or typed atom (iii)",
+      "generated_before_D1_D5": true,
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum statistical mechanics",
+          "specific_use_case": "Wikipedia 'Quantum statistical mechanics' §Density matrices, expectation values, and entropy / §Canonical ensemble; M. Troyer and U.-J. Wiese, 'Computational complexity and fundamental limitations to fermionic quantum Monte Carlo simulations', PRL 94:170201 (2005), arXiv:cond-mat/0408370",
+          "declared_closure": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1–B8 fixed; exact thermal expectation sign at additive 0 demanded, NO relaxation to statistical error bars, sign-free restricted models, or finite β smoothing."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "quantum Hamiltonian H_C on (ℂ²)^⊗n (dimension N = 2^n), thermal density matrix ρ = e^{−βH}/Z, QMC weights with signs, Troyer–Wiese auxiliary Ising spin glass",
+          "bits": "local-Hamiltonian description poly(n); full density matrix 4^n entries / 2^n eigenvalues",
+          "actions": "exact diagonalization Θ(N³) in N = 2^n; QMC sign-free sampling exponential in N under sign problem; ≥ N deterministic reads",
+          "count": "exact integer spectral/thermal weight sum over 2^n states; shifted sign of Z_C(β,q) = Tr[e^{−βH_C}(qI − Ĥ)]",
+          "precision": "exact rational sign at additive 0; QMC gives statistical ±ε with polynomial confidence only in sign-free cases",
+          "other": "β, frustration, fermionic minus sign",
+          "pinned_anchor": "OrderPredicate110; canonicalFiberSign118_nonneg; gapSignOrder118 (nonrel_118.md:135,:141); eqOnly_adversary_no_halving (T110:486)"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "a configuration/path with positive weight exists (QMC sign-free sampling) or a thermal expectation exceeds zero",
+          "exact_multiplicity_currency": "exact integer sum of signed Boltzmann weights across 2^n states, or exact negative-eigenvalue/inertia count (cross-reference quantum_chaos_125 RWC5)",
+          "exact_half_majority_boundary": "shift at q = 2^(n−1) = N/2: sign of Tr[...] flips when SharpSAT C crosses 2^(n−1)",
+          "where_OR_collapses_distinct_multiplicities": "positive-weight sampling is impossible exactly when signs cancel (Troyer–Wiese); statistical error bars collapse all multiplicities within ε; canonicalFiberSign118_nonneg shows our canonical GapP fiber has all +1 weights and ZERO sign cancellation, so the thermal sign route has no available sign mechanism in our cone"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond126_Quantum_statistical_mechanics_02 (SignFreeThermalOrderBond126)",
+          "statement": "A deterministic degree-k map C,q ↦ local Hamiltonian H_{C,q} on N = 2^n qubits whose exact shifted thermal trace sign (or exact sign-free QMC estimator) equals [q ≤ SharpSAT C] with additive 0 on Set.univ; a sign-free polynomial-time QMC algorithm for all such H_{C,q} would inhabit OrderPredicate110 / typed atom (iii).",
+          "typed_bonds_between_atoms": "(C14 C,q↦H_{C,q}) ⇒ (exact thermal trace sign ⋛ 0) ⇒ (sign at q = 2^(n−1)) ⇒ OrderPredicate110",
+          "target_slot": "(B) hPP / OrderPredicate110 / typed atom (iii)"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Thermal trace is an exact spectral sum over 2^n states; Troyer–Wiese prove that a generic polynomial-time solution of the sign problem is NP-hard, so the sign-cancellation obstruction is real and physically grounded.",
+          "preserved_under_arbitrary_encoding": "NO — H_{C,q} is the unpaid C14/C32 code-level bond; Troyer–Wiese's reduction is from 3D classical Ising ground state (Barahona), not from a sign of #SAT.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — folklore oracle kills hPP; Troyer–Wiese NP-hardness is about sign-free sampling, not an order comparator; Lemma 56.1 / TP fail.",
+          "effects_that_travel": "sign cancellation vs all-positive fiber separation (into canonicalFiberSign118_nonneg / gapSignOrder118 only)",
+          "causes_that_do_not_travel": "fermionic exchange minus sign, thermal equilibrium, β, frustration, Monte Carlo Markov chains"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": ["collision lemma / projection fiber", "full-read Theorem 58.2", "< 1/2 half-width at exact 2^(n−1)", "S1/S2", "canonicalFiberSign118_nonneg", "eqOnly_adversary_no_halving"],
+          "exact_failing_terms": ["C1+C2+C3 (2^n Hilbert dimension + statistical approximation + different QMC model)", "C4 (NP-hardness ≠ granularity-1 order algorithm)", "C14+C32 (Hamiltonian encoding unpaid)", "Theorem 58.2 (≥ N = 2^n actions, ≥ N(1+n) bits)", "canonicalFiberSign118_nonneg (zero sign cancellation in canonical fiber)", "eqOnly_adversary_no_halving (T110:486)", "C25 (Troyer–Wiese direction: generic sign-solver ⇒ NP, not order ⇒ PP=P)"]
+        },
+        "7_PRICE": {
+          "actions": "Θ(N³) exact diagonalization at N = 2^n, or exponential QMC sign cancellation; ≥ 2^(3*m+1) countingFiberTransfer_full_read_floor118",
+          "bits": "≥ 4^n density-matrix / ≥ 2^n(1+n) trace bits",
+          "count": "exact integer thermal weight sum unavailable without full read",
+          "precision": "statistical ±ε with bounded confidence, fails additive 0",
+          "sign_collisions_TP": "NO — canonicalFiberSign118_nonneg eliminates sign cancellation; Lemma 56.1 / Cor 56.2/56.3 fail",
+          "q1_q2_bar_status": "FAIL"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "lean_spec": "def MyBond126_Quantum_statistical_mechanics_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∃ k, ∃ H : CNF ℕ × ℕ → Hamiltonian, ComputableInPolyDeg k H (encProd encCNF encNat) encHamiltonian ∧ ∀ C q, thermalSign (H (C,q)) = true ↔ q ≤ SharpSAT C ∧ NonRelativizing H ∧ TP H  -- 0 Lean edits",
+          "composition_target": "OrderPredicate110 via OrderBond117; NonRelativizingSignPreservingUpperBond56",
+          "support_reachability_novelty": "SUPPORT=1 (Troyer–Wiese 2005 real theorem) × REACHABILITY=0 (C1/C2/C3/C4/C14/C25/C32 + Theorem 58.2 + canonicalFiberSign118_nonneg + T110:486) × NOVELTY=0 (sign/inertia atom already in quantum_chaos_125 RWC5 and nonrel_118.md) = 0"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "falsifier": "C, C′ with SharpSAT = 2^(n−1)±1 whose local Hamiltonians H_{C,q} produce identical sign-free positive-weight Monte Carlo estimators, while canonicalFiberSign118_nonneg proves all canonical weights +1 (no sign cancellation to exploit).",
+          "monty_hall_search_only": "Y — thermal/statistical coverage is search-only [B]",
+          "round_trip_gap_R_T": "N = 2^n full read + loss of sign from all-positive fiber + statistical error; 0 crossings",
+          "ground_maintainer_gap": "No figure line governs whether a non-relativizing sign-cancellation technique can inhabit a deterministic degree-k order comparator; declared gap."
+        }
+      },
+      "D1_D5": {
+        "D1_bucket": "(iii) candidate importable atom / typed bond, reduced by D3/D4 to (iv) named absence",
+        "D2_finite_ground": "SURVIVES-FINITE on exact small-Hamiltonian diagonalizations (N ≤ 256, n ≤ 8) where thermalSign matches SharpSAT by exhaustive read at Θ(N³) actions; never promoted to proof.",
+        "D3_shadow_first": "Folklore oracle kills hPP; Troyer–Wiese NP-hardness of generic sign-free solution is a lower bound on sampling, not an upper-bound order algorithm; Lemma 56.1 unmet.",
+        "D4_guard_score": "1 × 0 × 0 = 0; exact failing terms as in slot 6.",
+        "D5_settlement": "No kernel receipt; CROSSES unchanged = 0."
+      },
+      "booked_status": "INERTNESS-SignProblemNPHardnessNotOrderBond126",
+      "unpaid_kernel_obligation": "Degree-k deterministic code-level C,q ↦ H_{C,q} with exact granularity-1 thermal sign = [q ≤ SharpSAT C], additive 0, Set.univ, surviving S1/S2, canonicalFiberSign118_nonneg and Theorem 58.2; NP-hardness of generic sign-free QMC supplies no such inhabitant."
+    },
+    {
+      "name": "MyBond126_Quantum_optics_01",
+      "subfield": "Quantum optics (boson sampling / Gaussian vs non-Gaussian)",
+      "target_slot": "(A) hAbs : #3SAT ∉ FP",
+      "generated_before_D1_D5": true,
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum optics (boson sampling)",
+          "specific_use_case": "Wikipedia 'Quantum optics' §Applications / 'Boson sampling'; S. Aaronson and A. Arkhipov, 'The Computational Complexity of Linear Optics', arXiv:1011.3245 (2011/2013); P. Clifford and R. Clifford, 'The Classical Complexity of Boson Sampling', arXiv:1706.01260 (2017)",
+          "declared_closure": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1–B8 fixed; exact granularity-1 count/order demanded, NO relaxation to sampling-to-total-variation-distance, conjectural average-case hardness, or postselected/near-equivalent models."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "n identical photons in m linear-optical modes, Gaussian input state, interferometer unitary U, permanent Per(A_S) of an n×n submatrix, Fock-basis sample S",
+          "bits": "interferometer description m×n algebraic numbers; n-photon occupation vector",
+          "actions": "linear-optical network + photon detection; best exact classical sampling O(C(m+n−1,n)·n·2^n) (Clifford–Clifford 2017 baseline); computing Per(A) is #P-complete (Valiant 1979)",
+          "count": "exact Per(A_S) = Σ_σ ∏_i A_{i,σ(i)} (same Valiant #P-complete kernel as C25 det/per asymmetry)",
+          "precision": "exact sampling distribution Pr[S] = |Per(A_S)|² / ∏_i s_i!; experimental detection has nonzero loss/dark counts (C2/C87)",
+          "other": "non-Gaussian resource / photon-number detection; Permanent-of-Gaussians and Anti-Concentration conjectures",
+          "pinned_anchor": "hAbs : #3SAT ∉ FP; C25 det ∈ FP vs per #P-complete; canonicalFiberSign118_nonneg"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "a Fock outcome S with |Per(A_S)|² > 0 occurs in a sample",
+          "exact_multiplicity_currency": "exact permanent Per(A_S), a granularity-1 sum over n! permutations (same #P-hard integer object as #SAT)",
+          "exact_half_majority_boundary": "2^(n−1) counterpart = half of Boolean assignments in the permanent's #SAT-reduced encoding; optical sampling never exposes an integer threshold",
+          "where_OR_collapses_distinct_multiplicities": "sampling returns one S with probability |Per(A_S)|²/∏s_i!, never the integer count; Gaussian-only linear optics is classically simulable and permanent phase/sign information is lost in |·|²; the permanent anti-concentration conjecture is needed to connect samples to hard evaluation"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond126_Quantum_optics_01 (PermanentSamplingLowerBound126)",
+          "statement": "Claimed A-side lower-bound principle: Aaronson–Arkhipov's conditional impossibility of efficiently sampling from linear-optical distributions (via #P-hardness of Gaussian permanents) is claimed to yield an unconditional granularity-1 lower bound #3SAT ∉ FP for deterministic classical degree-k evaluators, because Per is #P-complete and shares the same sign/cancellation obstruction.",
+          "typed_bonds_between_atoms": "(C14 CNF→Gaussian matrix A_C) ⇒ (exact Per(A_C) ≡ #SAT count) ⋛ (granularity-1 sign at 2^(n−1)) ⇒ hAbs",
+          "target_slot": "(A) hAbs : #3SAT ∉ FP"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Permanent is #P-complete (Valiant 1979) and is exactly the amplitude kernel of nonadaptive linear optics; Gaussian vs non-Gaussian classification locates the hardness resource.",
+          "preserved_under_arbitrary_encoding": "NO — Gaussian matrix ensemble and Fock encoding are encoding-dependent; [B] conjectural anti-concentration is unproved.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — AA conditional collapse P^#P = BPP^NP relativizes; PSPACE oracle #P^A ⊆ FP^A falsifies the A-side lift; C7/C9 undischarged.",
+          "effects_that_travel": "permanent-vs-determinant #P-hardness asymmetry and sampling-vs-evaluation separation (into C25 / room 66 only)",
+          "causes_that_do_not_travel": "bosonic interference, linear-optical unitaries, Gaussian input states, detector loss, photon indistinguishability"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": ["collision lemma / projection fiber (Lemma 58.1; |Per|² modulus collapse)", "full-read Theorem 58.2", "< 1/2 half-width at exact 2^(n−1)", "S1/S2", "C25 direction mismatch"],
+          "exact_failing_terms": ["C1+C7+C11+C12 (relativizing sampling collapse; PSPACE oracle)", "C2+C87 (detector loss/dark counts; finite precision)", "C4+C17 (average/conjectural Gaussian hardness ≠ worst-case granularity-1)", "C14+C32 (CNF→optical matrix encoding unpaid)", "C25 (sampling hardness does not imply #3SAT ∉ FP unconditionally; PH collapse ≠ hAbs)", "Theorem 58.2", "[B] Permanent-of-Gaussians conjecture search-only (D5: unproved)"]
+        },
+        "7_PRICE": {
+          "actions": "exact classical boson sampling ≥ C(m+n−1,n)·n·2^n (Clifford–Clifford 2017); exact Per is #P-complete",
+          "bits": "m×n algebraic interferometer description + Fock outcome; ≥ 2^n(1+n) exact count trace bits",
+          "count": "exact Per unavailable from polynomial samples",
+          "precision": "|Per|² modulus discards sign; finite detection efficiency; additive 0 unattainable",
+          "sign_collisions_TP": "NO — [sign_collisions] = 0 required by TP fails; |Per|² is sign-blind and canonicalFiberSign118_nonneg has no sign cancellation",
+          "q1_q2_bar_status": "FAIL"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "lean_spec": "def MyBond126_Quantum_optics_01 : Prop := ∃ k, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ (∀ C q, D (C,q)=true ↔ q ≤ SharpSAT C) ∧ NonRelativizingLowerBoundGranularityOne126 D  -- 0 Lean edits",
+          "composition_target": "A-side granularity-1 lower-bound principle for hAbs",
+          "support_reachability_novelty": "SUPPORT=1 (Valiant 1979, AA 2011/2013, Clifford–Clifford 2017 real theorems) × REACHABILITY=0 (C1/C2/C4/C7/C14/C17/C25/C32/C87 + unproved conjectures + Theorem 58.2) × NOVELTY=0 (det/per asymmetry already in quantum_chaos_125 RWC5) = 0"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "falsifier": "Two Gaussian matrices A, A′ with identical |Per(A_S)|² sample distribution up to TV distance ε but opposite majority sign under the #SAT reduction; plus PSPACE oracle A with #P^A ⊆ FP^A.",
+          "monty_hall_search_only": "Y — distributional/ensemble sampling coverage is search-only [B]",
+          "round_trip_gap_R_T": "sampling→evaluation gap plus modulus |·|² sign loss plus conjectural hardness; 0 crossings",
+          "ground_maintainer_gap": "No figure line governs whether conjectural sampling hardness can be de-conjectured into an unconditional non-relativizing #SAT lower bound; declared gap."
+        }
+      },
+      "D1_D5": {
+        "D1_bucket": "(ii) candidate lower-bound principle for A, reduced by D3/D4 to (iv) named absence",
+        "D2_finite_ground": "SURVIVES-FINITE on small boson-sampling instances (n ≤ 8 photons, m ≤ 16 modes) by exact Ryser permanent evaluation and exact sample enumeration; proves wiring of permanent→distribution only, never promoted to proof.",
+        "D3_shadow_first": "PSPACE-complete oracle kills the relativizing A-side lift; folklore oracle hAbs TRUE / hPP FALSE; AA's conditional PH collapse is not an oracle-independent lower bound; Lemma 56.1 unmet.",
+        "D4_guard_score": "1 × 0 × 0 = 0; exact failing terms as in slot 6.",
+        "D5_settlement": "Permanent-of-Gaussians and Anti-Concentration are unproved conjectures (D5: no opened theorem body settles them); no kernel receipt; CROSSES = 0."
+      },
+      "booked_status": "REFUTED-with-exact-term",
+      "unpaid_kernel_obligation": "Proof of an unconditional deterministic degree-k #3SAT lower bound from permanent sampling hardness without conjectures, without PH-collapse conditionality, and surviving PSPACE oracle and Theorem 58.2; none supplied."
+    },
+    {
+      "name": "MyBond126_Quantum_optics_02",
+      "subfield": "Quantum optics (boson sampling / Gaussian vs non-Gaussian)",
+      "target_slot": "(B) hPP / OrderPredicate110 or typed atom (iii)",
+      "generated_before_D1_D5": true,
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum optics (linear optics / Gaussian vs non-Gaussian)",
+          "specific_use_case": "Wikipedia 'Quantum optics' §Concepts / §Applications; Aaronson–Arkhipov arXiv:1011.3245 §2 'BosonSampling'; Clifford–Clifford arXiv:1706.01260; Valiant 1979 permanent #P-completeness",
+          "declared_closure": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1–B8 fixed; deterministic classical additive-0 comparator demanded; NO relaxation to sampling, detection efficiency, or total-variation approximation."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "Gaussian/non-Gaussian optical state preparation, linear interferometer U, photon-number-resolving detection, classical simulator D(C,q)",
+          "bits": "desc_C + q + optical network parameters",
+          "actions": "exact classical evaluation of |Per(A_S)|² requires #P-hard permanent computation or exponential Fock-space simulation",
+          "count": "exact integer SharpSAT C encoded in a thresholded photon-number/permanent outcome",
+          "precision": "exact rational outcome probability; real detectors have loss η < 1 and dark counts (C2/C87)",
+          "other": "non-Gaussianity / squeezing / photon-number detection as computational resource",
+          "pinned_anchor": "OrderPredicate110; canonicalFiberSign118_nonneg; eqOnly_adversary_no_halving (T110:486); Theorem 58.2"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "a photon pattern S with Pr[S] > threshold is observed in one shot",
+          "exact_multiplicity_currency": "exact Per(A_S) = sum over n! permutations; exact integer count of satisfying assignments under parsimonious encoding",
+          "exact_half_majority_boundary": "2^(n−1) = half of Boolean assignments; thresholded permanent magnitude must resolve ±1 across the half-line",
+          "where_OR_collapses_distinct_multiplicities": "one sample exposes no integer multiplicity; |Per|² squares and loses sign; Gaussian-only interferometers are efficiently classically simulable (no hardness at all), so only non-Gaussian/Fock regimes are candidates — and those are the unsimulable ones"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond126_Quantum_optics_02 (OpticalPermanentOrderBond126)",
+          "statement": "A deterministic degree-k transform C,q ↦ optical network whose exact photon-count outcome at a fixed Fock pattern S has probability whose exact rational value equals [q ≤ SharpSAT C]; a deterministic classical degree-k exact simulator of that single probability would inhabit OrderPredicate110 / typed atom (iii).",
+          "typed_bonds_between_atoms": "(C14 C,q↦(U,S)) ⇒ (exact |Per(A_S)|²/∏s_i! ⋛ threshold) ⇒ (sign at q = 2^(n−1)) ⇒ OrderPredicate110",
+          "target_slot": "(B) hPP / OrderPredicate110 / typed atom (iii)"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Linear-optical amplitudes are permanents of submatrices of U, giving a physically real #P-complete kernel at exact rational parameters.",
+          "preserved_under_arbitrary_encoding": "NO — U and S are the unpaid C14/C32 bond; Gaussian-vs-non-Gaussian threshold is encoding-dependent.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — folklore oracle kills hPP; AA hardness is conditional and relativizing; Lemma 56.1 / TP fail.",
+          "effects_that_travel": "permanent #P-hardness vs determinant FP separation (into C25 / room 66 only)",
+          "causes_that_do_not_travel": "bosonic interference, photon detectors, Gaussian states, squeezing, optical loss"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": ["collision lemma / projection fiber (|Per|² modulus)", "full-read Theorem 58.2", "< 1/2 half-width at exact 2^(n−1)", "S1/S2", "eqOnly_adversary_no_halving", "canonicalFiberSign118_nonneg"],
+          "exact_failing_terms": ["C2+C3+C4 (sampling model + detector precision + approximation)", "C14+C32 (network encoding unpaid)", "C25 (permanent #P-hardness is hardness of evaluation/sampling, not an order algorithm)", "Theorem 58.2 (≥ N = 2^n actions, ≥ N(1+n) bits)", "canonicalFiberSign118_nonneg (|Per|² sign-blind, no cancellation)", "eqOnly_adversary_no_halving (T110:486)", "folklore oracle"]
+        },
+        "7_PRICE": {
+          "actions": "#P-hard exact permanent evaluation; O(C(m+n−1,n)·n·2^n) exact classical sampling baseline",
+          "bits": "Fock-space dimension C(m+n−1,n) super-polynomial in n; ≥ 2^n(1+n) exact count bits",
+          "count": "exact integer multiplicity inaccessible from samples",
+          "precision": "|Per|² modulus sign loss + finite detector efficiency η < 1",
+          "sign_collisions_TP": "NO — TP / Lemma 56.1 / Cor 56.2/56.3 fail",
+          "q1_q2_bar_status": "FAIL"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "lean_spec": "def MyBond126_Quantum_optics_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∃ k, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C,q)=true ↔ q ≤ SharpSAT C ∧ NonRelativizing D ∧ TP D  -- 0 Lean edits",
+          "composition_target": "OrderPredicate110 / NonRelativizingSignPreservingUpperBond56",
+          "support_reachability_novelty": "SUPPORT=1 (permanent kernel real) × REACHABILITY=0 (C2/C3/C4/C14/C25/C32/C87 + Theorem 58.2 + canonicalFiberSign118_nonneg + T110:486) × NOVELTY=0 (quantum_chaos_125 RWC5) = 0"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "falsifier": "C, C′ with SharpSAT = 2^(n−1)±1 whose optical networks have identical |Per(A_S)|² on all polynomially many observable Fock patterns but opposite majority; Gaussian networks are simulable so cannot distinguish them at all.",
+          "monty_hall_search_only": "Y — sample-pattern coverage is search-only [B]",
+          "round_trip_gap_R_T": "sampling→probability evaluation gap + modulus sign loss + C(m+n−1,n) Fock dimension; 0 crossings",
+          "ground_maintainer_gap": "No figure line governs whether a deterministic classical degree-k exact optical-probability comparator exists; declared gap."
+        }
+      },
+      "D1_D5": {
+        "D1_bucket": "(i) candidate algorithm for B, reduced by D3/D4 to (iv) named absence",
+        "D2_finite_ground": "SURVIVES-FINITE on small optical networks (n ≤ 6 photons) by exact Ryser permanent computation matching Fock probabilities; proves wiring only, never promoted to proof.",
+        "D3_shadow_first": "Folklore oracle kills hPP; Green/Rothe kills equality-to-order; Lemma 56.1 unmet.",
+        "D4_guard_score": "1 × 0 × 0 = 0; exact failing terms as in slot 6.",
+        "D5_settlement": "No kernel receipt; CROSSES unchanged = 0."
+      },
+      "booked_status": "OUT-OF-REACH",
+      "unpaid_kernel_obligation": "Degree-k deterministic classical exact comparator from optical permanent probabilities with additive 0 at 2^(n−1), Set.univ, surviving S1/S2, |Per|² sign loss, canonicalFiberSign118_nonneg and Theorem 58.2."
+    },
+    {
+      "name": "MyBond126_Quantum_information_01",
+      "subfield": "Quantum information",
+      "target_slot": "(A) hAbs : #3SAT ∉ FP",
+      "generated_before_D1_D5": true,
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum information",
+          "specific_use_case": "Wikipedia 'Quantum information' §Quantum information theory / §Entropy and information; S. Aaronson, 'Quantum Computing, Postselection, and Probabilistic Polynomial-Time', Proc. R. Soc. A 461(2063):3473–3482 (2005), arXiv:quant-ph/0412187; majority-SAT PP-completeness",
+          "declared_closure": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1–B8 fixed; deterministic classical additive-0 comparator demanded; NO relaxation to postselection, bounded error, or PP class membership."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "postselected polynomial-time quantum circuit (PostBQP), exponentially unlikely measurement outcome, classical PP Turing machine, majority-SAT instance",
+          "bits": "desc_C + q; polynomial-size Hadamard/Toffoli circuit description; postselection outcome specification",
+          "actions": "polynomial quantum gate count with postselection on probability possibly 2^{−poly(n)}; classical PP simulation of PostBQP (Aaronson 2005)",
+          "count": "majority of 2^n assignments = [SharpSAT C > 2^(n−1)], the PP-complete exact threshold",
+          "precision": "bounded error (PostBQP); PP acceptance gap ≥ 1/2 vs < 1/2; NOT deterministic additive 0",
+          "other": "postselection probability (forbidden currency 1: richer oracle/free counts)",
+          "pinned_anchor": "OrderPredicate110; PPEqP43; hAbs : #3SAT ∉ FP; hPP : PEqNP40 → PPEqP43"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "there exists a postselection outcome of non-negligible-enough amplitude to condition on (typically exponentially unlikely)",
+          "exact_multiplicity_currency": "sign of Σ_x (−1)^{...} amplitude contributions = majority of 2^n assignments; exact PP threshold",
+          "exact_half_majority_boundary": "SharpSAT C ≷ 2^(n−1) is literally the PP majority boundary and the exact half-line of OrderPredicate110",
+          "where_OR_collapses_distinct_multiplicities": "postselection conditions away all runs except one outcome, so the unconditioned count multiplicity is discarded; bounded error collapses all counts within 2^{−poly(n)} of the half-line; class equality PostBQP = PP equates two count-rich models without either being deterministic classical polynomial time"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond126_Quantum_information_01 (PostselectionLowerBound126)",
+          "statement": "Claimed A-side lower-bound principle: because majority-SAT is PP-complete and PostBQP = PP, if postselection could be eliminated from polynomial-time quantum computation by a deterministic classical degree-k evaluator D(C,q), then #3SAT ∈ FP; prove postselection is classically non-eliminable at fixed degree k, yielding hAbs.",
+          "typed_bonds_between_atoms": "(C14 CNF→postselected circuit) ⇒ (PostBQP = PP exact majority) ⋛ (2^(n−1) sign) ⇒ hAbs",
+          "target_slot": "(A) hAbs : #3SAT ∉ FP"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Aaronson's theorem gives an exact, settled equality between a physical quantum model with postselection and the classical threshold class PP — the closest class-level match to our exact order gap.",
+          "preserved_under_arbitrary_encoding": "NO — postselected circuit construction is encoding-dependent and C14/C32 unpaid.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — PostBQP = PP is a relativizing class equality; PSPACE oracle #P^A ⊆ FP^A falsifies the A-side lift; C7/C9 undischarged.",
+          "effects_that_travel": "majority/PP class coincidence and amplitude-sign-to-majority translation (into room 66 RELATEDNESS only, never an exchangeable currency bond)",
+          "causes_that_do_not_travel": "postselection, quantum measurement conditioning, amplitude interference, Hadamard/Toffoli circuits"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": ["collision lemma / projection fiber", "full-read Theorem 58.2", "< 1/2 half-width at exact 2^(n−1)", "S1/S2", "room 66 RELATEDNESS ≠ EXCHANGEABLE-CURRENCY-BOND"],
+          "exact_failing_terms": ["C1+C3+C4 (forbidden currencies 1 postselection/richer oracle, 3 bounded error, 4 different model)", "C7+C11+C12 (relativizing; PSPACE oracle #P^A ⊆ FP^A)", "C14+C32 (circuit encoding unpaid)", "C25 (Aaronson's direction is postselected quantum → classical PP, which REMOVES quantum power rather than proving classical hardness)", "Theorem 58.2", "room 66"]
+        },
+        "7_PRICE": {
+          "actions": "polynomial postselected quantum gates, but postselection on event of probability 2^{−poly(n)} (free count); classical PP simulation polynomial only with unbounded-error majority oracle",
+          "bits": "poly(n) circuit description; ≥ 2^n(1+n) exact-count trace bits (Cor 58.3)",
+          "count": "exact majority sign available only with postselection currency",
+          "precision": "bounded error, not deterministic additive 0",
+          "sign_collisions_TP": "NO — canonicalFiberSign118_nonneg (no sign cancellation in canonical fiber); Lemma 56.1 / TP fail",
+          "q1_q2_bar_status": "FAIL"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "lean_spec": "def MyBond126_Quantum_information_01 : Prop := ∃ k, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ (∀ C q, D (C,q)=true ↔ q ≤ SharpSAT C) ∧ NonRelativizingLowerBoundGranularityOne126 D  -- 0 Lean edits",
+          "composition_target": "A-side granularity-1 lower-bound principle for hAbs",
+          "support_reachability_novelty": "SUPPORT=1 (Aaronson 2005 real theorem) × REACHABILITY=0 (C1/C3/C4/C7/C14/C25/C32 + PSPACE oracle + Theorem 58.2 + room 66) × NOVELTY=0 (PP majority already PPEqP43 / EQMemP48 atoms) = 0"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "falsifier": "PSPACE-complete oracle A with #P^A ⊆ FP^A: majority-SAT^A ∈ FP^A while PostBQP^A = PP^A collapses; no relativizing proof of postselection non-eliminability can hold.",
+          "monty_hall_search_only": "Y — bounded-error/postselection coverage is search-only [B]",
+          "round_trip_gap_R_T": "round trip from PostBQP to classical PP removes the quantum model entirely and leaves the original deterministic order gap untouched; 0 crossings",
+          "ground_maintainer_gap": "No figure line governs whether postselection is non-eliminable in the code-level non-relativizing sense; declared gap."
+        }
+      },
+      "D1_D5": {
+        "D1_bucket": "(ii) candidate lower-bound principle for A, reduced by D3/D4 to (iv) named absence",
+        "D2_finite_ground": "SURVIVES-FINITE on explicit small majority-SAT instances (n ≤ 8): exact postselected amplitude sign agrees with SharpSAT ≷ 2^(n−1) by exhaustive enumeration; proves wiring only, never promoted to proof.",
+        "D3_shadow_first": "PSPACE-complete oracle kills A-side lift; folklore oracle hAbs TRUE / hPP FALSE; Beigel 1994 hPP vacuously TRUE; Lemma 56.1 unmet.",
+        "D4_guard_score": "1 × 0 × 0 = 0; exact failing terms as in slot 6.",
+        "D5_settlement": "Aaronson's published theorem body is opened and settled for PostBQP = PP, but supplies NO inhabitant for hAbs; no kernel receipt; CROSSES = 0."
+      },
+      "booked_status": "REFUTED-with-exact-term",
+      "unpaid_kernel_obligation": "Non-relativizing proof that deterministic classical degree-k evaluation of majority-SAT is impossible, without postselection/bounded error, surviving PSPACE oracle and Theorem 58.2; PostBQP = PP does not supply it."
+    },
+    {
+      "name": "MyBond126_Quantum_information_02",
+      "subfield": "Quantum information (entanglement/entropy, channel capacities, one-shot coding)",
+      "target_slot": "(B) hPP / OrderPredicate110 or typed atom (iii)",
+      "generated_before_D1_D5": true,
+      "nine_slots": {
+        "1_FIELD_SUBSTRATE": {
+          "field": "Quantum information",
+          "specific_use_case": "Wikipedia 'Quantum information' §Entropy and information / §Quantum information theory / §Quantum communication; Aaronson arXiv:quant-ph/0412187 §2 postselection construction; one-shot quantum information (smooth min/max entropy)",
+          "declared_closure": "ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02",
+          "fixed_tolerance_and_booked_refusals": "B1–B8 fixed; exact granularity-1 classical comparator demanded; NO relaxation to smooth-entropy ε, trace distance, or regularized channel capacity."
+        },
+        "2_ACTORS_CURRENCIES_ANCHOR": {
+          "actors": "postselected amplitude-estimation circuit, density matrix ρ_C, von Neumann / smooth min-entropy, quantum channel capacity register",
+          "bits": "desc_C + q + poly-size circuit; ρ_C on 2^n basis states (4^n matrix entries)",
+          "actions": "polynomial postselected gates with postselection on exponentially unlikely outcome; exact diagonalization Θ(2^{3n}); regularized capacity sup over infinitely many channel uses",
+          "count": "SharpSAT C encoded in postselection acceptance probability p_C = 1/2 + (SharpSAT C − q)/2^(n+1); exact integer count masked by normalization",
+          "precision": "postselection acceptance probability with bounded error; smooth entropy within ε; NOT additive 0",
+          "other": "postselection outcome probability (currency 1), smoothing parameter ε (currency 3), channel regularization (currency 2)",
+          "pinned_anchor": "OrderPredicate110; gapSignOrder118; canonicalFiberSign118_nonneg; eqOnly_adversary_no_halving (T110:486)"
+        },
+        "3_EXISTENCE_VS_MULTIPLICITY_MAP": {
+          "OR_existence_currency": "the postselection outcome occurs (conditioning discards all other runs); a code achieves a rate above a smooth-entropy threshold",
+          "exact_multiplicity_currency": "exact integer SharpSAT C hidden in the rational acceptance amplitude p_C = 1/2 + (SharpSAT C − q)/2^(n+1)",
+          "exact_half_majority_boundary": "p_C ≷ 1/2 iff q ≷ SharpSAT C — an exact half-line at 2^(n−1) in the postselected acceptance probability",
+          "where_OR_collapses_distinct_multiplicities": "conditioning on a rare outcome removes the unnormalized count from observable statistics; any bounded-error or smooth-entropy ε ≥ 2^{−poly(n)} merges adjacent counts; von Neumann entropy S(ρ) is a spectral average over all 2^n pure assignment states"
+        },
+        "4_PROPOSED_FIX_MECHANISM_THEOREM": {
+          "ordinary_term": "MyBond126_Quantum_information_02 (PostselectedAmplitudeThresholdBond126)",
+          "statement": "A deterministic degree-k map C,q ↦ postselected quantum circuit whose conditioned acceptance bit equals [q ≤ SharpSAT C] exactly at p_C ≷ 1/2, with typed atom (iii) from one-shot smooth-entropy thresholding; a deterministic classical degree-k de-postselection of that circuit would inhabit OrderPredicate110.",
+          "typed_bonds_between_atoms": "(C14 C,q↦postselected circuit) ⇒ (p_C ⋛ 1/2 ⇔ q ≤ SharpSAT C) ⇒ (granularity-1 deterministic classical sign) ⇒ OrderPredicate110",
+          "target_slot": "(B) hPP / OrderPredicate110 / typed atom (iii)"
+        },
+        "5_WHY_THE_FIX_WORKED": {
+          "load_bearing_property": "Quantum amplitudes can interfere to place the exact normalized count at a 1/2 threshold; Aaronson's PostBQP = PP proof realizes exactly this majority-to-amplitude translation.",
+          "preserved_under_arbitrary_encoding": "NO — circuit and postselection event are encoding-dependent C14/C32 bonds.",
+          "preserved_under_S1_S2_natural_proofs_algebrization": "NO — folklore oracle kills hPP; Lemma 56.1 / TP fail.",
+          "effects_that_travel": "half-threshold comparison shape ⋛ 1/2 (into PP class vocabulary / room 66 relatedness only)",
+          "causes_that_do_not_travel": "postselection, exponentially unlikely conditioning, von Neumann/smooth entropy, channel regularization"
+        },
+        "6_BANKED_WALL_OVERCOME": {
+          "checked": ["collision lemma / projection fiber", "full-read Theorem 58.2", "< 1/2 half-width at exact 2^(n−1)", "S1/S2", "canonicalFiberSign118_nonneg", "eqOnly_adversary_no_halving"],
+          "exact_failing_terms": ["C1+C2+C3 (postselection + 2^n superposition + bounded error/smoothing)", "C4+C5 (average/entropy ≠ granularity-1)", "C14+C32 (circuit encoding unpaid)", "Theorem 58.2 (≥ N = 2^n actions, ≥ N(1+n) bits)", "canonicalFiberSign118_nonneg (no sign cancellation available in our canonical fiber)", "eqOnly_adversary_no_halving (T110:486)", "folklore oracle", "room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66"]
+        },
+        "7_PRICE": {
+          "actions": "polynomial postselected quantum gates conditioning on event of probability 2^{−poly(n)}; Θ(2^{3n}) exact density-matrix diagonalization",
+          "bits": "≥ 4^n density-matrix / ≥ 2^n(1+n) exact-count trace bits",
+          "count": "exact integer SharpSAT C inaccessible deterministically",
+          "precision": "bounded error + smooth ε, fails additive 0",
+          "sign_collisions_TP": "NO — [sign_collisions] = 0 required by TP fails Lemma 56.1 / Cor 56.2/56.3",
+          "q1_q2_bar_status": "FAIL"
+        },
+        "8_TYPED_LEAN_SHAPE_SPECIFICATION": {
+          "lean_spec": "def MyBond126_Quantum_information_02 (hD : CircuitSAT ∈ P (encCircuit 1)) : Prop := ∃ k, ∃ D : CNF ℕ × ℕ → Bool, ComputableInPolyDeg k D (encProd encCNF encNat) encBool ∧ ∀ C q, D (C,q)=true ↔ q ≤ SharpSAT C ∧ NonRelativizing D ∧ TP D  -- 0 Lean edits",
+          "composition_target": "OrderPredicate110 / NonRelativizingSignPreservingUpperBond56",
+          "support_reachability_novelty": "SUPPORT=1 (Aaronson 2005 real) × REACHABILITY=0 (C1/C2/C3/C4/C5/C14/C32 + Theorem 58.2 + canonicalFiberSign118_nonneg + T110:486 + folklore oracle + room 66) × NOVELTY=0 (PP majority / spectral entropy atoms already in nonrel_118.md and bond library A-baker-G07) = 0"
+        },
+        "9_FALSIFIER_AND_ROUND_TRIP": {
+          "falsifier": "C, C′ with SharpSAT = 2^(n−1)±1 whose postselected circuits have identical conditioned acceptance probability within bounded error but opposite exact majority; folklore oracle P^A=NP^A, PP^A≠P^A.",
+          "monty_hall_search_only": "Y — smooth/entropy coverage is search-only [B]",
+          "round_trip_gap_R_T": "postselection currency + 4^n state description + loss of exact sign; 0 crossings",
+          "ground_maintainer_gap": "No figure line governs whether one-shot smooth-entropy coding can be sharpened to a deterministic granularity-1 classical order comparator; declared gap."
+        }
+      },
+      "D1_D5": {
+        "D1_bucket": "(iii) candidate importable atom / typed bond, reduced by D3/D4 to (iv) named absence",
+        "D2_finite_ground": "SURVIVES-FINITE on n ≤ 8 explicit postselected circuits by exact state-vector enumeration; proves wiring of amplitude→majority only, never promoted to proof.",
+        "D3_shadow_first": "Folklore oracle kills hPP; Green/Rothe kills equality-to-order; room 66 forbids upgrading PostBQP = PP relatedness to an exchangeable-currency bond; Lemma 56.1 unmet.",
+        "D4_guard_score": "1 × 0 × 0 = 0; exact failing terms as in slot 6.",
+        "D5_settlement": "No kernel receipt; CROSSES unchanged = 0."
+      },
+      "booked_status": "INERTNESS-PostselectionCurrency126",
+      "unpaid_kernel_obligation": "Deterministic classical degree-k de-postselection preserving additive-0 exact sign at 2^(n−1), Set.univ, TP, and surviving S1/S2, canonicalFiberSign118_nonneg, eqOnly_adversary_no_halving and Theorem 58.2; PostBQP = PP supplies only a richer-currency class equality."
+    }
+  ],
+  "deeper_subcases": [
+    {
+      "subfield": "Quantum computing",
+      "subcase": "Subcase126_BHT_AmplitudeEstimation_ExactDegree",
+      "exact_sources": ["Brassard–Høyer–Tapp, ICALP 1998, arXiv:quant-ph/9805082, Theorem 5", "Brassard–Høyer–Mosca–Tapp, Contemporary Math. 305:53–74 (2002)", "Abrams–Williams / 'Quantum Approximate Counting, Simplified', arXiv:1908.10846"],
+      "effect_term_shape": "phase estimation on Grover iterate with P−1 queries gives |t−t̃| < (2π/P)√(tN)+(π²/P²)N at success ≥ 8/π²; at t ≈ N/2 needs P = Ω(N)",
+      "function_fig13_af": "COMPUTE / energy+spectrum / AF-03",
+      "exact_failing_term": "C1+C2+C3+C14+Theorem 58.2; additive error at half-filling P = Ω(N) = Ω(2^n)",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "subfield": "Quantum computing",
+      "subcase": "Subcase126_GroverShor_Parallelism_OracleSeparation",
+      "exact_sources": ["Grover, STOC 1996, arXiv:quant-ph/9605043", "Shor, FOCS 1994, arXiv:quant-ph/9508027", "Beals–Buhrman–Cleve–Mosca–de Wolf, JACM 48(4):778–797 (2001), https://homepages.cwi.nl/~rdewolf/publ/qc/focs98.pdf", "Raz–Tal, FOCS 2015 (oracle separation BQP vs PH)"],
+      "effect_term_shape": "quadratic/exponential speedups in the quantum query model with Q_E(f) ≥ deg(f)/2; separations are oracle-relative",
+      "function_fig13_af": "COMPUTE / energy+spectrum / AF-03 + AF-06",
+      "exact_failing_term": "C1+C4+C7+C14+C25; quantum oracle model ≠ deterministic classical degree-k comparator; PSPACE oracle #P^A ⊆ FP^A",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "subfield": "Quantum computing",
+      "subcase": "Subcase126_QuantumWalks_Adiabatic_Annealing",
+      "exact_sources": ["Ambainis, 'Quantum walk algorithm for element distinctness', SIAM J. Comput. 36:210–239 (2007)", "'Optimal exact quantum algorithm for the promised element distinctness problem', arXiv:2211.05443v1 (O(N^{2/3}) exact, Ω(N^{2/3}) bounded-error lower bound)", "Aharonov–van Dam–Kempe–Landau–Lloyd–Regev, 'Adiabatic Quantum Computation is Equivalent to Standard Quantum Computation', arXiv:quant-ph/0405098", "Farhi–Goldstone–Gutmann–Sipser, arXiv:quant-ph/0001106"],
+      "effect_term_shape": "walk search on Johnson graph O(N^{2/3}); adiabatic evolution H(s)=(1−s)H_init+sH_final polynomial only if minimal spectral gap ≥ 1/poly(n)",
+      "function_fig13_af": "COMPUTE / energy+network + time+gradient / AF-03 + AF-06",
+      "exact_failing_term": "C4+C5+C14+C17; different model, promise/restricted instances, bounded error or exponential spectral-gap closure; no worst-case poly-time exact #SAT and no granularity-1 order comparator",
+      "status": "OUT-OF-REACH"
+    },
+    {
+      "subfield": "Quantum statistical mechanics",
+      "subcase": "Subcase126_Ising_Barahona_3DSpinGlass_ExactZ",
+      "exact_sources": ["F. Barahona, J. Phys. A 15:3241 (1982), http://www.mathweb.zju.edu.cn:8080/wjd/notespapers/Barahona.pdf", "B. A. Cipra, 'The Ising Model Is NP-Complete', SIAM News", "Goldberg–Jerrum / Sly, arXiv:1104.2517"],
+      "effect_term_shape": "exact Z = Σ_c exp(−βE(c)) on 3D Ising spin glass is #P-complete; ground state ≤ E₀ is NP-complete",
+      "function_fig13_af": "MEASURE / energy+spectrum / AF-03",
+      "exact_failing_term": "C1+C7+C14+C25+Theorem 58.2; parsimonious reduction FROM #SAT gives conditional hardness, not unconditional hAbs",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "subfield": "Quantum statistical mechanics",
+      "subcase": "Subcase126_Tutte_Jones_Potts_PhaseTransitions",
+      "exact_sources": ["Jaeger–Vertigan–Welsh, Math. Proc. Camb. Phil. Soc. 108:35–53 (1990)", "'Inapproximability of the Tutte polynomial of a planar graph', arXiv:0907.1724v3 §1.2", "'The complexity of approximating the complex-valued Potts model', arXiv:2005.01076v2"],
+      "effect_term_shape": "exact Tutte(x,y) #P-hard for every rational (x,y) except H₁ and four special points; Potts partition function exact #P-hard except seven points; phase transitions in thermodynamic limit",
+      "function_fig13_af": "MEASURE / energy+spectrum + network / AF-03",
+      "exact_failing_term": "C2+C4+C6+C14+C25; exact #P-hardness ≠ unconditional hAbs; approximation/inapproximability and critical exponents are ε/infinite-volume currencies",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "subfield": "Quantum statistical mechanics",
+      "subcase": "Subcase126_SignProblem_FermionicDeterminant_QMC",
+      "exact_sources": ["M. Troyer and U.-J. Wiese, PRL 94:170201 (2005), arXiv:cond-mat/0408370", "F. Barahona (1982) reduction used therein; cross-reference papers/quantum_chaos_125.md RWC5 (Sylvester inertia / Valiant permanent)", "arXiv:2612.06697v1 (sign-problem complexity survey)"],
+      "effect_term_shape": "generic sign-free QMC solution is NP-hard; negative/complex Boltzmann weights cause exponential cancellation; exact fermionic determinant sign shares det/per asymmetry",
+      "function_fig13_af": "MEASURE / energy+spectrum / AF-03 + AF-06",
+      "exact_failing_term": "C1+C2+C3+C4+C14+C25+canonicalFiberSign118_nonneg+Theorem 58.2; NP-hardness of a sign solver is opposite direction from a deterministic order comparator; canonical fiber has all +1 weights",
+      "status": "INERTNESS-SignProblemNPHardnessNotOrderBond126"
+    },
+    {
+      "subfield": "Quantum optics",
+      "subcase": "Subcase126_BosonSampling_Permanent_of_Gaussians",
+      "exact_sources": ["S. Aaronson and A. Arkhipov, arXiv:1011.3245 (2011/2013)", "P. Clifford and R. Clifford, arXiv:1706.01260 (2017)", "V. Valiant, STOC 1979 (permanent #P-complete)"],
+      "effect_term_shape": "Pr[S] = |Per(A_S)|²/∏s_i!; exact classical sampling ⇒ P^#P = BPP^NP and PH collapse to third level; approximate/noisy version needs Permanent-of-Gaussians and Anti-Concentration conjectures",
+      "function_fig13_af": "COMPUTE / energy+spectrum + network / AF-03",
+      "exact_failing_term": "C1+C2+C3+C4+C14+C17+C25+C87+D5(unproved conjectures); sampling ≠ exact count/order; |Per|² sign loss",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "subfield": "Quantum optics",
+      "subcase": "Subcase126_Gaussian_vs_NonGaussian_Negativity",
+      "exact_sources": ["Wikipedia 'Quantum optics' §Concepts; 'Boson sampling' §Gaussian boson sampling", "Aaronson–Arkhipov arXiv:1011.3245 §2 (Gaussian inputs classically simulable)", "Bartlett–Sanders–Braunstein, 'Quantum covariance matrices and Gaussian states' (Gaussian simulation boundary)"],
+      "effect_term_shape": "Gaussian states/operations with positive Wigner representation admit efficient classical sampling; non-Gaussianity (photon counting, squeezing above threshold, negativity) is the hardness resource",
+      "function_fig13_af": "MODEL / energy+spectrum / AF-03",
+      "exact_failing_term": "C2+C4+C25; resource classification is sampling-model-internal, no granularity-1 integer order; C14 optical encoding unpaid",
+      "status": "INERTNESS-SamplingResourceNotOrderBond126"
+    },
+    {
+      "subfield": "Quantum optics",
+      "subcase": "Subcase126_ContinuousVariable_ClusterStates_Measurement",
+      "exact_sources": ["Wikipedia 'Quantum optics' §Applications; 'Adiabatic quantum computation' linked under §See also", "Menicucci et al., 'Universal quantum computation with continuous-variable cluster states', PRL 97:110501 (2006)"],
+      "effect_term_shape": "continuous-variable measurement-based computation with infinite-dimensional quadrature Hilbert space and finite squeezing error",
+      "function_fig13_af": "COMPUTE / energy+spectrum + time / AF-03 + AF-06",
+      "exact_failing_term": "C2+C3+C4 (infinite dimension, finite-squeezing approximation, different model); no finite granularity-1 #SAT comparator",
+      "status": "OUT-OF-REACH"
+    },
+    {
+      "subfield": "Quantum information",
+      "subcase": "Subcase126_PostBQP_PP_MajoritySAT",
+      "exact_sources": ["S. Aaronson, Proc. R. Soc. A 461:3473–3482 (2005), arXiv:quant-ph/0412187", "Wikipedia 'PostBQP'; majority-SAT PP-completeness"],
+      "effect_term_shape": "postselecting on a 2^{−poly(n)}-probability outcome gives exact PP = PostBQP; majority of 2^n assignments at 1/2 threshold",
+      "function_fig13_af": "COMPUTE / energy+spectrum / AF-03",
+      "exact_failing_term": "C1+C3+C4+C7+C25+room 66; postselection currency; class equality is relatedness, not an exchangeable-currency bond",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "subfield": "Quantum information",
+      "subcase": "Subcase126_Entanglement_Entropy_AreaLaw",
+      "exact_sources": ["Wikipedia 'Quantum information' §Entropy and information; 'Von Neumann entropy'", "Area-law / entanglement entropy references in quantum many-body information theory"],
+      "effect_term_shape": "S(ρ) = −Tr(ρ log ρ) is a spectral average over 2^n pure assignment states; area laws bound entanglement growth, never per-instance integer count",
+      "function_fig13_af": "MEASURE / energy+spectrum / AF-03",
+      "exact_failing_term": "C4+C5+C81+Theorem 58.2; entropy averaging collapses per-assignment granularity-1 multiplicity",
+      "status": "REFUTED-with-exact-term"
+    },
+    {
+      "subfield": "Quantum information",
+      "subcase": "Subcase126_ChannelCapacities_OneShot_Coding",
+      "exact_sources": ["Wikipedia 'Quantum information' §Quantum information theory / §Quantum communication; 'Holevo's theorem'", "One-shot smooth min/max-entropy coding (Renner 2005; Bjelaković–Boche–Nötzel)"],
+      "effect_term_shape": "classical/quantum channel capacity C = sup_n (1/n) I(ρ^{⊗n}) (regularized, superadditive); one-shot ε-smooth min/max entropies give finite-block bounds with smoothing parameter ε",
+      "function_fig13_af": "MEASURE / energy+network / AF-03 + AF-06",
+      "exact_failing_term": "C2+C3+C4+C5 (regularization over unbounded channel uses, smooth ε approximation, information-theoretic model); no deterministic degree-k #SAT order",
+      "status": "OUT-OF-REACH"
+    }
+  ],
+  "semantic_audit": {
+    "governing_question": "Does any exact quantum-subfield mechanism supply a deterministic classical degree-k granularity-1 order comparator q ≤ SharpSAT C (OrderPredicate110) or an unconditional non-relativizing hAbs lower bound, or does every real counterpart spend one of the four forbidden currencies?",
+    "four_forbidden_currencies": [
+      "1 richer oracle / free counts / postselection / quantum superposition query access",
+      "2 super-polynomial size in desc_C (2^n Hilbert, C(m+n−1,n) Fock, continuum cutoff)",
+      "3 approximation / additive or bounded error / randomness / density-one or thermal smoothing",
+      "4 different model (sampling, postselection, quantum circuit, adiabatic, Monte Carlo, continuum)"
+    ],
+    "tests": [
+      {
+        "test_id": "AUDIT-126-1",
+        "route": "Exact partition functions and the sign problem (#P-hardness at granularity 1 vs approximation)",
+        "exact_shape": "Z(β) = Σ_c exp(−βE(c)) on 2^n configurations; exact Tutte/Jones/Potts at fixed rational points; quantum thermal trace Tr[e^{−βH}] with signed/complex weights",
+        "real_solution_opened": "Barahona (1982) exact 3D Ising partition function #P-complete; JVW (1990) exact Tutte(x,y) #P-hard except H₁ and four special points (opened via arXiv:0907.1724v3 §1.2); Troyer–Wiese (2005) generic sign-free QMC solver NP-hard via Barahona 3D Ising ground state (opened arXiv:cond-mat/0408370); QFT fermionic determinant sign shares the Valiant det/per barrier (cross-reference quantum_chaos_125 RWC5)",
+        "how_it_got_around_needing_our_bond": "Exact Z #P-hardness is a parsimonious reduction FROM #3SAT (conditional hardness, C25 direction: it says #3SAT ≤_T^p Z, NOT that Z ∉ FP unconditionally). Troyer–Wiese prove NP-hardness of a generic sign-free solution, a lower bound on Monte Carlo sampling, not an order comparator; practical QMC spends (3) statistical error or restricts to sign-free instances [D]. In our cone canonicalFiberSign118_nonneg shows all canonical GapP weights are +1, so there is zero sign cancellation for a thermal-sign comparator to exploit. The JVW FP special points are exactly where the count is lost. Spends (2) 2^n Hilbert dimension in the quantum case + (3) approximation + (1)/(4) QMC model; blocked by C1/C7/C14/C25/C32 + Theorem 58.2 + canonicalFiberSign118_nonneg + eqOnly_adversary_no_halving."
+      },
+      {
+        "test_id": "AUDIT-126-2",
+        "route": "BHT quantum counting and amplitude estimation",
+        "exact_shape": "Count(F,P) on Grover iterate Q with sin²θ = t/N, t = |F⁻¹(1)| = SharpSAT C; BHT Theorem 5 verbatim (opened ar5iv:quant-ph/9805082): |t − t̃| < (2π/P)√(tN) + (π²/P²)N with probability ≥ 8/π²",
+        "real_solution_opened": "Brassard–Høyer–Tapp (ICALP 1998) combine Grover and Shor QFT to estimate t; BHMT (2002) and Abrams–Williams / arXiv:1908.10846 give O((1/ε)√(N/K)) relative-error queries; Beals–Buhrman–Cleve–Mosca–de Wolf (JACM 48(4):778–797, 2001) prove Q_E(f) ≥ deg(f)/2 and near-full exact degree for almost all Boolean f",
+        "how_it_got_around_needing_our_bond": "At half-filling t ≈ N/2 = 2^(n−1), the BHT error term is Θ(N/P); forcing additive error < 1/2 needs P = Ω(N) = Ω(2^n), matching Theorem 58.2's ≥ N = 2^n actions / ≥ N(1+⌈log₂ N⌉) bits (Cor 58.3) and the Beals et al. exact-degree lower bound. They got around needing our bond by accepting (3) additive/relative error with (1) quantum superposition oracle access (4 different model): an approximate t̃ suffices for their counting application, whereas OrderPredicate110 demands deterministic classical additive 0 at Set.univ. No contribution; blocked by C1+C2+C3+C14+Theorem 58.2+eqOnly_adversary_no_halving."
+      },
+      {
+        "test_id": "AUDIT-126-3",
+        "route": "PostBQP = PP (postselection currency)",
+        "exact_shape": "PostBQP = {languages decided by poly-time quantum circuits allowed to postselect on an outcome of probability possibly 2^{−poly(n)}} = PP; majority-SAT is PP-complete",
+        "real_solution_opened": "Aaronson, Proc. R. Soc. A 461:3473–3482 (2005), arXiv:quant-ph/0412187 (opened ar5iv): 'The main result is that PostBQP equals the well-known classical complexity class PP'; proof simulates postselected Hadamard/Toffoli circuits by classical GapP/PP arithmetic",
+        "how_it_got_around_needing_our_bond": "Aaronson's proof runs in the de-escalating direction — postselected quantum computation is reduced TO classical PP — so it removes quantum mechanics as a source of power beyond PP instead of supplying a deterministic degree-k order comparator. It spends forbidden currency (1) postselection on an exponentially unlikely event plus (3) bounded error and (4) different model. Class-level equality with PP is room 66 RELATEDNESS ≠ EXCHANGEABLE-CURRENCY-BOND66, never a receipt for hPP or OrderPredicate110; folklore oracle P^A=NP^A, PP^A≠P^A kills any relativizing lift."
+      },
+      {
+        "test_id": "AUDIT-126-4",
+        "route": "Boson sampling / quantum supremacy (sampling vs exact counting/order)",
+        "exact_shape": "n identical photons in m modes through linear-optical U: Pr[S] = |Per(A_S)|²/∏_i s_i!, with Per #P-complete (Valiant 1979) and Gaussian inputs classically simulable",
+        "real_solution_opened": "Aaronson–Arkhipov, arXiv:1011.3245 (opened ar5iv: exact sampling classically ⇒ P^#P = BPP^NP and PH collapses to third level; approximate/noisy version needs Permanent-of-Gaussians and Permanent Anti-Concentration conjectures); Clifford–Clifford, arXiv:1706.01260 (opened abstract: fastest exact classical sampling O(C(m+n−1,n)·n·2^n))",
+        "how_it_got_around_needing_our_bond": "They replaced exact evaluation and order with (4) a sampling task, accepted (3) approximate/noisy classical simulation, and assumed unproven average-case permanent conjectures (D5, not settled); the Fock dimension C(m+n−1,n) is super-polynomial (2). The modulus squared |Per|² discards sign, and sampling exposes no integer count or half-line threshold. Shares the exact det/per C25 barrier of quantum_chaos_125 RWC5 without crossing it."
+      },
+      {
+        "test_id": "AUDIT-126-5",
+        "route": "Quantum walks and adiabatic / annealing algorithms (different model)",
+        "exact_shape": "Quantum walk search on Johnson graph (Ambainis O(N^{2/3}) queries); adiabatic path H(s)=(1−s)H_init+sH_final with polynomial running time iff minimal spectral gap ≥ 1/poly(n)",
+        "real_solution_opened": "Ambainis, SIAM J. Comput. 36:210–239 (2007); 'Optimal exact quantum algorithm for the promised element distinctness problem', arXiv:2211.05443v1 (opened ar5iv: exact O(N^{2/3}), bounded-error lower bound Ω(N^{2/3}) by polynomial method); Aharonov–van Dam–Kempe–Landau–Lloyd–Regev, arXiv:quant-ph/0405098 (opened ar5iv: spectral gap inverse-polynomial condition); Farhi et al., arXiv:quant-ph/0001106",
+        "how_it_got_around_needing_our_bond": "They spend (4) a different computational model (walk/adiabatic Hamiltonian) and (3) promise/bounded-error or exponentially small spectral-gap assumptions; they solve element distinctness or NP optimization search, not deterministic classical granularity-1 exact #SAT order. Exact quantum query complexity Q_E(f) ≥ deg(f)/2 independently confirms no free exact count. Blocked by C4+C5+C14+C17+Theorem 58.2."
+      },
+      {
+        "test_id": "AUDIT-126-6",
+        "route": "Theorem 58.2 N = 2^n full-read floor across all four subfields",
+        "exact_shape": "On Ω_N = {0,1}^N, deterministic D factoring #SAT through trace_D must query every coordinate: ≥ N actions, ≥ N(1+⌈log₂ N⌉) bits (Cor 58.3)",
+        "real_solution_opened": "papers/watson_trace_to_count_58.md:184–192 (opened: Theorem 58.2 exact iff + Cor 58.3); papers/nonrel_118.md:141 (countingFiberTransfer_full_read_floor118, 2^(3*m+1) actions); eqOnly_adversary_no_halving (FrontierThreshold110.lean:486)",
+        "how_it_got_around_needing_our_bond": "Every quantum-subfield exact counter either indexes a 2^n Hilbert/Fock/phase space (BHT, QSM, QI, QO), or spends approximation/postselection/sampling. None circumvents the full-read floor under circuit encoding desc_C = Θ(n); all 8 bonds fail q1/q2 and Theorem 58.2."
+      }
+    ]
+  },
+  "real_counterparts": [
+    {"id": "RWS126_1", "source_url": "https://arxiv.org/abs/quant-ph/9805082 (BHT Theorem 5, ar5iv opened)", "subfield": "Quantum computing", "real_version": "approximate counting via QFT phase estimation on Grover iterate", "real_solution": "Count(F,P) with |t−t̃| < (2π/P)√(tN)+(π²/P²)N at success ≥ 8/π²", "workaround": "spends (3) additive/relative error + (1) quantum oracle; P=Ω(N) at half-filling; Theorem 58.2 / C1+C2+C3"},
+    {"id": "RWS126_2", "source_url": "https://arxiv.org/abs/quant-ph/0412187 (Aaronson 2005, ar5iv opened)", "subfield": "Quantum information", "real_version": "exact majority threshold via postselection", "real_solution": "PostBQP = PP, proved by classical GapP/PP simulation of postselected circuits", "workaround": "spends (1) postselection + (3) bounded error; direction is quantum→classical PP; room 66 relatedness only"},
+    {"id": "RWS126_3", "source_url": "https://arxiv.org/abs/cond-mat/0408370 (Troyer–Wiese 2005, ar5iv opened)", "subfield": "Quantum statistical mechanics", "real_version": "generic solution of fermionic QMC sign problem", "real_solution": "NP-hardness proof reducing from Barahona 3D Ising spin-glass ground state", "workaround": "lower bound on sign-free sampling, not an order algorithm; spends (2) exponential Hilbert + (3) statistical error; canonicalFiberSign118_nonneg gives no sign cancellation in our cone"},
+    {"id": "RWS126_4", "source_url": "http://www.mathweb.zju.edu.cn:8080/wjd/notespapers/Barahona.pdf (Barahona 1982); https://arxiv.org/html/0907.1724v3 §1.2 (JVW 1990 theorem quoted)", "subfield": "Quantum statistical mechanics / QFT", "real_version": "exact Ising partition function and exact Tutte/Jones/Potts evaluation", "real_solution": "#P-complete (3D Ising); #P-hard for all rational (x,y) except H₁ and (1,1),(0,−1),(−1,0),(−1,−1)", "workaround": "conditional parsimonious reduction FROM #SAT (C25 direction); unconditionally ruling out FP is exactly hAbs; Theorem 58.2"},
+    {"id": "RWS126_5", "source_url": "https://arxiv.org/abs/1011.3245 (Aaronson–Arkhipov, ar5iv opened); https://arxiv.org/abs/1706.01260 (Clifford–Clifford)", "subfield": "Quantum optics", "real_version": "linear-optical boson sampling distribution Pr[S] = |Per(A_S)|²/∏s_i!", "real_solution": "exact sampling implies P^#P = BPP^NP and PH collapse; approximate needs Permanent-of-Gaussians conjecture", "workaround": "spends (4) sampling model + (3) approximation/noise + (2) C(m+n−1,n) Fock space + (D5) unproved conjectures; |Per|² sign loss; C25"},
+    {"id": "RWS126_6", "source_url": "https://homepages.cwi.nl/~rdewolf/publ/qc/focs98.pdf (Beals et al., JACM 48(4):778–797, 2001)", "subfield": "Quantum computing", "real_version": "exact and bounded-error quantum query lower bounds via polynomials", "real_solution": "Q_E(f) ≥ deg(f)/2; almost all f have deg(f) = N ⇒ Q_E(f) ≥ N/2", "workaround": "oracle-model lower bound (C1/C7/C14/C25); confirms Theorem 58.2 full-read cost rather than supplying a classical order comparator"},
+    {"id": "RWS126_7", "source_url": "https://arxiv.org/html/2211.05443v1 (optimal exact quantum walk element distinctness); https://arxiv.org/abs/quant-ph/0405098 (Aharonov et al. adiabatic equivalence)", "subfield": "Quantum computing", "real_version": "quantum walk O(N^{2/3}) exact element distinctness; adiabatic poly-time iff spectral gap ≥ 1/poly(n)", "real_solution": "quantum walk on quasi-Johnson graph; adiabatic Hamiltonian interpolation", "workaround": "spends (4) different model + (3) promise/bounded error or inverse-polynomial gap; no worst-case exact #SAT order (C4+C5+C14+C17)"},
+    {"id": "RWS126_8", "source_url": "https://arxiv.org/abs/1908.10846 (Quantum Approximate Counting, Simplified)", "subfield": "Quantum computing", "real_version": "QFT-free approximate counting with O((1/ε)√(N/K)) queries", "real_solution": "Grover iterations only, matching BHMT relative-error bound", "workaround": "relative error ε and unknown K estimate; still (3) approximation + (1) quantum oracle; fails at exact half-filling additive 0"},
+    {"id": "RWS126_9", "source_url": "https://arxiv.org/html/2005.01076v2 (complex-valued Potts model)", "subfield": "Quantum statistical mechanics", "real_version": "exact and approximate complex Potts partition function classification", "real_solution": "#P-hardness except seven exceptional points, including planar graphs", "workaround": "hardness conditional, approximation spends (3); C25 direction mismatch"},
+    {"id": "RWS126_10", "source_url": "https://en.wikipedia.org/wiki/Quantum_information §Entropy and information / §Quantum communication; https://en.wikipedia.org/wiki/Quantum_optics §Concepts / §Applications; https://en.wikipedia.org/wiki/Quantum_computing §Algorithms / §Complexity; https://en.wikipedia.org/wiki/Quantum_statistical_mechanics §Thermodynamic ensembles", "subfield": "All four", "real_version": "Wikipedia use-case and linked-subtopic ground for the 9-slot generation", "real_solution": "habitat enumerated (Fig 11 :43), never composed", "workaround": "use-case taxonomy only; no kernel receipt"}
+  ],
+  "fig6_shape_transfer": {
+    "verbatim_rule": "Fig 6 :30 \"outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.\"",
+    "question": "Do quantum-computational effects travel into classical circuit query topology C14/C31/C40/C46, or only into sampling/statistical/quantum-model structure?",
+    "verdict": "NO into C14/C31/C40/C46; YES only into sampling/statistical/quantum-model structure (AF-03 SPECTRAL-ORDERING / AF-06 RESIDUAL-COMPOUNDING).",
+    "effects_that_travel": [
+      "additive-error vs granularity-1 exactness separation (BHT error bound → C2/C3/C4 debit)",
+      "#P-hardness of exact configuration/permanent sums vs FP special points (Barahona/JVW/Valiant → C25 direction debit)",
+      "postselection/PP class coincidence vs deterministic comparator (Aaronson → room 66 relatedness debit)",
+      "sign cancellation vs all-positive fiber (Troyer–Wiese → canonicalFiberSign118_nonneg debit)",
+      "N = 2^n full-read floor (BHT/Beals/Theorem 58.2 → C40/C46 debit)"
+    ],
+    "effects_that_do_not_travel": [
+      "Grover quadratic speedup, Shor QFT period finding, amplitude amplification",
+      "quantum walk Johnson-graph mixing, adiabatic inverse-polynomial spectral gap",
+      "boson-sampling |Per|² distribution, Gaussian/non-Gaussian resource classification",
+      "postselection on exponentially unlikely measurement outcomes",
+      "thermal β, Monte Carlo sign cancellation, phase transitions, entanglement entropy"
+    ],
+    "causes_that_do_not_travel": "superposition, interference, entanglement, postselection, photon indistinguishability, fermionic exchange sign, thermal equilibrium, Hamiltonian spectral gap, Hilbert/Fock dimension 2^n / C(m+n−1,n).",
+    "circuit_topology_untouched": "C14 (code-level CNF→field-predicate transform), C31 (deterministic communication cap), C40 (exponential anchor cover |S_{n,q}| ≥ 2^n − q + 1 = 2^(n−1) at q = 2^(n−1)), C46 (adaptive rigid tie-query splitting), eqOnly_adversary_no_halving (T110:486), OrderPredicate110."
+  },
+  "guard": {
+    "SUPPORT": 1,
+    "REACHABILITY": 0,
+    "NOVELTY": 0,
+    "product": 0,
+    "reason": "SUPPORT=1 (BHT, Beals et al., Aaronson, Barahona, JVW, Troyer–Wiese, Aaronson–Arkhipov, Ambainis, Aharonov et al. are real opened theorems); REACHABILITY=0 across all 8 bonds (C1/C2/C3/C4/C5/C7/C11/C12/C14/C17/C25/C31/C32/C40/C46/C81/C87, Theorem 58.2, canonicalFiberSign118_nonneg, eqOnly_adversary_no_halving, S1/S2, room 66); NOVELTY=0 relative to atoms(Γ126) (exact-count #P-hardness duplicates hAbs/ValiantReceiptAbsence36, full-read duplicates Theorem 58.2/Cor 58.3, det/per and sign duplicate quantum_chaos_125 RWC5 and nonrel_118.md, PP majority duplicates PPEqP43/EQMemP48, spectral entropy duplicates A-baker-G02/G07 template rows).",
+    "MANUFACTURE": "REFUSED — no genuine new path survives in closure(Γ126); negative carving only."
+  },
+  "four_world_shadow_profile": {
+    "withdrawn_table_note_verbatim": "The earlier table wrote 'Beigel 1994: hAbs TRUE, hPP TRUE' and 'Green/Rothe fourth world: hPP FALSE', which conflated two different Beigel 1994 papers and glossed over vacuity. Beigel did not err; our ledger did.",
+    "source": "papers/face_census_103.md:85-99; papers/boundary_117.md §4",
+    "rows": [
+      {"world": "Beigel 1994 all-purpose oracle", "separation": "P^{NP^A} ⊄ PP^A ⇒ P^A ≠ NP^A, PP^A ≠ P^A", "hAbs": "TRUE", "hPP": "TRUE (vacuous)", "reading": "search-only [B]/C19; survival is never a receipt"},
+      {"world": "PSPACE-complete oracle", "separation": "P^A = NP^A = PSPACE^A, #P^A ⊆ FP^A", "hAbs": "FALSE", "hPP": "TRUE", "reading": "falsifies A-side relativizing lifts in Bonds QC-01, QSM-01, QO-01, QI-01 and subcases"},
+      {"world": "folklore oracle", "separation": "P^A = NP^A, PP^A ≠ P^A", "hAbs": "TRUE", "hPP": "FALSE (non-vacuous)", "reading": "falsifies all relativizing hPP-leaning order lifts in Bonds QC-02, QSM-02, QO-02, QI-02"},
+      {"world": "Green 1993 / Rothe 1999 Thm 4.12", "separation": "PP^A ⊄ P^{C_=P^A} ⇒ PP^A ≠ P^A", "hAbs": "TRUE", "hPP": "depends on P^A =? NP^A", "reading": "kills equality-to-order / tie-query bridges directly (C1/C37/C40/C46)"}
+    ],
+    "governing_relation": "hAbs ∧ hPP ↔ ¬ PEqNP40; no oracle falsifies both faces; D3 shadow test was run FIRST on every bond."
+  },
+  "all_16_figure_compliance": {
+    "source": "C:\\Users\\Admin\\Desktop\\decode\\watson\\FIGURES_TEXT.md (opened; verbatim line extract)",
+    "rows": [
+      {"figure": "Fig 1", "line": ":19", "quote": "The residual is indexed by object slot, not aggregated.", "application": "8 bonds graded per subfield and per (A)/(B) slot against OrderPredicate110; no aggregate 'quantum helps' score"},
+      {"figure": "Fig 1", "line": ":23", "quote": "The ground enters as the only metric.", "application": "only kernel receipts and opened published theorem bodies are ground; field vocabulary is not"},
+      {"figure": "Fig 2", "line": ":29-30", "quote": "An anchor is whatever settles the question and does not change its answer because of what any frame thinks. A measurement, an experiment, a counter, a market, a patient outcome. If it moves when you push on it, it is not an anchor.", "application": "anchor = q ≤ SharpSAT C / OrderPredicate110, never moved by BHT relative error, thermal β, sampling TV distance or PostBQP class equality"},
+      {"figure": "Fig 2", "line": ":40", "quote": "disqualifying for a verdict: agreement about the world is worthless when the agreeing frames share an evidence pool", "application": "four quantum subfields and QFT share the energy+spectrum pool (Fig 2 :40); they are one evidence pool for exact-count/sign shape, not four independent witnesses; Beals et al. and Barahona/JVW are independent complexity pools"},
+      {"figure": "Fig 3", "line": ":20-22", "quote": "The chain is ordered by dependency, not by importance. Each link consumes what the one above produces, so effort spent above the break arrives at a step A step whose input never arrives cannot be diagnosed, only its predecessor can.", "application": "chain: coverage gap → semantic ranking → 9-slot generation → D1 unbundle → D2 finite → D3 S1/S2 → D4 guard → D5 settlement; any hPP reading below C14/C32/Theorem 58.2 reads nothing"},
+      {"figure": "Fig 4", "line": ":20,:30", "quote": "it or a thousand. Only the actors, the currency and the anchor change. / So take the round trip and measure the gap. Without it you are navigating by dead reckoning: confident about a position nobody checked.", "application": "one granularity-1 shape across circuits, spin lattices, optical networks and postselected circuits; R_T = Ω(2^n) full read / lost sign / lost integer jump; 0 crossings"},
+      {"figure": "Fig 5", "line": ":65,:70", "quote": "The remedy is a discipline rather than a branch: make the sought-for shape an ORDINARY TERM. Write down what an answer would look like, bind it, and let it accrue a / A term is settled when the ground pays for it. A term is usable when something can compose over it. Those are two conditions and this figure names one.", "application": "8 MyBond126_* ordinary terms bound before D1–D5; none settled; MANUFACTURE refused"},
+      {"figure": "Fig 6", "line": ":21-22,:30", "quote": "MINT composes inside the closure and can never add an atom. / NOVEL means novel relative to atoms, not to the world. IMPORT adds an atom, and the added atom is what expands the closure. / outward: does another frame already hold it? The description travels. Fails by being sharpened into terms only we can read. Cast it in effect terms.", "application": "GOVERNING SHAPE RULE; closure(Γ126) inherits ClosureGamma117b02 with 0 added atoms; only sampling/statistical/quantum-model effect terms travel, never into C14/C31/C40/C46"},
+      {"figure": "Fig 7", "line": ":36", "quote": "A chain of mirrors is one long room. The next room must differ from the last, and match the residual it surfaced.", "application": "differs from quantum_chaos_125 by semantic ranking across the 1,303 ledger's quantum subfields rather than a single 0-row field"},
+      {"figure": "Fig 8", "line": ":32,:39,:53", "quote": "Closure is idempotent. Composing inside a closed set never leaves it, so no search, however long, adds an atom. / So a search that finds nothing is never a proof of absence. / Residual first, frame second.", "application": "CROSSES=0 is formal on closure(Γ126) only [D]; semantic ranking came after stating the residual in effect terms, never by keyword count"},
+      {"figure": "Fig 9", "line": ":5,:27,:30,:31,:54,:60", "quote": "are not one hard question but several well-formed ones. Split it rather than search. / They are frame-internal. A frame cannot score itself with a quantity it also produces. / your words are borrowed too, so describe the effect / rather than the cause / And when the split lands on a union rather than a partition, unbundle before you search again. / Use filters for the budget and witnesses for the verdict. Never let a filter hand you a verdict.", "application": "[C] unbundles evaluator from CNF→Hamiltonian/optical/postselected encoding and sampling hardness from granularity-1 order; [B] all coverage is a filter; Theorem 58.2 / T110:486 / opened theorems are witnesses"},
+      {"figure": "Fig 10", "line": ":45-46", "quote": "It does author conventions, because nothing else can see across a seam. / A convention makes no claim about the world; a verdict and an atom both do. The seat may author what has no truth value and nothing that does.", "application": "9-slot template, ClosureGamma126 and B1–B8 are authored conventions; INERTNESS/OUT-OF-REACH/REFUTED/CROSSES=0 are closure-relative verdicts; unproved permanent conjectures and postselection non-eliminability named as Ground Maintainer gaps"},
+      {"figure": "Fig 11", "line": ":43,:70", "quote": "The habitat is enumerated, never composed. / A test harness is a substituted habitat. Which is why a synthetic solve proves wiring and never capability.", "application": "habitat = Wikipedia 'Quantum computing'/'Quantum information'/'Quantum statistical mechanics'/'Quantum optics'/'Quantum field theory' sections + 10 opened sources + constraint_sorted_field_priority_94.json + imported rooms; finite SURVIVES-FINITE proves wiring only"},
+      {"figure": "Fig 12", "line": ":46,:117,:125-126", "quote": "A bond is the typed relation between two operands. There are seven, they are not interchangeable, and which one holds is not recoverable from the operands. / isomer. Same atoms, different bond, different substance. The difference is invisible in the formula and decisive in the behaviour. / A composition costs in two currencies, and they do not add. / Bits price the description. Actions price finding out whether it holds. They are in different units, so a system holding one accounting cannot compare them", "application": "TieBond117 (≡, EQMemP48) vs OrderBond117 (⋛, OrderPredicate110) bond isomers; exact Z/permanent/inertia vs majority sign; separate [bits]/[actions]/[count]/[precision] priced against Theorem 58.2, BHT P=Ω(N), q1/q2"},
+      {"figure": "Fig 13", "line": ":20,:35-36,:113,:134", "quote": "ordering, so more and less can be said / Space, time and energy are not three readings of one quantity. Neither are spectrum, gradient and network. Each answers a question the other two cannot: adjacency is not duration, an ordering is not a pathway, a pathway is not a direction. / So the array is unbounded and the reach is not. More compositions never add a member, and no chain reaches outside what the six and / So the system can report that it lacks something rather than producing an answer anyway. Unreachable is a verdict here, not a silence,", "application": "AF-03/AF-06 strain test against circuit query topology; 10 dated refusal rows report unreachability explicitly as a verdict"},
+      {"figure": "Fig 14", "line": ":3,:58,:210", "quote": "Each reading is complete for one question and blind to what the others hold; the discarded readings re-enter the projection as noise. / The projection is never the web: indiscernibility is not identity, and the lineage is kept even when the copy is perfect (Fig 13 :127-130). / The readings apply at every stratum: a settled reading becomes an operand for whatever composes over it.", "application": "computing/statistical/optical/information/field readings stay separate; lineage preserved to boundary_117, nonrel_118, quantum_chaos_125, threshold_110, face_census_103, research_field_taxonomy_89"},
+      {"figure": "Operators table", "line": ":48-49,:59-61,:67,:75", "quote": "A produces B; B did not exist before / a threshold relation between two quantities / this does not hold / A bond costs what it could have been.", "application": "→ production, ⋛ comparison (the missing order bond), ≡ identity (PostBQP=PP / exact Z≡count), ¬ exact no-halving; price = C40 2^(n−1) cover + Theorem 58.2 ≥ N actions"},
+      {"figure": "Symbols table", "line": ":14-15,:36-37,:75-77", "quote": "closure(Γ) / the reach / R / the residual / R_T / the round trip", "application": "closure(Γ126), REACHABILITY(hAbs,hPP)=0, R = quantum exact/subfield effect vs granularity-1 deterministic order, R_T = Ω(2^n) full read / lost sign / lost integer jump; CROSSES=0"}
+    ]
+  },
+  "five_named_failures_audit": {
+    "source": "C:\\Users\\Admin\\Desktop\\decode\\watson\\WATSON_Custom_GPT.md:411-415; Fig 2 :40",
+    "1_rooms_that_rename_a_closure": "No prior closure or atom renamed: ClosureGamma126 := FrontierBoundary117_b02.ClosureGamma117b02; no def Foo := OrderPredicate110; all 8 MyBond126_* terms are new ordinary terms with their own mechanisms, graded and refused.",
+    "2_the_anchor_read_too_narrowly": "Kernel receipts get exact file:line (FrontierThreshold110.lean:70/:164/:428/:451/:486; watson_trace_to_count_58.md:184-192; nonrel_118.md:135/:141/:169; face_census_103.md:85-99); opened published theorems get opened-body grade with authors/venue/year/URL; [A]–[D] and user direction get verbatim grade; all 16 figure rows get verbatim figure-line grade. Coverage/relative-error/thermal/sampling coverage is filter grade only.",
+    "3_inert_vocabulary": "Every operative term names a pinned constant (OrderPredicate110, canonicalFiberSign118_nonneg, eqOnly_adversary_no_halving, Theorem 58.2, q1/q2, PPEqP43, hAbs, hPP) or a real named theorem (BHT Theorem 5, Beals et al., Aaronson PostBQP=PP, Barahona, JVW, Troyer–Wiese, Aaronson–Arkhipov, Ambainis, Aharonov et al.); subfield labels are never promoted to receipts.",
+    "4_pricing_that_is_descriptive": "Separate [bits], [actions], [count], [precision] against Theorem 58.2 ≥ N = 2^n actions / ≥ N(1+⌈log₂ N⌉) bits, BHT P = Ω(N) at half-filling, Fock C(m+n−1,n), 2^(3*m+1) counting fiber actions and q1/q2; no summed cost; HOURS stated separately from coverage.",
+    "5_repetition_as_traction": "8 distinct bond mechanisms across 4 subfields, 12 distinct subcase mechanisms, 10 opened independent-source counterparts, 10 distinct named refusal rows; four quantum subfields share one evidence pool under Fig 2 :40 and are never counted as four independent witnesses."
+  },
+  "negative_carving_addendum": [
+    {"refusal_id": "REFUSAL-126-QUANTUM-COUNTING-ADDITIVE-FLOOR", "exact_terms": "BHT Theorem 5 |t−t̃| < (2π/P)√(tN)+(π²/P²)N at t ≈ N/2 ⇒ P = Ω(N); Beals et al. Q_E(f) ≥ deg(f)/2; Theorem 58.2 N = 2^n; C1+C2+C3+C14+C25+eqOnly_adversary_no_halving", "effect": "quantum counting/phase estimation cannot supply deterministic classical additive-0 order at granularity 1"},
+    {"refusal_id": "REFUSAL-126-PARTITION-FUNCTION-CONDITIONAL-HARDNESS", "exact_terms": "Barahona 1982 exact 3D Ising Z #P-complete; JVW 1990 Tutte/Jones #P-hard except H₁ and four points; canonicalFiberSign118_nonneg; C1+C7+C14+C25+C32+Theorem 58.2+PSPACE oracle", "effect": "exact #P-hardness of Z is a conditional reduction from #SAT, not an unconditional hAbs lower bound; FP special points lose the count"},
+    {"refusal_id": "REFUSAL-126-SIGN-PROBLEM-NP-HARDNESS-WRONG-DIRECTION", "exact_terms": "Troyer–Wiese PRL 94:170201 (2005) generic sign-free QMC NP-hard; C1+C2+C3+C4+C14+C25+canonicalFiberSign118_nonneg+Theorem 58.2", "effect": "NP-hardness of a generic sign solver is a lower bound on sampling, not a deterministic order comparator; canonical fiber has no sign cancellation"},
+    {"refusal_id": "REFUSAL-126-BOSON-SAMPLING-SAMPLING-NOT-ORDER", "exact_terms": "Aaronson–Arkhipov arXiv:1011.3245; Clifford–Clifford arXiv:1706.01260; |Per|² modulus; Permanent-of-Gaussians conjecture unproved (D5); C2+C4+C14+C17+C25+C87+Theorem 58.2", "effect": "sampling hardness and conjectural PH collapse do not yield a granularity-1 #SAT order bond"},
+    {"refusal_id": "REFUSAL-126-POSTBQP-PP-CLASS-RELATEDNESS", "exact_terms": "Aaronson 2005 PostBQP = PP; postselection on 2^{−poly(n)} outcome; C1+C3+C4+C7+C25+folklore oracle+room 66 RELATEDNESS66 ≠ EXCHANGEABLE-CURRENCY-BOND66", "effect": "class-level PP coincidence is relatedness only; postselection is forbidden currency and the proof direction removes quantum power"},
+    {"refusal_id": "REFUSAL-126-WALKS-ADIABATIC-DIFFERENT-MODEL", "exact_terms": "Ambainis O(N^{2/3}) walk; Aharonov et al. inverse-polynomial spectral gap; C4+C5+C14+C17+Theorem 58.2", "effect": "quantum walks and adiabatic computation give no worst-case poly-time exact #SAT and no classical order comparator"},
+    {"refusal_id": "REFUSAL-126-ENTROPY-AND-CAPACITY-AVERAGING", "exact_terms": "von Neumann / smooth min-max entropy; regularized channel capacity; C2+C3+C4+C5+C81+Theorem 58.2", "effect": "spectral averages and regularization collapse granularity-1 per-instance multiplicity"},
+    {"refusal_id": "REFUSAL-126-GAUSSIAN-SIMULABILITY", "exact_terms": "Gaussian linear optics classically simulable; non-Gaussian resource is sampling-internal; C2+C4+C25+C14", "effect": "Gaussian/non-Gaussian classification cannot supply a classical #SAT order bond"},
+    {"refusal_id": "REFUSAL-126-QFT-CONTINUUM-CUTOFF", "exact_terms": "path integrals, fermionic determinant sign, continuum regularization; JVW Jones/Tutte; C2+C3+C4+C81+C25+Theorem 58.2+quantum_chaos_125 RWC5", "effect": "continuum QFT sign/path-integral currencies are farther from finite granularity-1 Boolean order and duplicate existing det/per and sign refusals"},
+    {"refusal_id": "REFUSAL-126-NO-RE-WIDENING", "exact_terms": "[A] B1–B8 fixed; [B] fractional/relative/density coverage search-only; [C] unbundle-vs-import kept independent; [D] ClosureGamma126 formal", "effect": "no tolerance re-widened to additive error, postselection, sampling, distributional or super-polynomial-size currencies"}
+  ],
+  "explicit_no_receipt_statement": "This room produced 0 Lean builds, 0 .olean files, 0 #print axioms audits, 0 kernel receipts, 0 crossings. All 8 MyBond126_* bonds are booked REFUTED-with-exact-term (4: QC-01, QSM-01, QO-01, QI-01), OUT-OF-REACH (2: QC-02, QO-02), or INERTNESS-<name> (2: QSM-02 INERTNESS-SignProblemNPHardnessNotOrderBond126, QI-02 INERTNESS-PostselectionCurrency126). Finite survival on small truth tables/lattices/optical networks/postselected circuits is SURVIVES-FINITE and is NEVER promoted to proof. OrderPredicate110, PPSubsetPCeqP48, thresholdComparisonEQ49, EQMemP48, hAbs and hPP remain uninhabited formal conditions on closure(Γ126); none is used as a hypothesis of a claimed unconditional theorem. CROSSES = 0; REACHABILITY(hAbs, hPP) = 0; MANUFACTURE refused. No unconditional P=NP claim and no unconditional P≠NP claim. P VS NP: OPEN.",
+  "plain_semantic_verdict": {
+    "OrderPredicate110": "NOT SUPPLIED / NOT ADVANCED by any quantum subfield. Closest misses (BHT quantum counting, exact Ising/Tutte partition function, PostBQP=PP, boson sampling permanent) all spend ≥1 of the four forbidden currencies and fail Theorem 58.2's N=2^n full-read floor, eqOnly_adversary_no_halving, canonicalFiberSign118_nonneg, C40/C46 and S1/S2.",
+    "hAbs": "NOT SUPPLIED. Exact #P-hardness of partition functions/permanents is conditional (a reduction FROM #3SAT), relativizes (PSPACE oracle #P^A ⊆ FP^A), and does not rule out FP unconditionally; quantum exact query lower bounds are oracle-model and wrong-direction.",
+    "hPP": "NOT SUPPLIED. PostBQP = PP spends postselection and bounded error and is class-level relatedness (room 66); no deterministic classical degree-k order comparator survives folklore oracle, Green/Rothe, canonicalFiberSign118_nonneg or Theorem 58.2.",
+    "what_would_be_required_to_cross": "A non-relativizing counting/order technique consuming code non-black-box (C14 ExactEqualityFromCode56, NonRelativizingSignPreservingUpperBond56, CountLevelNegation67) inhabiting OrderPredicate110 (∀ C q, D(C,q)=true ↔ q ≤ SharpSAT C; ComputableInPolyDeg k; granularity 1, additive 0, Set.univ, E=0), preserving TP on every downstream quotient (Lemma 56.1 / Cor 56.2/56.3), beating the 2^(n−1) anchor cover (C40/C46) and Theorem 58.2's ≥ N = 2^n floor, and kernel-settled (EXIT=0, trio-only axioms, 0 sorryAx). Formally CrossingTechnique117b02 := OrderPredicate110 (boundary_117.md §7). 0 such techniques found across the ranked quantum subfields."
+  },
+  "disjoint_deliverables": [
+    "papers/quantum_subfields_126.json",
+    "papers/quantum_subfields_126.md"
+  ],
+  "constraints_honored": {
+    "lean_builds": 0,
+    "git_commands": 0,
+    "edits_to_existing_files": 0,
+    "remaining_tasks_touch": 0,
+    "unconditional_p_eq_np_claim": false,
+    "unconditional_p_neq_np_claim": false
+  }
+}
