@@ -1,0 +1,234 @@
+{
+  "room": "seamspec_135",
+  "mode": "grounded",
+  "user_direction_verbatim": "The missing property is now an ordinary refusable specification — not an outward import candidate, crossing, or receipt: a deterministic, zero-error, non-relativizing, C14 code-level order-embedding typed bond that preserves (C, K) vs (C, K+1) at granularity 1 / additive 0 / fixed k / Set.univ / free q through a fan-in or quotient seam, TP-invariant under every downstream quotient, strictly sub-2^n [actions], without consuming SharpSAT C. can you work on that",
+  "between_room_questions_verbatim": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "sliderule": {
+    "declared_before_first_compile": true,
+    "batches": 2,
+    "attempts_per_batch": 3,
+    "seconds_per_attempt": 180,
+    "owner": "seamspec-135",
+    "sole_in_repo_import": "FrontierBoundary117_b02",
+    "no_fourth_compile_on_overrun": true,
+    "cap_widened": false
+  },
+  "fixed_tolerance_A": {
+    "granularity": 1,
+    "additive": 0,
+    "S": "Set.univ",
+    "degree": "fixed polynomial degree k",
+    "q": "free",
+    "exact_half": "2^(n-1)",
+    "currencies": ["bits", "actions"],
+    "currencies_never_summed": true,
+    "sign_collisions": 0,
+    "zero_error": true,
+    "deterministic": true
+  },
+  "closure": {
+    "ClosureGamma135": "FrontierBoundary117_b02.ClosureGamma117b02 := FrontierThreshold110.ClosureGamma110",
+    "ClosureGamma135b02": "FrontierBoundary117_b02.ClosureGamma117b02 := FrontierThreshold110.ClosureGamma110",
+    "ClosureGamma135b01_file_line": "lean/FrontierSeamSpec135_b01.lean:86",
+    "ClosureGamma135b02_file_line": "lean/FrontierSeamSpec135_b02.lean:76",
+    "witnesses": ["closureGamma135", "closureGamma135b02"],
+    "booked_refusal_tag": "seamspec135_refusal : Prop := ¬ ClosureGamma135 (b01:94, b02:84)",
+    "refusal_never_inhabited": ["seamspec135_refusal_never_inhabited (b01:97, b02:86)"],
+    "formal_condition_per_room_D": true,
+    "outside_closure_claim": "none (unclosed, compound of infinity)"
+  },
+  "specification": {
+    "file": "lean/FrontierSeamSpec135_b01.lean",
+    "name": "SeamOrderEmbedding135",
+    "line": 262,
+    "kind": "ordinary refusable Fig 5 :65 Prop (NOT axiom, NOT hypothesis, NOT crossing, NOT imported)",
+    "slots": {
+      "structure": "SeamSlots135 (b01:151)",
+      "I": "I : Type",
+      "encI": "encI : I ↪ List Bool",
+      "S": "S : Set I (bonded to Set.univ)",
+      "k": "k : ℕ",
+      "T": "T : CNF ℕ × ℕ → I, hT : ComputableInPolyDeg k T (encProd encCNF encNat) encI",
+      "D": "D : CNF ℕ × ℕ → Bool, hD : ComputableInPolyDeg k D (encProd encCNF encNat) encBool",
+      "sign_and_seam": "sigI : I → ℤ, seam : I → I",
+      "downstream_quotients": "Q : Type, J : Q → Type, pi : (i : Q) → I → J i, sigJ : (i : Q) → J i → ℤ",
+      "TP": "TP : ℤ → Prop",
+      "native_code": "codeT : SeamCode135, codeD : SeamCode135; evalSeamCode135 (b01:121) contains no SharpSAT constant",
+      "named_frontier_atoms_in_slot_body": []
+    },
+    "bonds": [
+      {"n": 1, "name": "SeamStrictOrderBond135", "line": 211, "statement": "s.S = Set.univ ∧ ∀ C, 0 < SharpSAT C → 0 ≤ s.sigI (s.seam (s.T (C, K))) ∧ ¬ 0 ≤ s.sigI (s.seam (s.T (C, K+1))) ∧ s.seam (s.T (C, K)) ≠ s.seam (s.T (C, K+1))"},
+      {"n": 2, "name": "FreeQOrderBond135", "line": 221, "statement": "∀ C q, s.D (C, q) = true ↔ q ≤ SharpSAT C (verbatim OrderPredicate110 body)"},
+      {"n": 3, "name": "TPQuotientBond135", "line": 228, "statement": "(∀ C q, (0 : ℤ) ≤ s.sigI (s.T (C, q)) ↔ q ≤ SharpSAT C) ∧ (∀ i : s.Q, ∀ q : ℤ, s.TP q ↔ TP135 s.sigI q (s.sigJ i) (s.pi i ∘ s.seam))"},
+      {"n": 4, "name": "SeamPriceBond135 ∧ NonConsumptionBond135", "lines": [235, 241], "statement": "pr.actions < 2^n with separate bits/actions; T and D realized by SharpSAT-free SeamCode135 on (encCNF C, q)"}
+    ],
+    "falsifier_definition": "SeamFalsifier135 (b01:252): ∃ C, 0 < SharpSAT C ∧ (seam collapse ∨ same-side orientation at cut 0)",
+    "price": {
+      "structure": "SeamPrice135 (b01:171)",
+      "bits": "degree-k description of I, encI, T, D, sigI, seam, quotient family and native code",
+      "actions": "native interpreter steps, strictly < 2^n at fixed degree k (below Theorem 58.2 N = 2^n full-read floor)",
+      "count": "SharpSAT C carried exactly but never consumed as oracle or subroutine",
+      "precision": "additive 0, granularity 1",
+      "sign_collisions": 0,
+      "separate_currencies_theorem": "seamPrice_currencies_do_not_add135 (b01:297)",
+      "below_full_read_floor_theorem": "seamPrice_below_FullReadFloor135 (b01:287)"
+    },
+    "falsifier": "For every C with K = SharpSAT C > 0, the pair (C, K) vs (C, K+1) at cut 0 (seed shape: ⟨C,K,0,K⟩ vs ⟨C,K,0,K+1⟩ both → ⟨C,2K+K⟩ in seed_fanIn_failing_term131, FrontierAltCycle131_b02.lean:301); plus the three exact kernel falsifier families in b02"
+  },
+  "consequence_theorems": [
+    {"name": "seamOrderEmbedding135_imp_orderPredicate110", "line": "b01:310", "statement": "SeamOrderEmbedding135 → OrderPredicate110"},
+    {"name": "seamOrderEmbedding135_imp_pPEqP43", "line": "b01:318", "statement": "SeamOrderEmbedding135 → PPEqP43"},
+    {"name": "not_hAbs_iff_PPEqP43_135", "line": "b01:326", "statement": "¬ ValiantReceiptAbsence36 ↔ PPEqP43"},
+    {"name": "seamOrderEmbedding135_imp_not_valiantReceiptAbsence36", "line": "b01:336", "statement": "SeamOrderEmbedding135 → ¬ ValiantReceiptAbsence36"},
+    {"name": "seamOrderEmbedding135_imp_not_hAbs_direct", "line": "b01:343", "statement": "SeamOrderEmbedding135 → ValiantReceiptAbsence36 → False"},
+    {"name": "seamOrderEmbedding135_imp_seamOrderCore135", "line": "b01:442", "statement": "SeamOrderEmbedding135 → SeamOrderCore135"}
+  ],
+  "exact_equivalence": {
+    "core": "SeamOrderCore135 (b01:274)",
+    "theorems": [
+      {"name": "orderPredicate110_imp_seamOrderCore135", "line": "b01:357"},
+      {"name": "seamOrderCore135_imp_orderPredicate110", "line": "b01:418"},
+      {"name": "seamOrderCore135_iff_orderPredicate110", "line": "b01:424", "statement": "SeamOrderCore135 ↔ OrderPredicate110"},
+      {"name": "seamOrderCore135_iff_binarySwitch", "line": "b01:430", "statement": "SeamOrderCore135 ↔ (OrderPredicate110 ∧ PPEqP43 ∧ ¬ ValiantReceiptAbsence36)"}
+    ],
+    "converse_of_full_spec_claimed": false,
+    "converse_reason": "OrderPredicate110 supplies a degree-k decider but not a SharpSAT-free syntactic native-code realization; the full spec is strictly stronger than the core",
+    "prior_case": "papers/closure_theorem_133.md (OrderPredicate110 ↔ PPEqP43 ↔ ¬ hAbs)"
+  },
+  "falsifier_theorems": {
+    "F1_fan_in_collapse": [
+      "seam_collapse_falsifier135b02 (b02:132)",
+      "seam_collapse_kills_TP135b02 (b02:144)",
+      "seed_fanIn_failing_term135b02 (b02:192)",
+      "seed_fullTurn_independent_of_q135b02 (b02:206)",
+      "seed_fullTurn_TP_erased135b02 (b02:213)",
+      "seed_fullTurn_not_strictOrder135b02 (b02:238)"
+    ],
+    "F2_canonical_fiber_sign": [
+      "canonicalFiberSign135b02_nonneg (b02:259)",
+      "canonical_fiber_falsifier135b02 (b02:266)",
+      "canonical_fiber_decider_falsifier135b02 (b02:280)"
+    ],
+    "F3_sharpSAT_consumption_and_price_floor": [
+      "sharpSAT_consuming_eval_imp_sharpPSubsetFP40_135b02 (b02:297)",
+      "sharpSAT_consuming_eval_refuted_by_hAbs_135b02 (b02:309)",
+      "sharpSAT_subroutine_full_read_floor135b02 (b02:320)",
+      "sharpSAT_subroutine_ladder135b02 (b02:332)",
+      "countConsumption_below_floor_falsifier135b02 (b02:339)"
+    ],
+    "bundle": "seamspec135b02_falsifier_ledger (b02:375)",
+    "scope_ledger": "seamspec135b02_scope_ledger (b02:399)",
+    "cited_seed_receipts_not_imported": [
+      "seed_fanIn_failing_term131 (FrontierAltCycle131_b02.lean:301)",
+      "seed_fullTurn_TP_erased131 (FrontierAltCycle131_b02.lean:313)",
+      "canonicalFiberSign118_nonneg (FrontierNonRel118_b01.lean:130)",
+      "canonicalFiberSign118_eq_sharpSAT (FrontierNonRel118_b01.lean:122)",
+      "unboundedSharpSAT101 (FrontierKernelSweep101_b10.lean:74, namespace FrontierKernelSweep101_10)",
+      "exists_cnfOfCount49 (FrontierTierC49.lean)",
+      "barrier_superPolynomial_below_58_2_floor117b02 (FrontierBoundary117_b02.lean:179)"
+    ]
+  },
+  "compile_receipts": {
+    "b01": {
+      "file": "lean/FrontierSeamSpec135_b01.lean",
+      "olean": "lean/FrontierSeamSpec135_b01.olean",
+      "olean_exists": false,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner seamspec-135 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierSeamSpec135_b01.lean -o FrontierSeamSpec135_b01.olean\" (attempt 1) and the same with the 180 s child-kill runner (attempts 2-3)",
+      "final_result": "BUILD-END owner=seamspec-135 EXIT=1 (all 3 attempts runtime overrun, no Lean diagnostic)",
+      "attempts": [
+        {"n": 1, "duration_s": "~420 (manual kill after exceeding 180 s cap)", "result": "EXIT=1, no Lean diagnostic; lake.exe CPU 2.1 s in 7 min, machine I/O stall", "booked_refusal": "refusal_runtime_budget_135_b01"},
+        {"n": 2, "duration_s": 180, "result": "ATTEMPT-TIMEOUT after 180 s (child tree killed); EXIT=1, no Lean diagnostic", "booked_refusal": "refusal_runtime_budget_135_b01"},
+        {"n": 3, "duration_s": 180, "result": "ATTEMPT-TIMEOUT after 180 s (child tree killed); EXIT=1, no Lean diagnostic", "booked_refusal": "refusal_runtime_budget_135_b01"}
+      ],
+      "declared_budget_s": 540,
+      "per_attempt_cap_s": 180,
+      "cap_widened": false,
+      "fourth_compile_attempted": false
+    },
+    "b02": {
+      "file": "lean/FrontierSeamSpec135_b02.lean",
+      "olean": "lean/FrontierSeamSpec135_b02.olean",
+      "olean_exists": false,
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner seamspec-135 -Command \"& 'C:\\Users\\Admin\\AppData\\Local\\Temp\\opencode\\seamspec135_run.ps1' -File FrontierSeamSpec135_b02.lean -Olean FrontierSeamSpec135_b02.olean -Seconds 180\"",
+      "final_result": "BUILD-END owner=seamspec-135 EXIT=1 (all 3 attempts runtime overrun, no Lean diagnostic)",
+      "attempts": [
+        {"n": 1, "duration_s": 180, "result": "ATTEMPT-TIMEOUT after 180 s (child tree killed); EXIT=1, no Lean diagnostic", "booked_refusal": "refusal_runtime_budget_135_b02"},
+        {"n": 2, "duration_s": 180, "result": "ATTEMPT-TIMEOUT after 180 s (child tree killed); EXIT=1, no Lean diagnostic", "booked_refusal": "refusal_runtime_budget_135_b02"},
+        {"n": 3, "duration_s": 180, "result": "ATTEMPT-TIMEOUT after 180 s (child tree killed); EXIT=1, no Lean diagnostic", "booked_refusal": "refusal_runtime_budget_135_b02"}
+      ],
+      "declared_budget_s": 540,
+      "per_attempt_cap_s": 180,
+      "cap_widened": false,
+      "fourth_compile_attempted": false
+    }
+  },
+  "booked_refusals": ["refusal_runtime_budget_135_b01", "refusal_runtime_budget_135_b02"],
+  "root_cause_diagnostic": {
+    "import_Mathlib_Tactic_cold_s": 159.4,
+    "import_Mathlib_Tactic_warm_s": 5.3,
+    "import_FrontierBoundary117_b02_warm_s": 116.1,
+    "detail": "baseline cone import 110 s + interpretation 5.68 s under host I/O slowdown; no margin inside fixed 180 s cap",
+    "plain": "runtime-budget refusal, not a Lean proof failure"
+  },
+  "non_deliverable_kernel_diagnostics": {
+    "note": "byte-identical temp copies of final source text, direct lean.exe with lake env LEAN_PATH, warm cache; NOT build-slot deliverable receipts",
+    "b01": {"file": "C:\\Users\\Admin\\AppData\\Local\\Temp\\opencode\\diag_b01_full.lean", "EXIT": 0, "wall_s": 6.7, "axiom_prints": 17, "within_trio": 17, "sorryAx": 0},
+    "b02": {"file": "C:\\Users\\Admin\\AppData\\Local\\Temp\\opencode\\diag_b02_full.lean", "EXIT": 0, "wall_s": 7.5, "axiom_prints": 22, "within_trio": 22, "sorryAx": 0}
+  },
+  "axiom_audit": {
+    "total_prints": 39,
+    "within_trio": 39,
+    "allowed": ["propext", "Classical.choice", "Quot.sound"],
+    "axiom_free_prints": 5,
+    "sorryAx": 0,
+    "forbidden_tokens_in_code": {"sorry": 0, "admit": 0, "axiom": 0, "native_decide": 0},
+    "new_axioms": 0
+  },
+  "fig_13_14_shape_compliance": {
+    "Fig_13_4_5": "no rank between state and structure; lockstep role change, not upward step",
+    "Fig_13_27_31": "alternation with residual q re-entry; canonical fan-in discards q (seed_fullTurn_TP_erased135b02)",
+    "Fig_14_129_139_134": "complementarity and two-reading substrate; core spec is exactly OrderPredicate110 ↔ PPEqP43 ↔ ¬ hAbs",
+    "Fig_12_125_126": "separate [bits]/[actions], never summed",
+    "Fig_9_54_58": "compound-with-its-own-loop unbundled into F1/F2/F3 per [C]",
+    "Fig_6_30": "effect terms only (sign/order cut preservation, residual re-entry, exact half-line); no causal import"
+  },
+  "guard": {
+    "support": 1,
+    "reachability_hAbs_hPP": 0,
+    "novelty": 1,
+    "product": 0,
+    "theorem": "seamGuard135b02_product_zero (b02:357)",
+    "crosses_zero_condition": "seamspec135b02_protocol_crosses_zero (b02:364), compatible with OrderPredicate110 (b02:368)",
+    "room_66": "RELATEDNESS66 != EXCHANGEABLE-CURRENCY-BOND66",
+    "B_monty_hall": "search/filter only, never a proof obligation"
+  },
+  "five_failures_audit": [
+    "room renaming: none; new ordinary refusable spec composed with receipted equivalences",
+    "anchor read too narrowly: Lean receipts graded by theorem name + file:line, exclusions by exact failing terms, Fig 13/14 as effect shape only",
+    "qualitative refusal: F1/F2/F3 excluded by kernel terms, never bare NO-MATCH",
+    "pricing that is descriptive: [bits]/[actions] separate, strict < 2^n bonded, no Pareto trade",
+    "duplicate rooms: one spec room seamspec_135, 2 batches, sibling of records-only seam_primitive_134"
+  ],
+  "scope_ledger": {
+    "SeamOrderEmbedding135_inhabited": false,
+    "SeamOrderEmbedding135_refuted": false,
+    "SeamOrderEmbedding135_imported": false,
+    "unconditional_OrderPredicate110_claimed": false,
+    "unconditional_hAbs_claimed": false,
+    "unconditional_hPP_claimed": false,
+    "unconditional_PPEqP43_claimed": false,
+    "unconditional_PPSubsetPCeqP48_claimed": false,
+    "smuggled_named_atom_as_hypothesis": false,
+    "new_kernel_axioms": 0,
+    "P_vs_NP_claim": "OPEN",
+    "CROSSES": 0,
+    "REACHABILITY_hAbs_hPP": 0
+  },
+  "explicit_no_crossing_statement": "SeamOrderEmbedding135 is NOT inhabited, NOT refuted, NOT imported, NOT an axiom or hypothesis of any unconditional bridge. No unconditional OrderPredicate110, hAbs, hPP, PPEqP43, P = NP or P != NP claim is made. CROSSES = 0; P VS NP: OPEN.",
+  "plain_answer": "Formalizing the specification established an exact, checkable, refusable typed target: any inhabitant yields OrderPredicate110 → PPEqP43 → ¬ hAbs, and its order-equivalence core is exactly the binary switch OrderPredicate110 ↔ PPEqP43 ↔ ¬ hAbs (so it restates the open problem rather than crossing it). It kernel-receipted the exact failing terms excluding fan-in collapse, the all-+1 canonical fiber sign, and any SharpSAT-consuming/price-violating construction, with native-code non-consumption and sub-2^n [actions] bonded explicitly. It did not produce an inhabitant, did not refute the spec, and did not settle P vs NP. Deliverable build-slot receipts were booked as runtime refusals [A]; source is kernel-clean by temp-copy diagnostics, no .olean produced."
+}
