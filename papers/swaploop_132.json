@@ -1,0 +1,125 @@
+{
+  "room": "swaploop_132",
+  "mode": "grounded",
+  "lean_builds": 6,
+  "lean_build_batches_declared": 2,
+  "lean_build_attempts_per_batch": 3,
+  "lean_build_seconds_per_attempt": 180,
+  "git_commands": 0,
+  "edits_to_existing_files": 0,
+  "remaining_tasks_touch": 0,
+  "user_direction_verbatim": "my point is just swap as needed when you see x problem match it with x counter balance and do a transform right there",
+  "between_room_questions_verbatim": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "governing_figure_lines_verbatim": {
+    "Fig_9_41": "so keep every cut ranked and reversible",
+    "Fig_9_43": "The verdict tells you to leave. The lookup tells you where to go. Elimination is what you do after you arrive.",
+    "Fig_7_36": "A chain of mirrors is one long room. The next room must differ from the last, and match the residual it surfaced.",
+    "Fig_13_117_118": "infinite effort inside a finite reach",
+    "Fig_14_31_32": "the gap shrinking is the dissolution's progress measure"
+  },
+  "declared_closure": "closure(Gamma132) := ClosureGamma132 / ClosureGamma132B := FrontierNonRel118_b02.ClosureGamma118B := FrontierCountingFiber114_02.ClosureGamma114 := ... := FrontierTierC49.ClosureGamma49; declared as a formal condition per room [D]; outside it the universe is unclosed and a compound of infinity",
+  "sole_in_repo_import_each_batch": "FrontierNonRel118_b02",
+  "predeclared_swap": {
+    "declared_before_first_compile": true,
+    "swap_count": 1,
+    "unbounded_loop": false,
+    "chosen_failing_term_x": "canonicalFiberSign118_nonneg",
+    "chosen_failing_term_location": "lean/FrontierNonRel118_b01.lean:130",
+    "chosen_failing_term_effect": "all-+1 canonical weights on the verifier fiber, zero sign cancellation",
+    "underlying_summand_site": "gapWitnessSum118 (lean/FrontierNonRel118_b01.lean:85-94)",
+    "counterbalance": "+/- cancellation <-> C14 code-level binding",
+    "exact_node": "canonical fiber SwapNode132 m := Fin (m+1) -> Bool at gapWitnessSum118, distinguished sign coordinate signIdx132 m = 0",
+    "transform": "codeReweight132 m C S f := if S.D (encCNF C) = f (signIdx132 m) then 1 else -1, with S : CodeBoundSign132 k (ComputableInPolyDeg k S.D encBits encBool); involution flipSign132 negates the weight",
+    "progress_measure": "rigidPos132 m w := (Finset.univ.filter (fun f => w f = 1)).card",
+    "progress_measure_pre_swap": "2^(m+1) (maximal, canonicalWeight132 = fun _ => 1)",
+    "progress_requirement": "rigidPos132 strictly decreases; otherwise refuse and record the exact cycle term (Fig 7 :36 chain of mirrors)",
+    "companion_named_obstruction_witness": "cancelGap132 := unsignedMass132 - |sum w|: 0 -> 2^(m+1)"
+  },
+  "anti_alias": {
+    "field_native_definitions": true,
+    "no_alias_of": ["OrderPredicate110", "PPSubsetPCeqP48", "thresholdComparisonEQ49", "ExactCertShape k", "HalfCertShape k", "ValiantReceiptAbsence36 (hAbs)", "PEqNP40 -> PPEqP43 (hPP)"],
+    "habs_inhabited_or_assumed": false,
+    "hpp_inhabited_or_assumed": false,
+    "unconditional_p_eq_np_or_p_neq_np": false
+  },
+  "compile_receipts": [
+    {
+      "batch": "b01",
+      "file": "lean/FrontierSwapLoop132_b01.lean",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner swaploop-132 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierSwapLoop132_b01.lean -o FrontierSwapLoop132_b01.olean\"",
+      "attempts": [
+        {"n": 1, "exit": 1, "wall_within_180s": true, "errors": ["FrontierSwapLoop132_b01.lean:329:0: error: unterminated comment (+/- inside /- ... -/ opened a nested block comment)"], "status": "repaired_to_unicode_pm"},
+        {"n": 2, "exit": null, "wall_within_180s": false, "errors": [], "status": "runtime_window_overrun_under_two_lean_slot_contention_stopped_by_owner_lock_released"},
+        {"n": 3, "exit": 1, "wall_within_180s": false, "errors": ["FrontierSwapLoop132_b01.lean:185:10: error: typeclass instance problem is stuck / SubtractionCommMonoid ?m.143", "FrontierSwapLoop132_b01.lean:247:4: error: Type mismatch: codeReweight132 m C S f = 1 or -1 vs ... <-> True", "FrontierSwapLoop132_b01.lean:248:53: error: Tactic rewrite failed: Did not find an occurrence of the pattern Fintype.card (SwapNode132 ?m) in Finset.univ.card = 2 ^ (m + 1)"], "warnings": [":213:21 unused simp arg Fintype.card_fun", ":220:8 unused simp arg card_swapNode132", ":227:8 unused simp arg card_swapNode132", ":284:34 unused simp arg card_swapNode132"], "status": "refusal_runtime_budget_132_b01_no_4th_compile"}
+      ],
+      "olean_emitted": false,
+      "booked_refusal": "refusal_runtime_budget_132_b01"
+    },
+    {
+      "batch": "b02",
+      "file": "lean/FrontierSwapLoop132_b02.lean",
+      "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\Users\\Admin\\Desktop\\decode\\lean-build-slot.ps1\" -Mode Run -Owner swaploop-132 -Command \"cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierSwapLoop132_b02.lean -o FrontierSwapLoop132_b02.olean\"",
+      "attempts": [
+        {"n": 1, "exit": 1, "wall_within_180s": true, "errors": ["FrontierSwapLoop132_b02.lean:349:0: error: unterminated comment (+/- inside /- ... -/ opened a nested block comment)"], "status": "repaired_to_unicode_pm"},
+        {"n": 2, "exit": 1, "wall_within_180s": true, "errors": ["FrontierSwapLoop132_b02.lean:234:6: error: Tactic rewrite failed: Did not find an occurrence of the pattern sum a in s, if p a then f a else 0", "FrontierSwapLoop132_b02.lean:244:6: error: Tactic rewrite failed: motive is not type correct (rw [<- hlen])", "FrontierSwapLoop132_b02.lean:274:22: error: unsolved goals: SharpSAT.verifier (C, f 0 :: List.ofFn (fun i => f i.succ)) = true"], "warnings": [":154:4 simp already closes the goal"], "status": "all_three_repaired"},
+        {"n": 3, "exit": 1, "wall_within_180s": true, "errors": ["FrontierSwapLoop132_b02.lean:256:6: error: Tactic rewrite failed: motive is not type correct: fun _a => {f | SharpSAT.verifier (C, List.ofFn f) = true}.card = SharpSAT C"], "warnings": [":241:77 This simp argument is unused: h"], "status": "refusal_runtime_budget_132_b02_no_4th_compile"}
+      ],
+      "olean_emitted": false,
+      "booked_refusal": "refusal_runtime_budget_132_b02"
+    }
+  ],
+  "kernel_grade": {
+    "exit_zero_batches": 0,
+    "olean_files_emitted": 0,
+    "forbidden_tokens_in_code": {"sorry": 0, "admit": 0, "axiom": 0, "native_decide": 0},
+    "axiom_audit_local_swap_core_b02_attempt3": {
+      "constants_checked": ["closureGamma132B", "signIdx132B", "flipSign132B", "flipSign132B_involutive", "CodeBoundSign132B", "codeLevelBit132B", "codeReweight132B", "canonicalWeight132B", "codeReweight132B_pm_one", "codeReweight132B_flip", "codeReweight132B_sum_zero", "rigidPos132B", "negSupport132B", "card_swapNode132B", "rigidPos132B_canonical", "codeReweight132B_partition", "swap132B_progress_strict_decrease", "acceptInd132B", "verifierSignedSum132B", "verifierSignedSum132B_eq_sum_accept", "canonicalAcceptingFiberCycle132B"],
+      "strictly_within_trio": true,
+      "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+      "sorryAx_count_in_core": 0,
+      "no_axiom_constants": ["signIdx132B", "flipSign132B", "canonicalWeight132B"],
+      "acceptInd132B_axioms": ["propext", "Classical.choice"]
+    },
+    "constants_with_sorryAx_from_booked_refusals": ["acceptFiberCard132B", "canonical_landing_forces_all_pos_accept132B", "canonicalAcceptingFiberCycle132B_holds", "swaploop132B_residual_ledger"]
+  },
+  "kernel_checked_local_result": {
+    "genuine_signed_cancellation": "codeReweight132B_sum_zero (b02 attempt 3, trio-only, 0 sorryAx): sum f, codeReweight132B m C S f = 0; codeReweight132B_pm_one: both +1 and -1 occur",
+    "strict_progress": "swap132B_progress_strict_decrease (b02 attempt 3, trio-only, 0 sorryAx): rigidPos132B m (codeReweight132B m C S) < rigidPos132B m (canonicalWeight132B m) = 2^(m+1)",
+    "named_obstruction_removed_at_node": "canonicalFiberSign118_nonneg all-+1 sign obstruction replaced at the canonical fiber node by a code(D)-bound +/- weighting",
+    "progress_measure_decreased": true,
+    "chain_of_mirrors": false,
+    "supporting_b01_trio_only_constants": ["swap132_cancellation_gap", "codeLevelSwap132_price", "cancelGap132_canonical", "rigidPos132_canonical"]
+  },
+  "immediate_next_residual": {
+    "virtue_tipped": true,
+    "tip": "cancellation -> count erasure / accepting-fiber recurrence of the all-+1 obstruction",
+    "exact_cycle_term": "canonicalAcceptingFiberCycle132B",
+    "cycle_theorem_shape": "at granularity 1 and additive 0, verifierSignedSum132B m C w = (SharpSAT C : Int) forces every accepting witness to weight +1 (canonical_landing_forces_all_pos_accept132B), so no -1 weight may touch the #SAT fiber",
+    "kernel_status_of_cycle_theorem": "recorded as exact obligation, not claimed as a receipt: acceptFiberCard132B blocked by FrontierSwapLoop132_b02.lean:256:6 dependent Fin rewrite (no 4th compile [A]); supporting verifierSignedSum132B_eq_sum_accept kernel-checked trio-only",
+    "exact_repair_obligation_for_future_room": "replace rw [hsucc] in acceptFiberCard132B with a Finset.card_congr / Equiv.arrowCongr (Fin.castOrderIso hsucc) between SwapNode132B ((encCNF C).length - 1) and Fin (encCNF C).length -> Bool; same cardinality already kernel-receipted in FrontierHinge121_b02.lean:488-499",
+    "next_failing_terms_booked": ["canonicalFiberSign118_nonneg (recurring on the accepting fiber)", "canonical_shannon_needs_count121 (FrontierHinge121_b02.lean:456)", "eqOnly_adversary_no_halving (FrontierThreshold110.lean:486)", "Theorem 58.2 N = 2^n full-read floor"]
+  },
+  "guard": {
+    "support": 1,
+    "reachability_habs_hpp": 0,
+    "novelty": 1,
+    "product": 0,
+    "crosses": 0,
+    "survives_finite_promoted": false
+  },
+  "shape_rule": "Fig 6 :30 effects travel, causes do not: only effect terms (code-level +/- cancellation, exact canonical landing) travel; no local cause (verifier all-+1 multiplicity bias, postselection, approximation slack, richer oracle, super-polynomial size) crosses a quotient",
+  "all_16_figure_verbatim_compliance": true,
+  "five_failures_audit": {
+    "i_renaming_a_closure": "PASS: closure(Gamma132) inherited verbatim, sole in-repo import, no aliases",
+    "ii_anchor_too_narrow": "PASS: exact failing term and exact node cited with file:line, verbatim [A]-[D] and governing lines",
+    "iii_inert_vocabulary": "PASS: every step names exact theorem, transform and measure",
+    "iv_descriptive_pricing": "PASS: [bits]/[actions]/[count]/[precision] separate, HOURS separate from value of information",
+    "v_repetition_as_traction": "PASS: one declared swap, b01 = local transform, b02 = immediate residual, 0 duplicate bookings, exact receipts and axiom audit"
+  },
+  "explicit_no_crossing_statement": "NO-CROSSING (CROSSES = 0). One local kernel-checked counterbalancing swap with strictly decreasing progress measure plus the exact tipped residual; no inhabitant of OrderPredicate110 / HalfCertShape k / ExactCertShape k / PPSubsetPCeqP48, no hAbs or hPP receipt, no crossing, no import atom into closure(Gamma132), no unconditional P = NP or P != NP claim. Both batches booked refusal_runtime_budget_132_b<nn> with exact errors and no 4th compile [A]; 0 .olean emitted."
+}
