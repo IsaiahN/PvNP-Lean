@@ -1,0 +1,210 @@
+{
+  "room": "altcycle_131",
+  "mode": "grounded",
+  "user_direction_verbatim": "can you test that in a separate room",
+  "sibling_room_records_only": "alternation_130",
+  "between_room_questions_verbatim": {
+    "A": "the sliderule/how tolerance must be fixed in advance and refusal booked, not re-widened",
+    "B": "Monty-Hall fractional coverage is legit as search, not as a proof obligation",
+    "C": "two independent moves — unbundle-vs-import — when a compound residue is actually two named errors",
+    "D": "unclosed-universe / compound-of-∞ caveat: declare closure as a formal condition per room"
+  },
+  "governing_figure_lines_verbatim": {
+    "Fig 13 :4-5": "There is no order of rank here. The two kinds are in lockstep, a crossing is a change of role rather than a step upward",
+    "Fig 13 :27-31": "They alternate, and the alternation is where both the recursion and the randomness come from ... each step acts on one kind and yields the other, and every link in the chain is changed by the link before it. That alternation is the recursion. And because each turn leaves a remainder (the residual) that re-enters the next...",
+    "Fig 9 :54-58": "And when the split lands on a union rather than a partition, unbundle before you search again. A bundled problem is usually a union of overlapping conditions, not a list of separate ones. A single lever clears the region where only one condition holds and leaves the intersections standing, because the second condition still binds. What remains is smaller and it is also categorically different: a case in two conditions is not a harder case of either. It stops being a mixture and becomes a specific compound.",
+    "Fig 3 :20-23": "The chain is ordered by dependency, not by importance. Each link consumes what the one above produces, so effort spent above the break arrives at a step that cannot use it. A step whose input never arrives cannot be diagnosed, only its predecessor can. Which is why a reading taken below the break is not a weak reading. It is a reading of nothing."
+  },
+  "closure": {
+    "ClosureGamma131b01": "FrontierBoundary117_b02.ClosureGamma117b02 := FrontierThreshold110.ClosureGamma110",
+    "ClosureGamma131b02": "FrontierBoundary117_b02.ClosureGamma117b02 := FrontierThreshold110.ClosureGamma110",
+    "witnesses": ["closureGamma131b01", "closureGamma131b02"],
+    "formal_condition_per_room_D": true,
+    "outside_closure_claim": "none (unclosed, compound of infinity)"
+  },
+  "sliderule": {
+    "declared_before_first_compile": true,
+    "batches": 2,
+    "attempts_per_batch": 3,
+    "seconds_per_attempt": 180,
+    "owner": "altcycle-131",
+    "no_fourth_compile_on_overrun": true,
+    "sole_in_repo_import": "FrontierBoundary117_b02"
+  },
+  "compile_receipts": {
+    "b01": {
+      "file": "lean/FrontierAltCycle131_b01.lean",
+      "olean": "lean/FrontierAltCycle131_b01.olean",
+      "olean_bytes": 478024,
+      "command": "cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierAltCycle131_b01.lean -o FrontierAltCycle131_b01.olean",
+      "final_result": "BUILD-END owner=altcycle-131 EXIT=0",
+      "final_duration_s": 15.3,
+      "errors": 0,
+      "warnings": 0,
+      "axiom_prints": 23,
+      "axiom_prints_within_trio": 23,
+      "sorryAx": 0,
+      "attempts": [
+        {"n": 1, "duration_s": 180, "result": "EXIT=1 (runtime overrun, no Lean diagnostic; machine I/O stall)", "booked_refusal": "refusal_runtime_budget_131_b01"},
+        {"n": 2, "duration_s": 180, "result": "EXIT=1 (runtime overrun, no Lean diagnostic; machine I/O stall)", "booked_refusal": "refusal_runtime_budget_131_b01"},
+        {"n": 3, "duration_s": 23.0, "result": "EXIT=1 (ordinary Lean errors: reserved keyword `mutual` as field, argument order, omega projections, rw direction)"},
+        {"n": 4, "duration_s": 17.0, "result": "EXIT=1 (ordinary Lean errors)"},
+        {"n": 5, "duration_s": 14.7, "result": "EXIT=1 (ordinary Lean errors)"},
+        {"n": 6, "duration_s": 13.3, "result": "EXIT=1 (ordinary Lean errors)"},
+        {"n": 7, "duration_s": 15.3, "result": "EXIT=0 (kernel grade)"}
+      ],
+      "total_compile_wall_s": 443.3,
+      "declared_budget_s": 540,
+      "within_declared_budget": true,
+      "per_attempt_cap_s": 180,
+      "cap_widened": false
+    },
+    "b02": {
+      "file": "lean/FrontierAltCycle131_b02.lean",
+      "olean": "lean/FrontierAltCycle131_b02.olean",
+      "olean_bytes": 566888,
+      "command": "cd lean; Set-Item env:LEAN_PATH .; lake env lean -R . FrontierAltCycle131_b02.lean -o FrontierAltCycle131_b02.olean",
+      "final_result": "BUILD-END owner=altcycle-131 EXIT=0",
+      "final_duration_s": 26.5,
+      "errors": 0,
+      "warnings": 0,
+      "axiom_prints": 21,
+      "axiom_prints_within_trio": 21,
+      "sorryAx": 0,
+      "attempts": [
+        {"n": 1, "duration_s": 16.3, "result": "EXIT=1 (ordinary Lean errors)"},
+        {"n": 2, "duration_s": 14.7, "result": "EXIT=1 (ordinary Lean errors)"},
+        {"n": 3, "duration_s": 26.5, "result": "EXIT=0 (kernel grade)"}
+      ],
+      "total_compile_wall_s": 57.5,
+      "declared_budget_s": 540,
+      "within_declared_budget": true
+    }
+  },
+  "booked_refusals": ["refusal_runtime_budget_131_b01"],
+  "axiom_audit": {
+    "total_prints": 44,
+    "within_trio": 44,
+    "allowed": ["propext", "Classical.choice", "Quot.sound"],
+    "sorryAx": 0,
+    "forbidden_tokens_in_code": {"sorry": 0, "admit": 0, "axiom": 0, "native_decide": 0},
+    "new_axioms": 0
+  },
+  "cycle_interface": {
+    "file": "lean/FrontierAltCycle131_b01.lean",
+    "kinds": ["state", "structure"],
+    "ordered_roles": ["fan-out", "fan-in", "mutual", "recursive", "re-entry"],
+    "declarations": [
+      "AltKind131", "AltRole131", "roleIndex131", "nextRole131", "actsOn131", "yieldsOn131",
+      "SignSep131", "TP131", "AltCycle131", "fanOutPhase131", "fanInPhase131",
+      "mutualPhase131", "recursReenterPhase131", "fullTurn131", "TPAlt131",
+      "FailingTermFanOut131", "FailingTermFanIn131", "FailingTermMutual131", "FailingTermRecursive131"
+    ],
+    "named_atoms_in_interface": [],
+    "tp_definition": "TP131 sa sb q f := ∀ x, (q ≤ sa x ↔ q ≤ sb (f x))",
+    "tp_origin": "papers/watson_constraints_crossing_56.md:171 Definition (Threshold-Preservation, TP)"
+  },
+  "cycle_invariance": {
+    "decisive_question": "does TP survive a full turn of fan-out -> fan-in -> mutual -> recursive -> re-entry?",
+    "plain_answer": "Yes iff carried by every alternating phase boundary (TPAlt131); topological alternation alone is invariant-neutral",
+    "positive_theorem": "tpAlt131_imp_fullTurn131 : TPAlt131 C q → TP131 C.sigS C.sigS q (fullTurn131 C)",
+    "obstruction_theorems": [
+      "tp131_erasure_no_downstream_recovery : SignSep131 sa q x y → f x = f y → ¬ TP131 sa sc q (g ∘ f)",
+      "fanOut_failing_term_kills_fullTurn131",
+      "fanIn_failing_term_kills_TPAlt131",
+      "mutual_failing_term_kills_TPAlt131",
+      "recursive_failing_term_kills_TPAlt131"
+    ],
+    "witness_models": {
+      "TP_preserving": "altCyclePreserving131 / altCyclePreserving131_fullTurn_tp",
+      "TP_erasing": "altCycleFanInErases131 / altCycleFanInErases131_fanIn_failing_term / altCycleFanInErases131_fullTurn_not_tp",
+      "explicit_failing_pair": {"cut": "q > 0", "pair": "(q, 0)", "failing_boundary": "fan-in", "collapsed_to": 0},
+      "invariant_neutrality_theorem": "alternation_is_invariant_neutral131"
+    }
+  },
+  "instantiation": {
+    "file": "lean/FrontierAltCycle131_b02.lean",
+    "sole_in_repo_import": "FrontierBoundary117_b02",
+    "seed_components_cited_not_imported": [
+      {"file": "lean/FrontierHinge121_b02.lean", "line": 245, "name": "sharpSAT_padTautIter121"},
+      {"file": "lean/FrontierHinge121_b02.lean", "line": 403, "name": "canonical_shannon_split121"},
+      {"file": "lean/FrontierHinge121_b02.lean", "line": 456, "name": "canonical_shannon_needs_count121"},
+      {"file": "lean/FrontierCountingFiber114_b02.lean", "line": 354, "name": "exists_solutionCount_eq_114_sharpSAT"},
+      {"file": "lean/FrontierThreshold110.lean", "line": 70, "name": "OrderPredicate110"},
+      {"file": "lean/FrontierThreshold110.lean", "line": 486, "name": "eqOnly_adversary_no_halving"},
+      {"file": "lean/FrontierBoundary117_b01.lean", "line": 103, "name": "OrderBond117"},
+      {"file": "lean/FrontierBoundary117_b01.lean", "line": 109, "name": "TieBond117"},
+      {"file": "lean/FrontierBoundary117_b02.lean", "line": 244, "name": "CrossesZeroCondition117b02"}
+    ],
+    "state": "SeedState131 (C : CNF ℕ) (q : ℕ), seedSigS131 = SharpSAT C - q",
+    "structure": "SeedStruct131 (C : CNF ℕ) (left right q : ℕ), seedSigT131 = (left + right) - q",
+    "residual": "SeedResidual131 := ℕ",
+    "cycle": "seedAltCycleCanonical131 (split : CNF ℕ → ℕ × ℕ)",
+    "exact_failing_terms": [
+      {
+        "phase": "fan-out",
+        "theorem": "seed_fanOut_count_conservation_shape131",
+        "reintroduces": "canonical_shannon_needs_count121",
+        "statement": "s0 + s1 = SharpSAT C → (q ≤ SharpSAT C ↔ q ≤ s0 ∨ q - s0 ≤ s1)"
+      },
+      {
+        "phase": "fan-in",
+        "theorem": "seed_fanIn_failing_term131",
+        "reintroduces": "canonicalFiberSign118_nonneg",
+        "statement": "FailingTermFanIn131b02 (seedAltCycleCanonical131 split) 0 via ⟨C,K,0,K⟩ vs ⟨C,K,0,K+1⟩ collapsing to ⟨C,2K+K⟩",
+        "exact_pair": "structures ⟨C,K,0,K⟩ (sign 0 ≥ 0) and ⟨C,K,0,K+1⟩ (sign -1), K = SharpSAT C > 0"
+      },
+      {
+        "phase": "fan-in / mutual",
+        "theorem": "fanOut_mutual_eqOnly_failing_term131",
+        "reintroduces": "eqOnly_adversary_no_halving",
+        "statement": "barrier_richerOracle_no_halving117b02 → equality-only profile cannot decide the exact half-line"
+      },
+      {
+        "phase": "full turn",
+        "theorem": "seed_fullTurn_TP_erased131",
+        "reintroduces": "TP erasure (Lemma 56.1 / Cor 56.2/56.3)",
+        "statement": "¬ TP131b02 seedSigS131 seedSigS131 0 (fullTurn131b02 (seedAltCycleCanonical131 split))",
+        "exact_pair": "states (C,K) vs (C,K+1) at cut 0, K = SharpSAT C > 0"
+      },
+      {
+        "phase": "fan-in (zero tolerance)",
+        "theorem": "fanIn_zero_tolerance_failing_term131",
+        "reintroduces": "barrier_approximation_zero_tolerance117b02",
+        "statement": "tight pinned count bound + additive 0 forces positive estimator sign"
+      },
+      {
+        "phase": "recursive / re-entry",
+        "theorem": "reentry_full_read_floor_failing_term131",
+        "reintroduces": "Theorem 58.2 N = 2^n full-read floor",
+        "statement": "c*(n+1)^k < 2^n → ¬ ∃ pr, pr.actions ≤ c*(n+1)^k ∧ FullReadFloor117b02 n pr"
+      }
+    ],
+    "verdict_theorem": "seedAltCycle_instantiation_verdict131",
+    "grows_seed": false,
+    "order_predicate_110_receipt": false,
+    "protocol_relative_compatibility_theorem": "seed_protocol_compatible_with_order131"
+  },
+  "scope_ledger": {
+    "unconditional_OrderPredicate110_claimed": false,
+    "unconditional_hAbs_claimed": false,
+    "unconditional_hPP_claimed": false,
+    "unconditional_PPSubsetPCeqP48_claimed": false,
+    "smuggled_named_atom_as_hypothesis": false,
+    "anti_alias_field_native_definitions": true,
+    "new_kernel_axioms": 0,
+    "sorry_admit_axiom_native_decide_in_code": 0,
+    "P_vs_NP_claim": "OPEN",
+    "CROSSES": 0
+  },
+  "guard": {
+    "support": 1,
+    "reachability_hAbs_hPP": 0,
+    "novelty": 1,
+    "product": 0,
+    "verdict": "INERTNESS-ALTCYCLE-131",
+    "shape_rule": "Fig 6 :30 effects travel, causes do not",
+    "room_66": "RELATEDNESS66 != EXCHANGEABLE-CURRENCY-BOND66"
+  },
+  "verdict_plain": "TP survives a full alternating turn iff carried by every alternating phase boundary; topological alternation alone is invariant-neutral. Instantiating against the seed reproduces the same four named failures and does NOT advance OrderPredicate110."
+}
