@@ -1,0 +1,51 @@
+{
+  "room": "closure_theorem_133",
+  "mode": "grounded, records-only closure synthesis",
+  "lean_builds": 0,
+  "new_receipts": 0,
+  "crosses": 0,
+  "reachability_hAbs_hPP": 0,
+  "no_unconditional_P_vs_NP_claim": true,
+  "no_independence_claim": true,
+  "closure_condition_D": "closure(Gamma133) = intersection of receipted closures Gamma36, Gamma40, Gamma45, Gamma110, Gamma112, Gamma117; outside unclosed and compound of infinity",
+  "kernel_receipted_equivalences": [
+    {"name": "orderBond117_iff_orderPredicate", "file": "lean/FrontierBoundary117_b01.lean", "line": 208, "commit": "cdc5b20e"},
+    {"name": "orderBond117_iff_pPEqP43", "file": "lean/FrontierBoundary117_b01.lean", "line": 289, "commit": "cdc5b20e"},
+    {"name": "crossesZeroCondition117b02", "file": "lean/FrontierBoundary117_b02.lean", "line": 253, "commit": "cdc5b20e"},
+    {"name": "not_hAbs_iff_PPEqP43", "file": "lean/FrontierConjunction112.lean", "line": 85, "commit": "cdc5b20e"},
+    {"name": "hAbs_and_hPP_iff_not_PEqNP40", "file": "lean/FrontierConjunction112.lean", "line": 119, "commit": "cdc5b20e"},
+    {"name": "lemma17_7_pp_eq_p_iff_sharpP_eq_FP45", "file": "lean/FrontierTierC45.lean", "line": 122, "commit": "fe993b22"},
+    {"name": "p_vs_NP_conditional45", "file": "lean/FrontierTierC45.lean", "line": 183, "commit": "fe993b22"},
+    {"name": "valiantReceiptAbsence36_iff_not_sharpPSubsetFP40", "file": "lean/FrontierTierC40.lean", "line": 149, "commit": "62441b70"},
+    {"name": "sharpPSubsetFP40_imp_pEqNP40", "file": "lean/FrontierTierC40.lean", "line": 180, "commit": "62441b70"},
+    {"name": "ValiantReceiptAbsence36", "file": "lean/FrontierTierC36.lean", "line": 181, "commit": "62441b70"}
+  ],
+  "closure_theorem": "OrderPredicate110 <-> PPEqP43 <-> SharpPEqFP43 (#P=FP) <-> not ValiantReceiptAbsence36 (not hAbs)",
+  "binary_switch": {
+    "on": "OrderPredicate110 inhabited => PP=P => #P=FP => P=NP, hAbs false",
+    "off": "not OrderPredicate110 => hAbs (#3SAT notin FP) and PP!=P; P!=NP => hAbs but hAbs alone does not imply P!=NP (folklore oracle)"
+  },
+  "balance_formula_effect_shape_only": "progress = (ground - Psi_b) * (budget - T_b) * effort; (ground>Psi_b) and (budget>T_b) are the same binary switch wearing two names; effort cannot change the sign; Fig 6 :30 effects travel causes do not",
+  "no_relativizing_decision": {
+    "oracle_worlds_both_sides": ["PSPACE (switch ON: #P^A subseteq FP^A)", "Beigel 1994 (switch OFF)", "folklore (switch OFF)", "Green 1993 / Rothe 1999 Thm 4.12 (switch OFF)"],
+    "conclusion": "no relativizing proof can decide OrderPredicate110 <-> not hAbs; barrier on a technique class, not a truth-value theorem, not independence"
+  },
+  "negative_carving_ledger": [
+    "1,347/1,347 TEMPLATE-IMPORT-TESTED; 2,694 bonds; 1,294 library bonds kernel-tested (1,992 reductions, 31 new-atom, 571 inhabited, 12 refuted; hAbs 1,455 / hPP 562 / neither 589 / both 0)",
+    "unlimited_108: 30 unpaid reverses -> EQMemP48 -> FingerprintBridge108",
+    "threshold_110: 13-atom lattice, 45 proved, 111 not derivable",
+    "boundary_117: CrossesZeroCondition117b02 + 4-class barrier taxonomy",
+    "ground_search_127: 8 technique domains, 125-item spec, 46 exact-partition matrices, top D3->D7 refuted at L2",
+    "lockstep_128: 5x5 + 5 linear triples, 54 exact-partition matrices, 0 non-factorable",
+    "triangulate_129: 50 nested-topology cells, 63 exact-partition matrices, 0 survived (CycleIdempotence129)",
+    "alternation_130: 13 forced Fig 13/14 qualities, 0/12 TP survived a full turn",
+    "quantum_chaos_125, quantum_subfields_126, anabelian_115, missing_core_fields_116, bridge_import_111, complement_in_lean_103, nonrel_118, hinge_121: negative-carved with exact failing terms"
+  ],
+  "explicit_non_claims": [
+    "no proof of P=NP or P!=NP",
+    "no proof of #3SAT in FP or #3SAT notin FP",
+    "no independence from PA or ZFC (independence_122)",
+    "no inhabitant of OrderPredicate110, hAbs, hPP, PPSubsetPCeqP48, thresholdComparisonEQ49",
+    "no new kernel receipt"
+  ]
+}
